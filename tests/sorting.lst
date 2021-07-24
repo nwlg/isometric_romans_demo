@@ -1,0 +1,157 @@
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2021.07.24 - 18:03:08]
+
+sorting.asm
+Errors: 0
+
+       1   00:0000                      		output "sorting.bin"
+       2   00:8100                      
+       3   00:8100                      
+       4   00:8100                      
+       5   00:8100                      
+       6   00:8100  FE                  	db	#fe											;cabecera de ficheros que serán cargados con BLOAD desde basic
+       7   00:8101  00 81               	dw	START
+       8   00:8103  8A 81               	dw	END
+       9   00:8105  00 81               	dw	START
+      10   00:8107                      	
+      11   00:8107                      	
+      12   00:8107                      	
+      13   00:8107                      	
+      14   00:8107                      	org		#8100	
+      15   00:8100                      START:
+      16   00:8100                      
+      17   00:8100                      
+      18   00:8100                      INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto:
+      19   00:8100  3E FF               	ld		a,#FF
+      20   00:8102                      	;ld		[LISTA_ORDEN_IMPRESION_SPRITES],a
+      21   00:8102  32 7D 81            	ld		[LISTA_ORDEN_IMPRESION_SPRITES+1],a	  
+      22   00:8105  DD 21 6B 81         	ld 		ix, PRINCIPAL_SPR
+      23   00:8109  16 00               	ld		d,0				;indice
+      24   00:810B                      
+      25   00:810B                      .loop:	
+      26   00:810B  FD 21 7C 81         	ld		iy, LISTA_ORDEN_IMPRESION_SPRITES
+      27   00:810F  DD 7E 00                ld		a,[ix+0]                ;A = actor Y
+      28   00:8112                          
+      29   00:8112                      .loop_busqueda_enlistaordenada:
+      30   00:8112  FD 46 01                ld		b,[iy+1]        ;actor index will never be #FF
+      31   00:8115  04                      inc     b
+      32   00:8116  CA 5E 81                jp		z,.findelista_inserta_alfinal
+      33   00:8119                          ;no es fin de lista... vamos buscando
+      34   00:8119  FD BE 00                cp		[iy]					;o sea,... current sprite Y(A)<previa Y de sprite ya procesado antes ([iy]) => si Y current sprites es = o > NC
+      35   00:811C                          ;si C, hay que insertar [b,d] (y mover todos los siguientes hasta el final de lista]
+      36   00:811C  DA 26 81                jp		c,.encontrado_mueve_lista
+      37   00:811F                      	;NC=> sigue buscando
+      38   00:811F  FD 23 FD 23         [2]	inc		iy				;siguiente iy
+      39   00:8123  C3 12 81            	jp		.loop_busqueda_enlistaordenada	
+      40   00:8126                      
+      41   00:8126                      .encontrado_mueve_lista:    
+      42   00:8126                      	;push	de		;save d
+      43   00:8126  6A                      ld      l,d
+      44   00:8127                      .continua_moviendo:	
+      45   00:8127  FD 4E 00            	ld		c,[iy+0]		;save coord y
+      46   00:812A  FD 5E 01            	ld		e,[iy+1]		;save index	
+      47   00:812D  FD 77 00            	ld		[iy+0],a;b		;coord y
+      48   00:8130  FD 72 01            	ld		[iy+1],d		;index	
+      49   00:8133  79                  	ld		a,c
+      50   00:8134  53                  	ld		d,e
+      51   00:8135  FD 23 FD 23         [2]	inc		iy
+      52   00:8139  FD 46 01            	ld		b,[iy+1]
+      53   00:813C  04                  	inc		b				;Z if a was #ff. fin de lista
+      54   00:813D  20 E8               	jp.		nz,.continua_moviendo
+      55   00:813F                      	;con un #ff hemos topado. Pon lo ultimo y fin
+      56   00:813F  FD 77 00            	ld		[iy+0],a;b		;coord y
+      57   00:8142  FD 72 01            	ld		[iy+1],d		;index	
+      58   00:8145                      	;ld		[iy+2],#ff		;fin de lista
+      59   00:8145  FD 36 03 FF         	ld		[iy+3],#ff		;fin de lista
+      60   00:8149                      	;pop		de
+      61   00:8149  55                      ld      d,l
+      62   00:814A                      
+      63   00:814A                      .nextitem     
+      64   00:814A  01 03 00                ld 		bc, BYTES_SPR
+      65   00:814D  DD 09                   add 	ix, bc
+      66   00:814F  14                      inc		d				;next index
+      67   00:8150  DD 46 00                ld		b,[ix]
+      68   00:8153  04                      inc		b				;Z is a was #ff
+      69   00:8154  20 B5                   jr		nz,.loop
+      70   00:8156  DD 46 01                ld		b,[ix+1]
+      71   00:8159  04                      inc		b
+      72   00:815A  C2 0B 81                jp		nz,.loop
+      73   00:815D  C9                  	ret						;FIN !!!
+      74   00:815E                      
+      75   00:815E                      	
+      76   00:815E                      .findelista_inserta_alfinal:
+      77   00:815E  FD 77 00            	ld		[iy+0],a;b		;coord y
+      78   00:8161  FD 72 01            	ld		[iy+1],d		;index
+      79   00:8164                      	;ld		[iy+2],#ff		;marcamos final de lista
+      80   00:8164  FD 36 03 FF         	ld		[iy+3],#ff		;marcamos final de lista	
+      81   00:8168  C3 4A 81            	jp		.nextitem
+      82   00:816B                      
+      83   00:816B                      
+      84   00:816B                      
+      85   00:816B                      
+      86   00:816B                      
+      87   00:816B                      
+      88   00:816B                      PRINCIPAL_SPR:      //lista estructuras actors, size per actor = 3
+      89   00:816B                      	;altura, otros datos (2 byts)
+      90   00:816B                      ;0
+      91   00:816B  0A                      db  10
+      92   00:816C  00 00                   dw  #0000   
+      93   00:816E                      
+      94   00:816E                      ;1
+      95   00:816E  28                      db  40
+      96   00:816F  00 00                   dw  #0000
+      97   00:8171                      ;2
+      98   00:8171  05                      db  05
+      99   00:8172  00 00                   dw  #0000
+     100   00:8174                      ;3
+     101   00:8174  0A                      db  10
+     102   00:8175  00 00                   dw  #0000
+     103   00:8177                      ;4
+     104   00:8177  32                      db  50
+     105   00:8178  00 00                   dw  #0000
+     106   00:817A                      
+     107   00:817A  FF FF                   dw  #ffff       ;marca de final de lista
+     108   00:817C                      
+     109   00:817C                      
+     110   00:817C  (00:0005)           MAXSPRITES      equ         5
+     111   00:817C  (00:0003)           BYTES_SPR       equ         3 ;actor structure size
+     112   00:817C                      
+     113   00:817C  00 (12)             LISTA_ORDEN_IMPRESION_SPRITES	ds	2*(MAXSPRITES+1),#00	; y, actor index. Actor index will never be #ff		
+     114   00:8188  FF                  								db	#ff		;tope superior de lista
+     115   00:8189  FF                  								db	#ff     ;realemente sólo se mira este byte si es #ff... el anterior no marca final de lista
+     116   00:818A                      
+     117   00:818A                          
+     118   00:818A                      END:
+
+    LABELS
+-------------------------------------------------
+00:00008100   START
+00:00008100 X INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto
+00:0000810B   INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto.loop
+00:00008112   INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto.loop_busqueda_enlistaordenada
+00:00008126   INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto.encontrado_mueve_lista
+00:00008127   INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto.continua_moviendo
+00:0000814A   INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto.nextitem
+00:0000815E   INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto.findelista_inserta_alfinal
+00:0000816B   PRINCIPAL_SPR
+00:00000005   MAXSPRITES
+00:00000003   BYTES_SPR
+00:0000817C   LISTA_ORDEN_IMPRESION_SPRITES
+00:0000818A   END
+
+
+ Output: sorting.out
+-------------------------------------------------
+
+ Page: 00
+  Org: 00008100  Size: *  Used: 00000000
+
+    No output
+
+ Output: sorting.bin
+-------------------------------------------------
+
+ Page: 00
+  Org: 00008100  Size: *  Used: 00000091
+
+   Address   Length Align   Label
+   00008100     145         START
