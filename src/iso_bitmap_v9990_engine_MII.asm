@@ -1385,7 +1385,8 @@ getObjectIsoFrom2dPxNoSceneCorrection:
 	add		b
 	ld		[isoY],a
 	xor		a
-	ld		[isoY+1],a
+	ld		[isoY+1],a		;beware of this... isoY is always relative to first page!!! 
+							;(so if you need to paint in another page you must change this second byte (high byte)
 
 	;;fix those values in order to provide the top left pixel of the object
 	ld		hl,[isoX]				;TODO: remove this ... hl has same value already!

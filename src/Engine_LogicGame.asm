@@ -104,25 +104,15 @@ GameInit:
 		ld		l,a
 		ld		[isoY],hl			;save sprite second page on double buffer
 		ld		ix,player
-		ld		b,1		;second buffer page
-		ld		ix,player
+		ld		b,1		;first buffer page
 		call	save_background_object
 		ld		ix,player
 		call	addObjectQueueIsoCoord
 
-		ld		hl,[isoX]
-		push	hl
-		ld		hl,[isoY]
-		push	hl
 		; init
 		;isoX & isoY ready
 		ld		ix,player
 		call	update_player_scroll
-
-		pop		hl
-		ld		[isoY],hl
-		pop		hl
-		ld		[isoX],hl
 
 		;
 		;------------------------------
@@ -136,7 +126,19 @@ GameInit:
 		;[isoX][isoY] ready ... beware of the current page!!!
 		
 		ld		ix,enemy1
-		ld		b,1		;first buffer page
+        ld      b,0
+		call	save_background_object		
+		ld		ix,enemy1
+		call	addObjectQueueIsoCoord
+
+
+		ld		a,[isoY]
+		ld		h,#01
+		ld		l,a
+		ld		[isoY],hl			;save sprite second page on double buffer
+
+		ld		ix,enemy1
+        ld      b,1
 		call	save_background_object		
 		ld		ix,enemy1
 		call	addObjectQueueIsoCoord
