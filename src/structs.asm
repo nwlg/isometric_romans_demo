@@ -14,6 +14,9 @@ character_scene_change_delay	byte
 character_prev_Isopx_X_queue	ds 4
 character_prev_Isopx_Y_queue	ds 4		
 character_scene_queue			ds 2
+
+character_tmp_isoX				word
+character_tmp_isoY				word
 		ENDSTRUCT
 
 

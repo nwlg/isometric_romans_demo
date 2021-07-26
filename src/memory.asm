@@ -64,9 +64,5 @@ enemy1				#CHARACTER_STR
 
 enemy_direction:				#1		;0right 1down 2left 3up
 
-isoX_player:	 			#2
-isoY_player:	 			#2
-isoX_enemy1:	 			#2
-isoY_enemy1:	 			#2
 
 mem_end:			#0

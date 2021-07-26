@@ -184,7 +184,9 @@ CHARACTER_STR.character_scene_change_delay: equ 00000007h
 CHARACTER_STR.character_prev_Isopx_X_queue: equ 00000008h
 CHARACTER_STR.character_prev_Isopx_Y_queue: equ 0000000Ch
 CHARACTER_STR.character_scene_queue: equ 00000010h
-CHARACTER_STR: equ 00000012h
+CHARACTER_STR.character_tmp_isoX: equ 00000012h
+CHARACTER_STR.character_tmp_isoY: equ 00000014h
+CHARACTER_STR: equ 00000016h
 mem_start: equ 0000C000h
 slotvar: equ 0000C000h
 wait_for_vdp_int: equ 0000C001h
@@ -211,10 +213,6 @@ isoY_tile_end: equ 0000C023h
 iso_char_depth: equ 0000C024h
 current_page_writting: equ 0000C025h
 player: equ 0000C026h
-enemy1: equ 0000C038h
-enemy_direction: equ 0000C04Ah
-isoX_player: equ 0000C04Bh
-isoY_player: equ 0000C04Dh
-isoX_enemy1: equ 0000C04Fh
-isoY_enemy1: equ 0000C051h
+enemy1: equ 0000C03Ch
+enemy_direction: equ 0000C052h
 mem_end: equ 0000C053h

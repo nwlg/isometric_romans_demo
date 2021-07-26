@@ -5,6 +5,16 @@
 
 
 
+;#                               #####                       
+;#        ####   ####  #  ####  #     #   ##   #    # ###### 
+;#       #    # #    # # #    # #        #  #  ##  ## #      
+;#       #    # #      # #      #  #### #    # # ## # #####  
+;#       #    # #  ### # #      #     # ###### #    # #      
+;#       #    # #    # # #    # #     # #    # #    # #      
+;#######  ####   ####  #  ####   #####  #    # #    # ###### 
+
+
+
 ;banners by figlet
 ;figlet -w 160 -f banner text
 
@@ -29,6 +39,19 @@ LogicGame:
 
 
 
+
+
+
+
+
+
+; #####                       ###                
+;#     #   ##   #    # ######  #  #    # # ##### 
+;#        #  #  ##  ## #       #  ##   # #   #   
+;#  #### #    # # ## # #####   #  # #  # #   #   
+;#     # ###### #    # #       #  #  # # #   #   
+;#     # #    # #    # #       #  #   ## #   #   
+; #####  #    # #    # ###### ### #    # #   #   
 
 GameInit:
 		di
@@ -82,7 +105,7 @@ GameInit:
 		call	copyFirstVRAMBufferToSecondVRAMBuffer		
 
 		;------------------------------
-		;save backgrouds (both pages) which prota is going to be drawn & write prota on both pages
+		;save backgrounds (both pages) which prota is going to be drawn & write prota on both pages
 		; and centers scroll
 		ld		a,[player+CHARACTER_STR.character_center_2d_px_X]
 		ld		[pxCartX],a
@@ -116,7 +139,7 @@ GameInit:
 
 		;
 		;------------------------------
-		;save backgrouds (both pages) which enemy is going to be drawn & write prota on both pages
+		;save backgrounds (both pages) which enemy is going to be drawn & write prota on both pages
 		ld		a,[enemy1+CHARACTER_STR.character_center_2d_px_X]
 		ld		[pxCartX],a
 		ld		a,[enemy1+CHARACTER_STR.character_center_2d_px_Y]
@@ -148,41 +171,35 @@ GameInit:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+; #####                       #     #                 
+;#     #   ##   #    # ###### ##   ##   ##   # #    # 
+;#        #  #  ##  ## #      # # # #  #  #  # ##   # 
+;#  #### #    # # ## # #####  #  #  # #    # # # #  # 
+;#     # ###### #    # #      #     # ###### # #  # # 
+;#     # #    # #    # #      #     # #    # # #   ## 
+; #####  #    # #    # ###### #     # #    # # #    # 
+
 GameMain:
 
-		;di
-		;call	trigger_copies_queue_chain
-		;ei
-
-		;call	vblank_waiting_loop
-
-
+		;restore all previous saved backgrounds
 		;restaura cacho antiguo player
-		;[isoX][isoY]
-		;bc - X to load
-		ld		hl,[player + CHARACTER_STR.character_prev_Isopx_X_queue+2]
-		ld		[isoX],hl
-		ld		hl,[player + CHARACTER_STR.character_prev_Isopx_Y_queue+2]
-		ld		[isoY],hl
-
-		ld		a,[current_page_writting]
-		ld		b,a
 		ld		ix,player
-		call	restore_object_background
-
+		call	restore_character_previous_background
 
 		;restaura cacho antiguo enemy1
-		;[isoX][isoY]
-		;bc - X to load
-		ld		hl,[enemy1 + CHARACTER_STR.character_prev_Isopx_X_queue+2]
-		ld		[isoX],hl
-		ld		hl,[enemy1 + CHARACTER_STR.character_prev_Isopx_Y_queue+2]
-		ld		[isoY],hl
-
-		ld		a,[current_page_writting]
-		ld		b,a
 		ld		ix,enemy1
-		call	restore_object_background
+		call	restore_character_previous_background
 
 
 
@@ -198,81 +215,36 @@ GameMain:
 
 
 		;salvar cacho nuevo player
-		ld		a,[player + CHARACTER_STR.character_center_2d_px_X]
-		ld		[pxCartX],a
-		ld		a,[player + CHARACTER_STR.character_center_2d_px_Y]
-		ld		[pxCartY],a
-		ld		ix,player
-		call	getObjectIsoFrom2dPx					;calculate IsoCoord
-		call	updateIsoCoordDependingOnWritingPage	;apply current page to IsoCoord
-		;isoX & isoY up to date
-		ld		ix,player
-		call	addObjectQueueIsoCoord					;save on queue for later restoring use
-
-		;iso coords ready
-		ld		a,[current_page_writting]
-		and		#01
-		ld		b,a
-		;b ready
-		ld		ix,player
-		call	save_background_object
-
-		;save player	isoX isoY 
-		ld		hl,[isoX]
-		ld		[isoX_player],hl
-		ld		hl,[isoY]
-		ld		[isoY_player],hl
-
-
-
-
+		ld      ix,player
+		call	save_character_background_about_to_be_painted_by_software_sprite
 
 		;salvar cacho nuevo enemy1
-		ld		a,[enemy1 + CHARACTER_STR.character_center_2d_px_X]
-		ld		[pxCartX],a
-		ld		a,[enemy1 + CHARACTER_STR.character_center_2d_px_Y]
-		ld		[pxCartY],a
-		ld		ix,enemy1
-		call	getObjectIsoFrom2dPx					;calculate IsoCoord
-		call	updateIsoCoordDependingOnWritingPage	;apply current page to IsoCoord
-		;isoX & isoY up to date
-		ld		ix,enemy1
-		call	addObjectQueueIsoCoord					;save on queue for later restoring use
-
-		;iso coords ready
-		ld		a,[current_page_writting]
-		and		#01
-		ld		b,a
-		;b ready
-		ld		ix,enemy1
-		call	save_background_object
-
-		;save enemy1	isoX isoY 
-		ld		hl,[isoX]
-		ld		[isoX_enemy1],hl
-		ld		hl,[isoY]
-		ld		[isoY_enemy1],hl
+		ld      ix,enemy1
+		call	save_character_background_about_to_be_painted_by_software_sprite
+		
 
 
-
-
-
-		ld		hl,[isoY_player]
+        ld      ix,player
+		ld		l,[ix+CHARACTER_STR.character_tmp_isoY+0]
+        ld		h,[ix+CHARACTER_STR.character_tmp_isoY+1]
 		ex		de,hl
-		ld		hl,[isoY_enemy1]
+        ld      ix,enemy1        
+		ld		l,[ix+CHARACTER_STR.character_tmp_isoY+0]
+        ld		h,[ix+CHARACTER_STR.character_tmp_isoY+1]        
 		xor		a
 		sbc		hl,de
 		jr		c,1f
-		call	draw_player
-		call	draw_enemy
+		ld      ix,player
+        call	draw_character
+        ld      ix,enemy1
+		call	draw_character
 		jr		2f
 1:
-		call	draw_enemy
-		call	draw_player
+        ld      ix,enemy1
+		call	draw_character
+        ld      ix,player
+		call	draw_character
 2:
-
-
-
 
 
 		;everything painted and ready to be displayed	
