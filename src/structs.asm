@@ -3,6 +3,7 @@
 
 
 		STRUCT CHARACTER_STR
+id								byte		;#00 means slot available
 character_center_2d_px_X		byte
 character_center_2d_px_Y		byte
 character_scratch_x				word	
@@ -17,6 +18,12 @@ character_scene_queue			ds 2
 
 character_tmp_isoX				word
 character_tmp_isoY				word
+
+update_logic_ptr				word
+direction						byte
+enemy_direction					byte	;0right 1down 2left 3up
+
+
 		ENDSTRUCT
 
 

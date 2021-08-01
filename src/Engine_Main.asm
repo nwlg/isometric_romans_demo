@@ -525,69 +525,14 @@ addObjectQueueIsoCoord:
 
 
 
-update_enemy1_variables:
-		//This is just a quick test... of course this is absolutely crap ... use a jump table or so
-		ld		ix,enemy1
-		ld		a,[enemy_direction]
-		or		a
-		jr.		z,.right
-		dec		a
-		jr.		z,.down
-		dec		a
-		jr.		z,.left
-		jr.		.up
-.end:		
-		ret
-.up:
-		call	character_can_move_up
-		or		a
-		jp		z,.change_dir	
-		call	might_change_scene	
-		ld		a,[ix + CHARACTER_STR.character_center_2d_px_Y]
-[CHARACTER_SPEED]		dec		a
-		ld		[ix + CHARACTER_STR.character_center_2d_px_Y],a		
-		jp		.end
-		
-.down:
-		call	character_can_move_down
-		or		a
-		jp		z,.change_dir
-		call	might_change_scene
-		ld		a,[ix + CHARACTER_STR.character_center_2d_px_Y]
-[CHARACTER_SPEED]		inc		a
-		ld		[ix + CHARACTER_STR.character_center_2d_px_Y],a
-		jp		.end
-		
-.left:
-		call	character_can_move_left
-		or		a
-		jp		z,.change_dir
-		call	might_change_scene
-		ld		a,[ix + CHARACTER_STR.character_center_2d_px_X]
-[CHARACTER_SPEED]		dec		a
-		ld		[ix + CHARACTER_STR.character_center_2d_px_X],a
-		jp		.end
-		
-.right:
-		call	character_can_move_right
-		or		a
-		jp		z,.change_dir
-		call	might_change_scene
-		ld		a,[ix + CHARACTER_STR.character_center_2d_px_X]
-[CHARACTER_SPEED]		inc		a
-		ld		[ix + CHARACTER_STR.character_center_2d_px_X],a
-		jp		.end
 
-.change_dir:
-		;owesome algorithm X-)
-		ld		a,r
-		ld		b,a
-		ld		a,[enemy_direction]
-		add		b
-		inc		a
-		and		#03
-		ld		[enemy_direction],a
-		jp		.end		;or ret
+
+
+
+
+
+
+
 
 
 		
@@ -660,7 +605,7 @@ update_player_variables:
 ;;;;;;;;;;;;TODO: esto es una kk ... se puede mejorar mucho
 
 ; ix - character structure ptr
-might_change_scene:
+might_change_scene:		
 		ld		a,[ix + CHARACTER_STR.character_scene_change_delay]
 		dec		a
 		jr.		nz,1f
@@ -1114,7 +1059,16 @@ getObjectIsoFrom2dPx:
 
 
 
+
 init_game_vars:
+
+		ld		hl,scratch_area_x_management
+		ld		(hl),1							;prota owns first x scratch area
+		inc		hl
+		ld		(hl),0
+		ld		de,scratch_area_x_management+2
+		ld		bc,MAX_ACTORS-2
+		ldir	;cleans whole structure but first position
 
 		;ld		hl,mem_start
 		;ld		de,mem_start+1
@@ -1137,7 +1091,7 @@ init_game_vars:
 		ld		[player + CHARACTER_STR.character_scene_number],a
 
 
-
+/*
 		ld		a,10*16 -8
 		ld		[enemy1 + CHARACTER_STR.character_center_2d_px_X],a
 		ld		a,9*16 -8
@@ -1150,8 +1104,15 @@ init_game_vars:
 		ld		[enemy1 + CHARACTER_STR.character_scene_change_delay],a
 		xor		a
 		ld		[enemy1 + CHARACTER_STR.character_scene_number],a
+*/
 
-		
+		//this is done at GameInit
+		/*
+		ld		c,ENEMY_1_ID
+		ld		h,10*16 -8
+		ld		l,9*16 -8			;TODO:optimize
+		call	AddEnemy
+		*/
 
 		ret
 
@@ -1843,43 +1804,6 @@ save_character_background_about_to_be_painted_by_software_sprite:
 
 
 
-
-
-
-
-
-
-
-	
-
-
-
-
-player_scenes:
-	dw	player_scene_0
-	dw	player_scene_1
-	dw	#0000			;end
-	
-	
-player_scene_0:
-;		x		y		
-;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
-
-	dw	ISO_SPRITES_X_BASE,	ISO_SPRITES_Y_BASE
-	dw	 16,	19,		-8, -16
-player_scene_1:
-	dw	ISO_SPRITES_X_BASE + 16, ISO_SPRITES_Y_BASE
-	dw	 16,	21,		-8, -18 
-
-
-
-
-
-
-
-
-
-
 vram_first_buffer_to_second_buffer:
 		dw		0,0
 		dw		0,256
@@ -1930,11 +1854,10 @@ memory_initial_values:
 
 
 
-clean_mem:
-        ld      hl,MEM_START
-        ld      (hl),0
-        ld      de,MEM_START+1
-        ld      bc,MEM_END-MEM_START-1
+init_mem:
+        ld      hl,memory_initial_values
+        ld      de,mem_start
+        ld      bc,mem_end - mem_start
         ldir    
         ret
 

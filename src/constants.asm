@@ -31,6 +31,8 @@ SNSMAT		    equ #0141
 HINT:   		EQU #FD9F
 
 
+MAX_ACTORS      equ   10
+
 MAP2D_TILES_WIDTH		equ		16
 MAP2D_TILES_HEIGHT		equ		16
 

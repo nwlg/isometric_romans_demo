@@ -104,6 +104,9 @@ GameInit:
 		
 		call	copyFirstVRAMBufferToSecondVRAMBuffer		
 
+		xor		a
+		ld		(current_page_writting),a
+
 		;------------------------------
 		;save backgrounds (both pages) which prota is going to be drawn & write prota on both pages
 		; and centers scroll
@@ -137,9 +140,44 @@ GameInit:
 		ld		ix,player
 		call	update_player_scroll
 
+
+
+
+		ld		c,ENEMY_1_ID
+		ld		h,4*16 -8
+		ld		l,14*16 -8			;TODO:optimize
+		call	AddEnemy
+
+
+		ld		c,ENEMY_1_ID
+		ld		h,4*16 -8
+		ld		l,12*16 -8			;TODO:optimize
+		call	AddEnemy
+
+
+		ld		c,ENEMY_1_ID
+		ld		h,4*16 -8
+		ld		l,10*16 -8			;TODO:optimize
+		call	AddEnemy
+
+
+		ld		c,ENEMY_1_ID
+		ld		h,4*16 -8
+		ld		l,8*16 -8			;TODO:optimize
+		call	AddEnemy
+
+
+		ld		c,ENEMY_1_ID
+		ld		h,10*16 -8
+		ld		l,9*16 -8			;TODO:optimize
+		call	AddEnemy
+
+
+
+		/*
 		;
 		;------------------------------
-		;save backgrounds (both pages) which enemy is going to be drawn & write prota on both pages
+		;save backgrounds (both pages) which enemy is going to be drawn & write enemy on both pages
 		ld		a,[enemy1+CHARACTER_STR.character_center_2d_px_X]
 		ld		[pxCartX],a
 		ld		a,[enemy1+CHARACTER_STR.character_center_2d_px_Y]
@@ -165,10 +203,11 @@ GameInit:
 		call	save_background_object		
 		ld		ix,enemy1
 		call	addObjectQueueIsoCoord
+*/
+
 
         ei
         jp	nextSubStatus
-
 
 
 
@@ -197,19 +236,37 @@ GameMain:
 		ld		ix,player
 		call	restore_character_previous_background
 
-		;restaura cacho antiguo enemy1
-		ld		ix,enemy1
+		debug_line 0
+
+		;restaura cacho antiguo enemies
+		ld		ix,actors
+		;;call	restore_character_previous_background
+.loop1:
+		ld		a,(ix)
+		inc		a					;#ff? end of the list?
+		jp		z,1f
+		dec		a					; if originally was 0, Z flag is set 
+		jp		z,.next1				; empty slot means , check next
+		
+		push	ix
 		call	restore_character_previous_background
+		pop		ix
+
+.next1:
+		ld		de,CHARACTER_STR	;so we don't need to keep DE value
+		add		ix,de
+		jp		.loop1
 
 
 
+1:
+		debug_line 1
 
 		call	update_player_variables					;listen controllers and update player variables
 
 		call	update_player_scroll		;TODO: sure isoX & isoY are the latest?
 
-		call	update_enemy1_variables
-
+		call	update_enemy_logic
 
 
 
@@ -218,17 +275,38 @@ GameMain:
 		ld      ix,player
 		call	save_character_background_about_to_be_painted_by_software_sprite
 
-		;salvar cacho nuevo enemy1
-		ld      ix,enemy1
-		call	save_character_background_about_to_be_painted_by_software_sprite
+		debug_line 2
+
+		;salvar cacho nuevo enemies
+		ld		ix,actors
+		;;;call	save_character_background_about_to_be_painted_by_software_sprite		
+.loop2:
+		ld		a,(ix)
+		inc		a					;#ff? end of the list?
+		jp		z,1f
+		dec		a					; if originally was 0, Z flag is set 
+		jp		z,.next2				; empty slot means , check next
 		
+		;push	ix
+		call	save_character_background_about_to_be_painted_by_software_sprite
+		;pop		ix
+.next2:
+		ld		de,CHARACTER_STR	;so we don't need to keep DE value
+		add		ix,de
+		jp		.loop2		
 
 
+
+
+1:
+		debug_line 3
+
+/*
         ld      ix,player
 		ld		l,[ix+CHARACTER_STR.character_tmp_isoY+0]
         ld		h,[ix+CHARACTER_STR.character_tmp_isoY+1]
 		ex		de,hl
-        ld      ix,enemy1        
+        ld      ix,actors;;enemy1        
 		ld		l,[ix+CHARACTER_STR.character_tmp_isoY+0]
         ld		h,[ix+CHARACTER_STR.character_tmp_isoY+1]        
 		xor		a
@@ -236,15 +314,43 @@ GameMain:
 		jr		c,1f
 		ld      ix,player
         call	draw_character
-        ld      ix,enemy1
+        ld      ix,actors;enemy1
 		call	draw_character
 		jr		2f
 1:
-        ld      ix,enemy1
+        ld      ix,actors;enemy1
 		call	draw_character
         ld      ix,player
 		call	draw_character
 2:
+*/
+        ld      ix,player
+		call	draw_character
+
+		debug_line 4
+
+		ld		ix,actors
+		;;;call	save_character_background_about_to_be_painted_by_software_sprite		
+
+.loop3:
+		ld		a,(ix)
+		inc		a
+		jr		z,1f
+		dec		a
+		jp		z,.next3				; empty slot means , check next
+		
+		push	ix
+		call	draw_character
+		pop		ix
+.next3:
+		ld		de,CHARACTER_STR	;so we don't need to keep DE value
+		add		ix,de
+		jp		.loop3	
+
+1:
+		debug_line 5
+
+		;;;;;G9kCmdWait
 
 
 		;everything painted and ready to be displayed	

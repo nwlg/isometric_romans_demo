@@ -8,6 +8,19 @@
 	include     "memory.sym"
 
 
+
+
+
+	macro debug_line value
+		ld		a,value
+		out		(#2e),a
+	endmacro
+
+
+
+
+
+
 	org	#4000
 	
 	
@@ -375,7 +388,7 @@ no_r800:
 		in		a,[#99]					;clean classic msx vdp int
 
         call    G9kDisplayDisable
-        call    clean_mem   
+        call    init_mem   
 
 
         ;sets myEnaslt routine at the end of top MEM
@@ -482,7 +495,6 @@ isr:
         push	ix
 
 
-	
 		in		a,[#66]
 		and		7
 		out		[#66],a
@@ -520,7 +532,7 @@ vertical_retrace:
 		xor		a
 		ld		[wait_for_vdp_int],a		
 */
-
+		debug_line	10
 
         ld	    hl,InterruptTicks
         inc	    (hl)
@@ -546,6 +558,7 @@ vertical_retrace:
 
 UpdateVRAMVDPStuff:
 		ld		a,[current_page_writting]
+		cpl
 		and		#01
 		ld		b,a
 		G9kWriteReg G9K_SCROLL_HIGH_Y,b
@@ -610,6 +623,8 @@ setIM2tableAndHook:
 	include		"Engine_Main.asm"
 	include		"Engine_LogicGame.asm"
 	include		"v9990_routines.asm"
+	include		"enemy.asm"
+	include		"enemyLogicIncludes.asm"
 	include		"sound.asm"
 
 

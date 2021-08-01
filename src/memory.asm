@@ -2,51 +2,51 @@
 	include		"structs.asm"
 
 
-	map		#c000
+	org				#c000
 	
-mem_start:				#0
+mem_start:				
 	
-slotvar					#1
-wait_for_vdp_int		#1
+slotvar					db	0
+wait_for_vdp_int		db	0
 
 
-InterruptTicks              #1  ; always updated on int
-TickCounter                 #1  ; always updated on logic iteration. One of these could involve several of InterruptTicks
-GameTickFlag                #1  ; if b0==1 no logic will be run
-GameStatus                  #1
-SubStatus                   #1
-waitCounter                 #1  ; generic wait counter
+InterruptTicks              db	0  ; always updated on int
+TickCounter                 db	0  ; always updated on logic iteration. One of these could involve several of InterruptTicks
+GameTickFlag                db	0  ; if b0==1 no logic will be run
+GameStatus                  db	0
+SubStatus                   db	0
+waitCounter                 db	0  ; generic wait counter
 
 
-control_status			#1
+control_status				db	0
 
 
 
 ;vram_first_pattern_name	dw	0
 
 
-copy_generic_struct		#12 ;	12 bytes G9K_COPY_XY_XY  2 src x    2 src y   2 dst x    2 dst y    2 w    2 h 
+copy_generic_struct		ds 12 ;	12 bytes G9K_COPY_XY_XY  2 src x    2 src y   2 dst x    2 dst y    2 w    2 h 
 
 
 
-cartX:				#1
-cartY:				#1
-pxCartX: 			#1
-pxCartY: 			#1
-isoX:	 			#2
-isoY:	 			#2
-scrollViewPortY: 	#1
-scrollViewPortX: 	#2
+cartX:				db	0
+cartY:				db	0
+pxCartX: 			db	0
+pxCartY: 			db	0
+isoX:	 			dw	0
+isoY:	 			dw	0
+scrollViewPortY: 	db	0
+scrollViewPortX: 	dw	0
 
 ;character_center_2d_px_X		db		3*16
 ;character_center_2d_px_Y		db		8*16
 
 
-isoX_tile_start		#1		;(0-31)
-isoY_tile_start		#1		;(0-31)
-isoX_tile_end		#1		;(0-31)
-isoY_tile_end		#1		;(0-31)
-iso_char_depth		#1		;(0-31)
+isoX_tile_start		db	0		;(0-31)
+isoY_tile_start		db	0		;(0-31)
+isoX_tile_end		db	0		;(0-31)
+isoY_tile_end		db	0		;(0-31)
+iso_char_depth		db	0		;(0-31)
 
 
 
@@ -55,14 +55,19 @@ iso_char_depth		#1		;(0-31)
 ;;;char_prev_Isopx_Y_queue			ds		2*2		;each isoY is double byte
 
 
-current_page_writting			#1		;0 , !=0
+current_page_writting			db	0		;0 , !=0
+
+
+scratch_area_x_management		ds MAX_ACTORS
+
 
 
 ;characters
-player				#CHARACTER_STR
-enemy1				#CHARACTER_STR
+player				ds CHARACTER_STR
+actors				ds (CHARACTER_STR*MAX_ACTORS),#00
+					db #ff
+;enemy1
 
-enemy_direction:				#1		;0right 1down 2left 3up
 
 
-mem_end:			#0
+mem_end:			
