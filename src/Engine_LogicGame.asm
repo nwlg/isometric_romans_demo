@@ -102,7 +102,7 @@ GameInit:
 		call	paintWholeRoom
 
 		
-		call	copyFirstVRAMBufferToSecondVRAMBuffer		
+		call	copyFirstVRAMBufferToSecondAndThirdVRAMBuffer		
 
 		xor		a
 		ld		(current_page_writting),a
@@ -117,10 +117,11 @@ GameInit:
 		ld		ix,player
 		call	getObjectIsoFrom2dPx
 		;[isoX][isoY] ready ... beware of the current page!!!
-		
+/*
 		ld		ix,player
 		ld		b,0		;first buffer page
 		call	save_background_object		
+*/		
 		ld		ix,player
 		call	addObjectQueueIsoCoord
 		
@@ -129,9 +130,11 @@ GameInit:
 		ld		h,#01
 		ld		l,a
 		ld		[isoY],hl			;save sprite second page on double buffer
+/*		
 		ld		ix,player
 		ld		b,1		;first buffer page
 		call	save_background_object
+*/		
 		ld		ix,player
 		call	addObjectQueueIsoCoord
 
@@ -142,6 +145,31 @@ GameInit:
 
 
 
+
+
+
+
+
+		ld		c,ENEMY_1_ID
+		ld		h,4*16 -8
+		ld		l,14*16 -8			;TODO:optimize
+		call	AddEnemy
+
+
+		ld		c,ENEMY_1_ID
+		ld		h,4*16 -8
+		ld		l,12*16 -8			;TODO:optimize
+		call	AddEnemy
+
+
+		ld		c,ENEMY_1_ID
+		ld		h,4*16 -8
+		ld		l,10*16 -8			;TODO:optimize
+		call	AddEnemy
+
+
+
+;----------------------------
 
 		ld		c,ENEMY_1_ID
 		ld		h,4*16 -8
@@ -171,40 +199,6 @@ GameInit:
 		ld		h,10*16 -8
 		ld		l,9*16 -8			;TODO:optimize
 		call	AddEnemy
-
-
-
-		/*
-		;
-		;------------------------------
-		;save backgrounds (both pages) which enemy is going to be drawn & write enemy on both pages
-		ld		a,[enemy1+CHARACTER_STR.character_center_2d_px_X]
-		ld		[pxCartX],a
-		ld		a,[enemy1+CHARACTER_STR.character_center_2d_px_Y]
-		ld		[pxCartY],a
-		ld		ix,enemy1
-		call	getObjectIsoFrom2dPx
-		;[isoX][isoY] ready ... beware of the current page!!!
-		
-		ld		ix,enemy1
-        ld      b,0
-		call	save_background_object		
-		ld		ix,enemy1
-		call	addObjectQueueIsoCoord
-
-
-		ld		a,[isoY]
-		ld		h,#01
-		ld		l,a
-		ld		[isoY],hl			;save sprite second page on double buffer
-
-		ld		ix,enemy1
-        ld      b,1
-		call	save_background_object		
-		ld		ix,enemy1
-		call	addObjectQueueIsoCoord
-*/
-
 
         ei
         jp	nextSubStatus
@@ -324,9 +318,31 @@ GameMain:
 		call	draw_character
 2:
 */
-        ld      ix,player
-		call	draw_character
 
+		call	INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto
+
+		ld		iy,LISTA_ORDEN_IMPRESION_SPRITES
+.loop_sort_painting:
+		ld		a,[iy+1]		;actor index position on actors list
+		cp		#ff
+		jp		z,flip_page		;EXIT from main loop!
+
+		ld		h,0
+		ld		l,a
+[5]		add		hl,hl			;CHARACTER_STR is 32 bytes long
+		ex		de,hl
+		ld		ix,player
+		add		ix,de
+
+;        ld      ix,player
+		push	iy
+		call	draw_character
+		pop		iy
+[2]		inc		iy
+		jr		.loop_sort_painting
+
+
+/*
 		debug_line 4
 
 		ld		ix,actors
@@ -355,7 +371,7 @@ GameMain:
 
 		;everything painted and ready to be displayed	
 		jr.	    flip_page
-
+*/
 
 
 

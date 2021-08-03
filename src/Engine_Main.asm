@@ -208,7 +208,7 @@ update_controllers_status:
 
 
 ;ret 
-;	a -            xxxTRLDU	
+;	a -            xx2TRLDU	
 read_joy_0:
 			di
 			ld		a,15
@@ -808,20 +808,28 @@ restore_object_background:
 		ld		hl,[isoX]		
 		ld		[iy+4],l
 		ld		[iy+5],h
+		;srcX
+		ld		[iy+0],l
+		ld		[iy+1],h
+
 		;destY
 		ld		hl,[isoY]		
 		ld		[iy+6],l
 		ld		[iy+7],h
 		;srcY
-		ld		hl,ISO_BACKGROUND_SAVE_SCRATCH_AREA
+		;ld		hl,ISO_BACKGROUND_SAVE_SCRATCH_AREA
+		ld		h,#03			;pag 4 (static background from Y=768)
 		ld		[iy+2],l
 		ld		[iy+3],h
 
 
+
+
+/*
 		ld		l,[ix+CHARACTER_STR.character_scratch_x+0]
 		ld		h,[ix+CHARACTER_STR.character_scratch_x+1]
 		push	hl ;(*)		;start x scratch area
-
+*/
 
 		ld		a,[ix + CHARACTER_STR.character_scene_queue+1]	
 ;a 	- scene number
@@ -847,24 +855,12 @@ restore_object_background:
 		ld		[iy+8],e
 		ld		[iy+9],d
 
-		;srcX
-		pop		hl;(*)			;start x scratch area
-		ld		a,b
-		or		a
-		jr.		z,1f			;page 0, nothing to add
-		;de holds width!!
-		add		hl,de
-1:							
-		ld		[iy+0],l
-		ld		[iy+1],h
-		
-
 		ld		hl,copy_generic_struct
 		jp		G9kCopyXYToXY	
 
 
 
-
+/*
 ;save on background scratch area
 ;[isoX][isoY]
 ;ix - character str
@@ -932,7 +928,7 @@ save_background_object:
 
 		ld		hl,copy_generic_struct
 		jp		G9kCopyXYToXY	
-
+*/
 
 
 
@@ -1061,7 +1057,7 @@ getObjectIsoFrom2dPx:
 
 
 init_game_vars:
-
+/*
 		ld		hl,scratch_area_x_management
 		ld		(hl),1							;prota owns first x scratch area
 		inc		hl
@@ -1069,7 +1065,7 @@ init_game_vars:
 		ld		de,scratch_area_x_management+2
 		ld		bc,MAX_ACTORS-2
 		ldir	;cleans whole structure but first position
-
+*/
 		;ld		hl,mem_start
 		;ld		de,mem_start+1
 		;ld		[hl],0
@@ -1081,8 +1077,8 @@ init_game_vars:
 		ld		[player + CHARACTER_STR.character_center_2d_px_X],a
 		ld		a,8*16 -8
 		ld		[player + CHARACTER_STR.character_center_2d_px_Y],a
-		ld		hl,0
-		ld		[player + CHARACTER_STR.character_scratch_x],hl
+;		ld		hl,0
+;		ld		[player + CHARACTER_STR.character_scratch_x],hl
 		ld		hl,player_scenes
 		ld		[player + CHARACTER_STR.character_scene_str_ptr],hl
 		ld		a,SCENE_CHANGE_MAX_DELAY
@@ -1090,41 +1086,27 @@ init_game_vars:
 		xor		a
 		ld		[player + CHARACTER_STR.character_scene_number],a
 
-
-/*
-		ld		a,10*16 -8
-		ld		[enemy1 + CHARACTER_STR.character_center_2d_px_X],a
-		ld		a,9*16 -8
-		ld		[enemy1 + CHARACTER_STR.character_center_2d_px_Y],a
-		ld		hl,64
-		ld		[enemy1 + CHARACTER_STR.character_scratch_x],hl
-		ld		hl,player_scenes		;enemy should be different
-		ld		[enemy1 + CHARACTER_STR.character_scene_str_ptr],hl
-		ld		a,SCENE_CHANGE_MAX_DELAY
-		ld		[enemy1 + CHARACTER_STR.character_scene_change_delay],a
-		xor		a
-		ld		[enemy1 + CHARACTER_STR.character_scene_number],a
-*/
-
-		//this is done at GameInit
-		/*
-		ld		c,ENEMY_1_ID
-		ld		h,10*16 -8
-		ld		l,9*16 -8			;TODO:optimize
-		call	AddEnemy
-		*/
-
 		ret
 
 
 
-copyFirstVRAMBufferToSecondVRAMBuffer:
+copyFirstVRAMBufferToSecondAndThirdVRAMBuffer:
 		ld		hl,vram_first_buffer_to_second_buffer
 		ld		de,copy_generic_struct
 		ld		bc,12
 		ldir
 		ld		hl,copy_generic_struct
+		call	G9kCopyXYToXY			
+
+		ld		hl,vram_first_buffer_to_third_buffer
+		ld		de,copy_generic_struct
+		ld		bc,12
+		ldir
+
+		ld		hl,copy_generic_struct
 		jp		G9kCopyXYToXY			
+		
+
 		
 
 
@@ -1777,8 +1759,8 @@ save_character_background_about_to_be_painted_by_software_sprite:
 		call	updateIsoCoordDependingOnWritingPage	;apply current page to IsoCoord
 		;isoX & isoY up to date
 		pop		ix
-		call	addObjectQueueIsoCoord					;save on queue for later restoring use
-
+		call	addObjectQueueIsoCoord					;save on queue for later restoring use		
+/*
 		;iso coords ready
 		ld		a,[current_page_writting]
 		ld		b,a
@@ -1786,7 +1768,9 @@ save_character_background_about_to_be_painted_by_software_sprite:
 		push	ix
 		call	save_background_object
 		pop		ix
-		;save player	isoX isoY 
+
+*/		
+		;save current player	isoX isoY 
 		ld		hl,[isoX]
 		ld		[ix+CHARACTER_STR.character_tmp_isoX+0],l
         ld		[ix+CHARACTER_STR.character_tmp_isoX+1],h
@@ -1804,10 +1788,109 @@ save_character_background_about_to_be_painted_by_software_sprite:
 
 
 
+
+
+
+INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto:
+	ld		a,#FF
+	;ld		[LISTA_ORDEN_IMPRESION_SPRITES],a
+	ld		[LISTA_ORDEN_IMPRESION_SPRITES+1],a	  
+	ld 		ix, player
+	ld		d,0				;indice
+
+.loop:	
+	ld		iy, LISTA_ORDEN_IMPRESION_SPRITES
+    ld		a,[ix+CHARACTER_STR.character_tmp_isoY]       ;A = actor Y
+    
+.loop_busqueda_enlistaordenada:
+    ld		b,[iy+1]        ;actor index will never be #FF
+    inc     b
+    jp		z,.findelista_inserta_alfinal
+    ;no es fin de lista... vamos buscando
+    cp		[iy]					;o sea,... current sprite Y(A)<previa Y de sprite ya procesado antes ([iy]) => si Y current sprites es = o > NC
+    ;si C, hay que insertar [b,d] (y mover todos los siguientes hasta el final de lista]
+    jp		c,.encontrado_mueve_lista
+	;NC=> sigue buscando
+[2]	inc		iy				;siguiente iy
+	jp		.loop_busqueda_enlistaordenada	
+
+.encontrado_mueve_lista:    
+	;push	de		;save d
+    ld      l,d
+.continua_moviendo:	
+	ld		c,[iy+0]		;save coord y
+	ld		e,[iy+1]		;save index	
+	ld		[iy+0],a;b		;coord y
+	ld		[iy+1],d		;index	
+	ld		a,c
+	ld		d,e
+[2]	inc		iy
+	ld		b,[iy+1]
+	inc		b				;Z if a was #ff. fin de lista
+	jp.		nz,.continua_moviendo
+	;con un #ff hemos topado. Pon lo ultimo y fin
+	ld		[iy+0],a;b		;coord y
+	ld		[iy+1],d		;index	
+	;ld		[iy+2],#ff		;fin de lista
+	ld		[iy+3],#ff		;fin de lista
+	;pop		de
+    ld      d,l
+
+.nextitem     
+    ld 		bc, CHARACTER_STR
+    add 	ix, bc
+    inc		d				;next index
+    ld		b,[ix+CHARACTER_STR.id]
+    inc		b				;Z if id was #ff (no actor id #ff is possible)
+	ret		z				;exit if end of actors list found
+	dec		b				;is it 0?
+	jr.		z,.nextitem
+	jr.		.loop
+;    ld		b,[ix+1]
+;    inc		b
+;    jp		nz,.loop
+							;FIN !!!
+
+	
+.findelista_inserta_alfinal:
+	ld		[iy+0],a;b		;coord y
+	ld		[iy+1],d		;index
+	;ld		[iy+2],#ff		;marcamos final de lista
+	ld		[iy+3],#ff		;marcamos final de lista	
+	jp		.nextitem
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 vram_first_buffer_to_second_buffer:
 		dw		0,0
 		dw		0,256
 		dw		512,256
+
+vram_first_buffer_to_third_buffer:
+		dw		0,0
+		dw		0,768
+		dw		512,256
+
+
 
 vram_isotilesvram_512x96_block:
 ;isotilesvram_512x96

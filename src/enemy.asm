@@ -56,6 +56,7 @@ AddEnemy:
 		;ld		a,8*16 -8
 		ld		[iy + CHARACTER_STR.character_center_2d_px_Y],l
 		
+        /*
 		;;;calculate		
 		call	search_for_scratch_x_buffer
         ld      (hl),1      ;tag it!
@@ -65,7 +66,7 @@ AddEnemy:
 [5]		add		hl,hl
 		ld		[iy + CHARACTER_STR.character_scratch_x+0],l
 		ld		[iy + CHARACTER_STR.character_scratch_x+1],h
-
+*/
 		;;;;take from table based on enemy ID
 		ld		a,c
 		ld		hl,actor_scenes_by_id
@@ -117,12 +118,14 @@ AddEnemy:
 		;[isoX][isoY] ready ... beware of the current page!!!
 		pop     ix
         
+/*
 		;ld		ix,enemy1
         push    ix
         ld      b,0
 		call	save_background_object		
 		;ld		ix,enemy1
         pop     ix
+*/        
 		call	addObjectQueueIsoCoord
 
 
@@ -131,12 +134,14 @@ AddEnemy:
 		ld		l,a
 		ld		[isoY],hl			;save sprite second page on double buffer
 
+/*
 		;ld		ix,enemy1
         push    ix
         ld      b,1
 		call	save_background_object		
         pop     ix
 		;ld		ix,enemy1
+*/        
 		call	addObjectQueueIsoCoord
 
         pop     ix      ;(****)
@@ -148,7 +153,7 @@ AddEnemy:
 
 
 
-
+/*
 
 ;search for a free slot at scratch_area_x_management
 ; return 
@@ -167,7 +172,7 @@ search_for_scratch_x_buffer:
 		ret		z		; not found
 		jr.		.loop
 
-
+*/
 
 
 

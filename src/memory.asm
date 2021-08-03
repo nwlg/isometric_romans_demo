@@ -50,15 +50,15 @@ iso_char_depth		db	0		;(0-31)
 
 
 
-;;;char_prev_Isopx_X_queue			ds		2*2		;each isoX is double byte		
-;[char_prev_Isopx_X_queue+0,char_prev_Isopx_X_queue+1] where char_prev_Isopx_X_queue+0 is the latest, char_prev_Isopx_X_queue+1 is the oldest
-;;;char_prev_Isopx_Y_queue			ds		2*2		;each isoY is double byte
+LISTA_ORDEN_IMPRESION_SPRITES	ds	2*(MAX_ACTORS+1),#00	; y, actor index. Actor index will never be #ff		
+								db	#ff		;tope superior de lista
+								db	#ff     ;realemente sólo se mira este byte si es #ff... el anterior no marca final de lista
 
 
 current_page_writting			db	0		;0 , !=0
 
 
-scratch_area_x_management		ds MAX_ACTORS
+;scratch_area_x_management		ds MAX_ACTORS
 
 
 
