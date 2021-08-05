@@ -792,7 +792,8 @@ draw_object:
 		ld		[iy+9],h
 
 		ld		hl,copy_generic_struct
-		jp		G9kCopyXYToXY
+		;jp		G9kCopyXYToXY
+		jp		PerformCopyCheckingOnQueue
 		
 
 
@@ -856,79 +857,9 @@ restore_object_background:
 		ld		[iy+9],d
 
 		ld		hl,copy_generic_struct
-		jp		G9kCopyXYToXY	
+		;jp		G9kCopyXYToXY	
+		jp		PerformCopyCheckingOnQueue
 
-
-
-/*
-;save on background scratch area
-;[isoX][isoY]
-;ix - character str
-;b - 0 - first page, !=0 second page
-;	modif
-;		all regs? but not prima
-save_background_object:
-		ld		iy,copy_generic_struct
-		
-		;srcX
-		ld		hl,[isoX]		
-		ld		[iy+0],l
-		ld		[iy+1],h
-		;srcY
-		ld		hl,[isoY]	
-		ld		[iy+2],l
-		ld		[iy+3],h
-		;destY
-		ld		hl,ISO_BACKGROUND_SAVE_SCRATCH_AREA
-		ld		[iy+6],l
-		ld		[iy+7],h
-		
-		ld		l,[ix+CHARACTER_STR.character_scratch_x+0]
-		ld		h,[ix+CHARACTER_STR.character_scratch_x+1]
-		push	hl ;(*)		;start x scratch area
-
-
-		ld		a,[ix + CHARACTER_STR.character_scene_number]
-;a 	- scene number
-;ix	- character str
-;	ret
-;		hl - ptr
-; 	alters
-;		hl,de
-		call	getPTRcharacterScene
-		push	hl					
-		pop		ix					;pointing at sprite scene str
-
-		;height
-		ld		l,[ix+6]
-		ld		h,[ix+7]
-		ld		[iy+10],l
-		ld		[iy+11],h
-
-		;width
-		ld		e,[ix+4]
-		ld		d,[ix+5]
-		ld		[iy+8],e
-		ld		[iy+9],d
-				
-		;de holds width!!
-		
-		;destX
-		pop		hl;(*)			;start x scratch area
-		ld		a,b
-		or		a
-		jr.		z,1f			;page 0, nothing to add
-		;bc holds width!!
-		add		hl,de			
-1:			
-		ld		[iy+4],l
-		ld		[iy+5],h
-
-
-
-		ld		hl,copy_generic_struct
-		jp		G9kCopyXYToXY	
-*/
 
 
 
@@ -1096,7 +1027,8 @@ copyFirstVRAMBufferToSecondAndThirdVRAMBuffer:
 		ld		bc,12
 		ldir
 		ld		hl,copy_generic_struct
-		call	G9kCopyXYToXY			
+		;call	G9kCopyXYToXY			
+		call	PerformCopyCheckingOnQueue
 
 		ld		hl,vram_first_buffer_to_third_buffer
 		ld		de,copy_generic_struct
@@ -1104,8 +1036,8 @@ copyFirstVRAMBufferToSecondAndThirdVRAMBuffer:
 		ldir
 
 		ld		hl,copy_generic_struct
-		jp		G9kCopyXYToXY			
-		
+		;jp		G9kCopyXYToXY			
+		jp		PerformCopyCheckingOnQueue
 
 		
 
@@ -1225,7 +1157,8 @@ paint_full_list_iso_tile:
 	
 	;let's copy !!!! COPY TIME!!!
 	ld		hl,copy_generic_struct
-	call	G9kCopyXYToXY	
+	;call	G9kCopyXYToXY	
+	call	PerformCopyCheckingOnQueue
 	
 	pop		hl
 	inc		hl
@@ -1511,8 +1444,9 @@ paint_list_from_depth_iso_tile:
 	
 	;let's copy !!!! COPY TIME!!!
 	ld		hl,copy_generic_struct
-	call	G9kCopyXYToXY	
-	
+	;call	G9kCopyXYToXY	
+	call	PerformCopyCheckingOnQueue
+
 	
 	pop		bc
 	pop		hl
@@ -1707,8 +1641,9 @@ paint_floor_tile:
 
 	;let's copy !!!! COPY TIME!!!
 	ld		hl,copy_generic_struct
-	call	G9kCopyXYToXY
-
+	;call	G9kCopyXYToXY
+	call	PerformCopyCheckingOnQueue
+	
 	pop		hl
 	ret
 

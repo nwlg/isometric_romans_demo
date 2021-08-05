@@ -50,6 +50,11 @@ iso_char_depth		db	0		;(0-31)
 
 
 
+current_copy_queue_item_pointer_read			dw 0
+current_copy_queue_item_pointer_write			dw 0
+copy_queue_1									ds (QUEUE_ITEM_SIZE)*QUEUE_MAX_NUM_ITEMS + 1;extra byte for #ff(last item)	;2 bytes header (1st byte 00000001b=in use or #ff=end of list , 2nd byte reserved #00) , 12 bytes G9K_COPY_XY_XY    ... QUEUE_MAX_NUM_ITEMS times (or more?)
+
+
 LISTA_ORDEN_IMPRESION_SPRITES	ds	2*(MAX_ACTORS+1),#00	; y, actor index. Actor index will never be #ff		
 								db	#ff		;tope superior de lista
 								db	#ff     ;realemente sólo se mira este byte si es #ff... el anterior no marca final de lista

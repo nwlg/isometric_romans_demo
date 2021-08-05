@@ -412,7 +412,7 @@ no_r800:
         ld      a,2
         ld      (#77FF),a			;openMSX to autodetect ASCII16 needs to see many accesses to #6000 and #77FF
 
-        
+        call	init_copies_queues
 
 		call	setIM2tableAndHook
 
@@ -499,13 +499,13 @@ isr:
 		and		7
 		out		[#66],a
 		
-		;push	af
+		push	af
 		bit		0,a
 		call	nz,vertical_retrace
-		;pop		af
+		pop		af
 				
-		;bit		2,a
-		;call	nz,command_completion 
+		bit		2,a
+		call	nz,command_completion 
 
         pop ix
         pop iy
@@ -552,6 +552,12 @@ vertical_retrace:
 
 .skip:
         jp	    UpdateSound
+
+
+
+command_completion:
+		jp		consume_copy_from_queue
+
 
 
 
@@ -625,6 +631,7 @@ setIM2tableAndHook:
 	include		"v9990_routines.asm"
 	include		"enemy.asm"
 	include		"enemyLogicIncludes.asm"
+	include		"copy_queue.asm"
 	include		"sound.asm"
 
 

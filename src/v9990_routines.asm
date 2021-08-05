@@ -442,7 +442,7 @@ clean_names_table_plane_B:
 
 ;disable & enable ints out of this routine
 start_v9990_ints_stop_vdp_ints:
-	G9kWriteReg	G9K_INT_ENABLE,00000101b			;activate v9990 command and vertical retrace interrupts!
+	G9kWriteReg	G9K_INT_ENABLE,00000001b			;activate v9990 command and vertical retrace interrupts!
 	;y aqui desactivamos las interrupciones del vdp del MSX (ya no nos importa que fuese a 50Hz o 60Hz)
 	ld	a,[RG1SAV]
 	and	11011111b					;disables interrupt

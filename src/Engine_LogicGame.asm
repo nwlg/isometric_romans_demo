@@ -200,12 +200,39 @@ GameInit:
 		ld		l,9*16 -8			;TODO:optimize
 		call	AddEnemy
 
+		G9kWriteReg	G9K_INT_ENABLE,00000101b
+
         ei
+
+		;wait until queue is empty and not more commands		
+.loopwait:
+		di
+		call	loop_wait_commands
+		ei
+		or		a
+		jr		z,.loopwait
+
+
+		call	init_copies_queues
+
         jp	nextSubStatus
 
 
+; A = 0 not yet, 1 = don't wait, this is over
+loop_wait_commands:		
+		ld		hl,(current_copy_queue_item_pointer_read)
+		ld		a,(hl)
+		inc		a
+		jr		nz,.notyet
+		IN      A,(G9K_STATUS)				;check on bit0
+		RRA
+		jr		c,.notyet		
+		ld		a,1
+		ret
 
-
+.notyet:
+		xor		a
+		ret
 
 
 
@@ -295,29 +322,7 @@ GameMain:
 1:
 		debug_line 3
 
-/*
-        ld      ix,player
-		ld		l,[ix+CHARACTER_STR.character_tmp_isoY+0]
-        ld		h,[ix+CHARACTER_STR.character_tmp_isoY+1]
-		ex		de,hl
-        ld      ix,actors;;enemy1        
-		ld		l,[ix+CHARACTER_STR.character_tmp_isoY+0]
-        ld		h,[ix+CHARACTER_STR.character_tmp_isoY+1]        
-		xor		a
-		sbc		hl,de
-		jr		c,1f
-		ld      ix,player
-        call	draw_character
-        ld      ix,actors;enemy1
-		call	draw_character
-		jr		2f
-1:
-        ld      ix,actors;enemy1
-		call	draw_character
-        ld      ix,player
-		call	draw_character
-2:
-*/
+
 
 		call	INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto
 
@@ -325,7 +330,7 @@ GameMain:
 .loop_sort_painting:
 		ld		a,[iy+1]		;actor index position on actors list
 		cp		#ff
-		jp		z,flip_page		;EXIT from main loop!
+		jp		z,.do_flip_page		;EXIT from main loop!
 
 		ld		h,0
 		ld		l,a
@@ -339,39 +344,18 @@ GameMain:
 		call	draw_character
 		pop		iy
 [2]		inc		iy
+		
+		
 		jr		.loop_sort_painting
 
+.do_flip_page:
 
-/*
-		debug_line 4
+		call	loop_wait_commands
+		or		a
+		jr		z,.do_flip_page
 
-		ld		ix,actors
-		;;;call	save_character_background_about_to_be_painted_by_software_sprite		
-
-.loop3:
-		ld		a,(ix)
-		inc		a
-		jr		z,1f
-		dec		a
-		jp		z,.next3				; empty slot means , check next
-		
-		push	ix
-		call	draw_character
-		pop		ix
-.next3:
-		ld		de,CHARACTER_STR	;so we don't need to keep DE value
-		add		ix,de
-		jp		.loop3	
-
-1:
-		debug_line 5
-
-		;;;;;G9kCmdWait
-
-
-		;everything painted and ready to be displayed	
-		jr.	    flip_page
-*/
+		call	init_copies_queues
+		jp		flip_page
 
 
 
