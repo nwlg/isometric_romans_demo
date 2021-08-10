@@ -110,9 +110,9 @@ GameInit:
 		;------------------------------
 		;save backgrounds (both pages) which prota is going to be drawn & write prota on both pages
 		; and centers scroll
-		ld		a,[player+CHARACTER_STR.character_center_2d_px_X]
+		ld		a,[player+CHARACTER_STR.X]
 		ld		[pxCartX],a
-		ld		a,[player+CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[player+CHARACTER_STR.Y]
 		ld		[pxCartY],a
 		ld		ix,player
 		call	getObjectIsoFrom2dPx

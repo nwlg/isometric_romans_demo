@@ -38,9 +38,6 @@ isoY:	 			dw	0
 scrollViewPortY: 	db	0
 scrollViewPortX: 	dw	0
 
-;character_center_2d_px_X		db		3*16
-;character_center_2d_px_Y		db		8*16
-
 
 isoX_tile_start		db	0		;(0-31)
 isoY_tile_start		db	0		;(0-31)

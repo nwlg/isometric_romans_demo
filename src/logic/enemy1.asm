@@ -1,15 +1,25 @@
 
-
+ENEMY1_SPEED_Y		equ		#0280
+ENEMY1_SPEED_X		equ		#0280
 
 
 
 ; ix - CHARACTER_STR ptr
 InitEnemy_1:
 
-            ret
+			ld		a,1
+			ld		(ix+CHARACTER_STR.Moving),a
 
+			xor		a
+			ld		[ix+CHARACTER_STR.enemy_direction],a
 
+;   DE = SpeedX
+;   HL = SpeedY
+			ld		hl,0
+			ld		de,ENEMY1_SPEED_X
+			jp		SetActorSpeed
 
+            
 
 
 
@@ -22,58 +32,45 @@ InitEnemy_1:
 ; ix - CHARACTER_STR ptr
 LogicEnemy_1:
 //update_enemy1_variables:
+		call	might_change_scene	
+
 		//This is just a quick test... of course this is absolutely crap ... use a jump table or so
+		
 		ld		a,[ix+CHARACTER_STR.enemy_direction]
-		or		a
-		jr.		z,.right
-		dec		a
-		jr.		z,.down
-		dec		a
-		jr.		z,.left
-		jr.		.up
-.end:		
-		ret
+		call	jumpIndex
+		dw	.right
+		dw	.down
+		dw	.left
+		dw	.up
+
 .up:
 		call	character_can_move_up
-		or		a
-		jp		z,.change_dir	
-		call	might_change_scene	
-		ld		a,[ix + CHARACTER_STR.character_center_2d_px_Y]
-[CHARACTER_SPEED]		dec		a
-		ld		[ix + CHARACTER_STR.character_center_2d_px_Y],a		
-		jp		.end
+		jp		.common
 		
 .down:
 		call	character_can_move_down
-		or		a
-		jp		z,.change_dir
-		call	might_change_scene
-		ld		a,[ix + CHARACTER_STR.character_center_2d_px_Y]
-[CHARACTER_SPEED]		inc		a
-		ld		[ix + CHARACTER_STR.character_center_2d_px_Y],a
-		jp		.end
+		jp		.common
 		
 .left:
 		call	character_can_move_left
-		or		a
-		jp		z,.change_dir
-		call	might_change_scene
-		ld		a,[ix + CHARACTER_STR.character_center_2d_px_X]
-[CHARACTER_SPEED]		dec		a
-		ld		[ix + CHARACTER_STR.character_center_2d_px_X],a
-		jp		.end
+		jp		.common
 		
 .right:
 		call	character_can_move_right
+		;jp		.common
+
+.common:
 		or		a
 		jp		z,.change_dir
-		call	might_change_scene
-		ld		a,[ix + CHARACTER_STR.character_center_2d_px_X]
-[CHARACTER_SPEED]		inc		a
-		ld		[ix + CHARACTER_STR.character_center_2d_px_X],a
-		jp		.end
+		;no change of dir ... so you're allowed to keep advancing
+		ld		[ix+CHARACTER_STR.Moving],1
+		ret
 
 .change_dir:
+
+		;first ... don't move for this iteration. We don't know if new direction/speed is going to be ok
+		ld		[ix+CHARACTER_STR.Moving],0
+
 		;owesome algorithm X-)
 		ld		a,r
 		ld		b,a
@@ -82,5 +79,32 @@ LogicEnemy_1:
 		inc		a
 		and		#03
 		ld		[ix+CHARACTER_STR.enemy_direction],a
-		jp		.end		;or ret
 
+[2]		rlca	;Ax4			;4 bytes per index
+		
+		ld		d,0
+		ld		e,a
+		ld		hl,Enemy1_Speed_Table
+		add		hl,de
+		ld		e,[hl]
+		inc		hl
+		ld		d,[hl]
+		inc		hl
+		call	SetActorSpeedX
+		ld		e,[hl]
+		inc		hl
+		ld		d,[hl]
+		jp		SetActorSpeedY
+
+
+
+
+
+
+Enemy1_Speed_Table:
+;enemy_direction					byte	;0right 1down 2left 3up
+		;dw		speedX , speedY
+		dw		ENEMY1_SPEED_X, #0000
+		dw		#0000, ENEMY1_SPEED_Y
+		dw		-ENEMY1_SPEED_X, #0000
+		dw		#0000, -ENEMY1_SPEED_Y

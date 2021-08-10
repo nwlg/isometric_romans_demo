@@ -52,9 +52,9 @@ AddEnemy:
 
 		ld		[iy + CHARACTER_STR.id],c
 		;ld		a,3*16 -8		
-		ld		[iy + CHARACTER_STR.character_center_2d_px_X],h
+		ld		[iy + CHARACTER_STR.X],h
 		;ld		a,8*16 -8
-		ld		[iy + CHARACTER_STR.character_center_2d_px_Y],l
+		ld		[iy + CHARACTER_STR.Y],l
 		
         /*
 		;;;calculate		
@@ -78,6 +78,7 @@ AddEnemy:
 		ld		[iy + CHARACTER_STR.character_scene_change_delay],a
 		xor		a
 		ld		[iy + CHARACTER_STR.character_scene_number],a
+		ld		[iy + CHARACTER_STR.Moving],a								;default is not moving
 
 
         ;set logic ptr
@@ -108,9 +109,9 @@ AddEnemy:
     	;
 		;------------------------------
 		;save backgrounds (both pages) which enemy is going to be drawn & write enemy on both pages
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_X]
+		ld		a,[ix+CHARACTER_STR.X]
 		ld		[pxCartX],a
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[ix+CHARACTER_STR.Y]
 		ld		[pxCartY],a
 		;;;ld		ix,enemy1
         push    ix
@@ -186,17 +187,73 @@ update_enemy_logic:
 		dec		a					; if originally was 0, Z flag is set 
 		jp		z,.next				; empty slot means , check next
 		
-		ld		de,.next
+		ld		de,.after_update_enemy_particular_logic
 		push	de
 
 		ld		l,(ix+CHARACTER_STR.update_logic_ptr+0)
 		ld		h,(ix+CHARACTER_STR.update_logic_ptr+1)
 		jp		(hl)
 
+.after_update_enemy_particular_logic:
+		call	MoveActor
+
+
 .next:
+
 		ld		de,CHARACTER_STR	;so we don't need to keep DE value
 		add		ix,de
 		jp		.loop
+
+
+
+
+
+
+
+;#     #                            #
+;##   ##   ####   #    #  ######   # #     ####    #####   ####   #####
+;# # # #  #    #  #    #  #       #   #   #    #     #    #    #  #    #
+;#  #  #  #    #  #    #  #####  #     #  #          #    #    #  #    #
+;#     #  #    #  #    #  #      #######  #          #    #    #  #####
+;#     #  #    #   #  #   #      #     #  #    #     #    #    #  #   #
+;#     #   ####     ##    ###### #     #   ####      #     ####   #    #
+
+;---------------------------------------------------------------------------
+;
+; Update the actor position adding its current speed values
+;
+; In:
+;    IX = Pointer to actor
+;---------------------------------------------------------------------------
+MoveActor:
+                    bit     7, (ix+CHARACTER_STR.id)                   ; Bit 7 = Killed
+                    ret     nz                              ; Is dying
+
+                    ld      a, (ix+CHARACTER_STR.Moving)            ; 0=Does not move
+                    and     a
+                    ret     z                               ; Can't move
+.common:
+                    ld      b, 2                            ; 2 iterations: Y and X
+                    push    ix                              ; Save pointer to actor
+
+MoveActor2:
+                    ld      e, (ix+CHARACTER_STR.SpeedYdec)
+                    ld      d, (ix+CHARACTER_STR.SpeedY)            ; DE = Speed X or Y
+                    ld      l, (ix+CHARACTER_STR.Ydec)
+                    ld      h, (ix+CHARACTER_STR.Y)                 ; HL = X or Y
+                    add     hl, de
+                    ld      (ix+CHARACTER_STR.Ydec), l
+                    ld      (ix+CHARACTER_STR.Y), h                 ; Update X or Y
+
+                    inc     ix
+                    inc     ix                              ; Offset to X related variables
+                    djnz    MoveActor2
+
+                    pop     ix                              ; Restore pointer to actor
+                    ret	
+
+
+
 
 
 

@@ -150,6 +150,104 @@ nextStatus:
 
 
 
+;----------------------------------------------------------------------------
+;
+; Increment actor speed Y
+;
+; In:
+;   DE = Speed increment
+;
+;----------------------------------------------------------------------------
+AddActorSpeedY:
+                    ld      l, (ix+CHARACTER_STR.SpeedYdec)
+                    ld      h, (ix+CHARACTER_STR.SpeedY)
+                    add     hl, de
+                    ex      de, hl
+;----------------------------------------------------------------------------
+;
+; Set actor speed Y
+;
+; In:
+;    E = Speed Y dec
+;    D = Speed Y
+;
+;----------------------------------------------------------------------------
+SetActorSpeedY:
+                    ld      (ix+CHARACTER_STR.SpeedYdec), e
+                    ld      (ix+CHARACTER_STR.SpeedY), d
+                    ret
+
+;----------------------------------------------------------------------------
+;
+; Increment actor speed X
+;
+; In:
+;   DE = Speed increment
+;
+;----------------------------------------------------------------------------
+AddActorSpeedX:
+                    ld      l, (ix+CHARACTER_STR.SpeedXdec)
+                    ld      h, (ix+CHARACTER_STR.SpeedX)
+                    add     hl, de
+                    ex      de, hl
+;----------------------------------------------------------------------------
+;
+; Set actor speed X
+;
+; In:
+;    E = Speed X dec
+;    D = Speed X
+;
+;----------------------------------------------------------------------------
+
+SetActorSpeedX:
+                    ld      (ix+CHARACTER_STR.SpeedXdec), e
+                    ld      (ix+CHARACTER_STR.SpeedX), d
+                    ret
+
+;----------------------------------------------------------------------------
+;
+; Set actor speed
+;
+; In:
+;   DE = SpeedX
+;   HL = SpeedY
+;
+;----------------------------------------------------------------------------
+SetActorSpeed:                                              ; ...
+                    call    SetActorSpeedX                  ; DE = Speed X, HL = Speed Y
+                    ex      de, hl
+                    jr      SetActorSpeedY
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 UpdateControls:
         call    update_controllers_status
@@ -327,16 +425,16 @@ getPTRcharacterScene:
 
 
 
-;character_center_2d_px_X & character_center_2d_px_Y must be ready
+;CHARACTER.X & CHARACTER.Y must be ready
 ; ix - ptr character
 ;ret 
 ;		a!=1 true, a==0 false
 character_can_move_up:
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[ix+CHARACTER_STR.Y]
 		sub		(CHARACTER_2D_WIDTH_HEIGHT/2)+CHARACTER_SPEED
 		jp		c,move_false
 		ld		l,a
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_X]
+		ld		a,[ix+CHARACTER_STR.X]
 		sub		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		h,a
 		;hl ready
@@ -345,7 +443,7 @@ character_can_move_up:
 		inc		a
 		jp		nz,move_false
 		
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_X]
+		ld		a,[ix+CHARACTER_STR.X]
 		;hl ready
 		add		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		h,a
@@ -365,11 +463,11 @@ move_false:
 
 
 character_can_move_down:
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[ix+CHARACTER_STR.Y]
 		add		(CHARACTER_2D_WIDTH_HEIGHT/2)+CHARACTER_SPEED
 		jp		c,move_false
 		ld		l,a
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_X]
+		ld		a,[ix+CHARACTER_STR.X]
 		sub		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		h,a
 		
@@ -378,7 +476,7 @@ character_can_move_down:
 		inc		a
 		jp		nz,move_false
 		
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_X]
+		ld		a,[ix+CHARACTER_STR.X]
 		add		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		h,a
 
@@ -393,11 +491,11 @@ character_can_move_down:
 
 
 character_can_move_right:
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_X]
+		ld		a,[ix+CHARACTER_STR.X]
 		add		(CHARACTER_2D_WIDTH_HEIGHT/2)+CHARACTER_SPEED
 		jp		c,move_false
 		ld		h,a
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[ix+CHARACTER_STR.Y]
 		sub		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		l,a
 		
@@ -406,7 +504,7 @@ character_can_move_right:
 		inc		a
 		jp		nz,move_false
 		
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[ix+CHARACTER_STR.Y]
 		add		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		l,a
 
@@ -420,11 +518,11 @@ character_can_move_right:
 
 
 character_can_move_left:
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_X]
+		ld		a,[ix+CHARACTER_STR.X]
 		sub		(CHARACTER_2D_WIDTH_HEIGHT/2)+CHARACTER_SPEED
 		jp		c,move_false
 		ld		h,a
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[ix+CHARACTER_STR.Y]
 		sub		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		l,a
 		
@@ -433,7 +531,7 @@ character_can_move_left:
 		inc		a
 		jp		nz,move_false
 		
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[ix+CHARACTER_STR.Y]
 		add		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		l,a
 
@@ -564,9 +662,9 @@ update_player_variables:
 		or		a
 		jp		z,.end	
 		call	might_change_scene	
-		ld		a,[player + CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[player + CHARACTER_STR.Y]
 [CHARACTER_SPEED]		dec		a
-		ld		[player + CHARACTER_STR.character_center_2d_px_Y],a		
+		ld		[player + CHARACTER_STR.Y],a		
 		jp		.end
 		
 .down:
@@ -574,9 +672,9 @@ update_player_variables:
 		or		a
 		jp		z,.end
 		call	might_change_scene
-		ld		a,[player + CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[player + CHARACTER_STR.Y]
 [CHARACTER_SPEED]		inc		a
-		ld		[player + CHARACTER_STR.character_center_2d_px_Y],a
+		ld		[player + CHARACTER_STR.Y],a
 		jp		.end
 		
 .left:
@@ -584,9 +682,9 @@ update_player_variables:
 		or		a
 		jp		z,.end
 		call	might_change_scene
-		ld		a,[player + CHARACTER_STR.character_center_2d_px_X]
+		ld		a,[player + CHARACTER_STR.X]
 [CHARACTER_SPEED]		dec		a
-		ld		[player + CHARACTER_STR.character_center_2d_px_X],a
+		ld		[player + CHARACTER_STR.X],a
 		jp		.end
 		
 .right:
@@ -594,9 +692,9 @@ update_player_variables:
 		or		a
 		jp		z,.end
 		call	might_change_scene
-		ld		a,[player + CHARACTER_STR.character_center_2d_px_X]
+		ld		a,[player + CHARACTER_STR.X]
 [CHARACTER_SPEED]		inc		a
-		ld		[player + CHARACTER_STR.character_center_2d_px_X],a
+		ld		[player + CHARACTER_STR.X],a
 		jp		.end
 
 
@@ -642,13 +740,13 @@ might_change_scene:
 ;isoX & isoY must be up to date	
 ;ix - character str ptr
 update_player_scroll:
-;[pxCartX] - character_center_2d_px_X
-;[pxCartY] - character_center_2d_px_Y
+;[pxCartX] - CHARACTER.X
+;[pxCartY] - CHARACTER.Y
 ; ret
 ;	[isoX][isoY] px
-		ld		a,[player+CHARACTER_STR.character_center_2d_px_X]
+		ld		a,[player+CHARACTER_STR.X]
 		ld		[pxCartX],a
-		ld		a,[player+CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[player+CHARACTER_STR.Y]
 		ld		[pxCartY],a
 		;ld		ix,player
 		call	getObjectIsoFrom2dPxNoSceneCorrection
@@ -900,8 +998,8 @@ cartY = (2 * isoY - isoX) / 2;
 
 
 
-;[pxCartX] - character_center_2d_px_X
-;[pxCartY] - character_center_2d_px_Y
+;[pxCartX] - CHARACTER.X
+;[pxCartY] - CHARACTER.Y
 ; ret
 ;	[isoX][isoY] px
 getObjectIsoFrom2dPxNoSceneCorrection:
@@ -938,8 +1036,8 @@ getObjectIsoFrom2dPxNoSceneCorrection:
 
 
 ;; Provides the top left pixel of the object ready to be printed on the isometric world (2d -> iso)
-;[pxCartX] - character_center_2d_px_X
-;[pxCartY] - character_center_2d_px_Y
+;[pxCartX] - CHARACTER.X
+;[pxCartY] - CHARACTER.Y
 ;IX - character str
 ; ret
 ;	[isoX][isoY] px
@@ -1005,9 +1103,9 @@ init_game_vars:
 		
 		;TODO there are many better ways to do this
 		ld		a,3*16 -8
-		ld		[player + CHARACTER_STR.character_center_2d_px_X],a
+		ld		[player + CHARACTER_STR.X],a
 		ld		a,8*16 -8
-		ld		[player + CHARACTER_STR.character_center_2d_px_Y],a
+		ld		[player + CHARACTER_STR.Y],a
 ;		ld		hl,0
 ;		ld		[player + CHARACTER_STR.character_scratch_x],hl
 		ld		hl,player_scenes
@@ -1186,16 +1284,16 @@ paint_full_list_iso_tile:
 
 
 
-;[player+CHARACTER_STR.character_center_2d_px_X][player+CHARACTER_STR.character_center_2d_px_Y] must be up to date
+;[player+CHARACTER.X][player+CHARACTER.Y] must be up to date
 ; ix - character str 
 ;
 ;CHECK ON DOCUMENTATION FOLDER (ISOQUETILESACTUALIZAR.ODT)
 update_isometric_tiles_used_by_object:
 
-		;calc isoX/isoY from 2d centered location of the character character_center_2d_px_X character_center_2d_px_Y
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_X]
+		;calc isoX/isoY from 2d centered location of the character CHARACTER.X CHARACTER.Y
+		ld		a,[ix+CHARACTER_STR.X]
 		ld		[pxCartX],a
-		ld		a,[ix+CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[ix+CHARACTER_STR.Y]
 		ld		[pxCartY],a
 		
 		;ix poiting at character str
@@ -1685,9 +1783,9 @@ restore_character_previous_background:
 
 ;ix - character str ptr
 save_character_background_about_to_be_painted_by_software_sprite:
-		ld		a,[ix + CHARACTER_STR.character_center_2d_px_X]
+		ld		a,[ix + CHARACTER_STR.X]
 		ld		[pxCartX],a
-		ld		a,[ix + CHARACTER_STR.character_center_2d_px_Y]
+		ld		a,[ix + CHARACTER_STR.Y]
 		ld		[pxCartY],a
 		push	ix
 		call	getObjectIsoFrom2dPx					;calculate IsoCoord
