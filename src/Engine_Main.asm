@@ -223,7 +223,44 @@ SetActorSpeed:                                              ; ...
 
 
 
+;----------------------------------------------------------------------------
+;
+; Animate actor
+;
+; Alternates two frames
+;
+; In:
+;    B = Timer mask
+;
+;----------------------------------------------------------------------------
+Anim2FramesActor:                                           ; ...
+                    ld      a, (ix+CHARACTER_STR.ANIM_CNT)
+                    and     b
+                    ret     nz                              ; Do not animate in this iteration
 
+                    ld      a, 1
+                    xor     (ix+CHARACTER_STR.SpriteId)
+                    ld      (ix+CHARACTER_STR.SpriteId), a
+                    ret
+
+; Alternate 3 in a row frames
+;   HL - H escena min   L escena max
+;    B = Timer mask
+;
+;----------------------------------------------------------------------------
+Anim3FramesActor:                                           ; ...
+                    ld      a, (ix+CHARACTER_STR.ANIM_CNT)
+                    and     b
+                    ret     nz                              ; Do not animate in this iteration
+
+                    ld      a,(ix+CHARACTER_STR.SpriteId)
+                    cp		l
+                    jr		z,.reset
+                    inc		(ix+CHARACTER_STR.SpriteId)
+                    ret
+.reset:
+					ld      (ix+CHARACTER_STR.SpriteId),h
+					ret
 
 
 
@@ -403,9 +440,14 @@ draw_character:
 ;ix	- character str
 ;	ret
 ;		hl - ptr
-; 	alters
-;		hl,de
+; 	;;;;;;alters
+;	;;;;;;	hl,de
 getPTRcharacterScene:
+		ld		a,[ix+CHARACTER_STR.SpriteId]
+.common:		
+		ld		hl,scenes_table
+		jp	 	getPointerHL2A
+		/*
 		sla		a			;x2   ; 2 byte per entry
 
 		ld		l,[ix+CHARACTER_STR.character_scene_str_ptr+0]
@@ -418,6 +460,7 @@ getPTRcharacterScene:
 		ld		d,[hl]
 		ex		de,hl
 		ret
+		*/
 
 
 
@@ -588,7 +631,7 @@ addObjectQueueIsoCoord:
 		ld		a,[ix+CHARACTER_STR.character_scene_queue]			;move current to last
 		ld		[ix+CHARACTER_STR.character_scene_queue+1],a
 
-		ld		a,[ix+CHARACTER_STR.character_scene_number]			;set new current
+		ld		a,[ix+CHARACTER_STR.SpriteId]			;set new current
 		ld		[ix+CHARACTER_STR.character_scene_queue],a
 
 
@@ -645,6 +688,13 @@ addObjectQueueIsoCoord:
 
 update_player_variables:
 		ld		ix,player
+
+		inc     (ix+CHARACTER_STR.ANIM_CNT)
+
+		ld		b,3
+		call	Anim2FramesActor
+
+		;ld		ix,player
 		call	update_controllers_status
 		;	a - 0P2TRLDU
 		bit		0,a
@@ -661,7 +711,7 @@ update_player_variables:
 		call	character_can_move_up
 		or		a
 		jp		z,.end	
-		call	might_change_scene	
+		;call	might_change_scene	
 		ld		a,[player + CHARACTER_STR.Y]
 [CHARACTER_SPEED]		dec		a
 		ld		[player + CHARACTER_STR.Y],a		
@@ -671,7 +721,7 @@ update_player_variables:
 		call	character_can_move_down
 		or		a
 		jp		z,.end
-		call	might_change_scene
+		;call	might_change_scene
 		ld		a,[player + CHARACTER_STR.Y]
 [CHARACTER_SPEED]		inc		a
 		ld		[player + CHARACTER_STR.Y],a
@@ -681,7 +731,7 @@ update_player_variables:
 		call	character_can_move_left
 		or		a
 		jp		z,.end
-		call	might_change_scene
+		;call	might_change_scene
 		ld		a,[player + CHARACTER_STR.X]
 [CHARACTER_SPEED]		dec		a
 		ld		[player + CHARACTER_STR.X],a
@@ -691,7 +741,7 @@ update_player_variables:
 		call	character_can_move_right
 		or		a
 		jp		z,.end
-		call	might_change_scene
+		;call	might_change_scene
 		ld		a,[player + CHARACTER_STR.X]
 [CHARACTER_SPEED]		inc		a
 		ld		[player + CHARACTER_STR.X],a
@@ -699,7 +749,7 @@ update_player_variables:
 
 
 
-
+/*
 ;;;;;;;;;;;;TODO: esto es una kk ... se puede mejorar mucho
 
 ; ix - character structure ptr
@@ -729,7 +779,7 @@ might_change_scene:
 		ld		[ix + CHARACTER_STR.character_scene_change_delay],a
 		ret
 
-
+*/
 
 
 
@@ -857,7 +907,7 @@ draw_object:
 		ld		[iy+7],h
 
 
-		ld		a,[ix+CHARACTER_STR.character_scene_number]
+		;;;;;;;;;;;;;;ld		a,[ix+CHARACTER_STR.character_scene_number]
 ;a 	- scene number
 ;ix	- character str
 ;	ret
@@ -937,7 +987,7 @@ restore_object_background:
 ;		hl - ptr
 ; 	alters
 ;		hl,de
-		call	getPTRcharacterScene
+		call	getPTRcharacterScene.common
 		push	hl
 		pop		ix		;points at player_scene_1 for example
 
@@ -1048,8 +1098,8 @@ getObjectIsoFrom2dPx:
 	push	hl ;*
 
 	
-	ld		a,[ix+CHARACTER_STR.character_scene_number]
-	;a 	- scene number
+	;;;;;;;;ld		a,[ix+CHARACTER_STR.character_scene_number]
+	;;;;;;;;;a 	- scene number
 ;ix	- character str
 ;	ret
 ;		hl - ptr
@@ -1108,12 +1158,13 @@ init_game_vars:
 		ld		[player + CHARACTER_STR.Y],a
 ;		ld		hl,0
 ;		ld		[player + CHARACTER_STR.character_scratch_x],hl
-		ld		hl,player_scenes
-		ld		[player + CHARACTER_STR.character_scene_str_ptr],hl
-		ld		a,SCENE_CHANGE_MAX_DELAY
-		ld		[player + CHARACTER_STR.character_scene_change_delay],a
-		xor		a
-		ld		[player + CHARACTER_STR.character_scene_number],a
+		;;;;;ld		hl,player_scenes
+		ld		a,SCENE_PLAYER_0
+		ld		[player + CHARACTER_STR.SpriteId],a
+		;ld		a,SCENE_CHANGE_MAX_DELAY
+		;ld		[player + CHARACTER_STR.character_scene_change_delay],a
+		;xor		a
+		;ld		[player + CHARACTER_STR.character_scene_number],a
 
 		ret
 

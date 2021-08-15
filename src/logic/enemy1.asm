@@ -13,6 +13,9 @@ InitEnemy_1:
 			xor		a
 			ld		[ix+CHARACTER_STR.enemy_direction],a
 
+
+			ld		[ix+CHARACTER_STR.SpriteId], SCENE_ENEMY_0
+
 ;   DE = SpeedX
 ;   HL = SpeedY
 			ld		hl,0
@@ -32,9 +35,15 @@ InitEnemy_1:
 ; ix - CHARACTER_STR ptr
 LogicEnemy_1:
 //update_enemy1_variables:
-		call	might_change_scene	
+		;call	might_change_scene	
+		ld		h,SCENE_ENEMY_0
+		ld		l,SCENE_ENEMY_3
+		ld		b,3
+		call	Anim3FramesActor
 
-		//This is just a quick test... of course this is absolutely crap ... use a jump table or so
+
+
+		//This is just a quick test...
 		
 		ld		a,[ix+CHARACTER_STR.enemy_direction]
 		call	jumpIndex

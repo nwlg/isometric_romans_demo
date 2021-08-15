@@ -69,15 +69,15 @@ AddEnemy:
 */
 		;;;;take from table based on enemy ID
 		ld		a,c
-		ld		hl,actor_scenes_by_id
-		call	getPointerHL2A
+		;;;ld		hl,actor_scenes_by_id
+		;;;call	getPointerHL2A
 		;ld		hl,player_scenes
-		ld		[iy + CHARACTER_STR.character_scene_str_ptr+0],l
-		ld		[iy + CHARACTER_STR.character_scene_str_ptr+1],h		
-		ld		a,SCENE_CHANGE_MAX_DELAY                                    ;;;;TODO:it could be done by InitEnemy_X
-		ld		[iy + CHARACTER_STR.character_scene_change_delay],a
+		;;;ld		[iy + CHARACTER_STR.character_scene_str_ptr+0],l
+		;;;ld		[iy + CHARACTER_STR.character_scene_str_ptr+1],h		
+		;;;ld		a,SCENE_CHANGE_MAX_DELAY                                    ;;;;TODO:it could be done by InitEnemy_X
+		;;;ld		[iy + CHARACTER_STR.character_scene_change_delay],a
 		xor		a
-		ld		[iy + CHARACTER_STR.character_scene_number],a
+		;ld		[iy + CHARACTER_STR.character_scene_number],a
 		ld		[iy + CHARACTER_STR.Moving],a								;default is not moving
 
 
@@ -187,6 +187,11 @@ update_enemy_logic:
 		dec		a					; if originally was 0, Z flag is set 
 		jp		z,.next				; empty slot means , check next
 		
+		;common tasks
+		inc     (ix+CHARACTER_STR.ANIM_CNT)
+
+
+
 		ld		de,.after_update_enemy_particular_logic
 		push	de
 
@@ -284,7 +289,7 @@ logic_enemy_by_id_table:
 
 
 
-
+/*
 
 actor_scenes_by_id:
 	dw		player_scenes				;PROTA
@@ -302,15 +307,54 @@ player_scenes:
 	dw	player_scene_0
 	dw	player_scene_1
 	dw	#0000			;end
-	
+	*/
+
+scenes_table:
+SCENE_PLAYER_0		equ			0
+	dw	player_scene_0
+SCENE_PLAYER_1		equ			1
+	dw	player_scene_1
+SCENE_ENEMY_0		equ			2
+	dw	enemy_scene_0
+SCENE_ENEMY_1		equ			3
+	dw	enemy_scene_1
+SCENE_ENEMY_2		equ			4
+	dw	enemy_scene_2
+	;dw	enemy_scene_3
+SCENE_ENEMY_3		equ			5
+	dw	enemy_scene_3
+
+
+
+
+
+
+
+
+
+
+
 	
 player_scene_0:
 ;		x		y		
 ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
-
-	dw	ISO_SPRITES_X_BASE,	ISO_SPRITES_Y_BASE
+	dw	ISO_SPRITES_X_BASE + 16*0,	ISO_SPRITES_Y_BASE
 	dw	 16,	19,		-8, -16
 player_scene_1:
-	dw	ISO_SPRITES_X_BASE + 16, ISO_SPRITES_Y_BASE
+	dw	ISO_SPRITES_X_BASE + 16*1, ISO_SPRITES_Y_BASE
 	dw	 16,	21,		-8, -18 
+
+
+enemy_scene_0:
+	dw	ISO_SPRITES_X_BASE + 16*2, ISO_SPRITES_Y_BASE
+	dw	 16,	20,		-8, -16 
+enemy_scene_1:
+	dw	ISO_SPRITES_X_BASE + 16*3, ISO_SPRITES_Y_BASE
+	dw	 16,	24,		-8, -21 
+enemy_scene_2:
+	dw	ISO_SPRITES_X_BASE + 16*4, ISO_SPRITES_Y_BASE
+	dw	 16,	29,		-8, -26 
+enemy_scene_3:
+	dw	ISO_SPRITES_X_BASE + 16*5, ISO_SPRITES_Y_BASE
+	dw	 16,	24,		-8, -21 
 
