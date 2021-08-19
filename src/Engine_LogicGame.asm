@@ -111,9 +111,9 @@ GameInit:
 		;------------------------------
 		;save backgrounds (both pages) which prota is going to be drawn & write prota on both pages
 		; and centers scroll
-		ld		a,[player+CHARACTER_STR.X]
+		ld		a,[player+ACTOR.X]
 		ld		[pxCartX],a
-		ld		a,[player+CHARACTER_STR.Y]
+		ld		a,[player+ACTOR.Y]
 		ld		[pxCartY],a
 		ld		ix,player
 		call	getObjectIsoFrom2dPx
@@ -285,7 +285,7 @@ delete_actor:
 
 .next:
 
-		ld		de,CHARACTER_STR	;so we don't need to keep DE value
+		ld		de,ACTOR	;so we don't need to keep DE value
 		add		ix,de
 		jp		.loop
 
@@ -332,7 +332,7 @@ GameMain:
 		pop		ix
 
 .next1:
-		ld		de,CHARACTER_STR	;so we don't need to keep DE value
+		ld		de,ACTOR	;so we don't need to keep DE value
 		add		ix,de
 		jp		.loop1
 
@@ -372,7 +372,7 @@ GameMain:
 		call	save_character_background_about_to_be_painted_by_software_sprite
 		;pop		ix
 .next2:
-		ld		de,CHARACTER_STR	;so we don't need to keep DE value
+		ld		de,ACTOR	;so we don't need to keep DE value
 		add		ix,de
 		jp		.loop2		
 
@@ -394,7 +394,7 @@ GameMain:
 
 		ld		h,0
 		ld		l,a
-[5]		add		hl,hl			;CHARACTER_STR is 32 bytes long
+[5]		add		hl,hl			;ACTOR is 32 bytes long
 		ex		de,hl
 		ld		ix,player
 		add		ix,de

@@ -65,8 +65,8 @@ current_page_writting			db	0		;0 , !=0
 
 
 ;characters
-player				ds CHARACTER_STR
-actors				ds (CHARACTER_STR*MAX_ACTORS),#00
+player				ds ACTOR
+actors				ds (ACTOR*MAX_ACTORS),#00
 					db #ff
 ;enemy1
 
@@ -77,9 +77,10 @@ actors				ds (CHARACTER_STR*MAX_ACTORS),#00
 ;Al recorrer esa lista de balas contra enemigos
 ;hay que no mirar enemigos balas de la tabla de enemigos
 
-
-;hace falta mirar como desaparecen actores
+;hace falta mirar como desaparecen actores DONE
 
 cadence				db	0
+
+
 
 mem_end:			

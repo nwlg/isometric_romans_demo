@@ -2,7 +2,7 @@
 
 
 
-		STRUCT CHARACTER_STR
+		STRUCT ACTOR
 id								byte		;#00 means slot available
 ;character_center_2d_px_X		byte
 ;character_center_2d_px_Y		byte

@@ -4,17 +4,17 @@ ENEMY1_SPEED_X		equ		#0280
 
 
 
-; ix - CHARACTER_STR ptr
+; ix - ACTOR ptr
 InitEnemy_1:
 
 			ld		a,1
-			ld		(ix+CHARACTER_STR.Moving),a
+			ld		(ix+ACTOR.Moving),a
 
 			xor		a
-			ld		[ix+CHARACTER_STR.enemy_direction],a
+			ld		[ix+ACTOR.enemy_direction],a
 
 
-			ld		[ix+CHARACTER_STR.SpriteId], SCENE_ENEMY_0
+			ld		[ix+ACTOR.SpriteId], SCENE_ENEMY_0
 
 ;   DE = SpeedX
 ;   HL = SpeedY
@@ -32,7 +32,7 @@ InitEnemy_1:
 
 
 
-; ix - CHARACTER_STR ptr
+; ix - ACTOR ptr
 LogicEnemy_1:
 //update_enemy1_variables:
 		;call	might_change_scene	
@@ -45,7 +45,7 @@ LogicEnemy_1:
 
 		//This is just a quick test...
 		
-		ld		a,[ix+CHARACTER_STR.enemy_direction]
+		ld		a,[ix+ACTOR.enemy_direction]
 		call	jumpIndex
 		dw	.right
 		dw	.down
@@ -72,22 +72,22 @@ LogicEnemy_1:
 		or		a
 		jp		z,.change_dir
 		;no change of dir ... so you're allowed to keep advancing
-		ld		[ix+CHARACTER_STR.Moving],1
+		ld		[ix+ACTOR.Moving],1
 		ret
 
 .change_dir:
 
 		;first ... don't move for this iteration. We don't know if new direction/speed is going to be ok
-		ld		[ix+CHARACTER_STR.Moving],0
+		ld		[ix+ACTOR.Moving],0
 
 		;owesome algorithm X-)
 		ld		a,r
 		ld		b,a
-		ld		a,[ix+CHARACTER_STR.enemy_direction]
+		ld		a,[ix+ACTOR.enemy_direction]
 		add		b
 		inc		a
 		and		#03
-		ld		[ix+CHARACTER_STR.enemy_direction],a
+		ld		[ix+ACTOR.enemy_direction],a
 
 [2]		rlca	;Ax4			;4 bytes per index
 		

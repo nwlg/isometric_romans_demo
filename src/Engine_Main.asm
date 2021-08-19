@@ -159,8 +159,8 @@ nextStatus:
 ;
 ;----------------------------------------------------------------------------
 AddActorSpeedY:
-                    ld      l, (ix+CHARACTER_STR.SpeedYdec)
-                    ld      h, (ix+CHARACTER_STR.SpeedY)
+                    ld      l, (ix+ACTOR.SpeedYdec)
+                    ld      h, (ix+ACTOR.SpeedY)
                     add     hl, de
                     ex      de, hl
 ;----------------------------------------------------------------------------
@@ -173,8 +173,8 @@ AddActorSpeedY:
 ;
 ;----------------------------------------------------------------------------
 SetActorSpeedY:
-                    ld      (ix+CHARACTER_STR.SpeedYdec), e
-                    ld      (ix+CHARACTER_STR.SpeedY), d
+                    ld      (ix+ACTOR.SpeedYdec), e
+                    ld      (ix+ACTOR.SpeedY), d
                     ret
 
 ;----------------------------------------------------------------------------
@@ -186,8 +186,8 @@ SetActorSpeedY:
 ;
 ;----------------------------------------------------------------------------
 AddActorSpeedX:
-                    ld      l, (ix+CHARACTER_STR.SpeedXdec)
-                    ld      h, (ix+CHARACTER_STR.SpeedX)
+                    ld      l, (ix+ACTOR.SpeedXdec)
+                    ld      h, (ix+ACTOR.SpeedX)
                     add     hl, de
                     ex      de, hl
 ;----------------------------------------------------------------------------
@@ -201,8 +201,8 @@ AddActorSpeedX:
 ;----------------------------------------------------------------------------
 
 SetActorSpeedX:
-                    ld      (ix+CHARACTER_STR.SpeedXdec), e
-                    ld      (ix+CHARACTER_STR.SpeedX), d
+                    ld      (ix+ACTOR.SpeedXdec), e
+                    ld      (ix+ACTOR.SpeedX), d
                     ret
 
 ;----------------------------------------------------------------------------
@@ -234,13 +234,13 @@ SetActorSpeed:                                              ; ...
 ;
 ;----------------------------------------------------------------------------
 Anim2FramesActor:                                           ; ...
-                    ld      a, (ix+CHARACTER_STR.ANIM_CNT)
+                    ld      a, (ix+ACTOR.ANIM_CNT)
                     and     b
                     ret     nz                              ; Do not animate in this iteration
 
                     ld      a, 1
-                    xor     (ix+CHARACTER_STR.SpriteId)
-                    ld      (ix+CHARACTER_STR.SpriteId), a
+                    xor     (ix+ACTOR.SpriteId)
+                    ld      (ix+ACTOR.SpriteId), a
                     ret
 
 ; Alternate 3 in a row frames
@@ -249,17 +249,17 @@ Anim2FramesActor:                                           ; ...
 ;
 ;----------------------------------------------------------------------------
 Anim3FramesActor:                                           ; ...
-                    ld      a, (ix+CHARACTER_STR.ANIM_CNT)
+                    ld      a, (ix+ACTOR.ANIM_CNT)
                     and     b
                     ret     nz                              ; Do not animate in this iteration
 
-                    ld      a,(ix+CHARACTER_STR.SpriteId)
+                    ld      a,(ix+ACTOR.SpriteId)
                     cp		l
                     jr		z,.reset
-                    inc		(ix+CHARACTER_STR.SpriteId)
+                    inc		(ix+ACTOR.SpriteId)
                     ret
 .reset:
-					ld      (ix+CHARACTER_STR.SpriteId),h
+					ld      (ix+ACTOR.SpriteId),h
 					ret
 
 
@@ -409,12 +409,12 @@ check_4th_keyboard_row:
 ; ix - character str ptr
 draw_character:
 		;ix param
-		ld		l,[ix+CHARACTER_STR.character_tmp_isoX+0]
-        ld		h,[ix+CHARACTER_STR.character_tmp_isoX+1]
+		ld		l,[ix+ACTOR.character_tmp_isoX+0]
+        ld		h,[ix+ACTOR.character_tmp_isoX+1]
 		ld		[isoX],hl
 
-		ld		l,[ix+CHARACTER_STR.character_tmp_isoY+0]
-        ld		h,[ix+CHARACTER_STR.character_tmp_isoY+1]
+		ld		l,[ix+ACTOR.character_tmp_isoY+0]
+        ld		h,[ix+ACTOR.character_tmp_isoY+1]
 		ld		[isoY],hl		
 
 		;pintar sprite player
@@ -443,15 +443,15 @@ draw_character:
 ; 	;;;;;;alters
 ;	;;;;;;	hl,de
 getPTRcharacterScene:
-		ld		a,[ix+CHARACTER_STR.SpriteId]
+		ld		a,[ix+ACTOR.SpriteId]
 .common:		
 		ld		hl,scenes_table
 		jp	 	getPointerHL2A
 		/*
 		sla		a			;x2   ; 2 byte per entry
 
-		ld		l,[ix+CHARACTER_STR.character_scene_str_ptr+0]
-		ld		h,[ix+CHARACTER_STR.character_scene_str_ptr+1]
+		ld		l,[ix+ACTOR.character_scene_str_ptr+0]
+		ld		h,[ix+ACTOR.character_scene_str_ptr+1]
 		ld		d,0
 		ld		e,a
 		add		hl,de
@@ -473,11 +473,11 @@ getPTRcharacterScene:
 ;ret 
 ;		a!=1 true, a==0 false
 character_can_move_up:
-		ld		a,[ix+CHARACTER_STR.Y]
+		ld		a,[ix+ACTOR.Y]
 		sub		(CHARACTER_2D_WIDTH_HEIGHT/2)+CHARACTER_SPEED
 		jp		c,move_false
 		ld		l,a
-		ld		a,[ix+CHARACTER_STR.X]
+		ld		a,[ix+ACTOR.X]
 		sub		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		h,a
 		;hl ready
@@ -486,7 +486,7 @@ character_can_move_up:
 		inc		a
 		jp		nz,move_false
 		
-		ld		a,[ix+CHARACTER_STR.X]
+		ld		a,[ix+ACTOR.X]
 		;hl ready
 		add		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		h,a
@@ -506,11 +506,11 @@ move_false:
 
 
 character_can_move_down:
-		ld		a,[ix+CHARACTER_STR.Y]
+		ld		a,[ix+ACTOR.Y]
 		add		(CHARACTER_2D_WIDTH_HEIGHT/2)+CHARACTER_SPEED
 		jp		c,move_false
 		ld		l,a
-		ld		a,[ix+CHARACTER_STR.X]
+		ld		a,[ix+ACTOR.X]
 		sub		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		h,a
 		
@@ -519,7 +519,7 @@ character_can_move_down:
 		inc		a
 		jp		nz,move_false
 		
-		ld		a,[ix+CHARACTER_STR.X]
+		ld		a,[ix+ACTOR.X]
 		add		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		h,a
 
@@ -534,11 +534,11 @@ character_can_move_down:
 
 
 character_can_move_right:
-		ld		a,[ix+CHARACTER_STR.X]
+		ld		a,[ix+ACTOR.X]
 		add		(CHARACTER_2D_WIDTH_HEIGHT/2)+CHARACTER_SPEED
 		jp		c,move_false
 		ld		h,a
-		ld		a,[ix+CHARACTER_STR.Y]
+		ld		a,[ix+ACTOR.Y]
 		sub		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		l,a
 		
@@ -547,7 +547,7 @@ character_can_move_right:
 		inc		a
 		jp		nz,move_false
 		
-		ld		a,[ix+CHARACTER_STR.Y]
+		ld		a,[ix+ACTOR.Y]
 		add		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		l,a
 
@@ -561,11 +561,11 @@ character_can_move_right:
 
 
 character_can_move_left:
-		ld		a,[ix+CHARACTER_STR.X]
+		ld		a,[ix+ACTOR.X]
 		sub		(CHARACTER_2D_WIDTH_HEIGHT/2)+CHARACTER_SPEED
 		jp		c,move_false
 		ld		h,a
-		ld		a,[ix+CHARACTER_STR.Y]
+		ld		a,[ix+ACTOR.Y]
 		sub		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		l,a
 		
@@ -574,7 +574,7 @@ character_can_move_left:
 		inc		a
 		jp		nz,move_false
 		
-		ld		a,[ix+CHARACTER_STR.Y]
+		ld		a,[ix+ACTOR.Y]
 		add		CHARACTER_2D_WIDTH_HEIGHT/2
 		ld		l,a
 
@@ -628,15 +628,15 @@ flip_page:
 ;		hl,de
 addObjectQueueIsoCoord:
 		push	ix
-		ld		a,[ix+CHARACTER_STR.character_scene_queue]			;move current to last
-		ld		[ix+CHARACTER_STR.character_scene_queue+1],a
+		ld		a,[ix+ACTOR.character_scene_queue]			;move current to last
+		ld		[ix+ACTOR.character_scene_queue+1],a
 
-		ld		a,[ix+CHARACTER_STR.SpriteId]			;set new current
-		ld		[ix+CHARACTER_STR.character_scene_queue],a
+		ld		a,[ix+ACTOR.SpriteId]			;set new current
+		ld		[ix+ACTOR.character_scene_queue],a
 
 
 		push	ix
-		ld		de,CHARACTER_STR.character_prev_Isopx_X_queue
+		ld		de,ACTOR.character_prev_Isopx_X_queue
 		add		ix,de
 		ld		l,[ix+0]
 		ld		h,[ix+1]
@@ -649,7 +649,7 @@ addObjectQueueIsoCoord:
 				
 
 		pop		ix		
-		ld		de,CHARACTER_STR.character_prev_Isopx_Y_queue
+		ld		de,ACTOR.character_prev_Isopx_Y_queue
 		add		ix,de
 		ld		l,[ix+0]
 		ld		h,[ix+1]
@@ -689,7 +689,7 @@ addObjectQueueIsoCoord:
 update_player_variables:
 		ld		ix,player
 
-		inc     (ix+CHARACTER_STR.ANIM_CNT)
+		inc     (ix+ACTOR.ANIM_CNT)
 
 		ld		b,3
 		call	Anim2FramesActor
@@ -712,9 +712,9 @@ update_player_variables:
 		or		a
 		jp		z,.end	
 		;call	might_change_scene	
-		ld		a,[player + CHARACTER_STR.Y]
+		ld		a,[player + ACTOR.Y]
 [CHARACTER_SPEED]		dec		a
-		ld		[player + CHARACTER_STR.Y],a		
+		ld		[player + ACTOR.Y],a		
 		jp		.end
 		
 .down:
@@ -722,9 +722,9 @@ update_player_variables:
 		or		a
 		jp		z,.end
 		;call	might_change_scene
-		ld		a,[player + CHARACTER_STR.Y]
+		ld		a,[player + ACTOR.Y]
 [CHARACTER_SPEED]		inc		a
-		ld		[player + CHARACTER_STR.Y],a
+		ld		[player + ACTOR.Y],a
 		jp		.end
 		
 .left:
@@ -732,9 +732,9 @@ update_player_variables:
 		or		a
 		jp		z,.end
 		;call	might_change_scene
-		ld		a,[player + CHARACTER_STR.X]
+		ld		a,[player + ACTOR.X]
 [CHARACTER_SPEED]		dec		a
-		ld		[player + CHARACTER_STR.X],a
+		ld		[player + ACTOR.X],a
 		jp		.end
 		
 .right:
@@ -742,9 +742,9 @@ update_player_variables:
 		or		a
 		jp		z,.end
 		;call	might_change_scene
-		ld		a,[player + CHARACTER_STR.X]
+		ld		a,[player + ACTOR.X]
 [CHARACTER_SPEED]		inc		a
-		ld		[player + CHARACTER_STR.X],a
+		ld		[player + ACTOR.X],a
 		jp		.end
 
 
@@ -754,13 +754,13 @@ update_player_variables:
 
 ; ix - character structure ptr
 might_change_scene:		
-		ld		a,[ix + CHARACTER_STR.character_scene_change_delay]
+		ld		a,[ix + ACTOR.character_scene_change_delay]
 		dec		a
 		jr.		nz,1f
 		
-		ld		a,[ix + CHARACTER_STR.character_scene_number]
+		ld		a,[ix + ACTOR.character_scene_number]
 		inc		a
-		ld		[ix + CHARACTER_STR.character_scene_number],a
+		ld		[ix + ACTOR.character_scene_number],a
 ;a 	- scene number
 ;ix	- character str
 ;	ret
@@ -772,11 +772,11 @@ might_change_scene:
 		or		l
 		jr.		nz,2f
 		xor		a
-		ld		[ix + CHARACTER_STR.character_scene_number],a
+		ld		[ix + ACTOR.character_scene_number],a
 2:			
 		ld		a,SCENE_CHANGE_MAX_DELAY
 1:
-		ld		[ix + CHARACTER_STR.character_scene_change_delay],a
+		ld		[ix + ACTOR.character_scene_change_delay],a
 		ret
 
 */
@@ -794,9 +794,9 @@ update_player_scroll:
 ;[pxCartY] - CHARACTER.Y
 ; ret
 ;	[isoX][isoY] px
-		ld		a,[player+CHARACTER_STR.X]
+		ld		a,[player+ACTOR.X]
 		ld		[pxCartX],a
-		ld		a,[player+CHARACTER_STR.Y]
+		ld		a,[player+ACTOR.Y]
 		ld		[pxCartY],a
 		;ld		ix,player
 		call	getObjectIsoFrom2dPxNoSceneCorrection
@@ -907,7 +907,7 @@ draw_object:
 		ld		[iy+7],h
 
 
-		;;;;;;;;;;;;;;ld		a,[ix+CHARACTER_STR.character_scene_number]
+		;;;;;;;;;;;;;;ld		a,[ix+ACTOR.character_scene_number]
 ;a 	- scene number
 ;ix	- character str
 ;	ret
@@ -949,7 +949,7 @@ draw_object:
 
 
 ;[isoX][isoY]
-;a - CHARACTER_STR.character_scene_queue value (+0 or +1)
+;a - ACTOR.character_scene_queue value (+0 or +1)
 ;ix - character str  ... ix.character_scene_prev will be used
 restore_object_background:
 		ld		iy,copy_generic_struct
@@ -1090,7 +1090,7 @@ getObjectIsoFrom2dPx:
 	push	hl ;*
 
 	
-	;;;;;;;;ld		a,[ix+CHARACTER_STR.character_scene_number]
+	;;;;;;;;ld		a,[ix+ACTOR.character_scene_number]
 	;;;;;;;;;a 	- scene number
 ;ix	- character str
 ;	ret
@@ -1145,18 +1145,18 @@ init_game_vars:
 		
 		;TODO there are many better ways to do this
 		ld		a,3*16 -8
-		ld		[player + CHARACTER_STR.X],a
+		ld		[player + ACTOR.X],a
 		ld		a,8*16 -8
-		ld		[player + CHARACTER_STR.Y],a
+		ld		[player + ACTOR.Y],a
 ;		ld		hl,0
-;		ld		[player + CHARACTER_STR.character_scratch_x],hl
+;		ld		[player + ACTOR.character_scratch_x],hl
 		;;;;;ld		hl,player_scenes
 		ld		a,SCENE_PLAYER_0
-		ld		[player + CHARACTER_STR.SpriteId],a
+		ld		[player + ACTOR.SpriteId],a
 		;ld		a,SCENE_CHANGE_MAX_DELAY
-		;ld		[player + CHARACTER_STR.character_scene_change_delay],a
+		;ld		[player + ACTOR.character_scene_change_delay],a
 		;xor		a
-		;ld		[player + CHARACTER_STR.character_scene_number],a
+		;ld		[player + ACTOR.character_scene_number],a
 
 		ret
 
@@ -1334,9 +1334,9 @@ paint_full_list_iso_tile:
 update_isometric_tiles_used_by_object:
 
 		;calc isoX/isoY from 2d centered location of the character CHARACTER.X CHARACTER.Y
-		ld		a,[ix+CHARACTER_STR.X]
+		ld		a,[ix+ACTOR.X]
 		ld		[pxCartX],a
-		ld		a,[ix+CHARACTER_STR.Y]
+		ld		a,[ix+ACTOR.Y]
 		ld		[pxCartY],a
 		
 		;ix poiting at character str
@@ -1808,15 +1808,15 @@ AtoBCextendendsign:
 
 ;ix - character str ptr
 restore_character_previous_background:
-		ld		l,[ix + CHARACTER_STR.character_prev_Isopx_X_queue+2+0]
-		ld		h,[ix + CHARACTER_STR.character_prev_Isopx_X_queue+2+1]
+		ld		l,[ix + ACTOR.character_prev_Isopx_X_queue+2+0]
+		ld		h,[ix + ACTOR.character_prev_Isopx_X_queue+2+1]
 		ld		[isoX],hl
 
-		ld		l,[ix + CHARACTER_STR.character_prev_Isopx_Y_queue+2+0]
-		ld		h,[ix + CHARACTER_STR.character_prev_Isopx_Y_queue+2+1]
+		ld		l,[ix + ACTOR.character_prev_Isopx_Y_queue+2+0]
+		ld		h,[ix + ACTOR.character_prev_Isopx_Y_queue+2+1]
 		ld		[isoY],hl
 
-		ld		a,[ix + CHARACTER_STR.character_scene_queue+1]			;regular operation
+		ld		a,[ix + ACTOR.character_scene_queue+1]			;regular operation
 		jp		restore_object_background
 
 
@@ -1825,9 +1825,9 @@ restore_character_previous_background:
 
 ;ix - character str ptr
 save_character_background_about_to_be_painted_by_software_sprite:
-		ld		a,[ix + CHARACTER_STR.X]
+		ld		a,[ix + ACTOR.X]
 		ld		[pxCartX],a
-		ld		a,[ix + CHARACTER_STR.Y]
+		ld		a,[ix + ACTOR.Y]
 		ld		[pxCartY],a
 		push	ix
 		call	getObjectIsoFrom2dPx					;calculate IsoCoord
@@ -1847,11 +1847,11 @@ save_character_background_about_to_be_painted_by_software_sprite:
 */		
 		;save current player	isoX isoY 
 		ld		hl,[isoX]
-		ld		[ix+CHARACTER_STR.character_tmp_isoX+0],l
-        ld		[ix+CHARACTER_STR.character_tmp_isoX+1],h
+		ld		[ix+ACTOR.character_tmp_isoX+0],l
+        ld		[ix+ACTOR.character_tmp_isoX+1],h
 		ld		hl,[isoY]
-		ld		[ix+CHARACTER_STR.character_tmp_isoY+0],l
-        ld		[ix+CHARACTER_STR.character_tmp_isoY+1],h
+		ld		[ix+ACTOR.character_tmp_isoY+0],l
+        ld		[ix+ACTOR.character_tmp_isoY+1],h
 		ret
 
 
@@ -1875,7 +1875,7 @@ INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto:
 
 .loop:	
 	ld		iy, LISTA_ORDEN_IMPRESION_SPRITES
-    ld		a,[ix+CHARACTER_STR.character_tmp_isoY]       ;A = actor Y
+    ld		a,[ix+ACTOR.character_tmp_isoY]       ;A = actor Y
     
 .loop_busqueda_enlistaordenada:
     ld		b,[iy+1]        ;actor index will never be #FF
@@ -1912,10 +1912,10 @@ INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto:
     ld      d,l
 
 .nextitem     
-    ld 		bc, CHARACTER_STR
+    ld 		bc, ACTOR
     add 	ix, bc
     inc		d				;next index
-    ld		b,[ix+CHARACTER_STR.id]
+    ld		b,[ix+ACTOR.id]
     inc		b				;Z if id was #ff (no actor id #ff is possible)
 	ret		z				;exit if end of actors list found
 	dec		b				;is it 0?

@@ -33,7 +33,7 @@ ENEMY_3_ID                  equ     3
 AddEnemy:
 		;search iy on actors for space
 		ld		iy,actors
-		ld		de,CHARACTER_STR
+		ld		de,ACTOR
 .loop:
 		ld		a,(iy)
         inc     a           ;#FF?
@@ -47,11 +47,11 @@ AddEnemy:
 
 .add_enemy1:
 
-		ld		[iy + CHARACTER_STR.id],c
+		ld		[iy + ACTOR.id],c
 		;ld		a,3*16 -8		
-		ld		[iy + CHARACTER_STR.X],h
+		ld		[iy + ACTOR.X],h
 		;ld		a,8*16 -8
-		ld		[iy + CHARACTER_STR.Y],l
+		ld		[iy + ACTOR.Y],l
 		
         /*
 		;;;calculate		
@@ -61,29 +61,29 @@ AddEnemy:
 		ld		l,b
 		;hlx32	sprite fixed witdth at the moment...16px x 2 
 [5]		add		hl,hl
-		ld		[iy + CHARACTER_STR.character_scratch_x+0],l
-		ld		[iy + CHARACTER_STR.character_scratch_x+1],h
+		ld		[iy + ACTOR.character_scratch_x+0],l
+		ld		[iy + ACTOR.character_scratch_x+1],h
 */
 		;;;;take from table based on enemy ID
 		ld		a,c
 		;;;ld		hl,actor_scenes_by_id
 		;;;call	getPointerHL2A
 		;ld		hl,player_scenes
-		;;;ld		[iy + CHARACTER_STR.character_scene_str_ptr+0],l
-		;;;ld		[iy + CHARACTER_STR.character_scene_str_ptr+1],h		
+		;;;ld		[iy + ACTOR.character_scene_str_ptr+0],l
+		;;;ld		[iy + ACTOR.character_scene_str_ptr+1],h		
 		;;;ld		a,SCENE_CHANGE_MAX_DELAY                                    ;;;;TODO:it could be done by InitEnemy_X
-		;;;ld		[iy + CHARACTER_STR.character_scene_change_delay],a
+		;;;ld		[iy + ACTOR.character_scene_change_delay],a
 		xor		a
-		;ld		[iy + CHARACTER_STR.character_scene_number],a
-		ld		[iy + CHARACTER_STR.Moving],a								;default is not moving
+		;ld		[iy + ACTOR.character_scene_number],a
+		ld		[iy + ACTOR.Moving],a								;default is not moving
 
 
         ;set logic ptr
         ld      hl,logic_enemy_by_id_table
         ld      a,c
 		call	getPointerHL2A   
-        ld		[iy + CHARACTER_STR.update_logic_ptr+0],l
-        ld		[iy + CHARACTER_STR.update_logic_ptr+1],h
+        ld		[iy + ACTOR.update_logic_ptr+0],l
+        ld		[iy + ACTOR.update_logic_ptr+1],h
 
 
 
@@ -106,9 +106,9 @@ AddEnemy:
     	;
 		;------------------------------
 		;save backgrounds (both pages) which enemy is going to be drawn & write enemy on both pages
-		ld		a,[ix+CHARACTER_STR.X]
+		ld		a,[ix+ACTOR.X]
 		ld		[pxCartX],a
-		ld		a,[ix+CHARACTER_STR.Y]
+		ld		a,[ix+ACTOR.Y]
 		ld		[pxCartY],a
 		;;;ld		ix,enemy1
         push    ix
@@ -185,15 +185,15 @@ update_enemy_logic:
 		jp		z,.next				; empty slot means , check next
 		
 		;common tasks
-		inc     (ix+CHARACTER_STR.ANIM_CNT)
+		inc     (ix+ACTOR.ANIM_CNT)
 
 
 
 		ld		de,.after_update_enemy_particular_logic
 		push	de
 
-		ld		l,(ix+CHARACTER_STR.update_logic_ptr+0)
-		ld		h,(ix+CHARACTER_STR.update_logic_ptr+1)
+		ld		l,(ix+ACTOR.update_logic_ptr+0)
+		ld		h,(ix+ACTOR.update_logic_ptr+1)
 		jp		(hl)
 
 .after_update_enemy_particular_logic:
@@ -202,7 +202,7 @@ update_enemy_logic:
 
 .next:
 
-		ld		de,CHARACTER_STR	;so we don't need to keep DE value
+		ld		de,ACTOR	;so we don't need to keep DE value
 		add		ix,de
 		jp		.loop
 
@@ -228,10 +228,10 @@ update_enemy_logic:
 ;    IX = Pointer to actor
 ;---------------------------------------------------------------------------
 MoveActor:
-                    bit     7, (ix+CHARACTER_STR.id)                   ; Bit 7 = Killed
+                    bit     7, (ix+ACTOR.id)                   ; Bit 7 = Killed
                     ret     nz                              ; Is dying
 
-                    ld      a, (ix+CHARACTER_STR.Moving)            ; 0=Does not move
+                    ld      a, (ix+ACTOR.Moving)            ; 0=Does not move
                     and     a
                     ret     z                               ; Can't move
 .common:
@@ -239,13 +239,13 @@ MoveActor:
                     push    ix                              ; Save pointer to actor
 
 MoveActor2:
-                    ld      e, (ix+CHARACTER_STR.SpeedYdec)
-                    ld      d, (ix+CHARACTER_STR.SpeedY)            ; DE = Speed X or Y
-                    ld      l, (ix+CHARACTER_STR.Ydec)
-                    ld      h, (ix+CHARACTER_STR.Y)                 ; HL = X or Y
+                    ld      e, (ix+ACTOR.SpeedYdec)
+                    ld      d, (ix+ACTOR.SpeedY)            ; DE = Speed X or Y
+                    ld      l, (ix+ACTOR.Ydec)
+                    ld      h, (ix+ACTOR.Y)                 ; HL = X or Y
                     add     hl, de
-                    ld      (ix+CHARACTER_STR.Ydec), l
-                    ld      (ix+CHARACTER_STR.Y), h                 ; Update X or Y
+                    ld      (ix+ACTOR.Ydec), l
+                    ld      (ix+ACTOR.Y), h                 ; Update X or Y
 
                     inc     ix
                     inc     ix                              ; Offset to X related variables
@@ -273,17 +273,17 @@ MoveActor2:
 
 ;ix - enemy structure
 KillEnemy:
-		ld		(ix+CHARACTER_STR.id), 0			;structure killed
+		ld		(ix+ACTOR.id), 0			;structure killed
 		;fix painting
-		ld		l,[ix + CHARACTER_STR.character_prev_Isopx_X_queue+0+0]
-		ld		h,[ix + CHARACTER_STR.character_prev_Isopx_X_queue+0+1]
+		ld		l,[ix + ACTOR.character_prev_Isopx_X_queue+0+0]
+		ld		h,[ix + ACTOR.character_prev_Isopx_X_queue+0+1]
 		ld		[isoX],hl
 
-		ld		l,[ix + CHARACTER_STR.character_prev_Isopx_Y_queue+0+0]
-		ld		h,[ix + CHARACTER_STR.character_prev_Isopx_Y_queue+0+1]
+		ld		l,[ix + ACTOR.character_prev_Isopx_Y_queue+0+0]
+		ld		h,[ix + ACTOR.character_prev_Isopx_Y_queue+0+1]
 		ld		[isoY],hl
 
-		ld		a,[ix + CHARACTER_STR.character_scene_queue+0]
+		ld		a,[ix + ACTOR.character_scene_queue+0]
 		jp		restore_object_background
 
 
