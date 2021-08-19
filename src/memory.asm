@@ -70,6 +70,16 @@ actors				ds (CHARACTER_STR*MAX_ACTORS),#00
 					db #ff
 ;enemy1
 
+;para las balas enemigas
+;voy a tener que dejar las balas como actores
+;pero deben estar en una lista a parte mencionadas
+;para recorrelas en caso de colision con enemigos
+;Al recorrer esa lista de balas contra enemigos
+;hay que no mirar enemigos balas de la tabla de enemigos
 
+
+;hace falta mirar como desaparecen actores
+
+cadence				db	0
 
 mem_end:			

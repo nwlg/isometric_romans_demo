@@ -1,0 +1,1 @@
+- Tall sprites will cause issues if are in the top pic (0,0) or close, trying to paint themselves outside its vram area

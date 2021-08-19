@@ -1,0 +1,14 @@
+Primero: Dibujas lo que va a meterse en VRAM p.e. isotilesvram_512x96.bmp
+Segundo: Hay que crear los ficheros .stamp (Tile Stamps) para ello
+         tiles_background_object_definition_map.tmx aquí usa como tileset isotilesvram_512x96.bmp y se crean los
+         supertiles nombrados de 0,1, etc en adelante.
+Tercero: Tenemos ya los .stamp (en Linux están en ~/.local/share/tiled/stamps )
+         invocar el programa IsoVram2MapTilesetBuilder. Parámetros son la bmp de VRAM y los .stamp
+         genera otra imagen para poder editar cómodamente en el Tiled: isotilesvram_512x96_tiled.png
+Cuarto:  Se edita en el Tiled, scenario_after_toolfinished.tmx que usa isotilesvram_512x96_tiled como tileset.
+         Al acabar de editar la pantalla, las dos capas se guardan en CSV, scenario_floor.csv y     
+         scenario_1stfloor.csv
+Quinto:  Se ejecuta ZBufferBuilder. Parámetros son los .stamp y el csv de 1st floor (scenario_1stfloor.csv)
+         genera un fichero binario con el zbuffer (formato dos bytes para las listas, byte1 orden, byte2 tile id en vram
+Final:   Los 2 CSVs se pasan a binario para servir de referencia de colisiones
+

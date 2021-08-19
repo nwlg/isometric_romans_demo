@@ -949,7 +949,7 @@ draw_object:
 
 
 ;[isoX][isoY]
-;b - 0 - first page, !=0 second page
+;a - CHARACTER_STR.character_scene_queue value (+0 or +1)
 ;ix - character str  ... ix.character_scene_prev will be used
 restore_object_background:
 		ld		iy,copy_generic_struct
@@ -971,16 +971,8 @@ restore_object_background:
 		ld		[iy+2],l
 		ld		[iy+3],h
 
+		;A is an input parameter
 
-
-
-/*
-		ld		l,[ix+CHARACTER_STR.character_scratch_x+0]
-		ld		h,[ix+CHARACTER_STR.character_scratch_x+1]
-		push	hl ;(*)		;start x scratch area
-*/
-
-		ld		a,[ix + CHARACTER_STR.character_scene_queue+1]	
 ;a 	- scene number
 ;ix	- character str
 ;	ret
@@ -1824,8 +1816,7 @@ restore_character_previous_background:
 		ld		h,[ix + CHARACTER_STR.character_prev_Isopx_Y_queue+2+1]
 		ld		[isoY],hl
 
-		ld		a,[current_page_writting]
-		ld		b,a
+		ld		a,[ix + CHARACTER_STR.character_scene_queue+1]			;regular operation
 		jp		restore_object_background
 
 

@@ -532,7 +532,7 @@ vertical_retrace:
 		xor		a
 		ld		[wait_for_vdp_int],a		
 */
-		debug_line	10
+		;;;;debug_line	10
 
         ld	    hl,InterruptTicks
         inc	    (hl)

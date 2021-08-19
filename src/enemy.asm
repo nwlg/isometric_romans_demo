@@ -1,11 +1,8 @@
 
 
 
-
-
-
-
-
+;banners by figlet
+;figlet -w 160 -f banner text
 
 
 ENEMY_1_ID                  equ     1
@@ -265,6 +262,39 @@ MoveActor2:
 
 
 
+;#    #                 #######                            
+;#   #  # #      #      #       #    # ###### #    # #   # 
+;#  #   # #      #      #       ##   # #      ##  ##  # #  
+;###    # #      #      #####   # #  # #####  # ## #   #   
+;#  #   # #      #      #       #  # # #      #    #   #   
+;#   #  # #      #      #       #   ## #      #    #   #   
+;#    # # ###### ###### ####### #    # ###### #    #   # 
+
+
+;ix - enemy structure
+KillEnemy:
+		ld		(ix+CHARACTER_STR.id), 0			;structure killed
+		;fix painting
+		ld		l,[ix + CHARACTER_STR.character_prev_Isopx_X_queue+0+0]
+		ld		h,[ix + CHARACTER_STR.character_prev_Isopx_X_queue+0+1]
+		ld		[isoX],hl
+
+		ld		l,[ix + CHARACTER_STR.character_prev_Isopx_Y_queue+0+0]
+		ld		h,[ix + CHARACTER_STR.character_prev_Isopx_Y_queue+0+1]
+		ld		[isoY],hl
+
+		ld		a,[ix + CHARACTER_STR.character_scene_queue+0]
+		jp		restore_object_background
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -287,27 +317,6 @@ logic_enemy_by_id_table:
 
 
 
-
-
-/*
-
-actor_scenes_by_id:
-	dw		player_scenes				;PROTA
-	dw		player_scenes				;ENEMY TYPE 1
-	dw		player_scenes				;ENEMY TYPE 2
-	dw		player_scenes				;ENEMY TYPE 3
-	;...			
-
-
-
-
-
-
-player_scenes:
-	dw	player_scene_0
-	dw	player_scene_1
-	dw	#0000			;end
-	*/
 
 scenes_table:
 SCENE_PLAYER_0		equ			0

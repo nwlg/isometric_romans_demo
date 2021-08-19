@@ -106,6 +106,7 @@ GameInit:
 
 		xor		a
 		ld		(current_page_writting),a
+		ld		(cadence),a
 
 		;------------------------------
 		;save backgrounds (both pages) which prota is going to be drawn & write prota on both pages
@@ -149,7 +150,7 @@ GameInit:
 
 
 
-
+/*
 		ld		c,ENEMY_1_ID
 		ld		h,4*16 -8
 		ld		l,14*16 -8			;TODO:optimize
@@ -194,7 +195,7 @@ GameInit:
 		ld		l,8*16 -8			;TODO:optimize
 		call	AddEnemy
 
-
+*/
 		ld		c,ENEMY_1_ID
 		ld		h,10*16 -8
 		ld		l,9*16 -8			;TODO:optimize
@@ -237,6 +238,63 @@ loop_wait_commands:
 
 
 
+/**********
+TEMPORARY
+*/
+checkIfCreateNewActor:
+		ld		hl,cadence
+		ld		a,(hl)
+		or		a
+		jr		z,1f
+		dec		(hl)
+		ret
+1:
+		call	update_controllers_status
+;a - 0P2TRLDU
+		bit		5,a
+		jr.		nz,create_new_actor
+		bit		6,a
+		jr.		nz,delete_actor
+		ret
+
+create_new_actor:
+		ld		(hl), SHOOTING_CADENCE
+
+		ld		c,ENEMY_1_ID
+		ld		h,4*16 -8
+		ld		l,14*16 -8			;TODO:optimize
+		call	AddEnemy
+
+		ret
+
+delete_actor:
+		ld		(hl), SHOOTING_CADENCE
+//first find actor to kill
+		ld		ix,actors
+.loop:
+		ld		a,(ix)
+		inc		a					;#ff? end of the list?
+		ret		z
+		dec		a					; if originally was 0, Z flag is set 
+		jp		z,.next				; empty slot means , check next
+		;enemy actor found!
+
+		;let's kill it
+		jp		KillEnemy
+
+
+.next:
+
+		ld		de,CHARACTER_STR	;so we don't need to keep DE value
+		add		ix,de
+		jp		.loop
+
+
+
+
+
+
+
 
 
 
@@ -257,7 +315,7 @@ GameMain:
 		ld		ix,player
 		call	restore_character_previous_background
 
-		debug_line 0
+		;;;;;debug_line 0
 
 		;restaura cacho antiguo enemies
 		ld		ix,actors
@@ -281,13 +339,15 @@ GameMain:
 
 
 1:
-		debug_line 1
+		;;;;;debug_line 1
 
 		call	update_player_variables					;listen controllers and update player variables
 
 		call	update_player_scroll		;TODO: sure isoX & isoY are the latest?
 
 		call	update_enemy_logic
+
+		call	checkIfCreateNewActor
 
 
 
@@ -296,7 +356,7 @@ GameMain:
 		ld      ix,player
 		call	save_character_background_about_to_be_painted_by_software_sprite
 
-		debug_line 2
+		;;;;;debug_line 2
 
 		;salvar cacho nuevo enemies
 		ld		ix,actors
@@ -320,7 +380,7 @@ GameMain:
 
 
 1:
-		debug_line 3
+		;;;;;debug_line 3
 
 
 

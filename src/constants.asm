@@ -60,7 +60,7 @@ SCENE_CHANGE_MAX_DELAY		equ		8
 QUEUE_ITEM_SIZE		equ		12+2
 QUEUE_MAX_NUM_ITEMS equ     50
 
-
+SHOOTING_CADENCE    equ     10
 
 
 ;;;;;;;;;;;;;;;;;;; G9K CONSTANTS BEGIN
