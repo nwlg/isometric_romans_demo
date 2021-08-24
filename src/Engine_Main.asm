@@ -695,8 +695,11 @@ update_player_variables:
 		call	Anim2FramesActor
 
 		;ld		ix,player
-		call	update_controllers_status
+		;call	update_controllers_status
+		ld		a,(control_status)
 		;	a - 0P2TRLDU
+		bit		4,a
+		jr		nz,.fire
 		bit		0,a
 		jp		nz,.up
 		bit		1,a
@@ -705,16 +708,44 @@ update_player_variables:
 		jp		nz,.left
 		bit		3,a
 		jp		nz,.right
+		ret		z
+
+.fire:
+		ld		a,(laser+ACTOR.id)
+		or		a
+		ret		nz
+
+		ld		a,(ix+ACTOR.enemy_direction)
+		ld		(parameter_0),a
+		ld		c,WEAPONLASER_ID
+		ld		h,(ix+ACTOR.X)
+		ld		l,(ix+ACTOR.Y)	
+		ld		iy,laser
+		jp		AddEnemy.add_enemy1		
+
+
+.right:
+		call	character_can_move_right
+		or		a
+		jp		z,.end
+		;call	might_change_scene
+		ld		a,[ix + ACTOR.X]
+[CHARACTER_SPEED]		inc		a
+		ld		[ix + ACTOR.X],a
+		xor		a
+		;jp		.end
 .end:		
+		ld		[ix+ACTOR.enemy_direction],a
 		ret
 .up:
 		call	character_can_move_up
 		or		a
 		jp		z,.end	
-		;call	might_change_scene	
-		ld		a,[player + ACTOR.Y]
+		;call	might_change_scene			
+		ld		a,[ix + ACTOR.Y]
 [CHARACTER_SPEED]		dec		a
-		ld		[player + ACTOR.Y],a		
+		ld		[ix + ACTOR.Y],a		
+		ld		a,3
 		jp		.end
 		
 .down:
@@ -722,9 +753,10 @@ update_player_variables:
 		or		a
 		jp		z,.end
 		;call	might_change_scene
-		ld		a,[player + ACTOR.Y]
+		ld		a,[ix + ACTOR.Y]
 [CHARACTER_SPEED]		inc		a
-		ld		[player + ACTOR.Y],a
+		ld		[ix + ACTOR.Y],a
+		ld		a,1		
 		jp		.end
 		
 .left:
@@ -732,20 +764,12 @@ update_player_variables:
 		or		a
 		jp		z,.end
 		;call	might_change_scene
-		ld		a,[player + ACTOR.X]
+		ld		a,[ix + ACTOR.X]
 [CHARACTER_SPEED]		dec		a
-		ld		[player + ACTOR.X],a
+		ld		[ix + ACTOR.X],a
+		ld		a,2
 		jp		.end
 		
-.right:
-		call	character_can_move_right
-		or		a
-		jp		z,.end
-		;call	might_change_scene
-		ld		a,[player + ACTOR.X]
-[CHARACTER_SPEED]		inc		a
-		ld		[player + ACTOR.X],a
-		jp		.end
 
 
 

@@ -6,7 +6,7 @@
 
 
 ENEMY_1_ID                  equ     1
-ENEMY_2_ID                  equ     2
+WEAPONLASER_ID              equ     2
 ENEMY_3_ID                  equ     3
 
 
@@ -176,7 +176,7 @@ search_for_scratch_x_buffer:
 
 
 update_enemy_logic:
-		ld		ix,actors
+		ld		ix,laser;actors
 .loop:
 		ld		a,(ix)
 		inc		a					;#ff? end of the list?
@@ -303,14 +303,16 @@ KillEnemy:
 
 
 init_enemy_by_id_table:
-        dw      #ffff           ;empty  0
-        dw      InitEnemy_1     ;ENEMY_1_ID
+        dw      #ffff           	 ;empty  0
+        dw      InitEnemy_1     	 ;ENEMY_1_ID
+		dw      Init_WeaponLaser     ;ENEMY_1_ID
 
 
 
 logic_enemy_by_id_table:
-        dw      #ffff           ;empty  0
-        dw      LogicEnemy_1    ;ENEMY_1_ID
+        dw      #ffff           	;empty  0
+        dw      LogicEnemy_1    	;ENEMY_1_ID
+		dw      Logic_WeaponLaser   ;ENEMY_1_ID
 
 
 
@@ -333,7 +335,10 @@ SCENE_ENEMY_2		equ			4
 SCENE_ENEMY_3		equ			5
 	dw	enemy_scene_3
 
-
+SCENE_WEAPONLASER_0	equ			6		;up down  3 , 1
+	dw	weaponlaser_0
+SCENE_WEAPONLASER_1	equ			7		;left right 2, 0
+	dw	weaponlaser_1
 
 
 
@@ -367,3 +372,11 @@ enemy_scene_3:
 	dw	ISO_SPRITES_X_BASE + 16*5, ISO_SPRITES_Y_BASE
 	dw	 16,	24,		-8, -21 
 
+
+weaponlaser_0:
+	dw	ISO_SPRITES_X_BASE + 16*6, ISO_SPRITES_Y_BASE
+	dw	 16,	18,		-8, -14 
+
+weaponlaser_1:
+	dw	ISO_SPRITES_X_BASE + 16*7, ISO_SPRITES_Y_BASE
+	dw	 16,	18,		-8, -14 	

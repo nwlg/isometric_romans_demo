@@ -1,4 +1,5 @@
 Primero: Dibujas lo que va a meterse en VRAM p.e. isotilesvram_512x96.bmp
+         La imagen esta para pasarla a .raw puedes usar BMP16ToV9990_BMode
 Segundo: Hay que crear los ficheros .stamp (Tile Stamps) para ello
          tiles_background_object_definition_map.tmx aquí usa como tileset isotilesvram_512x96.bmp y se crean los
          supertiles nombrados de 0,1, etc en adelante.

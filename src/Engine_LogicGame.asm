@@ -249,7 +249,8 @@ checkIfCreateNewActor:
 		dec		(hl)
 		ret
 1:
-		call	update_controllers_status
+		;call	update_controllers_status
+		ld		a,(control_status)
 ;a - 0P2TRLDU
 		bit		5,a
 		jr.		nz,create_new_actor
@@ -318,7 +319,7 @@ GameMain:
 		;;;;;debug_line 0
 
 		;restaura cacho antiguo enemies
-		ld		ix,actors
+		ld		ix,laser;actors
 		;;call	restore_character_previous_background
 .loop1:
 		ld		a,(ix)
@@ -359,7 +360,7 @@ GameMain:
 		;;;;;debug_line 2
 
 		;salvar cacho nuevo enemies
-		ld		ix,actors
+		ld		ix,laser;actors
 		;;;call	save_character_background_about_to_be_painted_by_software_sprite		
 .loop2:
 		ld		a,(ix)

@@ -66,6 +66,7 @@ current_page_writting			db	0		;0 , !=0
 
 ;characters
 player				ds ACTOR
+laser				ds ACTOR
 actors				ds (ACTOR*MAX_ACTORS),#00
 					db #ff
 ;enemy1
@@ -78,6 +79,12 @@ actors				ds (ACTOR*MAX_ACTORS),#00
 ;hay que no mirar enemigos balas de la tabla de enemigos
 
 ;hace falta mirar como desaparecen actores DONE
+
+parameter_0			db	0
+parameter_1			db	0
+parameter_2			db	0
+parameter_3			db	0
+
 
 cadence				db	0
 
