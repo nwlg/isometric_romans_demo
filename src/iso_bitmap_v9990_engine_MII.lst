@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2021.08.24 - 22:46:27]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2021.08.26 - 20:30:39]
 
 iso_bitmap_v9990_engine_MII.asm
 Errors: 0
@@ -735,7 +735,7 @@ Errors: 0
      412   00:41D0  3E 02                       ld      a,2
      413   00:41D2  32 FF 77                    ld      (#77FF),a			;openMSX to autodetect ASCII16 needs to see many accesses to #6000 and #77FF
      414   00:41D5                      
-     415   00:41D5  CD 4D 77                    call	init_copies_queues
+     415   00:41D5  CD 4E 77                    call	init_copies_queues
      416   00:41D8                      
      417   00:41D8  CD 56 42            		call	setIM2tableAndHook
      418   00:41DB                      
@@ -874,12 +874,12 @@ Errors: 0
      551   00:4222  32 04 C0                    ld      (GameTickFlag), a       ; Ha terminado de ejecutarse la l�gica del juego
      552   00:4225                      
      553   00:4225                      .skip:
-     554   00:4225  C3 9A 77                    jp	    UpdateSound
+     554   00:4225  C3 9B 77                    jp	    UpdateSound
      555   00:4228                      
      556   00:4228                      
      557   00:4228                      
      558   00:4228                      command_completion:
-     559   00:4228  C3 6F 77            		jp		consume_copy_from_queue
+     559   00:4228  C3 70 77            		jp		consume_copy_from_queue
      560   00:422B                      
      561   00:422B                      
      562   00:422B                      
@@ -1427,7 +1427,7 @@ Errors: 0
      445.  00:43A7                      getPTRcharacterScene:
      446.  00:43A7  DD 7E 0E            		ld		a,[ix+ACTOR.SpriteId]
      447.  00:43AA                      .common:		
-     448.  00:43AA  21 15 76            		ld		hl,scenes_table
+     448.  00:43AA  21 21 76            		ld		hl,scenes_table
      449.  00:43AD  C3 AD 42            		jp	 	getPointerHL2A
      450.  00:43B0                      		/*
      451.  00:43B0                    ~ 		sla		a			;x2   ; 2 byte per entry
@@ -1950,7 +1950,7 @@ Errors: 0
      965.  00:460E                      
      966.  00:460E  21 09 C0            		ld		hl,copy_generic_struct
      967.  00:4611                      		;jp		G9kCopyXYToXY
-     968.  00:4611  C3 59 77            		jp		PerformCopyCheckingOnQueue
+     968.  00:4611  C3 5A 77            		jp		PerformCopyCheckingOnQueue
      969.  00:4614                      		
      970.  00:4614                      
      971.  00:4614                      
@@ -2007,7 +2007,7 @@ Errors: 0
     1022.  00:4656                      
     1023.  00:4656  21 09 C0            		ld		hl,copy_generic_struct
     1024.  00:4659                      		;jp		G9kCopyXYToXY	
-    1025.  00:4659  C3 59 77            		jp		PerformCopyCheckingOnQueue
+    1025.  00:4659  C3 5A 77            		jp		PerformCopyCheckingOnQueue
     1026.  00:465C                      
     1027.  00:465C                      
     1028.  00:465C                      
@@ -2178,7 +2178,7 @@ Errors: 0
     1193.  00:46DB  ED B0               		ldir
     1194.  00:46DD  21 09 C0            		ld		hl,copy_generic_struct
     1195.  00:46E0                      		;call	G9kCopyXYToXY			
-    1196.  00:46E0  CD 59 77            		call	PerformCopyCheckingOnQueue
+    1196.  00:46E0  CD 5A 77            		call	PerformCopyCheckingOnQueue
     1197.  00:46E3                      
     1198.  00:46E3  21 52 4A            		ld		hl,vram_first_buffer_to_third_buffer
     1199.  00:46E6  11 09 C0            		ld		de,copy_generic_struct
@@ -2187,7 +2187,7 @@ Errors: 0
     1202.  00:46EE                      
     1203.  00:46EE  21 09 C0            		ld		hl,copy_generic_struct
     1204.  00:46F1                      		;jp		G9kCopyXYToXY			
-    1205.  00:46F1  C3 59 77            		jp		PerformCopyCheckingOnQueue
+    1205.  00:46F1  C3 5A 77            		jp		PerformCopyCheckingOnQueue
     1206.  00:46F4                      
     1207.  00:46F4                      		
     1208.  00:46F4                      
@@ -2314,7 +2314,7 @@ Errors: 0
     1323.  00:4799                      	;let's copy !!!! COPY TIME!!!
     1324.  00:4799  21 09 C0            	ld		hl,copy_generic_struct
     1325.  00:479C                      	;call	G9kCopyXYToXY	
-    1326.  00:479C  CD 59 77            	call	PerformCopyCheckingOnQueue
+    1326.  00:479C  CD 5A 77            	call	PerformCopyCheckingOnQueue
     1327.  00:479F                      	
     1328.  00:479F  E1                  	pop		hl
     1329.  00:47A0  23                  	inc		hl
@@ -2601,7 +2601,7 @@ Errors: 0
     1610.  00:48CF                      	;let's copy !!!! COPY TIME!!!
     1611.  00:48CF  21 09 C0            	ld		hl,copy_generic_struct
     1612.  00:48D2                      	;call	G9kCopyXYToXY	
-    1613.  00:48D2  CD 59 77            	call	PerformCopyCheckingOnQueue
+    1613.  00:48D2  CD 5A 77            	call	PerformCopyCheckingOnQueue
     1614.  00:48D5                      
     1615.  00:48D5                      	
     1616.  00:48D5  C1                  	pop		bc
@@ -2804,7 +2804,7 @@ Errors: 0
     1807.  00:498E                      	;let's copy !!!! COPY TIME!!!
     1808.  00:498E  21 09 C0            	ld		hl,copy_generic_struct
     1809.  00:4991                      	;call	G9kCopyXYToXY
-    1810.  00:4991  CD 59 77            	call	PerformCopyCheckingOnQueue
+    1810.  00:4991  CD 5A 77            	call	PerformCopyCheckingOnQueue
     1811.  00:4994                      	
     1812.  00:4994  E1                  	pop		hl
     1813.  00:4995  C9                  	ret
@@ -3282,7 +3282,7 @@ Errors: 0
      214.  00:71E4  28 F8               		jr		z,.loopwait
      215.  00:71E6                      
      216.  00:71E6                      
-     217.  00:71E6  CD 4D 77            		call	init_copies_queues
+     217.  00:71E6  CD 4E 77            		call	init_copies_queues
      218.  00:71E9                      
      219.  00:71E9  C3 C4 42                    jp	nextSubStatus
      220.  00:71EC                      
@@ -3349,7 +3349,7 @@ Errors: 0
      281.  00:722D                      		;enemy actor found!
      282.  00:722D                      
      283.  00:722D                      		;let's kill it
-     284.  00:722D  C3 ED 75            		jp		KillEnemy
+     284.  00:722D  C3 F4 75            		jp		KillEnemy
      285.  00:7230                      
      286.  00:7230                      
      287.  00:7230                      .next:
@@ -3414,7 +3414,7 @@ Errors: 0
      346.  00:7260                      
      347.  00:7260  CD 57 45            		call	update_player_scroll		;TODO: sure isoX & isoY are the latest?
      348.  00:7263                      
-     349.  00:7263  CD 9D 75            		call	update_enemy_logic
+     349.  00:7263  CD A4 75            		call	update_enemy_logic
      350.  00:7266                      
      351.  00:7266  CD FD 71            		call	checkIfCreateNewActor
      352.  00:7269                      
@@ -3483,7 +3483,7 @@ Errors: 0
      415.  00:72B8  B7                  		or		a
      416.  00:72B9  28 FA               		jr		z,.do_flip_page
      417.  00:72BB                      
-     418.  00:72BB  CD 4D 77            		call	init_copies_queues
+     418.  00:72BB  CD 4E 77            		call	init_copies_queues
      419.  00:72BE  C3 70 44            		jp		flip_page
      420.  00:72C1                      
      421.  00:72C1                      
@@ -4227,7 +4227,7 @@ Errors: 0
       79.  00:7559                      
       80.  00:7559                      
       81.  00:7559                              ;set logic ptr
-      82.  00:7559  21 0F 76                    ld      hl,logic_enemy_by_id_table
+      82.  00:7559  21 1B 76                    ld      hl,logic_enemy_by_id_table
       83.  00:755C  79                          ld      a,c
       84.  00:755D  CD AD 42            		call	getPointerHL2A   
       85.  00:7560  FD 75 1A                    ld		[iy + ACTOR.update_logic_ptr+0],l
@@ -4236,7 +4236,7 @@ Errors: 0
       88.  00:7566                      
       89.  00:7566                      
       90.  00:7566                              ;init actor
-      91.  00:7566  21 09 76                    ld      hl,init_enemy_by_id_table
+      91.  00:7566  21 15 76                    ld      hl,init_enemy_by_id_table
       92.  00:7569  79                          ld      a,c
       93.  00:756A  CD AD 42            		call	getPointerHL2A        
       94.  00:756D  DD E5                       push    ix      ;(****)
@@ -4264,572 +4264,572 @@ Errors: 0
      116.  00:7589                      		;[isoX][isoY] ready ... beware of the current page!!!
      117.  00:7589  DD E1               		pop     ix
      118.  00:758B                              
-     119.  00:758B                      /*
-     120.  00:758B                    ~ 		;ld		ix,enemy1
-     121.  00:758B                    ~         push    ix
-     122.  00:758B                    ~         ld      b,0
-     123.  00:758B                    ~ 		call	save_background_object		
-     124.  00:758B                    ~ 		;ld		ix,enemy1
-     125.  00:758B                    ~         pop     ix
-     126.  00:758B                    ~ */        
-     127.  00:758B  CD 78 44            		call	addObjectQueueIsoCoord
-     128.  00:758E                      
-     129.  00:758E                      
-     130.  00:758E  3A 1B C0            		ld		a,[isoY]
-     131.  00:7591  26 01               		ld		h,#01
-     132.  00:7593  6F                  		ld		l,a
-     133.  00:7594  22 1B C0            		ld		[isoY],hl			;save sprite second page on double buffer
-     134.  00:7597                      
-     135.  00:7597                      /*
-     136.  00:7597                    ~ 		;ld		ix,enemy1
-     137.  00:7597                    ~         push    ix
-     138.  00:7597                    ~         ld      b,1
-     139.  00:7597                    ~ 		call	save_background_object		
-     140.  00:7597                    ~         pop     ix
-     141.  00:7597                    ~ 		;ld		ix,enemy1
-     142.  00:7597                    ~ */        
-     143.  00:7597  CD 78 44            		call	addObjectQueueIsoCoord
-     144.  00:759A                      
-     145.  00:759A  DD E1                       pop     ix      ;(****)
-     146.  00:759C  C9                  		ret
-     147.  00:759D                      
-     148.  00:759D                      
-     149.  00:759D                      
-     150.  00:759D                      
-     151.  00:759D                      
-     152.  00:759D                      
-     153.  00:759D                      
-     154.  00:759D                      /*
-     155.  00:759D                    ~ 
-     156.  00:759D                    ~ ;search for a free slot at scratch_area_x_management
-     157.  00:759D                    ~ ; return 
-     158.  00:759D                    ~ ;    b - index  (multiply by double with (32?))
-     159.  00:759D                    ~ search_for_scratch_x_buffer:
-     160.  00:759D                    ~ 		ld		hl,scratch_area_x_management+1
-     161.  00:759D                    ~ 		ld		b,1								;first position is reserved for the prota
-     162.  00:759D                    ~ .loop:		
-     163.  00:759D                    ~ 		xor		a
-     164.  00:759D                    ~ 		cp		(hl)
-     165.  00:759D                    ~ 		ret		z		; found
-     166.  00:759D                    ~ 		inc		hl
-     167.  00:759D                    ~ 		inc		b
-     168.  00:759D                    ~ 		ld		a,b
-     169.  00:759D                    ~ 		cp		MAX_ACTORS
-     170.  00:759D                    ~ 		ret		z		; not found
-     171.  00:759D                    ~ 		jr.		.loop
-     172.  00:759D                    ~ 
-     173.  00:759D                    ~ */
-     174.  00:759D                      
-     175.  00:759D                      
-     176.  00:759D                      
-     177.  00:759D                      
-     178.  00:759D                      update_enemy_logic:
-     179.  00:759D  DD 21 1F C3         		ld		ix,laser;actors
-     180.  00:75A1                      .loop:
-     181.  00:75A1  DD 7E 00            		ld		a,(ix)
-     182.  00:75A4  3C                  		inc		a					;#ff? end of the list?
-     183.  00:75A5  C8                  		ret		z
-     184.  00:75A6  3D                  		dec		a					; if originally was 0, Z flag is set 
-     185.  00:75A7  CA BB 75            		jp		z,.next				; empty slot means , check next
-     186.  00:75AA                      		
-     187.  00:75AA                      		;common tasks
-     188.  00:75AA  DD 34 0F            		inc     (ix+ACTOR.ANIM_CNT)
-     189.  00:75AD                      
-     190.  00:75AD                      
-     191.  00:75AD                      
-     192.  00:75AD  11 B8 75            		ld		de,.after_update_enemy_particular_logic
-     193.  00:75B0  D5                  		push	de
-     194.  00:75B1                      
-     195.  00:75B1  DD 6E 1A            		ld		l,(ix+ACTOR.update_logic_ptr+0)
-     196.  00:75B4  DD 66 1B            		ld		h,(ix+ACTOR.update_logic_ptr+1)
-     197.  00:75B7  E9                  		jp		(hl)
-     198.  00:75B8                      
-     199.  00:75B8                      .after_update_enemy_particular_logic:
-     200.  00:75B8  CD C3 75            		call	MoveActor
-     201.  00:75BB                      
-     202.  00:75BB                      
-     203.  00:75BB                      .next:
-     204.  00:75BB                      
-     205.  00:75BB  11 20 00            		ld		de,ACTOR	;so we don't need to keep DE value
-     206.  00:75BE  DD 19               		add		ix,de
-     207.  00:75C0  C3 A1 75            		jp		.loop
-     208.  00:75C3                      
-     209.  00:75C3                      
-     210.  00:75C3                      
-     211.  00:75C3                      
-     212.  00:75C3                      
-     213.  00:75C3                      
-     214.  00:75C3                      
-     215.  00:75C3                      ;#     #                            #
-     216.  00:75C3                      ;##   ##   ####   #    #  ######   # #     ####    #####   ####   #####
-     217.  00:75C3                      ;# # # #  #    #  #    #  #       #   #   #    #     #    #    #  #    #
-     218.  00:75C3                      ;#  #  #  #    #  #    #  #####  #     #  #          #    #    #  #    #
-     219.  00:75C3                      ;#     #  #    #  #    #  #      #######  #          #    #    #  #####
-     220.  00:75C3                      ;#     #  #    #   #  #   #      #     #  #    #     #    #    #  #   #
-     221.  00:75C3                      ;#     #   ####     ##    ###### #     #   ####      #     ####   #    #
-     222.  00:75C3                      
-     223.  00:75C3                      ;---------------------------------------------------------------------------
-     224.  00:75C3                      ;
-     225.  00:75C3                      ; Update the actor position adding its current speed values
-     226.  00:75C3                      ;
-     227.  00:75C3                      ; In:
-     228.  00:75C3                      ;    IX = Pointer to actor
-     229.  00:75C3                      ;---------------------------------------------------------------------------
-     230.  00:75C3                      MoveActor:
-     231.  00:75C3  DD CB 00 7E                             bit     7, (ix+ACTOR.id)                   ; Bit 7 = Killed
-     232.  00:75C7  C0                                      ret     nz                              ; Is dying
-     233.  00:75C8                      
-     234.  00:75C8  DD 7E 0D                                ld      a, (ix+ACTOR.Moving)            ; 0=Does not move
-     235.  00:75CB  A7                                      and     a
-     236.  00:75CC  C8                                      ret     z                               ; Can't move
-     237.  00:75CD                      .common:
-     238.  00:75CD  06 02                                   ld      b, 2                            ; 2 iterations: Y and X
-     239.  00:75CF  DD E5                                   push    ix                              ; Save pointer to actor
-     240.  00:75D1                      
-     241.  00:75D1                      MoveActor2:
-     242.  00:75D1  DD 5E 05                                ld      e, (ix+ACTOR.SpeedYdec)
-     243.  00:75D4  DD 56 06                                ld      d, (ix+ACTOR.SpeedY)            ; DE = Speed X or Y
-     244.  00:75D7  DD 6E 01                                ld      l, (ix+ACTOR.Ydec)
-     245.  00:75DA  DD 66 02                                ld      h, (ix+ACTOR.Y)                 ; HL = X or Y
-     246.  00:75DD  19                                      add     hl, de
-     247.  00:75DE  DD 75 01                                ld      (ix+ACTOR.Ydec), l
-     248.  00:75E1  DD 74 02                                ld      (ix+ACTOR.Y), h                 ; Update X or Y
-     249.  00:75E4                      
-     250.  00:75E4  DD 23                                   inc     ix
-     251.  00:75E6  DD 23                                   inc     ix                              ; Offset to X related variables
-     252.  00:75E8  10 E7                                   djnz    MoveActor2
-     253.  00:75EA                      
-     254.  00:75EA  DD E1                                   pop     ix                              ; Restore pointer to actor
-     255.  00:75EC  C9                                      ret	
-     256.  00:75ED                      
-     257.  00:75ED                      
-     258.  00:75ED                      
-     259.  00:75ED                      
-     260.  00:75ED                      
-     261.  00:75ED                      
-     262.  00:75ED                      
-     263.  00:75ED                      
-     264.  00:75ED                      
-     265.  00:75ED                      ;#    #                 #######                            
-     266.  00:75ED                      ;#   #  # #      #      #       #    # ###### #    # #   # 
-     267.  00:75ED                      ;#  #   # #      #      #       ##   # #      ##  ##  # #  
-     268.  00:75ED                      ;###    # #      #      #####   # #  # #####  # ## #   #   
-     269.  00:75ED                      ;#  #   # #      #      #       #  # # #      #    #   #   
-     270.  00:75ED                      ;#   #  # #      #      #       #   ## #      #    #   #   
-     271.  00:75ED                      ;#    # # ###### ###### ####### #    # ###### #    #   # 
-     272.  00:75ED                      
-     273.  00:75ED                      
-     274.  00:75ED                      ;ix - enemy structure
-     275.  00:75ED                      KillEnemy:
-     276.  00:75ED  DD 36 00 00         		ld		(ix+ACTOR.id), 0			;structure killed
-     277.  00:75F1                      		;fix painting
-     278.  00:75F1  DD 6E 10            		ld		l,[ix + ACTOR.character_prev_Isopx_X_queue+0+0]
-     279.  00:75F4  DD 66 11            		ld		h,[ix + ACTOR.character_prev_Isopx_X_queue+0+1]
-     280.  00:75F7  22 19 C0            		ld		[isoX],hl
-     281.  00:75FA                      
-     282.  00:75FA  DD 6E 14            		ld		l,[ix + ACTOR.character_prev_Isopx_Y_queue+0+0]
-     283.  00:75FD  DD 66 15            		ld		h,[ix + ACTOR.character_prev_Isopx_Y_queue+0+1]
-     284.  00:7600  22 1B C0            		ld		[isoY],hl
-     285.  00:7603                      
-     286.  00:7603  DD 7E 18            		ld		a,[ix + ACTOR.character_scene_queue+0]
-     287.  00:7606  C3 14 46            		jp		restore_object_background
-     288.  00:7609                      
-     289.  00:7609                      
-     290.  00:7609                      
-     291.  00:7609                      
-     292.  00:7609                      
-     293.  00:7609                      
-     294.  00:7609                      
-     295.  00:7609                      
-     296.  00:7609                      
-     297.  00:7609                      
-     298.  00:7609                      
-     299.  00:7609                      
-     300.  00:7609                      
-     301.  00:7609                      
-     302.  00:7609                      
-     303.  00:7609                      
-     304.  00:7609                      
-     305.  00:7609                      init_enemy_by_id_table:
-     306.  00:7609  FF FF                       dw      #ffff           	 ;empty  0
-     307.  00:760B  85 76                       dw      InitEnemy_1     	 ;ENEMY_1_ID
-     308.  00:760D  07 77               		dw      Init_WeaponLaser     ;ENEMY_1_ID
-     309.  00:760F                      
-     310.  00:760F                      
-     311.  00:760F                      
-     312.  00:760F                      logic_enemy_by_id_table:
-     313.  00:760F  FF FF                       dw      #ffff           	;empty  0
-     314.  00:7611  9B 76                       dw      LogicEnemy_1    	;ENEMY_1_ID
-     315.  00:7613  26 77               		dw      Logic_WeaponLaser   ;ENEMY_1_ID
-     316.  00:7615                      
-     317.  00:7615                      
-     318.  00:7615                      
-     319.  00:7615                      
-     320.  00:7615                      
-     321.  00:7615                      
-     322.  00:7615                      
-     323.  00:7615                      scenes_table:
-     324.  00:7615  (00:0000)           SCENE_PLAYER_0		equ			0
-     325.  00:7615  25 76               	dw	player_scene_0
-     326.  00:7617  (00:0001)           SCENE_PLAYER_1		equ			1
-     327.  00:7617  31 76               	dw	player_scene_1
-     328.  00:7619  (00:0002)           SCENE_ENEMY_0		equ			2
-     329.  00:7619  3D 76               	dw	enemy_scene_0
-     330.  00:761B  (00:0003)           SCENE_ENEMY_1		equ			3
-     331.  00:761B  49 76               	dw	enemy_scene_1
-     332.  00:761D  (00:0004)           SCENE_ENEMY_2		equ			4
-     333.  00:761D  55 76               	dw	enemy_scene_2
-     334.  00:761F                      	;dw	enemy_scene_3
-     335.  00:761F  (00:0005)           SCENE_ENEMY_3		equ			5
-     336.  00:761F  61 76               	dw	enemy_scene_3
-     337.  00:7621                      
-     338.  00:7621  (00:0006)           SCENE_WEAPONLASER_0	equ			6		;up down  3 , 1
-     339.  00:7621  6D 76               	dw	weaponlaser_0
-     340.  00:7623  (00:0007)           SCENE_WEAPONLASER_1	equ			7		;left right 2, 0
-     341.  00:7623  79 76               	dw	weaponlaser_1
-     342.  00:7625                      
-     343.  00:7625                      
-     344.  00:7625                      
-     345.  00:7625                      
-     346.  00:7625                      
-     347.  00:7625                      
-     348.  00:7625                      
-     349.  00:7625                      
-     350.  00:7625                      
-     351.  00:7625                      	
-     352.  00:7625                      player_scene_0:
-     353.  00:7625                      ;		x		y		
-     354.  00:7625                      ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
-     355.  00:7625  00 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*0,	ISO_SPRITES_Y_BASE
-     356.  00:7629                      	dw	 16,	19,		-8, -16
-     356.  00:7629  10 00 13 00 F8 FF F0 FF 
-     357.  00:7631                      player_scene_1:
-     358.  00:7631  10 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*1, ISO_SPRITES_Y_BASE
-     359.  00:7635                      	dw	 16,	21,		-8, -18 
-     359.  00:7635  10 00 15 00 F8 FF EE FF 
-     360.  00:763D                      
-     361.  00:763D                      
-     362.  00:763D                      enemy_scene_0:
-     363.  00:763D  20 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*2, ISO_SPRITES_Y_BASE
-     364.  00:7641                      	dw	 16,	20,		-8, -16 
-     364.  00:7641  10 00 14 00 F8 FF F0 FF 
-     365.  00:7649                      enemy_scene_1:
-     366.  00:7649  30 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*3, ISO_SPRITES_Y_BASE
-     367.  00:764D                      	dw	 16,	24,		-8, -21 
-     367.  00:764D  10 00 18 00 F8 FF EB FF 
-     368.  00:7655                      enemy_scene_2:
-     369.  00:7655  40 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*4, ISO_SPRITES_Y_BASE
-     370.  00:7659                      	dw	 16,	29,		-8, -26 
-     370.  00:7659  10 00 1D 00 F8 FF E6 FF 
-     371.  00:7661                      enemy_scene_3:
-     372.  00:7661  50 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*5, ISO_SPRITES_Y_BASE
-     373.  00:7665                      	dw	 16,	24,		-8, -21 
-     373.  00:7665  10 00 18 00 F8 FF EB FF 
-     374.  00:766D                      
-     375.  00:766D                      
-     376.  00:766D                      weaponlaser_0:
-     377.  00:766D  60 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*6, ISO_SPRITES_Y_BASE
-     378.  00:7671                      	dw	 16,	18,		-8, -14 
-     378.  00:7671  10 00 12 00 F8 FF F2 FF 
-     379.  00:7679                      
-     380.  00:7679                      weaponlaser_1:
-     381.  00:7679  70 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*7, ISO_SPRITES_Y_BASE
-     382.  00:767D                      	dw	 16,	18,		-8, -14 	
-     382.  00:767D  10 00 12 00 F8 FF F2 FF 
-     633   00:7685                      	include		"enemyLogicIncludes.asm"
-       1.  00:7685                      
-       2.  00:7685                      
-       3.  00:7685                              include     "logic/enemy1.asm"
-       1:  00:7685                      
-       2:  00:7685  (00:0280)           ENEMY1_SPEED_Y		equ		#0280
-       3:  00:7685  (00:0280)           ENEMY1_SPEED_X		equ		#0280
-       4:  00:7685                      
-       5:  00:7685                      
-       6:  00:7685                      
-       7:  00:7685                      ; ix - ACTOR ptr
-       8:  00:7685                      InitEnemy_1:
-       9:  00:7685                      
-      10:  00:7685  3E 01               			ld		a,1
-      11:  00:7687  DD 77 0D            			ld		(ix+ACTOR.Moving),a
-      12:  00:768A                      
-      13:  00:768A  AF                  			xor		a
-      14:  00:768B  DD 77 1D            			ld		[ix+ACTOR.enemy_direction],a
-      15:  00:768E                      
-      16:  00:768E                      
-      17:  00:768E  DD 36 0E 02         			ld		[ix+ACTOR.SpriteId], SCENE_ENEMY_0
-      18:  00:7692                      
-      19:  00:7692                      ;   DE = SpeedX
-      20:  00:7692                      ;   HL = SpeedY
-      21:  00:7692  21 00 00            			ld		hl,0
-      22:  00:7695  11 80 02            			ld		de,ENEMY1_SPEED_X
-      23:  00:7698  C3 F6 42            			jp		SetActorSpeed
-      24:  00:769B                      
-      25:  00:769B                                  
-      26:  00:769B                      
-      27:  00:769B                      
-      28:  00:769B                      
-      29:  00:769B                      
-      30:  00:769B                      
-      31:  00:769B                      
-      32:  00:769B                      
-      33:  00:769B                      
-      34:  00:769B                      
-      35:  00:769B                      ; ix - ACTOR ptr
-      36:  00:769B                      LogicEnemy_1:
-      37:  00:769B                      //update_enemy1_variables:
-      38:  00:769B                      		;call	might_change_scene	
-      39:  00:769B  26 02               		ld		h,SCENE_ENEMY_0
-      40:  00:769D  2E 05               		ld		l,SCENE_ENEMY_3
-      41:  00:769F  06 03               		ld		b,3
-      42:  00:76A1  CD 0A 43            		call	Anim3FramesActor
-      43:  00:76A4                      
-      44:  00:76A4                      
-      45:  00:76A4                      
-      46:  00:76A4                      		//This is just a quick test...
-      47:  00:76A4                      		
-      48:  00:76A4  DD 7E 1D            		ld		a,[ix+ACTOR.enemy_direction]
-      49:  00:76A7  CD A7 42            		call	jumpIndex
-      50:  00:76AA  C4 76               		dw	.right
-      51:  00:76AC  B8 76               		dw	.down
-      52:  00:76AE  BE 76               		dw	.left
-      53:  00:76B0  B2 76               		dw	.up
-      54:  00:76B2                      
-      55:  00:76B2                      .up:
-      56:  00:76B2  CD B0 43            		call	character_can_move_up
-      57:  00:76B5  C3 C7 76            		jp		.common
-      58:  00:76B8                      		
-      59:  00:76B8                      .down:
-      60:  00:76B8  CD D8 43            		call	character_can_move_down
-      61:  00:76BB  C3 C7 76            		jp		.common
-      62:  00:76BE                      		
-      63:  00:76BE                      .left:
-      64:  00:76BE  CD 24 44            		call	character_can_move_left
-      65:  00:76C1  C3 C7 76            		jp		.common
-      66:  00:76C4                      		
-      67:  00:76C4                      .right:
-      68:  00:76C4  CD FE 43            		call	character_can_move_right
-      69:  00:76C7                      		;jp		.common
-      70:  00:76C7                      
-      71:  00:76C7                      .common:
-      72:  00:76C7  B7                  		or		a
-      73:  00:76C8  CA D0 76            		jp		z,.change_dir
-      74:  00:76CB                      		;no change of dir ... so you're allowed to keep advancing
-      75:  00:76CB  DD 36 0D 01         		ld		[ix+ACTOR.Moving],1
-      76:  00:76CF  C9                  		ret
-      77:  00:76D0                      
-      78:  00:76D0                      .change_dir:
-      79:  00:76D0                      
-      80:  00:76D0                      		;first ... don't move for this iteration. We don't know if new direction/speed is going to be ok
-      81:  00:76D0  DD 36 0D 00         		ld		[ix+ACTOR.Moving],0
-      82:  00:76D4                      
-      83:  00:76D4                      		;owesome algorithm X-)
-      84:  00:76D4  ED 5F               		ld		a,r
-      85:  00:76D6  47                  		ld		b,a
-      86:  00:76D7  DD 7E 1D            		ld		a,[ix+ACTOR.enemy_direction]
-      87:  00:76DA  80                  		add		b
-      88:  00:76DB  3C                  		inc		a
-      89:  00:76DC  E6 03               		and		#03
-      90:  00:76DE  DD 77 1D            		ld		[ix+ACTOR.enemy_direction],a
-      91:  00:76E1                      
-      92:  00:76E1  07 07               [2]		rlca	;Ax4			;4 bytes per index
-      93:  00:76E3                      		
-      94:  00:76E3  16 00               		ld		d,0
-      95:  00:76E5  5F                  		ld		e,a
-      96:  00:76E6  21 F7 76            		ld		hl,Enemy1_Speed_Table
-      97:  00:76E9  19                  		add		hl,de
-      98:  00:76EA  5E                  		ld		e,[hl]
-      99:  00:76EB  23                  		inc		hl
-     100:  00:76EC  56                  		ld		d,[hl]
-     101:  00:76ED  23                  		inc		hl
-     102:  00:76EE  CD EF 42            		call	SetActorSpeedX
-     103:  00:76F1  5E                  		ld		e,[hl]
-     104:  00:76F2  23                  		inc		hl
-     105:  00:76F3  56                  		ld		d,[hl]
-     106:  00:76F4  C3 E0 42            		jp		SetActorSpeedY
-     107:  00:76F7                      
-     108:  00:76F7                      
-     109:  00:76F7                      
-     110:  00:76F7                      
-     111:  00:76F7                      
-     112:  00:76F7                      
-     113:  00:76F7                      Enemy1_Speed_Table:
-     114:  00:76F7                      ;enemy_direction					byte	;0right 1down 2left 3up
-     115:  00:76F7                      		;dw		speedX , speedY
-     116:  00:76F7  80 02 00 00         		dw		ENEMY1_SPEED_X, #0000
-     117:  00:76FB  00 00 80 02         		dw		#0000, ENEMY1_SPEED_Y
-     118:  00:76FF  80 FD 00 00         		dw		-ENEMY1_SPEED_X, #0000
-     119:  00:7703  00 00 80 FD         		dw		#0000, -ENEMY1_SPEED_Y
-       4.  00:7707                              include     "logic/weaponLaser.asm"
-       1:  00:7707                      
-       2:  00:7707  (00:0380)           WEAPONLASER_SPEED_Y		equ		#0380
-       3:  00:7707  (00:0380)           WEAPONLASER_SPEED_X		equ		#0380
-       4:  00:7707                      
-       5:  00:7707                      
-       6:  00:7707                      
-       7:  00:7707                      ; ix - ACTOR ptr
-       8:  00:7707                      Init_WeaponLaser:
-       9:  00:7707                      			;parameter_0 is direction
-      10:  00:7707                      
-      11:  00:7707  3E 01               			ld		a,1
-      12:  00:7709  DD 77 0D            			ld		(ix+ACTOR.Moving),a
-      13:  00:770C                      
-      14:  00:770C  3A 80 C4            			ld		a,[parameter_0]
-      15:  00:770F  DD 77 1D            			ld		[ix+ACTOR.enemy_direction],a
-      16:  00:7712  CD 27 77            			call	WeaponLaser_set_speed
-      17:  00:7715                      
-      18:  00:7715  3A 80 C4            			ld		a,[parameter_0]
-      19:  00:7718  CB 47               			bit		0,a
-      20:  00:771A  28 04               			jr		z,.zero			
-      21:  00:771C  3E 06               			ld		a,SCENE_WEAPONLASER_0
-      22:  00:771E  18 02               			jr		1f
-      23:  00:7720                      .zero:		
-      24:  00:7720  3E 07               			ld		a,SCENE_WEAPONLASER_1
-      25:  00:7722                      1:
-      26:  00:7722  DD 77 0E            			ld		[ix+ACTOR.SpriteId], a
-      27:  00:7725                      
-      28:  00:7725  C9                  			ret
-      29:  00:7726                      
-      30:  00:7726                                  
-      31:  00:7726                      
-      32:  00:7726                      
-      33:  00:7726                      
-      34:  00:7726                      
-      35:  00:7726                      
-      36:  00:7726                      
-      37:  00:7726                      ; ix - ACTOR ptr
-      38:  00:7726                      Logic_WeaponLaser:
-      39:  00:7726  C9                  			ret
-      40:  00:7727                      
-      41:  00:7727                      
-      42:  00:7727                      
-      43:  00:7727                      ;A - direction
-      44:  00:7727                      WeaponLaser_set_speed:
-      45:  00:7727  07 07               [2]		rlca	;Ax4			;4 bytes per index
-      46:  00:7729  16 00               		ld		d,0
-      47:  00:772B  5F                  		ld		e,a
-      48:  00:772C  21 3D 77            		ld		hl,WeaponLaser_Speed_Table
-      49:  00:772F  19                  		add		hl,de
-      50:  00:7730  5E                  		ld		e,[hl]
-      51:  00:7731  23                  		inc		hl
-      52:  00:7732  56                  		ld		d,[hl]
-      53:  00:7733  23                  		inc		hl
-      54:  00:7734  CD EF 42            		call	SetActorSpeedX
-      55:  00:7737  5E                  		ld		e,[hl]
-      56:  00:7738  23                  		inc		hl
-      57:  00:7739  56                  		ld		d,[hl]
-      58:  00:773A  C3 E0 42            		jp		SetActorSpeedY
-      59:  00:773D                      
-      60:  00:773D                      
-      61:  00:773D                      
-      62:  00:773D                      
-      63:  00:773D                      
-      64:  00:773D                      
-      65:  00:773D                      WeaponLaser_Speed_Table:
-      66:  00:773D                      ;enemy_direction					byte	;0right 1down 2left 3up
-      67:  00:773D                      		;dw		speedX , speedY
-      68:  00:773D  80 03 00 00         		dw		WEAPONLASER_SPEED_X, #0000
-      69:  00:7741  00 00 80 03         		dw		#0000, WEAPONLASER_SPEED_Y
-      70:  00:7745  80 FC 00 00         		dw		-WEAPONLASER_SPEED_X, #0000
-      71:  00:7749  00 00 80 FC         		dw		#0000, -WEAPONLASER_SPEED_Y
-     634   00:774D                      	include		"copy_queue.asm"
-       1.  00:774D                      ; #####  ####### ######  #     #          #####  #     # ####### #     # #######
-       2.  00:774D                      ;#     # #     # #     #  #   #          #     # #     # #       #     # #
-       3.  00:774D                      ;#       #     # #     #   # #           #     # #     # #       #     # #
-       4.  00:774D                      ;#       #     # ######     #            #     # #     # #####   #     # #####
-       5.  00:774D                      ;#       #     # #          #            #   # # #     # #       #     # #
-       6.  00:774D                      ;#     # #     # #          #            #    #  #     # #       #     # #
-       7.  00:774D                      ; #####  ####### #          #             #### #  #####  #######  #####  #######
-       8.  00:774D                      
-       9.  00:774D                      
-      10.  00:774D                      
-      11.  00:774D                      
-      12.  00:774D                      init_copies_queues:
-      13.  00:774D  21 29 C0            		ld		hl,copy_queue_1 					
-      14.  00:7750  22 25 C0            		ld		[current_copy_queue_item_pointer_read],hl
-      15.  00:7753  22 27 C0            		ld		[current_copy_queue_item_pointer_write],hl
-      16.  00:7756  36 FF               		ld		[hl],#ff		;clean queue		
-      17.  00:7758  C9                  		ret
-      18.  00:7759                      
-      19.  00:7759                      
-      20.  00:7759                      
-      21.  00:7759                      
-      22.  00:7759                      
-      23.  00:7759                      
-      24.  00:7759                      
-      25.  00:7759                      ;This guy 
-      26.  00:7759                      ; - if a command is in progress , just add a new one to copy queue
-      27.  00:7759                      ; - if not command is in progress
-      28.  00:7759                      ;                  if queue empty, just starts a new copy
-      29.  00:7759                      ;                  else
-      30.  00:7759                      ;                  adds a this new command on copy queue AND consumes copy from queue
-      31.  00:7759                      ; HL - ptr copy str
-      32.  00:7759                      PerformCopyCheckingOnQueue:
-      33.  00:7759                      		;check if command in progress
-      34.  00:7759  DB 65               		IN      A,(G9K_STATUS)				;check on bit0
-      35.  00:775B  1F                  		RRA
-      36.  00:775C  30 03               		jr		nc,.no_command_in_progress
-      37.  00:775E                      ;.command_in_progress
-      38.  00:775E  C3 84 77            		jp		addNewCommandToQueue
-      39.  00:7761                      
-      40.  00:7761                      
-      41.  00:7761                      .no_command_in_progress:
-      42.  00:7761  ED 5B 25 C0         		ld		de,[current_copy_queue_item_pointer_read]			;reading queue head
-      43.  00:7765  1A                  		ld		a,[de]
-      44.  00:7766  3C                  		inc		a
-      45.  00:7767  20 03               		jr		nz,.not_empty_queue			;TODO ... podemos optimizar y poner la cabecera de la cola justo al principio
-      46.  00:7769                      ;empty queue
-      47.  00:7769                      		;starts a new vdp copy
-      48.  00:7769  C3 A0 73            		jp		G9kCopyXYToXY
-      49.  00:776C                      .not_empty_queue:
-      50.  00:776C  CD 84 77            		call	addNewCommandToQueue
-      51.  00:776F                      
-      52.  00:776F                      
-      53.  00:776F                      consume_copy_from_queue:
-      54.  00:776F  2A 25 C0            		ld		hl,[current_copy_queue_item_pointer_read]
-      55.  00:7772  7E                  		ld		a,[hl]
-      56.  00:7773  3C                  		inc		a		;#FF ?
-      57.  00:7774  C8                  		ret		z		;queue is already with #FF as first byte... so it's ready for later use.
-      58.  00:7775                      		
-      59.  00:7775  E5                  		push	hl
-      60.  00:7776                      
-      61.  00:7776  23 23               [2]		inc		hl                      ;skip queue item header (2 bytes)
-      62.  00:7778  CD A0 73            		call	G9kCopyXYToXY			;first copy!, ... next will be triggered at isr routine
-      63.  00:777B                      
-      64.  00:777B  E1                  		pop		hl
-      65.  00:777C  11 0E 00            		ld		de,QUEUE_ITEM_SIZE
-      66.  00:777F  19                  		add		hl,de
-      67.  00:7780  22 25 C0            		ld		[current_copy_queue_item_pointer_read],hl		;leave pointer ready for next reading
-      68.  00:7783  C9                  		ret
-      69.  00:7784                      
-      70.  00:7784                      
-      71.  00:7784                      
-      72.  00:7784                      
-      73.  00:7784                      ; HL - copy command ptr str
-      74.  00:7784                      addNewCommandToQueue:
-      75.  00:7784  ED 5B 27 C0         		ld		de,[current_copy_queue_item_pointer_write]		;dest on de
-      76.  00:7788  3E 01               		ld		a,1				;list item header, mark as in use!
-      77.  00:778A  12                  		ld		[de],a			;list item header, mark as in use!
-      78.  00:778B  13 13               [2]		inc		de				;skip queue item header (2 bytes)
-      79.  00:778D  01 0C 00            		ld		bc,12 			;bytes for sure
-      80.  00:7790  ED B0               		ldir				
-      81.  00:7792                      		;DE has the right value!!! de initial + 12 + 1 
-      82.  00:7792  3E FF               		ld		a,#ff
-      83.  00:7794  12                  		ld		[de],a			;mark end of queue
-      84.  00:7795  ED 53 27 C0         		ld		[current_copy_queue_item_pointer_write],de			;ready for next writing
-      85.  00:7799  C9                  		ret
-      86.  00:779A                      
-      87.  00:779A                      
-      88.  00:779A                      
-     635   00:779A                      	include		"sound.asm"
-       1.  00:779A                      
-       2.  00:779A                      
-       3.  00:779A                      UpdateSound:
-       4.  00:779A  C9                          ret
-     636   00:779B                      
-     637   00:779B                      
-     638   00:779B                      
-     639   00:779B                      
-     640   00:779B  00 (2149)           	ds	#8000-$
+     119.  00:758B                      
+     120.  00:758B                      
+     121.  00:758B  3A FE C2            		ld		a,(current_page_writting)
+     122.  00:758E  E6 01               		and		#01
+     123.  00:7590  47                  		ld		b,a
+     124.  00:7591  32 1C C0            		ld		[isoY+1],a	;higher byte top or low page
+     125.  00:7594                      
+     126.  00:7594  CD 78 44            		call	addObjectQueueIsoCoord
+     127.  00:7597                      
+     128.  00:7597                      
+     129.  00:7597                      /*		ld		a,[isoY]
+     130.  00:7597                    ~ 		ld		h,#01
+     131.  00:7597                    ~ 		ld		l,a
+     132.  00:7597                    ~ 		ld		[isoY],hl			;save sprite second page on double buffer
+     133.  00:7597                    ~ */
+     134.  00:7597  78                  		ld		a,b
+     135.  00:7598  2F                  		cpl
+     136.  00:7599  E6 01               		and		#01
+     137.  00:759B  32 1C C0            		ld		[isoY+1],a	;higher byte top or low page, the other page		
+     138.  00:759E                      
+     139.  00:759E  CD 78 44            		call	addObjectQueueIsoCoord
+     140.  00:75A1                      
+     141.  00:75A1  DD E1                       pop     ix      ;(****)
+     142.  00:75A3  C9                  		ret
+     143.  00:75A4                      
+     144.  00:75A4                      
+     145.  00:75A4                      
+     146.  00:75A4                      
+     147.  00:75A4                      
+     148.  00:75A4                      
+     149.  00:75A4                      
+     150.  00:75A4                      /*
+     151.  00:75A4                    ~ 
+     152.  00:75A4                    ~ ;search for a free slot at scratch_area_x_management
+     153.  00:75A4                    ~ ; return 
+     154.  00:75A4                    ~ ;    b - index  (multiply by double with (32?))
+     155.  00:75A4                    ~ search_for_scratch_x_buffer:
+     156.  00:75A4                    ~ 		ld		hl,scratch_area_x_management+1
+     157.  00:75A4                    ~ 		ld		b,1								;first position is reserved for the prota
+     158.  00:75A4                    ~ .loop:		
+     159.  00:75A4                    ~ 		xor		a
+     160.  00:75A4                    ~ 		cp		(hl)
+     161.  00:75A4                    ~ 		ret		z		; found
+     162.  00:75A4                    ~ 		inc		hl
+     163.  00:75A4                    ~ 		inc		b
+     164.  00:75A4                    ~ 		ld		a,b
+     165.  00:75A4                    ~ 		cp		MAX_ACTORS
+     166.  00:75A4                    ~ 		ret		z		; not found
+     167.  00:75A4                    ~ 		jr.		.loop
+     168.  00:75A4                    ~ 
+     169.  00:75A4                    ~ */
+     170.  00:75A4                      
+     171.  00:75A4                      
+     172.  00:75A4                      
+     173.  00:75A4                      
+     174.  00:75A4                      update_enemy_logic:
+     175.  00:75A4  DD 21 1F C3         		ld		ix,laser;actors
+     176.  00:75A8                      .loop:
+     177.  00:75A8  DD 7E 00            		ld		a,(ix)
+     178.  00:75AB  3C                  		inc		a					;#ff? end of the list?
+     179.  00:75AC  C8                  		ret		z
+     180.  00:75AD  3D                  		dec		a					; if originally was 0, Z flag is set 
+     181.  00:75AE  CA C2 75            		jp		z,.next				; empty slot means , check next
+     182.  00:75B1                      		
+     183.  00:75B1                      		;common tasks
+     184.  00:75B1  DD 34 0F            		inc     (ix+ACTOR.ANIM_CNT)
+     185.  00:75B4                      
+     186.  00:75B4                      
+     187.  00:75B4                      
+     188.  00:75B4  11 BF 75            		ld		de,.after_update_enemy_particular_logic
+     189.  00:75B7  D5                  		push	de
+     190.  00:75B8                      
+     191.  00:75B8  DD 6E 1A            		ld		l,(ix+ACTOR.update_logic_ptr+0)
+     192.  00:75BB  DD 66 1B            		ld		h,(ix+ACTOR.update_logic_ptr+1)		
+     193.  00:75BE  E9                  		jp		(hl)
+     194.  00:75BF                      
+     195.  00:75BF                      .after_update_enemy_particular_logic:
+     196.  00:75BF  CD CA 75            		call	MoveActor
+     197.  00:75C2                      
+     198.  00:75C2                      
+     199.  00:75C2                      .next:
+     200.  00:75C2                      
+     201.  00:75C2  11 20 00            		ld		de,ACTOR	;so we don't need to keep DE value
+     202.  00:75C5  DD 19               		add		ix,de
+     203.  00:75C7  C3 A8 75            		jp		.loop
+     204.  00:75CA                      
+     205.  00:75CA                      
+     206.  00:75CA                      
+     207.  00:75CA                      
+     208.  00:75CA                      
+     209.  00:75CA                      
+     210.  00:75CA                      
+     211.  00:75CA                      ;#     #                            #
+     212.  00:75CA                      ;##   ##   ####   #    #  ######   # #     ####    #####   ####   #####
+     213.  00:75CA                      ;# # # #  #    #  #    #  #       #   #   #    #     #    #    #  #    #
+     214.  00:75CA                      ;#  #  #  #    #  #    #  #####  #     #  #          #    #    #  #    #
+     215.  00:75CA                      ;#     #  #    #  #    #  #      #######  #          #    #    #  #####
+     216.  00:75CA                      ;#     #  #    #   #  #   #      #     #  #    #     #    #    #  #   #
+     217.  00:75CA                      ;#     #   ####     ##    ###### #     #   ####      #     ####   #    #
+     218.  00:75CA                      
+     219.  00:75CA                      ;---------------------------------------------------------------------------
+     220.  00:75CA                      ;
+     221.  00:75CA                      ; Update the actor position adding its current speed values
+     222.  00:75CA                      ;
+     223.  00:75CA                      ; In:
+     224.  00:75CA                      ;    IX = Pointer to actor
+     225.  00:75CA                      ;---------------------------------------------------------------------------
+     226.  00:75CA                      MoveActor:
+     227.  00:75CA                                          ;bit     7, (ix+ACTOR.id)                   ; Bit 7 = Killed
+     228.  00:75CA  DD 7E 00            					ld		a,(ix+ACTOR.id)
+     229.  00:75CD  B7                  					or		a
+     230.  00:75CE  C8                                      ret     z                              ; Is dying
+     231.  00:75CF                      
+     232.  00:75CF  DD 7E 0D                                ld      a, (ix+ACTOR.Moving)            ; 0=Does not move
+     233.  00:75D2  A7                                      and     a
+     234.  00:75D3  C8                                      ret     z                               ; Can't move
+     235.  00:75D4                      .common:
+     236.  00:75D4  06 02                                   ld      b, 2                            ; 2 iterations: Y and X
+     237.  00:75D6  DD E5                                   push    ix                              ; Save pointer to actor
+     238.  00:75D8                      
+     239.  00:75D8                      MoveActor2:
+     240.  00:75D8  DD 5E 05                                ld      e, (ix+ACTOR.SpeedYdec)
+     241.  00:75DB  DD 56 06                                ld      d, (ix+ACTOR.SpeedY)            ; DE = Speed X or Y
+     242.  00:75DE  DD 6E 01                                ld      l, (ix+ACTOR.Ydec)
+     243.  00:75E1  DD 66 02                                ld      h, (ix+ACTOR.Y)                 ; HL = X or Y
+     244.  00:75E4  19                                      add     hl, de
+     245.  00:75E5  DD 75 01                                ld      (ix+ACTOR.Ydec), l
+     246.  00:75E8  DD 74 02                                ld      (ix+ACTOR.Y), h                 ; Update X or Y
+     247.  00:75EB                      
+     248.  00:75EB  DD 23                                   inc     ix
+     249.  00:75ED  DD 23                                   inc     ix                              ; Offset to X related variables
+     250.  00:75EF  10 E7                                   djnz    MoveActor2
+     251.  00:75F1                      
+     252.  00:75F1  DD E1                                   pop     ix                              ; Restore pointer to actor
+     253.  00:75F3  C9                                      ret	
+     254.  00:75F4                      
+     255.  00:75F4                      
+     256.  00:75F4                      
+     257.  00:75F4                      
+     258.  00:75F4                      
+     259.  00:75F4                      
+     260.  00:75F4                      
+     261.  00:75F4                      
+     262.  00:75F4                      
+     263.  00:75F4                      ;#    #                 #######                            
+     264.  00:75F4                      ;#   #  # #      #      #       #    # ###### #    # #   # 
+     265.  00:75F4                      ;#  #   # #      #      #       ##   # #      ##  ##  # #  
+     266.  00:75F4                      ;###    # #      #      #####   # #  # #####  # ## #   #   
+     267.  00:75F4                      ;#  #   # #      #      #       #  # # #      #    #   #   
+     268.  00:75F4                      ;#   #  # #      #      #       #   ## #      #    #   #   
+     269.  00:75F4                      ;#    # # ###### ###### ####### #    # ###### #    #   # 
+     270.  00:75F4                      
+     271.  00:75F4                      
+     272.  00:75F4                      ;ix - enemy structure
+     273.  00:75F4                      KillEnemy:
+     274.  00:75F4  DD E5               		push	ix
+     275.  00:75F6  DD 36 00 00         		ld		(ix+ACTOR.id), 0			;structure killed
+     276.  00:75FA                      		;fix painting
+     277.  00:75FA  DD 6E 10            		ld		l,[ix + ACTOR.character_prev_Isopx_X_queue+0+0]
+     278.  00:75FD  DD 66 11            		ld		h,[ix + ACTOR.character_prev_Isopx_X_queue+0+1]
+     279.  00:7600  22 19 C0            		ld		[isoX],hl
+     280.  00:7603                      
+     281.  00:7603  DD 6E 14            		ld		l,[ix + ACTOR.character_prev_Isopx_Y_queue+0+0]
+     282.  00:7606  DD 66 15            		ld		h,[ix + ACTOR.character_prev_Isopx_Y_queue+0+1]
+     283.  00:7609  22 1B C0            		ld		[isoY],hl
+     284.  00:760C                      
+     285.  00:760C  DD 7E 18            		ld		a,[ix + ACTOR.character_scene_queue+0]
+     286.  00:760F  CD 14 46            		call	restore_object_background
+     287.  00:7612  DD E1               		pop		ix
+     288.  00:7614  C9                  		ret
+     289.  00:7615                      
+     290.  00:7615                      
+     291.  00:7615                      
+     292.  00:7615                      
+     293.  00:7615                      
+     294.  00:7615                      
+     295.  00:7615                      
+     296.  00:7615                      
+     297.  00:7615                      
+     298.  00:7615                      
+     299.  00:7615                      
+     300.  00:7615                      
+     301.  00:7615                      
+     302.  00:7615                      
+     303.  00:7615                      
+     304.  00:7615                      
+     305.  00:7615                      
+     306.  00:7615                      init_enemy_by_id_table:
+     307.  00:7615  FF FF                       dw      #ffff           	 ;empty  0
+     308.  00:7617  91 76                       dw      InitEnemy_1     	 ;ENEMY_1_ID
+     309.  00:7619  01 77               		dw      Init_WeaponLaser     ;ENEMY_1_ID
+     310.  00:761B                      
+     311.  00:761B                      
+     312.  00:761B                      
+     313.  00:761B                      logic_enemy_by_id_table:
+     314.  00:761B  FF FF                       dw      #ffff           	;empty  0
+     315.  00:761D  A7 76                       dw      LogicEnemy_1    	;ENEMY_1_ID
+     316.  00:761F  20 77               		dw      Logic_WeaponLaser   ;ENEMY_1_ID
+     317.  00:7621                      
+     318.  00:7621                      
+     319.  00:7621                      
+     320.  00:7621                      
+     321.  00:7621                      
+     322.  00:7621                      
+     323.  00:7621                      
+     324.  00:7621                      scenes_table:
+     325.  00:7621  (00:0000)           SCENE_PLAYER_0		equ			0
+     326.  00:7621  31 76               	dw	player_scene_0
+     327.  00:7623  (00:0001)           SCENE_PLAYER_1		equ			1
+     328.  00:7623  3D 76               	dw	player_scene_1
+     329.  00:7625  (00:0002)           SCENE_ENEMY_0		equ			2
+     330.  00:7625  49 76               	dw	enemy_scene_0
+     331.  00:7627  (00:0003)           SCENE_ENEMY_1		equ			3
+     332.  00:7627  55 76               	dw	enemy_scene_1
+     333.  00:7629  (00:0004)           SCENE_ENEMY_2		equ			4
+     334.  00:7629  61 76               	dw	enemy_scene_2
+     335.  00:762B                      	;dw	enemy_scene_3
+     336.  00:762B  (00:0005)           SCENE_ENEMY_3		equ			5
+     337.  00:762B  6D 76               	dw	enemy_scene_3
+     338.  00:762D                      
+     339.  00:762D  (00:0006)           SCENE_WEAPONLASER_0	equ			6		;up down  3 , 1
+     340.  00:762D  79 76               	dw	weaponlaser_0
+     341.  00:762F  (00:0007)           SCENE_WEAPONLASER_1	equ			7		;left right 2, 0
+     342.  00:762F  85 76               	dw	weaponlaser_1
+     343.  00:7631                      
+     344.  00:7631                      
+     345.  00:7631                      
+     346.  00:7631                      
+     347.  00:7631                      
+     348.  00:7631                      
+     349.  00:7631                      
+     350.  00:7631                      
+     351.  00:7631                      
+     352.  00:7631                      	
+     353.  00:7631                      player_scene_0:
+     354.  00:7631                      ;		x		y		
+     355.  00:7631                      ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
+     356.  00:7631  00 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*0,	ISO_SPRITES_Y_BASE
+     357.  00:7635                      	dw	 16,	19,		-8, -16
+     357.  00:7635  10 00 13 00 F8 FF F0 FF 
+     358.  00:763D                      player_scene_1:
+     359.  00:763D  10 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*1, ISO_SPRITES_Y_BASE
+     360.  00:7641                      	dw	 16,	21,		-8, -18 
+     360.  00:7641  10 00 15 00 F8 FF EE FF 
+     361.  00:7649                      
+     362.  00:7649                      
+     363.  00:7649                      enemy_scene_0:
+     364.  00:7649  20 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*2, ISO_SPRITES_Y_BASE
+     365.  00:764D                      	dw	 16,	20,		-8, -16 
+     365.  00:764D  10 00 14 00 F8 FF F0 FF 
+     366.  00:7655                      enemy_scene_1:
+     367.  00:7655  30 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*3, ISO_SPRITES_Y_BASE
+     368.  00:7659                      	dw	 16,	24,		-8, -21 
+     368.  00:7659  10 00 18 00 F8 FF EB FF 
+     369.  00:7661                      enemy_scene_2:
+     370.  00:7661  40 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*4, ISO_SPRITES_Y_BASE
+     371.  00:7665                      	dw	 16,	29,		-8, -26 
+     371.  00:7665  10 00 1D 00 F8 FF E6 FF 
+     372.  00:766D                      enemy_scene_3:
+     373.  00:766D  50 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*5, ISO_SPRITES_Y_BASE
+     374.  00:7671                      	dw	 16,	24,		-8, -21 
+     374.  00:7671  10 00 18 00 F8 FF EB FF 
+     375.  00:7679                      
+     376.  00:7679                      
+     377.  00:7679                      weaponlaser_0:
+     378.  00:7679  60 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*6, ISO_SPRITES_Y_BASE
+     379.  00:767D                      	dw	 16,	18,		-8, -14 
+     379.  00:767D  10 00 12 00 F8 FF F2 FF 
+     380.  00:7685                      
+     381.  00:7685                      weaponlaser_1:
+     382.  00:7685  70 01 00 02         	dw	ISO_SPRITES_X_BASE + 16*7, ISO_SPRITES_Y_BASE
+     383.  00:7689                      	dw	 16,	18,		-8, -14 	
+     383.  00:7689  10 00 12 00 F8 FF F2 FF 
+     633   00:7691                      	include		"enemyLogicIncludes.asm"
+       1.  00:7691                      
+       2.  00:7691                      
+       3.  00:7691                              include     "logic/enemy1.asm"
+       1:  00:7691                      
+       2:  00:7691  (00:0280)           ENEMY1_SPEED_Y		equ		#0280
+       3:  00:7691  (00:0280)           ENEMY1_SPEED_X		equ		#0280
+       4:  00:7691                      
+       5:  00:7691                      
+       6:  00:7691                      
+       7:  00:7691                      ; ix - ACTOR ptr
+       8:  00:7691                      InitEnemy_1:
+       9:  00:7691                      
+      10:  00:7691  3E 01               			ld		a,1
+      11:  00:7693  DD 77 0D            			ld		(ix+ACTOR.Moving),a
+      12:  00:7696                      
+      13:  00:7696  AF                  			xor		a
+      14:  00:7697  DD 77 1D            			ld		[ix+ACTOR.enemy_direction],a
+      15:  00:769A                      
+      16:  00:769A                      
+      17:  00:769A  DD 36 0E 02         			ld		[ix+ACTOR.SpriteId], SCENE_ENEMY_0
+      18:  00:769E                      
+      19:  00:769E                      ;   DE = SpeedX
+      20:  00:769E                      ;   HL = SpeedY
+      21:  00:769E  21 00 00            			ld		hl,0
+      22:  00:76A1  11 80 02            			ld		de,ENEMY1_SPEED_X
+      23:  00:76A4  C3 F6 42            			jp		SetActorSpeed
+      24:  00:76A7                      
+      25:  00:76A7                                  
+      26:  00:76A7                      
+      27:  00:76A7                      
+      28:  00:76A7                      
+      29:  00:76A7                      
+      30:  00:76A7                      
+      31:  00:76A7                      
+      32:  00:76A7                      
+      33:  00:76A7                      
+      34:  00:76A7                      
+      35:  00:76A7                      ; ix - ACTOR ptr
+      36:  00:76A7                      LogicEnemy_1:
+      37:  00:76A7                      //update_enemy1_variables:
+      38:  00:76A7                      		;call	might_change_scene	
+      39:  00:76A7  26 02               		ld		h,SCENE_ENEMY_0
+      40:  00:76A9  2E 05               		ld		l,SCENE_ENEMY_3
+      41:  00:76AB  06 03               		ld		b,3
+      42:  00:76AD  CD 0A 43            		call	Anim3FramesActor
+      43:  00:76B0                      
+      44:  00:76B0                      
+      45:  00:76B0                      
+      46:  00:76B0                      		//This is just a quick test...
+      47:  00:76B0  CD E3 76            		call	checkIfICanMoveDependingOnDirection
+      48:  00:76B3                      		;a=1 true, 0=false
+      49:  00:76B3  B7                  		or		a
+      50:  00:76B4  CA BC 76            		jp		z,.change_dir
+      51:  00:76B7                      		;no change of dir ... so you're allowed to keep advancing
+      52:  00:76B7  DD 36 0D 01         		ld		[ix+ACTOR.Moving],1
+      53:  00:76BB  C9                  		ret
+      54:  00:76BC                      
+      55:  00:76BC                      .change_dir:
+      56:  00:76BC                      
+      57:  00:76BC                      		;first ... don't move for this iteration. We don't know if new direction/speed is going to be ok
+      58:  00:76BC  DD 36 0D 00         		ld		[ix+ACTOR.Moving],0
+      59:  00:76C0                      
+      60:  00:76C0                      		;owesome algorithm X-)
+      61:  00:76C0  ED 5F               		ld		a,r
+      62:  00:76C2  47                  		ld		b,a
+      63:  00:76C3  DD 7E 1D            		ld		a,[ix+ACTOR.enemy_direction]
+      64:  00:76C6  80                  		add		b
+      65:  00:76C7  3C                  		inc		a
+      66:  00:76C8  E6 03               		and		#03
+      67:  00:76CA  DD 77 1D            		ld		[ix+ACTOR.enemy_direction],a
+      68:  00:76CD                      
+      69:  00:76CD  07 07               [2]		rlca	;Ax4			;4 bytes per index
+      70:  00:76CF                      		
+      71:  00:76CF  16 00               		ld		d,0
+      72:  00:76D1  5F                  		ld		e,a
+      73:  00:76D2  21 F1 76            		ld		hl,Enemy1_Speed_Table
+      74:  00:76D5  19                  		add		hl,de
+      75:  00:76D6  5E                  		ld		e,[hl]
+      76:  00:76D7  23                  		inc		hl
+      77:  00:76D8  56                  		ld		d,[hl]
+      78:  00:76D9  23                  		inc		hl
+      79:  00:76DA  CD EF 42            		call	SetActorSpeedX
+      80:  00:76DD  5E                  		ld		e,[hl]
+      81:  00:76DE  23                  		inc		hl
+      82:  00:76DF  56                  		ld		d,[hl]
+      83:  00:76E0  C3 E0 42            		jp		SetActorSpeedY
+      84:  00:76E3                      
+      85:  00:76E3                      
+      86:  00:76E3                      
+      87:  00:76E3                      
+      88:  00:76E3                      
+      89:  00:76E3                      
+      90:  00:76E3                      ;ret
+      91:  00:76E3                      ;	;a=1 true, 0=false
+      92:  00:76E3                      checkIfICanMoveDependingOnDirection:
+      93:  00:76E3  DD 7E 1D            		ld		a,[ix+ACTOR.enemy_direction]
+      94:  00:76E6  CD A7 42            		call	jumpIndex
+      95:  00:76E9  FE 43               		dw	character_can_move_right
+      96:  00:76EB  D8 43               		dw	character_can_move_down
+      97:  00:76ED  24 44               		dw	character_can_move_left
+      98:  00:76EF  B0 43               		dw	character_can_move_up
+      99:  00:76F1                      
+     100:  00:76F1                      
+     101:  00:76F1                      
+     102:  00:76F1                      
+     103:  00:76F1                      
+     104:  00:76F1                      
+     105:  00:76F1                      
+     106:  00:76F1                      Enemy1_Speed_Table:
+     107:  00:76F1                      ;enemy_direction					byte	;0right 1down 2left 3up
+     108:  00:76F1                      		;dw		speedX , speedY
+     109:  00:76F1  80 02 00 00         		dw		ENEMY1_SPEED_X, #0000
+     110:  00:76F5  00 00 80 02         		dw		#0000, ENEMY1_SPEED_Y
+     111:  00:76F9  80 FD 00 00         		dw		-ENEMY1_SPEED_X, #0000
+     112:  00:76FD  00 00 80 FD         		dw		#0000, -ENEMY1_SPEED_Y
+       4.  00:7701                              include     "logic/weaponLaser.asm"
+       1:  00:7701                      
+       2:  00:7701  (00:0380)           WEAPONLASER_SPEED_Y		equ		#0380
+       3:  00:7701  (00:0380)           WEAPONLASER_SPEED_X		equ		#0380
+       4:  00:7701                      
+       5:  00:7701                      
+       6:  00:7701                      
+       7:  00:7701                      ; ix - ACTOR ptr
+       8:  00:7701                      Init_WeaponLaser:
+       9:  00:7701                      			;parameter_0 is direction
+      10:  00:7701                      
+      11:  00:7701  3E 01               			ld		a,1
+      12:  00:7703  DD 77 0D            			ld		(ix+ACTOR.Moving),a
+      13:  00:7706                      
+      14:  00:7706  3A 80 C4            			ld		a,[parameter_0]
+      15:  00:7709  DD 77 1D            			ld		[ix+ACTOR.enemy_direction],a
+      16:  00:770C  CD 28 77            			call	WeaponLaser_set_speed
+      17:  00:770F                      
+      18:  00:770F  3A 80 C4            			ld		a,[parameter_0]
+      19:  00:7712  CB 47               			bit		0,a
+      20:  00:7714  28 04               			jr		z,.zero			
+      21:  00:7716  3E 06               			ld		a,SCENE_WEAPONLASER_0
+      22:  00:7718  18 02               			jr		1f
+      23:  00:771A                      .zero:		
+      24:  00:771A  3E 07               			ld		a,SCENE_WEAPONLASER_1
+      25:  00:771C                      1:
+      26:  00:771C  DD 77 0E            			ld		[ix+ACTOR.SpriteId], a
+      27:  00:771F                      
+      28:  00:771F  C9                  			ret
+      29:  00:7720                      
+      30:  00:7720                                  
+      31:  00:7720                      
+      32:  00:7720                      
+      33:  00:7720                      
+      34:  00:7720                      
+      35:  00:7720                      
+      36:  00:7720                      
+      37:  00:7720                      ; ix - ACTOR ptr
+      38:  00:7720                      Logic_WeaponLaser:
+      39:  00:7720                      
+      40:  00:7720                      
+      41:  00:7720  CD E3 76            			call	checkIfICanMoveDependingOnDirection
+      42:  00:7723                      			;a=1 true, 0=false
+      43:  00:7723  B7                  			or		a
+      44:  00:7724  C0                  			ret		nz
+      45:  00:7725  C3 F4 75            			jp		KillEnemy
+      46:  00:7728                      
+      47:  00:7728                      
+      48:  00:7728                      
+      49:  00:7728                      ;A - direction
+      50:  00:7728                      WeaponLaser_set_speed:
+      51:  00:7728  07 07               [2]		rlca	;Ax4			;4 bytes per index
+      52:  00:772A  16 00               		ld		d,0
+      53:  00:772C  5F                  		ld		e,a
+      54:  00:772D  21 3E 77            		ld		hl,WeaponLaser_Speed_Table
+      55:  00:7730  19                  		add		hl,de
+      56:  00:7731  5E                  		ld		e,[hl]
+      57:  00:7732  23                  		inc		hl
+      58:  00:7733  56                  		ld		d,[hl]
+      59:  00:7734  23                  		inc		hl
+      60:  00:7735  CD EF 42            		call	SetActorSpeedX
+      61:  00:7738  5E                  		ld		e,[hl]
+      62:  00:7739  23                  		inc		hl
+      63:  00:773A  56                  		ld		d,[hl]
+      64:  00:773B  C3 E0 42            		jp		SetActorSpeedY
+      65:  00:773E                      
+      66:  00:773E                      
+      67:  00:773E                      
+      68:  00:773E                      
+      69:  00:773E                      
+      70:  00:773E                      
+      71:  00:773E                      WeaponLaser_Speed_Table:
+      72:  00:773E                      ;enemy_direction					byte	;0right 1down 2left 3up
+      73:  00:773E                      		;dw		speedX , speedY
+      74:  00:773E  80 03 00 00         		dw		WEAPONLASER_SPEED_X, #0000
+      75:  00:7742  00 00 80 03         		dw		#0000, WEAPONLASER_SPEED_Y
+      76:  00:7746  80 FC 00 00         		dw		-WEAPONLASER_SPEED_X, #0000
+      77:  00:774A  00 00 80 FC         		dw		#0000, -WEAPONLASER_SPEED_Y
+     634   00:774E                      	include		"copy_queue.asm"
+       1.  00:774E                      ; #####  ####### ######  #     #          #####  #     # ####### #     # #######
+       2.  00:774E                      ;#     # #     # #     #  #   #          #     # #     # #       #     # #
+       3.  00:774E                      ;#       #     # #     #   # #           #     # #     # #       #     # #
+       4.  00:774E                      ;#       #     # ######     #            #     # #     # #####   #     # #####
+       5.  00:774E                      ;#       #     # #          #            #   # # #     # #       #     # #
+       6.  00:774E                      ;#     # #     # #          #            #    #  #     # #       #     # #
+       7.  00:774E                      ; #####  ####### #          #             #### #  #####  #######  #####  #######
+       8.  00:774E                      
+       9.  00:774E                      
+      10.  00:774E                      
+      11.  00:774E                      
+      12.  00:774E                      init_copies_queues:
+      13.  00:774E  21 29 C0            		ld		hl,copy_queue_1 					
+      14.  00:7751  22 25 C0            		ld		[current_copy_queue_item_pointer_read],hl
+      15.  00:7754  22 27 C0            		ld		[current_copy_queue_item_pointer_write],hl
+      16.  00:7757  36 FF               		ld		[hl],#ff		;clean queue		
+      17.  00:7759  C9                  		ret
+      18.  00:775A                      
+      19.  00:775A                      
+      20.  00:775A                      
+      21.  00:775A                      
+      22.  00:775A                      
+      23.  00:775A                      
+      24.  00:775A                      
+      25.  00:775A                      ;This guy 
+      26.  00:775A                      ; - if a command is in progress , just add a new one to copy queue
+      27.  00:775A                      ; - if not command is in progress
+      28.  00:775A                      ;                  if queue empty, just starts a new copy
+      29.  00:775A                      ;                  else
+      30.  00:775A                      ;                  adds a this new command on copy queue AND consumes copy from queue
+      31.  00:775A                      ; HL - ptr copy str
+      32.  00:775A                      PerformCopyCheckingOnQueue:
+      33.  00:775A                      		;check if command in progress
+      34.  00:775A  DB 65               		IN      A,(G9K_STATUS)				;check on bit0
+      35.  00:775C  1F                  		RRA
+      36.  00:775D  30 03               		jr		nc,.no_command_in_progress
+      37.  00:775F                      ;.command_in_progress
+      38.  00:775F  C3 85 77            		jp		addNewCommandToQueue
+      39.  00:7762                      
+      40.  00:7762                      
+      41.  00:7762                      .no_command_in_progress:
+      42.  00:7762  ED 5B 25 C0         		ld		de,[current_copy_queue_item_pointer_read]			;reading queue head
+      43.  00:7766  1A                  		ld		a,[de]
+      44.  00:7767  3C                  		inc		a
+      45.  00:7768  20 03               		jr		nz,.not_empty_queue			;TODO ... podemos optimizar y poner la cabecera de la cola justo al principio
+      46.  00:776A                      ;empty queue
+      47.  00:776A                      		;starts a new vdp copy
+      48.  00:776A  C3 A0 73            		jp		G9kCopyXYToXY
+      49.  00:776D                      .not_empty_queue:
+      50.  00:776D  CD 85 77            		call	addNewCommandToQueue
+      51.  00:7770                      
+      52.  00:7770                      
+      53.  00:7770                      consume_copy_from_queue:
+      54.  00:7770  2A 25 C0            		ld		hl,[current_copy_queue_item_pointer_read]
+      55.  00:7773  7E                  		ld		a,[hl]
+      56.  00:7774  3C                  		inc		a		;#FF ?
+      57.  00:7775  C8                  		ret		z		;queue is already with #FF as first byte... so it's ready for later use.
+      58.  00:7776                      		
+      59.  00:7776  E5                  		push	hl
+      60.  00:7777                      
+      61.  00:7777  23 23               [2]		inc		hl                      ;skip queue item header (2 bytes)
+      62.  00:7779  CD A0 73            		call	G9kCopyXYToXY			;first copy!, ... next will be triggered at isr routine
+      63.  00:777C                      
+      64.  00:777C  E1                  		pop		hl
+      65.  00:777D  11 0E 00            		ld		de,QUEUE_ITEM_SIZE
+      66.  00:7780  19                  		add		hl,de
+      67.  00:7781  22 25 C0            		ld		[current_copy_queue_item_pointer_read],hl		;leave pointer ready for next reading
+      68.  00:7784  C9                  		ret
+      69.  00:7785                      
+      70.  00:7785                      
+      71.  00:7785                      
+      72.  00:7785                      
+      73.  00:7785                      ; HL - copy command ptr str
+      74.  00:7785                      addNewCommandToQueue:
+      75.  00:7785  ED 5B 27 C0         		ld		de,[current_copy_queue_item_pointer_write]		;dest on de
+      76.  00:7789  3E 01               		ld		a,1				;list item header, mark as in use!
+      77.  00:778B  12                  		ld		[de],a			;list item header, mark as in use!
+      78.  00:778C  13 13               [2]		inc		de				;skip queue item header (2 bytes)
+      79.  00:778E  01 0C 00            		ld		bc,12 			;bytes for sure
+      80.  00:7791  ED B0               		ldir				
+      81.  00:7793                      		;DE has the right value!!! de initial + 12 + 1 
+      82.  00:7793  3E FF               		ld		a,#ff
+      83.  00:7795  12                  		ld		[de],a			;mark end of queue
+      84.  00:7796  ED 53 27 C0         		ld		[current_copy_queue_item_pointer_write],de			;ready for next writing
+      85.  00:779A  C9                  		ret
+      86.  00:779B                      
+      87.  00:779B                      
+      88.  00:779B                      
+     635   00:779B                      	include		"sound.asm"
+       1.  00:779B                      
+       2.  00:779B                      
+       3.  00:779B                      UpdateSound:
+       4.  00:779B  C9                          ret
+     636   00:779C                      
+     637   00:779C                      
+     638   00:779C                      
+     639   00:779C                      
+     640   00:779C  00 (2148)           	ds	#8000-$
      641   00:8000                      ;;;PAGE0 END
      642   00:8000                      
      643   00:8000                      
@@ -5299,17 +5299,17 @@ Errors: 0
 00:0000753C   AddEnemy.loop
 00:0000754B   AddEnemy.add_enemy1
 00:00007578   AddEnemy.return_address
-00:0000759D   update_enemy_logic
-00:000075A1   update_enemy_logic.loop
-00:000075B8   update_enemy_logic.after_update_enemy_particular_logic
-00:000075BB   update_enemy_logic.next
-00:000075C3   MoveActor
-00:000075CD X MoveActor.common
-00:000075D1   MoveActor2
-00:000075ED   KillEnemy
-00:00007609   init_enemy_by_id_table
-00:0000760F   logic_enemy_by_id_table
-00:00007615   scenes_table
+00:000075A4   update_enemy_logic
+00:000075A8   update_enemy_logic.loop
+00:000075BF   update_enemy_logic.after_update_enemy_particular_logic
+00:000075C2   update_enemy_logic.next
+00:000075CA   MoveActor
+00:000075D4 X MoveActor.common
+00:000075D8   MoveActor2
+00:000075F4   KillEnemy
+00:00007615   init_enemy_by_id_table
+00:0000761B   logic_enemy_by_id_table
+00:00007621   scenes_table
 00:00000000   SCENE_PLAYER_0
 00:00000001 X SCENE_PLAYER_1
 00:00000002   SCENE_ENEMY_0
@@ -5318,39 +5318,35 @@ Errors: 0
 00:00000005   SCENE_ENEMY_3
 00:00000006   SCENE_WEAPONLASER_0
 00:00000007   SCENE_WEAPONLASER_1
-00:00007625   player_scene_0
-00:00007631   player_scene_1
-00:0000763D   enemy_scene_0
-00:00007649   enemy_scene_1
-00:00007655   enemy_scene_2
-00:00007661   enemy_scene_3
-00:0000766D   weaponlaser_0
-00:00007679   weaponlaser_1
+00:00007631   player_scene_0
+00:0000763D   player_scene_1
+00:00007649   enemy_scene_0
+00:00007655   enemy_scene_1
+00:00007661   enemy_scene_2
+00:0000766D   enemy_scene_3
+00:00007679   weaponlaser_0
+00:00007685   weaponlaser_1
 00:00000280   ENEMY1_SPEED_Y
 00:00000280   ENEMY1_SPEED_X
-00:00007685   InitEnemy_1
-00:0000769B   LogicEnemy_1
-00:000076B2   LogicEnemy_1.up
-00:000076B8   LogicEnemy_1.down
-00:000076BE   LogicEnemy_1.left
-00:000076C4   LogicEnemy_1.right
-00:000076C7   LogicEnemy_1.common
-00:000076D0   LogicEnemy_1.change_dir
-00:000076F7   Enemy1_Speed_Table
+00:00007691   InitEnemy_1
+00:000076A7   LogicEnemy_1
+00:000076BC   LogicEnemy_1.change_dir
+00:000076E3   checkIfICanMoveDependingOnDirection
+00:000076F1   Enemy1_Speed_Table
 00:00000380   WEAPONLASER_SPEED_Y
 00:00000380   WEAPONLASER_SPEED_X
-00:00007707   Init_WeaponLaser
-00:00007720   Init_WeaponLaser.zero
-00:00007726   Logic_WeaponLaser
-00:00007727   WeaponLaser_set_speed
-00:0000773D   WeaponLaser_Speed_Table
-00:0000774D   init_copies_queues
-00:00007759   PerformCopyCheckingOnQueue
-00:00007761   PerformCopyCheckingOnQueue.no_command_in_progress
-00:0000776C   PerformCopyCheckingOnQueue.not_empty_queue
-00:0000776F   consume_copy_from_queue
-00:00007784   addNewCommandToQueue
-00:0000779A   UpdateSound
+00:00007701   Init_WeaponLaser
+00:0000771A   Init_WeaponLaser.zero
+00:00007720   Logic_WeaponLaser
+00:00007728   WeaponLaser_set_speed
+00:0000773E   WeaponLaser_Speed_Table
+00:0000774E   init_copies_queues
+00:0000775A   PerformCopyCheckingOnQueue
+00:00007762   PerformCopyCheckingOnQueue.no_command_in_progress
+00:0000776D   PerformCopyCheckingOnQueue.not_empty_queue
+00:00007770   consume_copy_from_queue
+00:00007785   addNewCommandToQueue
+00:0000779B   UpdateSound
 
 
  Output: iso_bitmap_v9990_engine_MII.out

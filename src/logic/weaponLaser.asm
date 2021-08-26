@@ -36,7 +36,13 @@ Init_WeaponLaser:
 
 ; ix - ACTOR ptr
 Logic_WeaponLaser:
-			ret
+
+
+			call	checkIfICanMoveDependingOnDirection
+			;a=1 true, 0=false
+			or		a
+			ret		nz
+			jp		KillEnemy
 
 
 

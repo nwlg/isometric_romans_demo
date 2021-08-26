@@ -116,30 +116,26 @@ AddEnemy:
 		;[isoX][isoY] ready ... beware of the current page!!!
 		pop     ix
         
-/*
-		;ld		ix,enemy1
-        push    ix
-        ld      b,0
-		call	save_background_object		
-		;ld		ix,enemy1
-        pop     ix
-*/        
+
+
+		ld		a,(current_page_writting)
+		and		#01
+		ld		b,a
+		ld		[isoY+1],a	;higher byte top or low page
+
 		call	addObjectQueueIsoCoord
 
 
-		ld		a,[isoY]
+/*		ld		a,[isoY]
 		ld		h,#01
 		ld		l,a
 		ld		[isoY],hl			;save sprite second page on double buffer
+*/
+		ld		a,b
+		cpl
+		and		#01
+		ld		[isoY+1],a	;higher byte top or low page, the other page		
 
-/*
-		;ld		ix,enemy1
-        push    ix
-        ld      b,1
-		call	save_background_object		
-        pop     ix
-		;ld		ix,enemy1
-*/        
 		call	addObjectQueueIsoCoord
 
         pop     ix      ;(****)
@@ -193,7 +189,7 @@ update_enemy_logic:
 		push	de
 
 		ld		l,(ix+ACTOR.update_logic_ptr+0)
-		ld		h,(ix+ACTOR.update_logic_ptr+1)
+		ld		h,(ix+ACTOR.update_logic_ptr+1)		
 		jp		(hl)
 
 .after_update_enemy_particular_logic:
@@ -228,8 +224,10 @@ update_enemy_logic:
 ;    IX = Pointer to actor
 ;---------------------------------------------------------------------------
 MoveActor:
-                    bit     7, (ix+ACTOR.id)                   ; Bit 7 = Killed
-                    ret     nz                              ; Is dying
+                    ;bit     7, (ix+ACTOR.id)                   ; Bit 7 = Killed
+					ld		a,(ix+ACTOR.id)
+					or		a
+                    ret     z                              ; Is dying
 
                     ld      a, (ix+ACTOR.Moving)            ; 0=Does not move
                     and     a
@@ -273,6 +271,7 @@ MoveActor2:
 
 ;ix - enemy structure
 KillEnemy:
+		push	ix
 		ld		(ix+ACTOR.id), 0			;structure killed
 		;fix painting
 		ld		l,[ix + ACTOR.character_prev_Isopx_X_queue+0+0]
@@ -284,7 +283,9 @@ KillEnemy:
 		ld		[isoY],hl
 
 		ld		a,[ix + ACTOR.character_scene_queue+0]
-		jp		restore_object_background
+		call	restore_object_background
+		pop		ix
+		ret
 
 
 

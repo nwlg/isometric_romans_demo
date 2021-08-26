@@ -44,31 +44,8 @@ LogicEnemy_1:
 
 
 		//This is just a quick test...
-		
-		ld		a,[ix+ACTOR.enemy_direction]
-		call	jumpIndex
-		dw	.right
-		dw	.down
-		dw	.left
-		dw	.up
-
-.up:
-		call	character_can_move_up
-		jp		.common
-		
-.down:
-		call	character_can_move_down
-		jp		.common
-		
-.left:
-		call	character_can_move_left
-		jp		.common
-		
-.right:
-		call	character_can_move_right
-		;jp		.common
-
-.common:
+		call	checkIfICanMoveDependingOnDirection
+		;a=1 true, 0=false
 		or		a
 		jp		z,.change_dir
 		;no change of dir ... so you're allowed to keep advancing
@@ -104,6 +81,22 @@ LogicEnemy_1:
 		inc		hl
 		ld		d,[hl]
 		jp		SetActorSpeedY
+
+
+
+
+
+
+;ret
+;	;a=1 true, 0=false
+checkIfICanMoveDependingOnDirection:
+		ld		a,[ix+ACTOR.enemy_direction]
+		call	jumpIndex
+		dw	character_can_move_right
+		dw	character_can_move_down
+		dw	character_can_move_left
+		dw	character_can_move_up
+
 
 
 
