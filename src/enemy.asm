@@ -76,7 +76,7 @@ AddEnemy:
 		xor		a
 		;ld		[iy + ACTOR.character_scene_number],a
 		ld		[iy + ACTOR.Moving],a								;default is not moving
-
+		ld		[iy + ACTOR.ControlFlags],a							;clean flags
 
         ;set logic ptr
         ld      hl,logic_enemy_by_id_table
@@ -177,6 +177,8 @@ update_enemy_logic:
 		ld		a,(ix)
 		inc		a					;#ff? end of the list?
 		ret		z
+		bit		7,(ix+ACTOR.ControlFlags)	;it's being killed?
+		jr		nz,1f
 		dec		a					; if originally was 0, Z flag is set 
 		jp		z,.next				; empty slot means , check next
 		
@@ -202,7 +204,9 @@ update_enemy_logic:
 		add		ix,de
 		jp		.loop
 
-
+1:
+		call	KillEnemyByEngine
+		jr		.next
 
 
 
@@ -270,22 +274,48 @@ MoveActor2:
 
 
 ;ix - enemy structure
+;We need to do this in two main loops. 
+; This is called in the logic bit, so current writing page is cleaned of this actor
+; We leave a flag on ControlFlags (Bit 7) to set this actor is being killed
+; And we write down current writing page on WrittingPageWhenStartedKillingActor
+; the be sure it's going to be killed when 
+; ControlFlags bit7 is on and WrittingPageWhenStartedKillingActor is != the the current writing one
 KillEnemy:
-		push	ix
-		ld		(ix+ACTOR.id), 0			;structure killed
-		;fix painting
-		ld		l,[ix + ACTOR.character_prev_Isopx_X_queue+0+0]
-		ld		h,[ix + ACTOR.character_prev_Isopx_X_queue+0+1]
-		ld		[isoX],hl
-
-		ld		l,[ix + ACTOR.character_prev_Isopx_Y_queue+0+0]
-		ld		h,[ix + ACTOR.character_prev_Isopx_Y_queue+0+1]
-		ld		[isoY],hl
-
-		ld		a,[ix + ACTOR.character_scene_queue+0]
-		call	restore_object_background
-		pop		ix
+		set		7,(ix+ACTOR.ControlFlags)		;marked as being killed
+		ld		(ix+ACTOR.id), 0			;don't take into account at many loops
 		ret
+
+;second killing stage
+;if id==0 and ControlFlags bit7 set 
+;		check if WrittingPageWhenStartedKillingActor!=current_page_writting
+;				 true => set ControlFlags bit7
+KillEnemyByEngine:
+		ld		a,(ix+ACTOR.id)
+		or		a
+		ret		nz
+		bit		7,(ix+ACTOR.ControlFlags)
+		ret		z
+		ld		a,(current_page_writting)
+		cp		(ix+ACTOR.WrittingPageWhenStartedKillingActor)
+		ret		z		;not yet if they are equal
+		res		7,(ix+ACTOR.ControlFlags)		;now it's totally dead!
+		ret
+
+		;push	ix
+		;ld		(ix+ACTOR.id), 0			;structure killed
+		;fix painting
+		;ld		l,[ix + ACTOR.character_prev_Isopx_X_queue+0+0]
+		;ld		h,[ix + ACTOR.character_prev_Isopx_X_queue+0+1]
+		;ld		[isoX],hl
+
+		;ld		l,[ix + ACTOR.character_prev_Isopx_Y_queue+0+0]
+		;ld		h,[ix + ACTOR.character_prev_Isopx_Y_queue+0+1]
+		;ld		[isoY],hl
+
+		;ld		a,[ix + ACTOR.character_scene_queue+0]
+		;call	restore_object_background
+		;pop		ix
+		;ret
 
 
 

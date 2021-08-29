@@ -325,9 +325,14 @@ GameMain:
 		ld		a,(ix)
 		inc		a					;#ff? end of the list?
 		jp		z,1f
+
+		bit		7,(ix+ACTOR.ControlFlags)		;it's being killed
+		jr		nz,2f
+
 		dec		a					; if originally was 0, Z flag is set 
 		jp		z,.next1				; empty slot means , check next
-		
+
+2:		
 		push	ix
 		call	restore_character_previous_background
 		pop		ix
@@ -365,10 +370,12 @@ GameMain:
 .loop2:
 		ld		a,(ix)
 		inc		a					;#ff? end of the list?
-		jp		z,1f
+		jp		z,1f		
+		bit		7,(ix+ACTOR.ControlFlags)		;it's being killed
+		jr		nz,2f				
 		dec		a					; if originally was 0, Z flag is set 
 		jp		z,.next2				; empty slot means , check next
-		
+2:		
 		;push	ix
 		call	save_character_background_about_to_be_painted_by_software_sprite
 		;pop		ix
