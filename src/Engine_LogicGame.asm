@@ -351,7 +351,10 @@ GameMain:
 
 		call	update_player_scroll		;TODO: sure isoX & isoY are the latest?
 
-		call	update_enemy_logic
+		call	RunAllEnemiesLogic
+
+		call	ChkPlayerShots
+
 
 		call	checkIfCreateNewActor
 
@@ -402,7 +405,7 @@ GameMain:
 
 		ld		h,0
 		ld		l,a
-[5]		add		hl,hl			;ACTOR is 32 bytes long
+[6]		add		hl,hl			;ACTOR is 64 bytes long
 		ex		de,hl
 		ld		ix,player
 		add		ix,de

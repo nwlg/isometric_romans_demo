@@ -673,19 +673,6 @@ addObjectQueueIsoCoord:
 
 
 
-
-
-
-		
-
-
-
-
-
-
-
-
-
 update_player_variables:
 		ld		ix,player
 
@@ -770,40 +757,6 @@ update_player_variables:
 		ld		a,2
 		jp		.end
 		
-
-
-
-/*
-;;;;;;;;;;;;TODO: esto es una kk ... se puede mejorar mucho
-
-; ix - character structure ptr
-might_change_scene:		
-		ld		a,[ix + ACTOR.character_scene_change_delay]
-		dec		a
-		jr.		nz,1f
-		
-		ld		a,[ix + ACTOR.character_scene_number]
-		inc		a
-		ld		[ix + ACTOR.character_scene_number],a
-;a 	- scene number
-;ix	- character str
-;	ret
-;		hl - ptr
-; 	alters
-;		hl,de
-		call	getPTRcharacterScene
-		ld		a,h
-		or		l
-		jr.		nz,2f
-		xor		a
-		ld		[ix + ACTOR.character_scene_number],a
-2:			
-		ld		a,SCENE_CHANGE_MAX_DELAY
-1:
-		ld		[ix + ACTOR.character_scene_change_delay],a
-		ret
-
-*/
 
 
 

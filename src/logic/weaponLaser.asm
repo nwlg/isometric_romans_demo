@@ -37,12 +37,12 @@ Init_WeaponLaser:
 ; ix - ACTOR ptr
 Logic_WeaponLaser:
 
-
 			call	checkIfICanMoveDependingOnDirection
 			;a=1 true, 0=false
 			or		a
 			ret		nz
-			jp		KillEnemy
+			ld		(ix+ACTOR.Life),0			;Kills Actor
+			ret
 
 
 

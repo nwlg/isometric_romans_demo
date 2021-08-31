@@ -7,8 +7,7 @@
 
 ENEMY_1_ID                  equ     1
 WEAPONLASER_ID              equ     2
-ENEMY_3_ID                  equ     3
-
+REGULAREXPLOSION_ID			equ		3
 
 
 
@@ -30,8 +29,13 @@ ENEMY_3_ID                  equ     3
 ;HL - H=X,L=Y 2D location
 ; return
 ;   iy - ptr actor str
-AddEnemy:
+AddEnemy:	
+		push    ix      ;(****)
+
 		;search iy on actors for space
+		;free slot is that one which:
+		; ACTOR.id==0 && ACTOR.ControlFlags bit7 is 0
+
 		ld		iy,actors
 		ld		de,ACTOR
 .loop:
@@ -40,61 +44,62 @@ AddEnemy:
 		or      a
         ret     z
         dec     a           ;0? free?
-		jp		z,.add_enemy1   ;free slot found!
+		jp		z,.check_bit7_ControlFlags   
+.next_slot:
         add		iy,de
         jp      .loop
 
-
-.add_enemy1:
+.check_bit7_ControlFlags:
+		;check if ControlFlagsb bit7 is 0		
+		bit		7,(iy+ACTOR.ControlFlags)
+		jr		nz,.next_slot		;got back, search another slot
+		;free slot found!
+.add_enemy1:		;leave this label, it's a way to create a new actor give already a free slot
 
 		ld		[iy + ACTOR.id],c
-		;ld		a,3*16 -8		
 		ld		[iy + ACTOR.X],h
-		;ld		a,8*16 -8
 		ld		[iy + ACTOR.Y],l
 		
-        /*
-		;;;calculate		
-		call	search_for_scratch_x_buffer
-        ld      (hl),1      ;tag it!
-		ld		h,0
-		ld		l,b
-		;hlx32	sprite fixed witdth at the moment...16px x 2 
-[5]		add		hl,hl
-		ld		[iy + ACTOR.character_scratch_x+0],l
-		ld		[iy + ACTOR.character_scratch_x+1],h
-*/
-		;;;;take from table based on enemy ID
+		;xor		a
+		;ld		[iy + ACTOR.Moving],a								;default is not moving
+
 		ld		a,c
-		;;;ld		hl,actor_scenes_by_id
-		;;;call	getPointerHL2A
-		;ld		hl,player_scenes
-		;;;ld		[iy + ACTOR.character_scene_str_ptr+0],l
-		;;;ld		[iy + ACTOR.character_scene_str_ptr+1],h		
-		;;;ld		a,SCENE_CHANGE_MAX_DELAY                                    ;;;;TODO:it could be done by InitEnemy_X
-		;;;ld		[iy + ACTOR.character_scene_change_delay],a
-		xor		a
-		;ld		[iy + ACTOR.character_scene_number],a
-		ld		[iy + ACTOR.Moving],a								;default is not moving
-		ld		[iy + ACTOR.ControlFlags],a							;clean flags
+		dec		a							;table start on index 1
 
-        ;set logic ptr
-        ld      hl,logic_enemy_by_id_table
-        ld      a,c
-		call	getPointerHL2A   
-        ld		[iy + ACTOR.update_logic_ptr+0],l
-        ld		[iy + ACTOR.update_logic_ptr+1],h
+		;12*Val = 8*Val + 4*Val
+		ld		h,0
+		ld		l,a
+[2]		add		hl,hl		;4*Val
+		ld		d,h
+		ld		e,l			;de=4*Val
+		add		hl,hl		;hl=8*Val		
+		add		hl,de
+		ld		de,ActorSetupInfoTable
+		add		hl,de		;hl source
+		
+		ld		de,ACTOR.Moving				;offset
+		push	iy							;((*))
 
+		add		iy,de
+		push	iy
+		pop		de			;de ready
+
+		ld		bc,12
+		ldir				;copies al initial values from ACTOR.Moving to ACTOR.shape_info_ptr
+
+		;pop		iy
 
 
         ;init actor
         ld      hl,init_enemy_by_id_table
-        ld      a,c
+        ;ld      a,c
+		;A had ActorId - 1
+		inc		a
 		call	getPointerHL2A        
-        push    ix      ;(****)
         
-        push    iy
-        pop     ix
+        
+        ;push    iy
+        pop     ix						;((*))
 
         ld      de,.return_address
         push    de
@@ -147,31 +152,19 @@ AddEnemy:
 
 
 
-/*
-
-;search for a free slot at scratch_area_x_management
-; return 
-;    b - index  (multiply by double with (32?))
-search_for_scratch_x_buffer:
-		ld		hl,scratch_area_x_management+1
-		ld		b,1								;first position is reserved for the prota
-.loop:		
-		xor		a
-		cp		(hl)
-		ret		z		; found
-		inc		hl
-		inc		b
-		ld		a,b
-		cp		MAX_ACTORS
-		ret		z		; not found
-		jr.		.loop
-
-*/
 
 
 
 
-update_enemy_logic:
+;######                   #                  #######                                      #                              
+;#     # #    # #    #   # #   #      #      #       #    # ###### #    # # ######  ####  #        ####   ####  #  ####  
+;#     # #    # ##   #  #   #  #      #      #       ##   # #      ##  ## # #      #      #       #    # #    # # #    # 
+;######  #    # # #  # #     # #      #      #####   # #  # #####  # ## # # #####   ####  #       #    # #      # #      
+;#   #   #    # #  # # ####### #      #      #       #  # # #      #    # # #           # #       #    # #  ### # #      
+;#    #  #    # #   ## #     # #      #      #       #   ## #      #    # # #      #    # #       #    # #    # # #    # 
+;#     #  ####  #    # #     # ###### ###### ####### #    # ###### #    # # ######  ####  #######  ####   ####  #  ####
+
+RunAllEnemiesLogic:
 		ld		ix,laser;actors
 .loop:
 		ld		a,(ix)
@@ -182,21 +175,16 @@ update_enemy_logic:
 		dec		a					; if originally was 0, Z flag is set 
 		jp		z,.next				; empty slot means , check next
 		
-		;common tasks
-		inc     (ix+ACTOR.ANIM_CNT)
+		ld		a,(ix+ACTOR.Life)
+		or		a
+		jp		nz,.dontKill
+		;Kill
+		ld		hl,.next
+		push	hl					;return after this jump
+		jp		KillEnemy			;first step of actor killing
 
-
-
-		ld		de,.after_update_enemy_particular_logic
-		push	de
-
-		ld		l,(ix+ACTOR.update_logic_ptr+0)
-		ld		h,(ix+ACTOR.update_logic_ptr+1)		
-		jp		(hl)
-
-.after_update_enemy_particular_logic:
-		call	MoveActor
-
+.dontKill:
+		call	RunEnemyLogic		;regular operation
 
 .next:
 
@@ -207,6 +195,39 @@ update_enemy_logic:
 1:
 		call	KillEnemyByEngine
 		jr		.next
+
+
+
+
+
+
+
+
+;######                #######                            #                              
+;#     # #    # #    # #       #    # ###### #    # #   # #        ####   ####  #  ####  
+;#     # #    # ##   # #       ##   # #      ##  ##  # #  #       #    # #    # # #    # 
+;######  #    # # #  # #####   # #  # #####  # ## #   #   #       #    # #      # #      
+;#   #   #    # #  # # #       #  # # #      #    #   #   #       #    # #  ### # #      
+;#    #  #    # #   ## #       #   ## #      #    #   #   #       #    # #    # # #    # 
+;#     #  ####  #    # ####### #    # ###### #    #   #   #######  ####   ####  #  ####  
+RunEnemyLogic:
+		;common tasks
+		inc     (ix+ACTOR.ANIM_CNT)
+
+		;
+		ld		de,.after_update_enemy_particular_logic
+		push	de
+
+		ld		l,(ix+ACTOR.update_logic_ptr+0)
+		ld		h,(ix+ACTOR.update_logic_ptr+1)		
+		jp		(hl)
+
+.after_update_enemy_particular_logic:
+		jp		MoveActor
+
+
+
+
 
 
 
@@ -263,6 +284,134 @@ MoveActor2:
 
 
 
+; #####                ######                                     #####                             
+;#     # #    # #    # #     # #        ##   #   # ###### #####  #     # #    #  ####  #####  ####  
+;#       #    # #   #  #     # #       #  #   # #  #      #    # #       #    # #    #   #   #      
+;#       ###### ####   ######  #      #    #   #   #####  #    #  #####  ###### #    #   #    ####  
+;#       #    # #  #   #       #      ######   #   #      #####        # #    # #    #   #        # 
+;#     # #    # #   #  #       #      #    #   #   #      #   #  #     # #    # #    #   #   #    # 
+; #####  #    # #    # #       ###### #    #   #   ###### #    #  #####  #    #  ####    #    ####  
+
+ChkPlayerShots:
+					ld		ix,laser					;just one at the moment!
+					;take info about damage etc
+					ld		a,(ix+ACTOR.id)
+					or		a
+					ret		z							;ret if not in use. Eventually we could have more shots!
+
+					;check on all active enemy actors
+					ld		iy,actors
+.loop:
+					ld		a,(iy+ACTOR.id)
+					inc		a							;#ff?
+					ret		z
+					dec		a							;0?
+					jr		z,.next
+
+					call	ChkEneHitByShot
+					; C means collision, NC no collision
+					call	c,ManageShotCollision
+					;	NC - shot still alive, C - kill shot
+					; ix - shot structure
+					jp		c,KillEnemy					;Kill shot and exits this ChkPlayerShots
+														;Be careful if we've got more than one player shot!
+
+.next:
+					ld		de,ACTOR
+					add		iy,de
+					jr		.loop
+
+					ret
+
+
+
+
+
+
+
+
+
+; #####                #######               #     #         ######         #####                      
+;#     # #    # #    # #       #    # ###### #     # # ##### #     # #   # #     # #    #  ####  ##### 
+;#       #    # #   #  #       ##   # #      #     # #   #   #     #  # #  #       #    # #    #   #   
+;#       ###### ####   #####   # #  # #####  ####### #   #   ######    #    #####  ###### #    #   #   
+;#       #    # #  #   #       #  # # #      #     # #   #   #     #   #         # #    # #    #   #   
+;#     # #    # #   #  #       #   ## #      #     # #   #   #     #   #   #     # #    # #    #   #   
+; #####  #    # #    # ####### #    # ###### #     # #   #   ######    #    #####  #    #  ####    #
+
+;----------------------------------------------------------------------------
+;
+; Check if a enemy is hit by a weapon
+;
+; In:
+;   IX = Pointer to player shot structure
+;   IY = Pointer to enemy structure
+; Out:
+;	NC = no collision , C = collision
+;----------------------------------------------------------------------------
+
+ChkEneHitByShot:    
+                    bit     6, (iy+ACTOR.ControlFlags)     ; Bit6 = Check player shots
+                    ret     z                              ; This actor is not affected by player's shots
+
+					ld		l,(iy+ACTOR.shape_info_ptr+0)
+					ld		h,(iy+ACTOR.shape_info_ptr+1)
+					;out if #ffff, actually if just h==#ff
+					inc		h
+					ret		z			;out if h==#ff	and NC no collision
+					dec		h
+
+                    ld      a, (iy+ACTOR.Y)                 ; Enemy Y
+                    add     a, (hl)                         ; Actor shape offsetY
+                    inc     hl
+                    sub     (ix+ACTOR.Y)              		; Shot Y
+                    jr      nc, ChkEnemyHitByShot2
+
+                    neg
+
+ChkEnemyHitByShot2: 
+                    cp      (hl)                            ; Detection area radious Y (NY / 2)
+                    ret     nc                              ; Different Y range
+															; C means collision, NC no collision
+
+                    inc     hl
+                    ld      a, (iy+ACTOR.X)                 ; Enemy X
+                    add     a, (hl)                         ; Add shape/size offset X
+                    inc     hl
+                    sub     (ix+ACTOR.X)
+                    jr      nc, ChkEnemyHitByShot3
+
+                    neg
+
+ChkEnemyHitByShot3: 
+                    cp      (hl)                            ; Shape radious X
+                    ret										; C means collision, NC no collision
+					;ret     nc                             ; Different X range
+
+
+
+
+;callee must use RET to return to ManageShotCollision caller
+; iy - actor enemy structure
+; ix - player bullet
+;ret 
+;	NC - shot still alive, C - kill shot
+ManageShotCollision:
+				ld		l,(iy+ACTOR.shot_collision_ptr+0)
+				ld		h,(iy+ACTOR.shot_collision_ptr+1)
+				jp		(hl)
+
+				
+
+
+
+
+
+
+
+
+
+
 
 ;#    #                 #######                            
 ;#   #  # #      #      #       #    # ###### #    # #   # 
@@ -283,7 +432,14 @@ MoveActor2:
 KillEnemy:
 		set		7,(ix+ACTOR.ControlFlags)		;marked as being killed
 		ld		(ix+ACTOR.id), 0			;don't take into account at many loops
-		ret
+		
+		;run Kill hook for this actor
+        ld		l,[ix + ACTOR.kill_logic_ptr+0]
+        ld		h,[ix + ACTOR.kill_logic_ptr+1]
+		jp		(hl)
+
+
+
 
 ;second killing stage
 ;if id==0 and ControlFlags bit7 set 
@@ -301,30 +457,44 @@ KillEnemyByEngine:
 		res		7,(ix+ACTOR.ControlFlags)		;now it's totally dead!
 		ret
 
-		;push	ix
-		;ld		(ix+ACTOR.id), 0			;structure killed
-		;fix painting
-		;ld		l,[ix + ACTOR.character_prev_Isopx_X_queue+0+0]
-		;ld		h,[ix + ACTOR.character_prev_Isopx_X_queue+0+1]
-		;ld		[isoX],hl
-
-		;ld		l,[ix + ACTOR.character_prev_Isopx_Y_queue+0+0]
-		;ld		h,[ix + ACTOR.character_prev_Isopx_Y_queue+0+1]
-		;ld		[isoY],hl
-
-		;ld		a,[ix + ACTOR.character_scene_queue+0]
-		;call	restore_object_background
-		;pop		ix
-		;ret
 
 
 
 
 
 
+;;;;;;;;;;;;;;;;;;;
+; Killing logics
+;;;;;;;;;;;;;;;;;;;
+EmptyKill:
+
+		ret
+
+
+EnemyRegularKill:
+
+		;spawn explosion
+		ld		c,REGULAREXPLOSION_ID
+		ld		h,[ix+ACTOR.X]
+		ld		l,[ix+ACTOR.Y]
+		jp		AddEnemy
 
 
 
+
+;;;;;;;;;;;;;;;;;;;;;;;
+; Collision behaviours
+;;;;;;;;;;;;;;;;;;;;;;;
+; iy - actor enemy structure
+; ix - player bullet
+;ret 
+;	NC - shot still alive, C - kill shot
+ShotCollisionRegular:		
+		ld		(iy+ACTOR.Life),0		; die enemy
+		;sfx?		
+		ld		(ix+ACTOR.Life),0		; die player bullet
+		scf								; kill player bullet (it doesn't carry on checking on more enemies)
+		ret
 
 
 
@@ -334,16 +504,90 @@ KillEnemyByEngine:
 
 
 init_enemy_by_id_table:
-        dw      #ffff           	 ;empty  0
-        dw      InitEnemy_1     	 ;ENEMY_1_ID
-		dw      Init_WeaponLaser     ;ENEMY_1_ID
+        dw      #ffff           	 	;empty  0
+        dw      InitEnemy_1     	 	;ENEMY_1_ID
+		dw      Init_WeaponLaser     	;WEAPONLASER_ID
+		dw		Init_RegularExplosion	;REGULAREXPLOSION_ID
 
 
+
+
+;Moving									byte	; 0 not moving
+;Life									byte
+;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
+;SpriteId								byte	;from 0 to N
+;update_logic_ptr						word
+;kill_logic_ptr							word
+;shot_collision_ptr						word
+;shape_info_ptr	
+ActorSetupInfoTable:
+;ENEMY_1_ID
+	db	1, 10, 01000000b, SCENE_ENEMY_0
+	dw	LogicEnemy_1
+	dw	EnemyRegularKill
+	dw	ShotCollisionRegular
+	dw	IMPACT_SHAPE_COMMON
+
+;WEAPONLASER_ID
+	db	1, #FF, 00000000b, SCENE_WEAPONLASER_0
+	dw	Logic_WeaponLaser
+	dw	EmptyKill
+	dw	#ffff				;N/A
+	dw	#ffff				;N/A
+
+;REGULAREXPLOSION_ID
+	db	0, #FF, 00000000b, SCENE_REGULAREXPLOSION_0
+	dw	Logic_RegularExplosion
+	dw	EmptyKill
+	dw	#ffff				;N/A	
+	dw	#ffff				;N/A
+
+
+
+/*
 
 logic_enemy_by_id_table:
-        dw      #ffff           	;empty  0
-        dw      LogicEnemy_1    	;ENEMY_1_ID
-		dw      Logic_WeaponLaser   ;ENEMY_1_ID
+        dw      #ffff           			;empty  0
+        dw      LogicEnemy_1    			;ENEMY_1_ID
+		dw      Logic_WeaponLaser   		;WEAPONLASER_ID
+		dw		Logic_RegularExplosion		;REGULAREXPLOSION_ID
+
+
+
+kill_enemy_by_id_table:
+        dw      #ffff           			;empty  0
+        dw      EnemyRegularKill			;ENEMY_1_ID
+		dw      EnemyRegularKill		   			;WEAPONLASER_ID
+		dw		EmptyKill					;REGULAREXPLOSION_ID
+
+
+life_enemy_by_id_table:
+		db		#ff
+		db		10							;ENEMY_1_ID
+		db		#ff							;WEAPONLASER_ID
+		db		#ff							;REGULAREXPLOSION_ID
+
+
+*/
+
+
+
+
+
+
+IMPACT_SHAPE_COMMON			equ				ImpactAreasInfo+0
+IMPACT_SHAPE_LARGE			equ				ImpactAreasInfo+4
+;----------------------------------------------------------------------------
+; Shapes/sizes of actors used to check "touch" events
+;
+; Offset Y, radius Y, offset X, radius X
+;----------------------------------------------------------------------------
+ImpactAreasInfo:    
+					db 	0,  7,  0,  7			;Común 											;IMPACT_SHAPE_COMMON
+					db  8,  7,  16,15			;Large											;IMPACT_SHAPE_LARGE
+					;db  24,16,  24,16			;Boss Cangrejo 									;
+					;db	4,  6,  4,  6			;Boss Kraken ojo								;
+
 
 
 
@@ -356,6 +600,7 @@ SCENE_PLAYER_0		equ			0
 	dw	player_scene_0
 SCENE_PLAYER_1		equ			1
 	dw	player_scene_1
+
 SCENE_ENEMY_0		equ			2
 	dw	enemy_scene_0
 SCENE_ENEMY_1		equ			3
@@ -370,6 +615,15 @@ SCENE_WEAPONLASER_0	equ			6		;up down  3 , 1
 	dw	weaponlaser_0
 SCENE_WEAPONLASER_1	equ			7		;left right 2, 0
 	dw	weaponlaser_1
+
+SCENE_REGULAREXPLOSION_0	equ		8
+	dw	regularExplosion_0
+SCENE_REGULAREXPLOSION_1	equ		9
+	dw	regularExplosion_1
+SCENE_REGULAREXPLOSION_2	equ		10
+	dw	regularExplosion_2
+
+
 
 
 
@@ -407,7 +661,17 @@ enemy_scene_3:
 weaponlaser_0:
 	dw	ISO_SPRITES_X_BASE + 16*6, ISO_SPRITES_Y_BASE
 	dw	 16,	18,		-8, -14 
-
 weaponlaser_1:
 	dw	ISO_SPRITES_X_BASE + 16*7, ISO_SPRITES_Y_BASE
 	dw	 16,	18,		-8, -14 	
+
+
+regularExplosion_0:
+	dw	ISO_SPRITES_X_BASE + 16*8, ISO_SPRITES_Y_BASE
+	dw	 16,	18,		-8, -14 	
+regularExplosion_1:
+	dw	ISO_SPRITES_X_BASE + 16*9, ISO_SPRITES_Y_BASE
+	dw	 16,	13,		-8, -10 	
+regularExplosion_2:
+	dw	ISO_SPRITES_X_BASE + 16*10, ISO_SPRITES_Y_BASE
+	dw	 16,	8,		-8, -6 	

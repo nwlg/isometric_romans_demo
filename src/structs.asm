@@ -19,25 +19,35 @@ SpeedX 		    	BYTE
 character_tmp_isoX				word
 character_tmp_isoY				word
 
-
+;-----
 Moving									byte	; 0 not moving
-
+Life									byte
+ControlFlags							byte		;b7:killing this actor(0no,1yes), Bit6 = Check player shots(0no,1yes)
 SpriteId								byte		;from 0 to N
-ControlFlags							byte		;bit:7 killing this actor
+update_logic_ptr						word
+kill_logic_ptr							word
+shot_collision_ptr						word
+shape_info_ptr							word
+;------		12 bytes 
+													;b6: 	no collision with player shots if NOT set
 WrittingPageWhenStartedKillingActor		byte		;used just when ControlFlags bit7 is on					
 ANIM_CNT								byte
+Counter									byte
+Status									byte
 
 character_prev_Isopx_X_queue	ds 4
 character_prev_Isopx_Y_queue	ds 4		
 character_scene_queue			ds 2
 
 
-update_logic_ptr				word
+
 direction						byte
 enemy_direction					byte	;0right 1down 2left 3up
 
+foo								ds	64-41
+
 		ENDSTRUCT
-;32 bytes!
+;64 bytes!
 
 
 
