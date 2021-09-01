@@ -8,7 +8,7 @@
 ENEMY_1_ID                  equ     1
 WEAPONLASER_ID              equ     2
 REGULAREXPLOSION_ID			equ		3
-
+PROTA_ID	                equ     #FE
 
 
 
@@ -284,6 +284,65 @@ MoveActor2:
 
 
 
+
+
+
+; #####                ######                                     #####                                                       
+;#     # #    # #    # #     # #        ##   #   # ###### #####  #     #  ####  #      #      #  ####  #  ####  #    #  ####  
+;#       #    # #   #  #     # #       #  #   # #  #      #    # #       #    # #      #      # #      # #    # ##   # #      
+;#       ###### ####   ######  #      #    #   #   #####  #    # #       #    # #      #      #  ####  # #    # # #  #  ####  
+;#       #    # #  #   #       #      ######   #   #      #####  #       #    # #      #      #      # # #    # #  # #      # 
+;#     # #    # #   #  #       #      #    #   #   #      #   #  #     # #    # #      #      # #    # # #    # #   ## #    # 
+; #####  #    # #    # #       ###### #    #   #   ###### #    #  #####   ####  ###### ###### #  ####  #  ####  #    #  ####
+ChkPlayerCollisions:
+					ld		a,(playerDying)
+					or		a
+					ret		nz
+
+					ld		iy,actors					
+					ld		ix,player
+					
+.loop:
+					ld		a,(iy+ACTOR.id)
+					inc		a							;#ff?
+					ret		z
+					dec		a							;0?
+					jr		z,.next
+					bit     5, (iy+ACTOR.ControlFlags) 	;bit5, check player collision with this actor
+					jr		z,.next
+
+
+					; In:
+					;   IX = Pointer to prota structure
+					;   IY = Pointer to enemy structure
+					call	ChkProtaHitByEnemy
+					; Out:
+					;	NC = no collision , C = collision
+					;;;;;;ahora si se mata al prota y al enemigo o no etc
+					jr		nc,.next
+					;;; prota is killed
+					
+					ld		a,1
+					ld		(playerDying),a
+					call	nextStatus
+					jp		KillEnemy		;removes player	and calls its been killed handler				
+
+					;jp		EnemyRegularKill	;shows explosion
+
+
+
+
+.next:
+					ld		de,ACTOR
+					add		iy,de
+					jr		.loop
+
+
+
+
+
+
+
 ; #####                ######                                     #####                             
 ;#     # #    # #    # #     # #        ##   #   # ###### #####  #     # #    #  ####  #####  ####  
 ;#       #    # #   #  #     # #       #  #   # #  #      #    # #       #    # #    #   #   #      
@@ -307,6 +366,9 @@ ChkPlayerShots:
 					ret		z
 					dec		a							;0?
 					jr		z,.next
+                    bit     6, (iy+ACTOR.ControlFlags)     ; b6 = Check player shots
+                    jr    	z,.next                        ; This actor is not affected by player's shots
+
 
 					call	ChkEneHitByShot
 					; C means collision, NC no collision
@@ -351,9 +413,6 @@ ChkPlayerShots:
 ;----------------------------------------------------------------------------
 
 ChkEneHitByShot:    
-                    bit     6, (iy+ACTOR.ControlFlags)     ; Bit6 = Check player shots
-                    ret     z                              ; This actor is not affected by player's shots
-
 					ld		l,(iy+ACTOR.shape_info_ptr+0)
 					ld		h,(iy+ACTOR.shape_info_ptr+1)
 					;out if #ffff, actually if just h==#ff
@@ -402,6 +461,62 @@ ManageShotCollision:
 				jp		(hl)
 
 				
+
+
+
+
+
+;----------------------------------------------------------------------------
+;
+; Check if a prota is hit by enemy
+;
+; In:
+;   IX = Pointer to prota structure
+;   IY = Pointer to enemy structure
+; Out:
+;	NC = no collision , C = collision
+;----------------------------------------------------------------------------
+ChkProtaHitByEnemy:
+					ld		l,(iy+ACTOR.shape_info_ptr+0)
+					ld		h,(iy+ACTOR.shape_info_ptr+1)
+					;out if #ffff, actually if just h==#ff
+					inc		h
+					ret		z			;out if h==#ff	and NC no collision
+					dec		h
+
+                    ld      a, (iy+ACTOR.Y)                 ; Enemy Y
+                    add     a, (hl)                         ; Actor shape offsetY
+                    inc     hl
+                    sub     (ix+ACTOR.Y)              		; Prota Y
+                    jr      nc, ChkProtaHitByEnemy2
+
+                    neg
+
+ChkProtaHitByEnemy2: 
+                    cp      (hl)                            ; Detection area radious Y (NY / 2)
+                    ret     nc                              ; Different Y range
+															; C means collision, NC no collision
+
+                    inc     hl
+                    ld      a, (iy+ACTOR.X)                 ; Enemy X
+                    add     a, (hl)                         ; Add shape/size offset X
+                    inc     hl
+                    sub     (ix+ACTOR.X)					; Prota X
+                    jr      nc, ChkProtaHitByEnemy3
+
+                    neg
+
+ChkProtaHitByEnemy3: 
+                    cp      (hl)                            ; Shape radious X
+                    ret										; C means collision, NC no collision
+					;ret     nc                             ; Different X range
+
+
+
+
+
+
+
 
 
 
@@ -522,7 +637,7 @@ init_enemy_by_id_table:
 ;shape_info_ptr	
 ActorSetupInfoTable:
 ;ENEMY_1_ID
-	db	1, 10, 01000000b, SCENE_ENEMY_0
+	db	1, 10, 01100000b, SCENE_ENEMY_0
 	dw	LogicEnemy_1
 	dw	EnemyRegularKill
 	dw	ShotCollisionRegular

@@ -28,6 +28,7 @@ GameStatusLogic:
         dw      LogicMenu
         dw      LogicStartLevel
         dw      LogicGame
+		dw		LogicBeforeGameOver
         dw      LogicGameOver
 
 
@@ -41,6 +42,10 @@ LogicMenu:
 LogicStartLevel:
         jp      nextStatus
 ;LogicGame:
+
+LogicBeforeGameOver:
+		jp		GameMain
+		
 
 LogicGameOver:
         jp      nextStatus
@@ -674,6 +679,10 @@ addObjectQueueIsoCoord:
 
 
 update_player_variables:
+		ld		a,(playerDying)
+		or		a
+		ret		nz
+
 		ld		ix,player
 
 		inc     (ix+ACTOR.ANIM_CNT)
@@ -1105,35 +1114,18 @@ getObjectIsoFrom2dPx:
 
 
 init_game_vars:
-/*
-		ld		hl,scratch_area_x_management
-		ld		(hl),1							;prota owns first x scratch area
-		inc		hl
-		ld		(hl),0
-		ld		de,scratch_area_x_management+2
-		ld		bc,MAX_ACTORS-2
-		ldir	;cleans whole structure but first position
-*/
-		;ld		hl,mem_start
-		;ld		de,mem_start+1
-		;ld		[hl],0
-		;ld		bc,mem_end - mem_start - 1
-		;ldir
 		
 		;TODO there are many better ways to do this
-		ld		a,3*16 -8
-		ld		[player + ACTOR.X],a
-		ld		a,8*16 -8
-		ld		[player + ACTOR.Y],a
-;		ld		hl,0
-;		ld		[player + ACTOR.character_scratch_x],hl
-		;;;;;ld		hl,player_scenes
-		ld		a,SCENE_PLAYER_0
-		ld		[player + ACTOR.SpriteId],a
-		;ld		a,SCENE_CHANGE_MAX_DELAY
-		;ld		[player + ACTOR.character_scene_change_delay],a
-		;xor		a
-		;ld		[player + ACTOR.character_scene_number],a
+		ld		ix,player
+		ld		[ix + ACTOR.id],PROTA_ID
+		ld		[ix + ACTOR.X],3*16 -8
+		ld		[ix + ACTOR.Y],8*16 -8
+		ld		[ix + ACTOR.SpriteId],SCENE_PLAYER_0
+
+
+		ld		hl,EnemyRegularKill
+		ld		[ix+ACTOR.kill_logic_ptr+0],l
+		ld		[ix+ACTOR.kill_logic_ptr+1],h		
 
 		ret
 
@@ -1847,10 +1839,20 @@ INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto:
 	ld		a,#FF
 	;ld		[LISTA_ORDEN_IMPRESION_SPRITES],a
 	ld		[LISTA_ORDEN_IMPRESION_SPRITES+1],a	  
+
 	ld 		ix, player
 	ld		d,0				;indice
 
+
 .loop:	
+	;first we check if end of actors list and if first one (prota) is not present
+	ld		b,[ix+ACTOR.id]
+	inc		b				;Z if id was #ff (no actor id #ff is possible)
+	ret		z				;exit if end of actors list found
+	dec		b				;is it 0?
+	jr.		z,.nextitem
+
+
 	ld		iy, LISTA_ORDEN_IMPRESION_SPRITES
     ld		a,[ix+ACTOR.character_tmp_isoY]       ;A = actor Y
     
@@ -1892,15 +1894,8 @@ INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto:
     ld 		bc, ACTOR
     add 	ix, bc
     inc		d				;next index
-    ld		b,[ix+ACTOR.id]
-    inc		b				;Z if id was #ff (no actor id #ff is possible)
-	ret		z				;exit if end of actors list found
-	dec		b				;is it 0?
-	jr.		z,.nextitem
+
 	jr.		.loop
-;    ld		b,[ix+1]
-;    inc		b
-;    jp		nz,.loop
 							;FIN !!!
 
 	

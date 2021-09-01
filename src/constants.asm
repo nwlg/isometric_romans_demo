@@ -54,8 +54,8 @@ ISO_TILE_WIDTH				equ		16
 ISO_TILE_HEIGHT				equ		8
 
 
-
-SCENE_CHANGE_MAX_DELAY		equ		8
+VBLANKS_PER_LOOP                equ     3
+SCENE_CHANGE_MAX_DELAY		    equ		8
 
 QUEUE_ITEM_SIZE		equ		12+2
 QUEUE_MAX_NUM_ITEMS equ     50

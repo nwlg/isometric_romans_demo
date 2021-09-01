@@ -22,7 +22,9 @@ character_tmp_isoY				word
 ;-----
 Moving									byte	; 0 not moving
 Life									byte
-ControlFlags							byte		;b7:killing this actor(0no,1yes), Bit6 = Check player shots(0no,1yes)
+ControlFlags							byte		;b7:killing this actor(0no,1yes), 
+													;b6 = Check player shots(0no,1yes)
+													;b5 = Check player collision(0no,1yes)
 SpriteId								byte		;from 0 to N
 update_logic_ptr						word
 kill_logic_ptr							word

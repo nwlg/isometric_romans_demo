@@ -107,6 +107,7 @@ GameInit:
 		xor		a
 		ld		(current_page_writting),a
 		ld		(cadence),a
+		ld		(playerDying),a
 
 		;------------------------------
 		;save backgrounds (both pages) which prota is going to be drawn & write prota on both pages
@@ -241,6 +242,7 @@ loop_wait_commands:
 /**********
 TEMPORARY
 */
+
 checkIfCreateNewActor:
 		ld		hl,cadence
 		ld		a,(hl)
@@ -313,13 +315,13 @@ GameMain:
 
 		;restore all previous saved backgrounds
 		;restaura cacho antiguo player
-		ld		ix,player
-		call	restore_character_previous_background
+		;ld		ix,player
+		;call	restore_character_previous_background
 
 		;;;;;debug_line 0
 
 		;restaura cacho antiguo enemies
-		ld		ix,laser;actors
+		ld		ix,player;laser;actors
 		;;call	restore_character_previous_background
 .loop1:
 		ld		a,(ix)
@@ -355,6 +357,7 @@ GameMain:
 
 		call	ChkPlayerShots
 
+		call	ChkPlayerCollisions
 
 		call	checkIfCreateNewActor
 
@@ -362,13 +365,13 @@ GameMain:
 
 
 		;salvar cacho nuevo player
-		ld      ix,player
-		call	save_character_background_about_to_be_painted_by_software_sprite
+		;ld      ix,player
+		;call	save_character_background_about_to_be_painted_by_software_sprite
 
 		;;;;;debug_line 2
 
 		;salvar cacho nuevo enemies
-		ld		ix,laser;actors
+		ld		ix,player;laser;actors
 		;;;call	save_character_background_about_to_be_painted_by_software_sprite		
 .loop2:
 		ld		a,(ix)

@@ -17,6 +17,7 @@ GameStatus                  db	0
 SubStatus                   db	0
 waitCounter                 db	0  ; generic wait counter
 
+NumberOfFramesPerLoop		db	0
 
 control_status				db	0
 
@@ -87,7 +88,7 @@ parameter_3			db	0
 
 
 cadence				db	0
-
+playerDying			db	0		;0 false 1 true
 
 
 mem_end:			
