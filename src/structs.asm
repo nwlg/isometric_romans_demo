@@ -16,9 +16,9 @@ SpeedY 		    	BYTE
 SpeedXdec 	    	BYTE
 SpeedX 		    	BYTE
 
-character_tmp_isoX				word
-character_tmp_isoY				word
-
+character_tmp_isoX				word	;X top left on screen location
+character_tmp_isoY				word	;Y top left on screen location
+character_tmp_isoY_center		word	;Y sprite center on screen location
 ;-----
 Moving									byte	; 0 not moving
 Life									byte
@@ -46,7 +46,7 @@ character_scene_queue			ds 2
 direction						byte
 enemy_direction					byte	;0right 1down 2left 3up
 
-foo								ds	64-41
+foo								ds	64-43
 
 		ENDSTRUCT
 ;64 bytes!

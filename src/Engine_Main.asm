@@ -1073,6 +1073,13 @@ getObjectIsoFrom2dPxNoSceneCorrection:
 getObjectIsoFrom2dPx:
 	
 	call	getObjectIsoFrom2dPxNoSceneCorrection
+
+	;save isoY without applying scene correction
+	;this is used for Y on screen sorting at INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto
+	ld		bc,[isoY]
+	ld		[ix+ACTOR.character_tmp_isoY_center+0],c
+	ld		[ix+ACTOR.character_tmp_isoY_center+1],b
+
 	push	hl ;*
 
 	
@@ -1084,7 +1091,6 @@ getObjectIsoFrom2dPx:
 ; 	alters
 ;		hl,de	
 	call	getPTRcharacterScene
-	
 	push	hl
 	pop		ix
 	
@@ -1834,7 +1840,9 @@ save_character_background_about_to_be_painted_by_software_sprite:
 
 
 
-
+;it's sorting by ACTOR.character_tmp_isoY_center
+; be aware that's the real centre (it doesn't depend on scene (height!))
+; so no sorting by character_tmp_isoY
 INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto:
 	ld		a,#FF
 	;ld		[LISTA_ORDEN_IMPRESION_SPRITES],a
@@ -1854,8 +1862,11 @@ INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto:
 
 
 	ld		iy, LISTA_ORDEN_IMPRESION_SPRITES
-    ld		a,[ix+ACTOR.character_tmp_isoY]       ;A = actor Y
-    
+    ;ld		a,[ix+ACTOR.character_tmp_isoY]       ;A = actor Y ;NO!!!! this is wrong
+												  ; because it's top left and depends on actor scene!
+	ld		a,[ix+ACTOR.character_tmp_isoY_center]	;better from its center or base
+													;this is updated on getObjectIsoFrom2dPx
+
 .loop_busqueda_enlistaordenada:
     ld		b,[iy+1]        ;actor index will never be #FF
     inc     b
