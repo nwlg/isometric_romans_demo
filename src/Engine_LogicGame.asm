@@ -28,7 +28,6 @@
 
 LogicGame:
 		ld	    a,b	; Substatus
-		dec	    a
 		call	jumpIndex
 
 		dw	    GameInit
@@ -85,7 +84,7 @@ GameInit:
 
 
 
-		ld		hl,vram_doublebuffer_clean_512x512_block
+		ld		hl,vram_doublebuffer_clean_512x256_block
 		ld		de,#1111			;4 pixels !!
 		call	G9kDrawFilledBox
 
@@ -93,6 +92,10 @@ GameInit:
 		ld		de,bitmap0
 		ld		hl,vram_isotilesvram_512x96_block
 		call	load_bitmap								; load tiles on VRAM
+
+		ld		de,panel0
+		ld		hl,vram_panel0_256x82_block
+		call	load_bitmap
 
 
 		ld		hl,floor_2Dmap							;TODO: floor tiles origin can be in another place
@@ -105,6 +108,7 @@ GameInit:
 		call	copyFirstVRAMBufferToSecondAndThirdVRAMBuffer		
 
 		xor		a
+		;ld		(scrollViewPortY+1),a
 		ld		(current_page_writting),a
 		ld		(cadence),a
 		ld		(playerDying),a
@@ -257,8 +261,17 @@ checkIfCreateNewActor:
 		bit		5,a
 		jr.		nz,create_new_actor
 		bit		6,a
-		jr.		nz,delete_actor
+		jr.		nz,startPanel			;delete_actor
+
 		ret
+
+
+startPanel:
+
+		ld		hl,STATUS_LOGIC_PANEL		;SUBSTATUS=#00 STATUS= STATUS_LOGIC_PANEL
+		ld		(GameStatus), hl
+		ret
+
 
 create_new_actor:
 		ld		(hl), SHOOTING_CADENCE

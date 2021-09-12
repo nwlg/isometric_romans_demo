@@ -316,7 +316,7 @@ switch_txt_end:
 setup_graphic_mode_and_blitter:
 
 	LD      A,G9K_MODE_B1
-    LD      BC,G9K_SCR0_4BIT*256 + G9K_SCR0_XIM512;G9K_SCR0_XIM1024
+    LD      BC,G9K_SCR0_4BIT*256 + G9K_SCR0_XIM2048;G9K_SCR0_XIM512;G9K_SCR0_XIM1024
 	LD      D,0										; no interlazed (P1 mode doesn't make sense)
 	ld		e,0;000001100b                           ; Set pallete for layer b on second pallete
 													;bits 3-2 select B plane paleta (out of 4), bits 1-0 selects A plane paleta (out of 4)
@@ -506,7 +506,10 @@ load_bitmap:
 
 		pop		ix				;recover data source structure 
 		ld		a,[ix]			;first page
+		dec		a
 .loop:
+		inc		a
+
 		push	af
 		ld		[#7000],a
 		ld		hl,#8000
@@ -514,7 +517,6 @@ load_bitmap:
 		call	G9kCopyRamToXY
 	
 		pop		af
-		inc		a
 		cp		[ix+1]
 		jr.		nz,.loop
 

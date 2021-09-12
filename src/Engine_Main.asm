@@ -21,7 +21,6 @@ GameStatusLogic:
         ld      bc,(GameStatus)     ;b SubStatus   c GameStatus
 
         ld      a, c                ; GameStatus
-        inc     b                   ; SubStatus will be analyzed by djnz, so if SubStatus is 0, make it 1 so djnz will jump
         call    jumpIndex
 
 		dw		LogicOpening
@@ -30,6 +29,7 @@ GameStatusLogic:
         dw      LogicGame
 		dw		LogicBeforeGameOver
         dw      LogicGameOver
+		dw		LogicPanel			;logic at Engine_LogicPanel.asm
 
 
 
@@ -52,6 +52,7 @@ LogicGameOver:
 
 
 
+		include		"Engine_LogicPanel.asm"
 
 ;----------------------------------------------------------------------------
 ;
@@ -266,20 +267,6 @@ Anim3FramesActor:                                           ; ...
 .reset:
 					ld      (ix+ACTOR.SpriteId),h
 					ret
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -931,9 +918,6 @@ draw_object:
 		
 
 
-
-
-
 ;[isoX][isoY]
 ;a - ACTOR.character_scene_queue value (+0 or +1)
 ;ix - character str  ... ix.character_scene_prev will be used
@@ -943,8 +927,27 @@ restore_object_background:
 		ld		hl,[isoX]		
 		ld		[iy+4],l
 		ld		[iy+5],h
+
+;
+;			calculations for srcX
+; 186       000 10111010 b			511		001 11111111b
+; 698       010 10111010 b		   1023		011 11111111b
+;1210		100 10111010 b         1535		101 11111111b
+;											--k kkkkkkkkb   k=keep --force	
+;										00000 001 and
+;										00000 100 or
+
+;		ld	hl,16bits value
+;		rrc h			;bit0 on Carry
+;		ld		a,0000 0010b
+;		rl		a
+;
+;
 		;srcX
 		ld		[iy+0],l
+		rrc		h			;save bit0 on Carry
+		ld		h,00000010b
+		rl		h
 		ld		[iy+1],h
 
 		;destY
@@ -953,7 +956,7 @@ restore_object_background:
 		ld		[iy+7],h
 		;srcY
 		;ld		hl,ISO_BACKGROUND_SAVE_SCRATCH_AREA
-		ld		h,#03			;pag 4 (static background from Y=768)
+		ld		h,#00;#03			;pag 4 (static background from Y=768)
 		ld		[iy+2],l
 		ld		[iy+3],h
 
@@ -991,8 +994,22 @@ restore_object_background:
 
 
 
+;[isoX] input & output
+updateIsoCoordDependingOnWritingPage:
+		ld		a,(current_page_writting)
+		or		a
+		ld		a,[isoX+1]
+		jr		z,.resetbit
+;.setbit			
+		set		1,a
+		jr		1f
+.resetbit:
+		res		1,a
+1:
+		ld		[isoX+1],a
+		ret
 
-
+/*
 ;[isoY] input & output
 updateIsoCoordDependingOnWritingPage:
 		ld		hl,[isoY]
@@ -1006,7 +1023,7 @@ updateIsoCoordDependingOnWritingPage:
 2:
 		ld		[isoY],hl
 		ret
-
+*/
 
 
 
@@ -1549,13 +1566,28 @@ paint_list_from_depth_iso_tile:
 	;dst x
 	ld		hl,[isoX]
 	ld		[ix+4],l
-	ld		[ix+5],h
+	;ld		[ix+5],h
+
+		ld		a,(current_page_writting)
+		or		a
+		jr		z,.resetbit
+;.setbit			
+		set		1,h
+		jr		1f
+.resetbit:
+		res		1,h
+1:
+		ld		[ix+5],h
+
+
+
 	;dst y
 	ld		a,[isoY]
 	ld		[ix+6],a
-	;;;;;;LETS CHECK CURRENT PAGE
+	/*;;;;;;LETS CHECK CURRENT PAGE
 	ld		a,[current_page_writting]
-	and		#01	
+	and		#01	*/
+	xor		a
 	ld		[ix+7],a
 	
 	;let's copy !!!! COPY TIME!!!
@@ -1735,8 +1767,8 @@ paint_floor_tile:
 	
 	;srcY
 	;width & height	;this is common to all tiles, so it must be moved to the caller TODO:
-	ld		[ix+2],#00
-	ld		[ix+3],#02
+	ld		[ix+2],ISO_TILES_Y_BASE & 0xFF;#00
+	ld		[ix+3],ISO_TILES_Y_BASE>>8 & 0xFF;#02
 	;width & height	;this is common to all tiles, so it must be moved to the caller TODO:
 	ld		[ix+8],32
 	ld		[ix+9],0
@@ -1940,24 +1972,30 @@ INICIA_LISTA_ORDEN_IMPRESION_SPRITES_y_el_resto:
 
 vram_first_buffer_to_second_buffer:
 		dw		0,0
-		dw		0,256
+		dw		512,0
 		dw		512,256
 
 vram_first_buffer_to_third_buffer:
 		dw		0,0
-		dw		0,768
+		dw		1024,0
 		dw		512,256
 
 
 
 vram_isotilesvram_512x96_block:
 ;isotilesvram_512x96
-		dw		0,512		;y below double page buffer
+		dw		0,256		;y below vram double buffer 0
 		dw		512,128		;width & height
 
-vram_doublebuffer_clean_512x512_block:
+vram_doublebuffer_clean_512x256_block:
 		dw		0,0		
-		dw		512,512		;width & height
+		dw		512,256		;width & height
+
+vram_panel0_256x82_block:
+		;dw		0,1280		
+		;dw		256,82		;width & height
+		dw		1536,0
+		dw		256,82		;width & height
 
 
 
@@ -1971,8 +2009,9 @@ bitmap0:
 		db	2,	3
 		dw	#4000
 
-
-
+panel0:
+		db	4, 4
+		dw	panel0_end - #8000
 
 isoTileArrayOfLists:
 	incbin		"../resources/resultado.dat"

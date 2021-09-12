@@ -122,7 +122,7 @@ AddEnemy:
 		pop     ix
         
 
-
+/*
 		ld		a,(current_page_writting)
 		and		#01
 		ld		b,a
@@ -130,23 +130,37 @@ AddEnemy:
 
 		call	addObjectQueueIsoCoord
 
-
-/*		ld		a,[isoY]
-		ld		h,#01
-		ld		l,a
-		ld		[isoY],hl			;save sprite second page on double buffer
-*/
 		ld		a,b
 		cpl
 		and		#01
 		ld		[isoY+1],a	;higher byte top or low page, the other page		
 
 		call	addObjectQueueIsoCoord
+*/
+
+		ld		a,(current_page_writting)
+		or		a
+		ld		a,[isoX+1]
+		ld		b,a
+		jr		z,.resetbit
+;.setbit			
+		set		1,a
+		res		1,b
+		jr		1f
+.resetbit:
+		res		1,a
+		set		1,b
+1:
+		ld		[isoX+1],a
+		call	addObjectQueueIsoCoord
+
+		ld		a,b
+		ld		[isoX+1],a
+		call	addObjectQueueIsoCoord
+
 
         pop     ix      ;(****)
 		ret
-
-
 
 
 

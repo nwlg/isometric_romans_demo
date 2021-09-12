@@ -503,7 +503,7 @@ isr:
 		bit		0,a
 		call	nz,vertical_retrace
 		pop		af
-				
+
 		bit		2,a
 		call	nz,command_completion 
 
@@ -568,18 +568,35 @@ command_completion:
 
 
 
+
+
+
 UpdateVRAMVDPStuff:
-		ld		a,[current_page_writting]
-		cpl
-		and		#01
-		ld		b,a
-		G9kWriteReg G9K_SCROLL_HIGH_Y,b
+;TODO: 	optimize ... unroll macros
+;		precalculate X bit to don't do it here
+;Y		
 		ld		a,[scrollViewPortY]
 		ld		b,a
-		G9kWriteReg G9K_SCROLL_LOW_Y,b	
+		G9kWriteReg G9K_SCROLL_HIGH_Y,0
+		G9kWriteReg G9K_SCROLL_LOW_Y,b
+
+
 		ld		hl,[scrollViewPortX]
+				
+		ld		a,[current_page_writting]
+		cpl		;check if Z flag is updated! I don't think so
+		or		a
+		jr		z,.resbit6
+;setbit6
+		set		6,h
+		jr		1f		
+;h=0V0  00000    l=000
+.resbit6:
+		res		6,h
+1:
 		G9kWriteReg G9K_SCROLL_HIGH_X,h
 		G9kWriteReg G9K_SCROLL_LOW_X,l	
+
 		ret
 
 
@@ -655,11 +672,21 @@ setIM2tableAndHook:
 
 
 ;;;PAGE2
-	incbin	"../resources/isotilesvram_512x96_0.raw"
+		org	#8000
+		incbin	"../resources/isotilesvram_512x96_0.raw"
+		ds	#c000-$
 ;;;PAGE2 END
 ;;;PAGE3
-	incbin	"../resources/isotilesvram_512x96_1.raw"
+		org	#8000
+		incbin	"../resources/isotilesvram_512x96_1.raw"
+		ds	#c000-$
 ;;;PAGE3 END
+;;;PAGE4
+		org	#8000
+		incbin	"../resources/panel_256x82_0.raw"
+panel0_end:		
+		ds	#c000-$
+;;;PAGE4 END
 
 
 
