@@ -66,6 +66,7 @@ STATUS_LOGIC_PANEL  EQU     6
 
 
 
+
 ;;;;;;;;;;;;;;;;;;; G9K CONSTANTS BEGIN
 
 ; Port defines

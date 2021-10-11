@@ -29,7 +29,7 @@ GameStatusLogic:
         dw      LogicGame
 		dw		LogicBeforeGameOver
         dw      LogicGameOver
-		dw		LogicPanel			;logic at Engine_LogicPanel.asm
+		;dw		LogicPanel			;logic at Engine_LogicPanel.asm
 
 
 
@@ -52,7 +52,7 @@ LogicGameOver:
 
 
 
-		include		"Engine_LogicPanel.asm"
+		/*include		"Engine_LogicPanel.asm"*/
 
 ;----------------------------------------------------------------------------
 ;
@@ -337,7 +337,7 @@ update_controllers_status:
 ;ret 
 ;	a -            xx2TRLDU	
 read_joy_0:
-			di
+			;di poner de nuevo
 			ld		a,15
 			out		[PSG_A],a
 			in		a,[PSG_R]
@@ -349,7 +349,7 @@ read_joy_0:
 			out		[PSG_A],a
 			in		a,[PSG_R]
 			
-			ei
+			;ei poner de nuevo
 			cpl
 			
 			ret	
@@ -358,13 +358,13 @@ read_joy_0:
 ;ret
 ;	a -			RDULxxxT
 check_8th_keyboard_row:
-		di
+		;di poner de nuevo
 		in		a,(#aa)
 		and		#f0
 		or		8
 		out		(#aa),a
 		in		a,(#a9)
-		ei
+		;ei poner de nuevo
 		cpl		
 		
 		ret	
@@ -373,13 +373,13 @@ check_8th_keyboard_row:
 ;ret
 ;	a -			xxxxxMxx
 check_4th_keyboard_row:
-		di
+		;di poner de nuevo
 		in		a,(#aa)
 		and		#f0
 		or		4
 		out		(#aa),a
 		in		a,(#a9)
-		ei
+		;ei poner de nuevo
 		cpl
 		
 		ret	
@@ -704,7 +704,10 @@ update_player_variables:
 		ld		h,(ix+ACTOR.X)
 		ld		l,(ix+ACTOR.Y)	
 		ld		iy,laser
-		jp		AddEnemy.add_enemy1		
+		call	AddEnemy.add_enemy1		;this should be JP but	
+										;AddEnemy.add_enemy1 ends doing an extra pop ix
+										;so this call AddEnemy.add_enemy1 will add an extra push
+										;to balance that pop ix
 
 
 .right:
@@ -832,22 +835,22 @@ update_player_scroll:
 			
 		ld		hl,[isoY]
 		ld		a,l	
-		cp		105						;it doesn't matter if isoY is in the second buffer page !!!
+		cp		105-22						;it doesn't matter if isoY is in the second buffer page !!!
 		jp		nc,.greater_than_105
 		; X < 105
 		xor		a
 		jp		.assign_scrollViewPortY
 		
 .greater_than_105:		
-		cp		149
+		cp		149+22
 		jp		nc,.greater_than_149
 		; 105 < x < 149
-		sub		105
+		sub		105-22
 		jp		.assign_scrollViewPortY
 		
 .greater_than_149:		
 		; x > 149
-		ld		a,44
+		ld		a,88;44;+22
 		
 .assign_scrollViewPortY:		
 		ld		[scrollViewPortY],a
@@ -913,8 +916,8 @@ draw_object:
 		ld		[iy+9],h
 
 		ld		hl,copy_generic_struct
-		;jp		G9kCopyXYToXY
-		jp		PerformCopyCheckingOnQueue
+		jp		G9kCopyXYToXY
+		;jp		PerformCopyCheckingOnQueue
 		
 
 
@@ -986,8 +989,8 @@ restore_object_background:
 		ld		[iy+9],d
 
 		ld		hl,copy_generic_struct
-		;jp		G9kCopyXYToXY	
-		jp		PerformCopyCheckingOnQueue
+		jp		G9kCopyXYToXY	
+		;jp		PerformCopyCheckingOnQueue
 
 
 
@@ -1160,8 +1163,8 @@ copyFirstVRAMBufferToSecondAndThirdVRAMBuffer:
 		ld		bc,12
 		ldir
 		ld		hl,copy_generic_struct
-		;call	G9kCopyXYToXY			
-		call	PerformCopyCheckingOnQueue
+		call	G9kCopyXYToXY			
+		;call	PerformCopyCheckingOnQueue
 
 		ld		hl,vram_first_buffer_to_third_buffer
 		ld		de,copy_generic_struct
@@ -1169,8 +1172,8 @@ copyFirstVRAMBufferToSecondAndThirdVRAMBuffer:
 		ldir
 
 		ld		hl,copy_generic_struct
-		;jp		G9kCopyXYToXY			
-		jp		PerformCopyCheckingOnQueue
+		jp		G9kCopyXYToXY			
+		;jp		PerformCopyCheckingOnQueue
 
 		
 
@@ -1290,8 +1293,10 @@ paint_full_list_iso_tile:
 	
 	;let's copy !!!! COPY TIME!!!
 	ld		hl,copy_generic_struct
-	;call	G9kCopyXYToXY	
-	call	PerformCopyCheckingOnQueue
+	call	G9kCopyXYToXY	
+	;di
+	;call	PerformCopyCheckingOnQueue
+	;ei
 	
 	pop		hl
 	inc		hl
@@ -1592,8 +1597,8 @@ paint_list_from_depth_iso_tile:
 	
 	;let's copy !!!! COPY TIME!!!
 	ld		hl,copy_generic_struct
-	;call	G9kCopyXYToXY	
-	call	PerformCopyCheckingOnQueue
+	call	G9kCopyXYToXY	
+	;call	PerformCopyCheckingOnQueue
 
 	
 	pop		bc
@@ -1711,10 +1716,7 @@ paintFloor:
 	add		b
 	ld		[isoY],a
 	
-	
-	
 	call	paint_floor_tile
-	
 ;[60] halt	
 	
 	
@@ -1789,8 +1791,8 @@ paint_floor_tile:
 
 	;let's copy !!!! COPY TIME!!!
 	ld		hl,copy_generic_struct
-	;call	G9kCopyXYToXY
-	call	PerformCopyCheckingOnQueue
+	call	G9kCopyXYToXY
+	;call	PerformCopyCheckingOnQueue
 	
 	pop		hl
 	ret

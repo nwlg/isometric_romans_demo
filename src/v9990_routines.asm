@@ -173,13 +173,39 @@ G9kCopyRamToXY:
 
 G9kCopyXYToXY:
 ; HL = Pointer to data  (format: SourceX,SourceY,DestX,DestY,Width,height) struct G9K_COPY_XY_XY
-		
+
+		;push	hl
+
+		;	ld		hl,#1f00
+		;	ld		b,#00
+		;	call    set_border_color_to_any_color
+
+.loop:
+		ld		a,(no_commands)
+		or		a
+		jp      nz,.loop
+
+			;ld		hl,#001f
+			;ld		b,#00
+			;call    set_border_color_to_any_color
+
+		;pop		hl
+
+	di
 		LD      A,G9K_SC_X
 		OUT     (G9K_REG_SELECT),A
-		LD      BC,12*256+G9K_REG_DATA
+		LD      BC,12*256+G9K_REG_DATA		
 		G9kCmdWait
 		OTIR
 		G9kWriteReg G9K_OPCODE,G9K_OPCODE_LMMM
+	ei		
+
+
+		;	ld		hl,#0000
+		;	ld		b,#00
+		;	call    set_border_color_to_any_color
+
+
 		RET
 
 

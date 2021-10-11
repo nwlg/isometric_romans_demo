@@ -412,7 +412,7 @@ no_r800:
         ld      a,2
         ld      (#77FF),a			;openMSX to autodetect ASCII16 needs to see many accesses to #6000 and #77FF
 
-        call	init_copies_queues
+        ;;;;call	init_copies_queues
 
 		call	setIM2tableAndHook
 
@@ -494,18 +494,27 @@ isr:
         push	iy
         push	ix
 
+		
 
 		in		a,[#66]
 		and		7
 		out		[#66],a
 		
+		
+
 		push	af
-		bit		0,a
-		call	nz,vertical_retrace
+		bit		1,a
+		call	nz,horizontal_retrace
 		pop		af
 
-		bit		2,a
-		call	nz,command_completion 
+
+		;push	af
+		bit		0,a
+		call	nz,vertical_retrace
+		;pop		af
+
+		;bit		2,a
+		;call	nz,command_completion
 
         pop ix
         pop iy
@@ -527,6 +536,17 @@ isr:
 
 
 vertical_retrace:
+
+		;call	Engine_LogicPanel_vertical_retrace
+		call  	UpdateVRAMVDPStuff
+
+		G9kWriteReg	G9K_INT_V_LINE_LO,#79+22;#79;#02;		;121
+		G9kWriteReg	G9K_INT_V_LINE_HI,0
+		ld		a,#79
+		ld		(int_line_number),a
+		xor		a
+		ld		(no_commands),a
+		;G9kWriteReg	G9K_INT_ENABLE,00000111b			;allow all ints
 
 		;;;;debug_line	10
 
@@ -550,7 +570,7 @@ vertical_retrace:
         inc     (hl)
         ei
 
-        call   	UpdateVRAMVDPStuff
+        ;call   	UpdateVRAMVDPStuff
         call    GameStatusLogic
 
 		xor		a
@@ -561,10 +581,64 @@ vertical_retrace:
 
 
 
-command_completion:
-		jp		consume_copy_from_queue
+
+scroll_half_screen:
+		db		#00,#00,#00,#c0
 
 
+
+
+
+horizontal_retrace:
+		ld		hl,int_line_number
+		ld		a,(hl)
+		cp		#79
+		jr		z,._79
+		cp		#7A
+		jr		z,._80
+
+;._7B -> 210		
+		ld		a,1
+		ld		(no_commands),a	
+		;vblank will restore 
+		; - line int
+		; - scroll 
+		ret
+
+
+._80:
+		inc		(hl)			;set 81
+		;set panel
+		ld	hl,scroll_half_screen
+		LD	A,G9K_SCROLL_LOW_Y
+		ld	c,G9K_REG_DATA
+		OUT	(G9K_REG_SELECT),A
+[4]		outi
+		
+		xor		a
+		ld		(no_commands),a
+		;G9kWriteReg	G9K_INT_V_LINE_LO,200;210		
+		;G9kWriteReg	G9K_INT_V_LINE_HI,0
+
+;			ld		hl,#0000
+;			ld		b,#00
+;			call    set_border_color_to_any_color
+
+
+		ret
+
+._79	
+		ld		a,1
+		ld		(no_commands),a	
+		G9kWriteReg	G9K_INT_V_LINE_LO,#80+22		
+		G9kWriteReg	G9K_INT_V_LINE_HI,0
+		inc		(hl)								;set 80
+
+;			ld		hl,#0000
+;			ld		b,#1f
+;			call    set_border_color_to_any_color
+
+		ret
 
 
 
@@ -654,7 +728,7 @@ setIM2tableAndHook:
 	include		"v9990_routines.asm"
 	include		"enemy.asm"
 	include		"enemyLogicIncludes.asm"
-	include		"copy_queue.asm"
+	;include		"copy_queue.asm"
 	include		"sound.asm"
 
 
@@ -683,7 +757,7 @@ setIM2tableAndHook:
 ;;;PAGE3 END
 ;;;PAGE4
 		org	#8000
-		incbin	"../resources/panel_256x82_0.raw"
+		incbin	"../resources/panel_256x60_0.raw"
 panel0_end:		
 		ds	#c000-$
 ;;;PAGE4 END

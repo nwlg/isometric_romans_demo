@@ -13,8 +13,11 @@ LogicPanel:
 	        ld		[#f0f1],hl
 
         ;set up first horizontal line int number
-		G9kWriteReg	G9K_INT_V_LINE_LO,128        
+		G9kWriteReg	G9K_INT_V_LINE_LO,#80
 		G9kWriteReg	G9K_INT_V_LINE_HI,0
+
+		G9kWriteReg	G9K_INT_H_LINE,8;00001111b
+
 
         ;activate line ints        
         G9kReadReg	G9K_INT_ENABLE
@@ -23,38 +26,56 @@ LogicPanel:
         G9kWriteReg	G9K_INT_ENABLE,b
         
         ei
+        ld      a,1
+        ld      (trigger_still_on),a
 
         jp      nextSubStatus   
 
 
 
-.regularOperation:
+.regularOperation:       
+        call    UpdateControls
+        ld      a,(control_status)      ;0P2TRLDU
+        ld      hl,trigger_still_on
+        bit     6,a
+        jp      z,.trigger_off
+        ld      a,(trigger_still_on)
+        or      a
+        ret     nz
+        ld      a,1
+        ld      (trigger_still_on),a
+        jp      nextSubStatus
+.trigger_off:
+        xor     a
+        ld      (trigger_still_on),a        
+        ret
+
+
+
+
+
+.returnToGame:  
+
         ;restore original isr
         di
         	ld		hl,isr
 	        ld		[#f0f1],hl
-        ei
-        ;jp      nextSubStatus
+        
+        xor     a
+        ld      (GameTickFlag),a
+        ld      a,3
+        ld      (NumberOfFramesPerLoop),a
 
-        ret
+		ld		hl,#0103		;SUBSTATUS=#00 STATUS= STATUS_LOGIC_PANEL
+		ld		(GameStatus), hl
 
-
-.returnToGame:  
-        ;xor     a
-        ;ld      (GameTickFlag),a
-        ;ld      a,3
-        ;ld      (NumberOfFramesPerLoop),a
         ;disable horizontal line ints
-
-
-        ;activate line ints        
         G9kReadReg	G9K_INT_ENABLE
         res     1,a                  ;disable horizontal line int
         ld      b,a
         G9kWriteReg	G9K_INT_ENABLE,b
+        ei
 
-
-        ;jp      $
         ret
 
 
@@ -124,35 +145,37 @@ isrPanel:
 
 Engine_LogicPanel_vertical_retrace:
 
-		ld		hl,(line_scrollyx)
-		;G9kWriteReg	G9K_SCROLL_LOW_Y,l
-		;G9kWriteReg	G9K_SCROLL_HIGH_Y,h
+		ld		hl,(scrollViewPortX)
 		G9kWriteReg	G9K_SCROLL_LOW_X,l
 		G9kWriteReg	G9K_SCROLL_HIGH_X,h
 
-		ld		hl,(line_scrolly2);30
+		ld		a,(scrollViewPortY);30
+        ld      l,a
+        ld      h,0
 		G9kWriteReg	G9K_SCROLL_LOW_Y,l
 		G9kWriteReg	G9K_SCROLL_HIGH_Y,h
 
+/*
+        ld      bc,(GameStatus)
+        call    LogicPanel
+*/
         ret
 
 Engine_LogicPanel_horizontal_retrace:
 
-		ld		hl,(line_scroll);                          ;#0501;
-		;G9kWriteReg	G9K_SCROLL_LOW_Y,l
-		;G9kWriteReg	G9K_SCROLL_HIGH_Y,h
-		G9kWriteReg	G9K_SCROLL_LOW_X,l
-		G9kWriteReg	G9K_SCROLL_HIGH_X,h
 
 
-		ld		hl,(line_scrolly)
+;.wait:
+ ;       in      a,(#65)
+  ;      bit     5,a
+   ;     jr      z,.wait             ;wait for Horizontal non-display period HR
+	
+		G9kWriteReg	G9K_SCROLL_LOW_X,#00
+		G9kWriteReg	G9K_SCROLL_HIGH_X,#c0
+
+
+		ld		hl,#0000
 		G9kWriteReg	G9K_SCROLL_LOW_Y,l
 		G9kWriteReg	G9K_SCROLL_HIGH_Y,h
 
-
 		ret
-/*
-#600
-0000011000000 000b
-#c0
-*/

@@ -9,11 +9,12 @@ mem_start:
 slotvar					db	0
 wait_for_vdp_int		db	0
 
-line_scroll				dw	0
-line_scrolly			dw	0
-line_scrolly2			dw	0
-line_scrollyx			dw	0
-
+;save_scroll_x			dw	0
+;save_scroll_y			dw	0
+;line_scrolly2			dw	0
+;line_scrollyx			dw	0
+line_number				db	0
+trigger_still_on		db	0
 
 InterruptTicks              db	0  ; always updated on int
 TickCounter                 db	0  ; always updated on logic iteration. One of these could involve several of InterruptTicks
@@ -26,7 +27,7 @@ NumberOfFramesPerLoop		db	0
 
 control_status				db	0
 
-
+writing_on_queue			db	0
 
 ;vram_first_pattern_name	dw	0
 
@@ -37,8 +38,8 @@ copy_generic_struct		ds 12 ;	12 bytes G9K_COPY_XY_XY  2 src x    2 src y   2 dst
 							  ; dstX 	+4 
 							  ; dstY 	+6 
 							  ; Width 	+8 
-							  ; Height 	+10 
-
+no_commands				db 0							  ; Height 	+ 
+int_line_number				db 0
 
 
 

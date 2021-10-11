@@ -83,6 +83,7 @@ GameInit:
 		ld		[HINT],a                                ;;;;TODO: remove this
 
 
+		call	set_border_color_to_pitch_black
 
 		ld		hl,vram_doublebuffer_clean_512x256_block
 		ld		de,#1111			;4 pixels !!
@@ -101,11 +102,25 @@ GameInit:
 		ld		hl,floor_2Dmap							;TODO: floor tiles origin can be in another place
 		call	paintFloor
 
+
+
+		G9kWriteReg	G9K_INT_ENABLE,00000011b
+        ;set up first horizontal line int number
+		G9kWriteReg	G9K_INT_V_LINE_LO,#79+22;#80
+		G9kWriteReg	G9K_INT_V_LINE_HI,0
+		G9kWriteReg	G9K_INT_H_LINE,9
+
+		ld		a,#79
+		ld		(int_line_number),a
+
+
 		ld		hl,isoTileArrayOfLists					;Z buffer
 		call	paintWholeRoom
 
 		
 		call	copyFirstVRAMBufferToSecondAndThirdVRAMBuffer		
+
+		di
 
 		xor		a
 		;ld		(scrollViewPortY+1),a
@@ -206,20 +221,23 @@ GameInit:
 		ld		l,9*16 -8			;TODO:optimize
 		call	AddEnemy
 
-		G9kWriteReg	G9K_INT_ENABLE,00000101b
+
+
+		xor		a
+		ld		(no_commands),a
 
         ei
 
-		;wait until queue is empty and not more commands		
-.loopwait:
-		di
-		call	loop_wait_commands
-		ei
-		or		a
-		jr		z,.loopwait
+		;wait until queue is empty and there are not more commands		
+;.loopwait:
+;		di
+;		call	loop_wait_commands
+;		ei
+;		or		a
+;		jr		z,.loopwait
 
 
-		call	init_copies_queues
+		;;;;call	init_copies_queues
 
         jp	nextSubStatus
 
@@ -263,10 +281,15 @@ checkIfCreateNewActor:
 		bit		6,a
 		jr.		nz,startPanel			;delete_actor
 
+       	xor		a
+        ld      (trigger_still_on),a
 		ret
 
 
 startPanel:
+        ld      a,(trigger_still_on)
+		or		a
+		ret		nz
 
 		ld		hl,STATUS_LOGIC_PANEL		;SUBSTATUS=#00 STATUS= STATUS_LOGIC_PANEL
 		ld		(GameStatus), hl
@@ -364,7 +387,7 @@ GameMain:
 
 		call	update_player_variables					;listen controllers and update player variables
 
-		call	update_player_scroll		;TODO: sure isoX & isoY are the latest?
+		;call	update_player_scroll		;TODO: sure isoX & isoY are the latest?
 
 		call	RunAllEnemiesLogic
 
@@ -437,13 +460,16 @@ GameMain:
 
 .do_flip_page:
 
-		call	loop_wait_commands
-		or		a
-		jr		z,.do_flip_page
+;		call	loop_wait_commands
+;		or		a
+;		jr		z,.do_flip_page
 
-		call	init_copies_queues
-		jp		flip_page
-
+		;;;;;call	init_copies_queues
+		;di poner de nuevo
+		call	flip_page
+		call	update_player_scroll		;TODO: sure isoX & isoY are the latest?
+		;ei	poner de nuevo
+		ret
 
 
 
