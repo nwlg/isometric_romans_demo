@@ -594,9 +594,9 @@ horizontal_retrace:
 		ld		a,(hl)
 		cp		#79
 		jr		z,._79
-		cp		#7A
-		jr		z,._80
-
+		;cp		#7A
+		;jr		z,._80
+/*
 ;._7B -> 210		
 		ld		a,1
 		ld		(no_commands),a	
@@ -604,10 +604,16 @@ horizontal_retrace:
 		; - line int
 		; - scroll 
 		ret
-
+*/
 
 ._80:
-		inc		(hl)			;set 81
+		;inc		(hl)			;set 81
+.loop:
+		;in		a,(#65)
+		;bit		5,a
+		;jr		z,.loop
+
+
 		;set panel
 		ld	hl,scroll_half_screen
 		LD	A,G9K_SCROLL_LOW_Y
