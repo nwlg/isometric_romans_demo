@@ -40,6 +40,27 @@ LogicOpening:
 LogicMenu:
         jp      nextStatus
 LogicStartLevel:
+
+		di
+		SetASCII16Bank2 6
+
+		ld		hl,rom_isoTileArrayOfLists
+		ld		de,isoTileArrayOfLists
+		ld		bc,rom_isoTileArrayOfLists_end-rom_isoTileArrayOfLists
+		ldir
+		ld		hl,rom_first_floor_2Dmap
+		ld		de,first_floor_2Dmap
+		ld		bc,rom_first_floor_2Dmap_end-rom_first_floor_2Dmap
+		ldir
+		ld		hl,rom_floor_2Dmap
+		ld		de,floor_2Dmap
+		ld		bc,rom_floor_2Dmap_end-rom_floor_2Dmap
+		ldir
+
+		SetASCII16Bank2 1
+		ei
+
+
         jp      nextStatus
 ;LogicGame:
 
@@ -123,6 +144,48 @@ GetPointerDE2A:
                         inc     hl
                         ld      d, (hl)
                         ret
+
+;;;;TODO:
+/*
+getPointerHL2A & GET_WORD_TABLE are very similar, just 
+getPointerHL2A  0<=A<=63
+GET_WORD_TABLE	0<=A<=256
+*/
+
+;hl - table
+; a - word index
+; ret 
+;  de - word  table(A) 
+GET_WORD_TABLE:
+	ld 		e, a
+	ld 		d, 0
+	add 	hl, de
+	add 	hl, de
+	ld 		e, (hl)
+	inc 	hl
+	ld 		d, (hl)
+	ret
+
+;hl - table
+; a - byte index
+;
+; ret 
+; 	a  - value byte table(A)
+; uses 
+;  	de 
+GET_BYTE_TABLE:
+	ld 		e, a
+	ld 		d, 0
+	add 	hl, de
+	ld 		a, [hl]
+	ret
+
+
+
+
+
+
+
 
 
 ;---------------------------------------------------------------------------
@@ -2015,21 +2078,15 @@ panel0:
 		db	4, 4
 		dw	panel0_end - #8000
 
-isoTileArrayOfLists:
-	incbin		"../resources/resultado.dat"
 
-first_floor_2Dmap:
-	incbin		"../resources/scenario_1stfloor.dat"		;used as background colision 2d map
 
-floor_2Dmap:
-	incbin		"../resources/scenario_floor.dat"			;just 2d background representation
+
 
 palette_file:
 	;incbin		"../resources/testimg.pal"
 	incbin		"../resources/isotilesvram_512x96.pal"
 
-memory_initial_values:
-	incbin		"memory.out"
+
 
 
 
@@ -2037,10 +2094,12 @@ memory_initial_values:
 
 
 init_mem:
+		SetASCII16Bank2 5
         ld      hl,memory_initial_values
         ld      de,mem_start
         ld      bc,mem_end - mem_start
         ldir    
+		SetASCII16Bank2 1
         ret
 
 

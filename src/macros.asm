@@ -1,3 +1,13 @@
+		MACRO SetASCII16Bank2 megaromPage
+; Write gfx9000 register
+; modifies: A
+		LD	A,megaromPage
+		ld	(#77FF), A
+		ENDM
+
+
+
+
 ;;;;;;;;;;;;;;;;;;;; G9K MACROS BEGIN
 
 		MACRO G9kReadReg register

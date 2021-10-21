@@ -736,7 +736,7 @@ setIM2tableAndHook:
 	include		"enemyLogicIncludes.asm"
 	;include		"copy_queue.asm"
 	include		"sound.asm"
-
+	include		"multithread_script.asm"
 
 
 
@@ -767,6 +767,26 @@ setIM2tableAndHook:
 panel0_end:		
 		ds	#c000-$
 ;;;PAGE4 END
+;;;PAGE5
+		org	#8000
+memory_initial_values:
+		incbin		"memory.out"
+memory_initial_values_end:		
+		ds	#c000-$
+;;;PAGE5 END
 
+;;;PAGE6
+	org	#8000
+rom_isoTileArrayOfLists:		;8KB
+	incbin		"../resources/resultado.dat"
+rom_isoTileArrayOfLists_end:
+rom_first_floor_2Dmap:			;256Bytes
+	incbin		"../resources/scenario_1stfloor.dat"		;used as background colision 2d map
+rom_first_floor_2Dmap_end:
+rom_floor_2Dmap:				;256Bytes
+	incbin		"../resources/scenario_floor.dat"			;just 2d background representation
+rom_floor_2Dmap_end:
+	ds	#c000-$
+;;;PAGE6 END
 
 

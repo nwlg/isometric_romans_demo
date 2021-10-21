@@ -104,4 +104,52 @@ cadence				db	0
 playerDying			db	0		;0 false 1 true
 
 
+
+
+
+; RAM Big chunks
+;;;;;;;;;;;;;;;;;;;
+isoTileArrayOfLists:	ds	8*1024
+first_floor_2Dmap:		ds	256
+floor_2Dmap:			ds	256
+
+
+;;;;;;;;;;;;;;;;;;;
+
+
+
+
+
+
+
+
+
+;;;; MULTI THREAD SCRIPT ENGINE
+SCRIPT_TABLE:		#2*4
+;	dw	SC00, SC01, SC02, SC03
+
+FLAGS		#0
+FLAG0		#1
+FLAG1		#1
+FLAG2		#1
+FLAG3		#1
+
+FLAGS_END	#0
+
+
+THREADS_0:	#THREAD_RECORD
+THREADS_1:	#THREAD_RECORD
+THREADS_2:	#THREAD_RECORD
+THREADS_3:	#THREAD_RECORD
+THREADS_END: #0 
+
+save_sp_for_later:		#2
+
+thread_finished:		#1
+
+list_pending_threads	#(MAX_NUMBER_THREADS + 1)		;last item must be #FF
+
+
+
+
 mem_end:			

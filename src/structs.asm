@@ -54,3 +54,9 @@ foo								ds	64-43
 
 
 
+	STRUCT THREAD_RECORD
+current_STP_address		dw	;2
+local_sp_address 		dw	;2
+local_memory_heap		ds	THREAD_LOCAL_MEM_SIZE 							;((THREAD_TOTAL_SIZE-4)/4)*1   ;(THREAD_TOTAL_SIZE-4)/2
+local_stack_heap		ds	THREAD_TOTAL_SIZE - 4 -THREAD_LOCAL_MEM_SIZE 	;((THREAD_TOTAL_SIZE-4)/4)*3 ;(THREAD_TOTAL_SIZE-4)/2	
+	ENDSTRUCT
