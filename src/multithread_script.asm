@@ -37,6 +37,16 @@ init_multithread_script_engine:
 	ld		de,list_pending_threads+1
 	ld		bc,MAX_NUMBER_THREADS - 1 + 1 ; last list item must be always #FF
     ldir	
+
+;scripts table init
+	ld		hl,SCRIPT_TABLE
+	ld		de,SCRIPT_TABLE+1		
+	ld		(hl),0
+	ld		bc,(MAX_NUMBER_SCRIPTS*2)-1
+	ldir	
+
+	ld		hl,SCRIPT_0_ADD_BASIC_ENEMY
+	ld		(SCRIPT_TABLE),hl		
     ret
 
 
@@ -686,6 +696,17 @@ COMMAND_TABLE:
 
 
      
+
+
+SCRIPT_0_ADD_BASIC_ENEMY:	 
+	db	SET_LOCAL_BYTE,#00, #01
+	db	DO_LOOP, 100
+	db		IF_LOCAL_BYTE_EQ, #00, #01
+	db			SET_LOCAL_BYTE,#01, #02
+	db			YIELD
+	db		END_IF
+	db	END_LOOP
+	db	KILLTHREAD
 
 /*
 SC00:

@@ -279,13 +279,13 @@ checkIfCreateNewActor:
 		bit		5,a
 		jr.		nz,create_new_actor
 		bit		6,a
-		jr.		nz,startPanel			;delete_actor
+		jr.		nz,add_script;startPanel			;delete_actor
 
        	xor		a
         ld      (trigger_still_on),a
 		ret
 
-
+/*
 startPanel:
         ld      a,(trigger_still_on)
 		or		a
@@ -294,7 +294,7 @@ startPanel:
 		ld		hl,STATUS_LOGIC_PANEL		;SUBSTATUS=#00 STATUS= STATUS_LOGIC_PANEL
 		ld		(GameStatus), hl
 		ret
-
+*/
 
 create_new_actor:
 		ld		(hl), SHOOTING_CADENCE
@@ -306,12 +306,10 @@ create_new_actor:
 
 		ret
 
+/*
 delete_actor:
 		ld		(hl), SHOOTING_CADENCE
-//first find actor to kill
-		ld		ix,actors
-.loop:
-		ld		a,(ix)
+//first find actor to killadd_script
 		inc		a					;#ff? end of the list?
 		ret		z
 		dec		a					; if originally was 0, Z flag is set 
@@ -327,8 +325,12 @@ delete_actor:
 		ld		de,ACTOR	;so we don't need to keep DE value
 		add		ix,de
 		jp		.loop
+*/
+add_script:
+		ld		c,0
+		jp		hook_script_thread
 
-
+		;ret
 
 
 
@@ -388,6 +390,8 @@ GameMain:
 		call	update_player_variables					;listen controllers and update player variables
 
 		;call	update_player_scroll		;TODO: sure isoX & isoY are the latest?
+		
+		call	round_robin_threads
 
 		call	RunAllEnemiesLogic
 
@@ -395,7 +399,7 @@ GameMain:
 
 		call	ChkPlayerCollisions
 
-		call	checkIfCreateNewActor
+		call	checkIfCreateNewActor		;//TEMPORARY!!
 
 
 

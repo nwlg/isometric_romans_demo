@@ -125,31 +125,29 @@ floor_2Dmap:			ds	256
 
 
 ;;;; MULTI THREAD SCRIPT ENGINE
-SCRIPT_TABLE:		#2*4
+SCRIPT_TABLE:		ds	2*4,0
 ;	dw	SC00, SC01, SC02, SC03
 
-FLAGS		#0
-FLAG0		#1
-FLAG1		#1
-FLAG2		#1
-FLAG3		#1
+FLAGS:	
+FLAG0		db	0
+FLAG1		db	0
+FLAG2		db	0
+FLAG3		db	0
 
-FLAGS_END	#0
-
-
-THREADS_0:	#THREAD_RECORD
-THREADS_1:	#THREAD_RECORD
-THREADS_2:	#THREAD_RECORD
-THREADS_3:	#THREAD_RECORD
-THREADS_END: #0 
-
-save_sp_for_later:		#2
-
-thread_finished:		#1
-
-list_pending_threads	#(MAX_NUMBER_THREADS + 1)		;last item must be #FF
+FLAGS_END:
 
 
+THREADS_0:	ds THREAD_RECORD
+THREADS_1:	ds THREAD_RECORD
+THREADS_2:	ds THREAD_RECORD
+THREADS_3:	ds THREAD_RECORD
+THREADS_END: 
+
+save_sp_for_later:		dw	0
+
+thread_finished:		db	0
+
+list_pending_threads	ds (MAX_NUMBER_THREADS + 1)		;last item must be #FF
 
 
 mem_end:			

@@ -1215,8 +1215,9 @@ init_game_vars:
 		ld		hl,EnemyRegularKill
 		ld		[ix+ACTOR.kill_logic_ptr+0],l
 		ld		[ix+ACTOR.kill_logic_ptr+1],h		
-
-		ret
+		
+		jp		init_multithread_script_engine
+		
 
 
 
