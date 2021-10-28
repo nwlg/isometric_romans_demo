@@ -25,12 +25,15 @@ Life									byte
 ControlFlags							byte		;b7:killing this actor(0no,1yes), 
 													;b6 = Check player shots(0no,1yes)
 													;b5 = Check player collision(0no,1yes)
+													;b4 = Script_controlled, 0 not, 1 yes
+										;ControlFlags
 SpriteId								byte		;from 0 to N
 update_logic_ptr						word
 kill_logic_ptr							word
 shot_collision_ptr						word
 shape_info_ptr							word
-;------		12 bytes 
+update_scenes_ptr						word
+;------		14 bytes 
 													;b6: 	no collision with player shots if NOT set
 WrittingPageWhenStartedKillingActor		byte		;used just when ControlFlags bit7 is on					
 ANIM_CNT								byte
@@ -46,7 +49,7 @@ character_scene_queue			ds 2
 direction						byte
 enemy_direction					byte	;0right 1down 2left 3up
 
-foo								ds	64-43
+foo								ds	64-45
 
 		ENDSTRUCT
 ;64 bytes!

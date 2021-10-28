@@ -267,11 +267,13 @@ TEMPORARY
 
 checkIfCreateNewActor:
 		ld		hl,cadence
-		ld		a,(hl)
-		or		a
-		jr		z,1f
-		dec		(hl)
-		ret
+		ld		a,[hl]
+		dec		a
+		and		#0f
+		ld		(hl),a
+		;or		a
+		;jr		z,1f
+		ret		nz
 1:
 		;call	update_controllers_status
 		ld		a,(control_status)

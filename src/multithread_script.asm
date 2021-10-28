@@ -45,9 +45,17 @@ init_multithread_script_engine:
 	ld		bc,(MAX_NUMBER_SCRIPTS*2)-1
 	ldir	
 
-	ld		hl,SCRIPT_0_ADD_BASIC_ENEMY
-	ld		(SCRIPT_TABLE),hl		
+	ld		hl,scripts_demo_stage
+	ld		de,SCRIPT_TABLE
+	ld		bc,scripts_demo_stage_end - scripts_demo_stage
+	ldir
     ret
+
+scripts_demo_stage:
+	dw	SCRIPT_0_ADD_BASIC_ENEMY
+	dw	SCRIPT_1_ADD_BASIC_ENEMY_LOOP
+scripts_demo_stage_end:
+
 
 
 /*
@@ -436,7 +444,63 @@ GET_BYTE_TABLE:
 
 */
 
+;-----------------------------------------------
+; Custom script commands
 
+
+;;a - ACTOR_ID  , [hl] - x, [hl+1] - y, [hl+2] - actors_script_list index
+CM01_SPAWN_ACTOR:
+		ld		c,a;ENEMY_1_ID
+		ld		a,[hl]
+		inc		hl
+		push	hl
+		ld		l,[hl]
+		ld		h,a
+		;ld		h,;4*16 -8
+		;ld		l,;14*16 -8
+		
+		call	AddEnemy
+		pop		hl						;get pointer to params
+		inc		hl						;hl+2
+		ld		a,[hl]
+		ld		hl,actors_script_list
+		call	ADD_HL_2A
+		ld		de,[new_actor_ptr]		
+		ld		[hl],e
+		inc		hl
+		ld		[hl],d
+		;set this actor as ScriptControlled
+		ld		hl,ACTOR.ControlFlags
+		add		hl,de
+		set		4,[hl]
+		ret
+
+;5 parameters:1 byte: actors_script_list index,    2words: word SpeedX, word SpeedY 
+CM02_SET_ACTOR_SPEED:
+		push	ix			;save?
+		push	hl
+		ld		hl,actors_script_list
+		;a already assigned
+		call	getPointerHL2A
+		;get pointer
+		push	hl
+		pop		ix
+		pop		hl
+
+		ld		e,[hl]
+		inc		hl
+		ld		d,[hl]
+		inc		hl
+		ld		a,[hl]
+		inc		hl
+		ld		h,[hl]
+		ld		l,a
+;	DE = SpeedX
+;   HL = SpeedY
+		call	SetActorSpeed
+
+		pop		ix			;restore?
+		ret
 
 
 
@@ -673,7 +737,7 @@ NO_IMPLEMENTED	equ	#FFFF
 
 
 PARAMETERS:
-	db 	1, 2, 4, 2, 1, 4, 1, 1, 1, 1
+	db 	1, 5, 6, 2, 1, 4, 1, 1, 1, 1
 	db 	3, 3, 1, 1, 1, 1, 1, 1, 1, 1
 	ds	(#E0-20), 1
 	db	1, 1, 2, 1, 1, 1, 1, 1, 1, 1
@@ -686,7 +750,7 @@ PARAMETERS:
 ;#E0 - #FF  control structures and reserved commands
 COMMAND_TABLE:
 
-	dw	NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
+	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	ds	(#E0-20)*2, #FF
 ;from #E0
@@ -697,7 +761,7 @@ COMMAND_TABLE:
 
      
 
-
+/*
 SCRIPT_0_ADD_BASIC_ENEMY:	 
 	db	SET_LOCAL_BYTE,#00, #01
 	db	DO_LOOP, 100
@@ -707,6 +771,34 @@ SCRIPT_0_ADD_BASIC_ENEMY:
 	db		END_IF
 	db	END_LOOP
 	db	KILLTHREAD
+*/
+
+SCRIPT_0_ADD_BASIC_ENEMY:	 
+	db	SPAWN_ACTOR, ENEMY_1_ID, 4*16 -8, 14*16 -8, 0
+SCRIPT_1_ADD_BASIC_ENEMY_LOOP:	
+	db	SET_ACTOR_SPEED, 0
+	dw						#0000, -#0180	;x,y
+	db	DO_LOOP, 30
+	db		YIELD
+	db	END_LOOP
+	db	SET_ACTOR_SPEED, 0
+	dw						#0180, #0000	;x,y
+	db	DO_LOOP, 30
+	db		YIELD
+	db	END_LOOP
+	db	SET_ACTOR_SPEED, 0
+	dw						#0000, #0180	;x,y
+	db	DO_LOOP, 30
+	db		YIELD
+	db	END_LOOP
+	db	SET_ACTOR_SPEED, 0
+	dw						-#0180, #0000	;x,y
+	db	DO_LOOP, 30
+	db		YIELD
+	db	END_LOOP
+	db	GOTO_SCRIPT, #01 ;SCRIPT_1_ADD_BASIC_ENEMY_LOOP
+
+
 
 /*
 SC00:
@@ -838,6 +930,16 @@ ROTATE_				EQU	#04		;0 parms
 PRINT_LOCAL_BYTE	EQU	#05		;3 parms
 HALT_				EQU	#06		;0 parm
 */
+
+SPAWN_ACTOR			EQU	#01			;Spawns new actor
+									;4 parameters: ACTOR_ID, 2d x, 2d y, actors_script_list index
+									;example 	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0
+
+SET_ACTOR_SPEED		EQU	#02			;Assigns new speed values
+									;5 parameters:1 byte: actors_script_list index,    2words: word SpeedX, word SpeedY 
+									;example   #00, #0100, #0000
+
+
 SETFLAG				EQU	#0A				;Sets flag value (global variable) 2 parameteres: flag number, value
 SET_LOCAL_BYTE		EQU	#0B
 

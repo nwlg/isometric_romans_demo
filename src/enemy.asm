@@ -28,7 +28,7 @@ PROTA_ID	                equ     #FE
 ;C -  Actor ID
 ;HL - H=X,L=Y 2D location
 ; return
-;   iy - ptr actor str
+;   [new_actor_ptr] - ptr actor str
 AddEnemy:	
 		push    ix      ;(****)
 
@@ -59,7 +59,8 @@ AddEnemy:
 		ld		[iy + ACTOR.id],c
 		ld		[iy + ACTOR.X],h
 		ld		[iy + ACTOR.Y],l
-		
+
+		ld		[new_actor_ptr],iy			;save return value
 		;xor		a
 		;ld		[iy + ACTOR.Moving],a								;default is not moving
 
@@ -67,13 +68,17 @@ AddEnemy:
 		dec		a							;table start on index 1
 
 		;12*Val = 8*Val + 4*Val
-		ld		h,0
+/*		ld		h,0
 		ld		l,a
 [2]		add		hl,hl		;4*Val
 		ld		d,h
 		ld		e,l			;de=4*Val
 		add		hl,hl		;hl=8*Val		
 		add		hl,de
+*/		
+		ld		h,0
+		ld		l,a
+[4]		add		hl,hl		;x16
 		ld		de,ActorSetupInfoTable
 		add		hl,de		;hl source
 		
@@ -84,7 +89,7 @@ AddEnemy:
 		push	iy
 		pop		de			;de ready
 
-		ld		bc,12
+		ld		bc,14;12
 		ldir				;copies al initial values from ACTOR.Moving to ACTOR.shape_info_ptr
 
 		;pop		iy
@@ -228,6 +233,9 @@ RunEnemyLogic:
 		;common tasks
 		inc     (ix+ACTOR.ANIM_CNT)
 
+		;if ScriptControlled, don't run its logic
+		bit		4,(ix+ACTOR.ControlFlags)			;what a nice instruction!
+		jp		nz,.after_update_enemy_particular_logic		;do engine stuff straight away if ScriptControlled
 		;
 		ld		de,.after_update_enemy_particular_logic
 		push	de
@@ -237,8 +245,13 @@ RunEnemyLogic:
 		jp		(hl)
 
 .after_update_enemy_particular_logic:
-		jp		MoveActor
+		call	MoveActor					;TODO: next code is MoveActor. Remove this jp
 
+		ld		l,(ix+ACTOR.update_scenes_ptr+0)
+		ld		h,(ix+ACTOR.update_scenes_ptr+1)		
+
+		jp		(hl)
+		
 
 
 
@@ -656,6 +669,8 @@ ActorSetupInfoTable:
 	dw	EnemyRegularKill
 	dw	ShotCollisionRegular
 	dw	IMPACT_SHAPE_COMMON
+	dw	Enemy1UpdateScene
+	dw	#FFFF							;not in use
 
 ;WEAPONLASER_ID
 	db	1, #FF, 00000000b, SCENE_WEAPONLASER_0
@@ -663,6 +678,8 @@ ActorSetupInfoTable:
 	dw	EmptyKill
 	dw	#ffff				;N/A
 	dw	#ffff				;N/A
+	dw	NoAnim				;N/A
+	dw	#FFFF							;not in use
 
 ;REGULAREXPLOSION_ID
 	db	0, #FF, 00000000b, SCENE_REGULAREXPLOSION_0
@@ -670,8 +687,11 @@ ActorSetupInfoTable:
 	dw	EmptyKill
 	dw	#ffff				;N/A	
 	dw	#ffff				;N/A
+	dw	NoAnim				;N/A
+	dw	#FFFF							;not in use
 
-
+NoAnim:
+	ret
 
 /*
 

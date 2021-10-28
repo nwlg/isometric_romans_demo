@@ -34,14 +34,6 @@ InitEnemy_1:
 
 ; ix - ACTOR ptr
 LogicEnemy_1:
-//update_enemy1_variables:
-		;call	might_change_scene	
-		ld		h,SCENE_ENEMY_0
-		ld		l,SCENE_ENEMY_3
-		ld		b,3
-		call	Anim3FramesActor
-
-
 
 		//This is just a quick test...
 		call	checkIfICanMoveDependingOnDirection
@@ -98,6 +90,17 @@ checkIfICanMoveDependingOnDirection:
 		dw	character_can_move_up
 
 
+
+
+
+
+Enemy1UpdateScene:
+//update_enemy1_variables:
+		;call	might_change_scene	
+		ld		h,SCENE_ENEMY_0
+		ld		l,SCENE_ENEMY_3
+		ld		b,3
+		jp		Anim3FramesActor
 
 
 
