@@ -723,8 +723,21 @@ addObjectQueueIsoCoord:
 
 
 
+init_player_variables:
+		;TODO there are many better ways to do this
+		;ld		ix,player
+		;ld		[ix + ACTOR.id],PROTA_ID
+		;ld		[ix + ACTOR.X],3*16 -8
+		;ld		[ix + ACTOR.Y],8*16 -8
+		;ld		[ix + ACTOR.SpriteId],SCENE_PLAYER_0
+		set		3,[ix + ACTOR.ControlFlags]	;set player controlled
+		
+		ret
 
 
+update_player_scene:
+		ld		b,3
+		jp		Anim2FramesActor
 
 
 
@@ -737,8 +750,14 @@ update_player_variables:
 
 		inc     (ix+ACTOR.ANIM_CNT)
 
+/*
+		;no this is in update_player_scene
+
 		ld		b,3
 		call	Anim2FramesActor
+*/
+
+
 
 		;ld		ix,player
 		;call	update_controllers_status
@@ -767,7 +786,7 @@ update_player_variables:
 		ld		h,(ix+ACTOR.X)
 		ld		l,(ix+ACTOR.Y)	
 		ld		iy,laser
-		call	AddEnemy.add_enemy1		;this should be JP but	
+		jp		AddFixedActor			;this should be JP but	
 										;AddEnemy.add_enemy1 ends doing an extra pop ix
 										;so this call AddEnemy.add_enemy1 will add an extra push
 										;to balance that pop ix
@@ -1202,22 +1221,6 @@ getObjectIsoFrom2dPx:
 
 
 
-init_game_vars:
-		
-		;TODO there are many better ways to do this
-		ld		ix,player
-		ld		[ix + ACTOR.id],PROTA_ID
-		ld		[ix + ACTOR.X],3*16 -8
-		ld		[ix + ACTOR.Y],8*16 -8
-		ld		[ix + ACTOR.SpriteId],SCENE_PLAYER_0
-
-
-		ld		hl,EnemyRegularKill
-		ld		[ix+ACTOR.kill_logic_ptr+0],l
-		ld		[ix+ACTOR.kill_logic_ptr+1],h		
-		
-		jp		init_multithread_script_engine
-		
 
 
 

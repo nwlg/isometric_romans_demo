@@ -55,8 +55,22 @@ LogicGame:
 GameInit:
 		di
 
-		call	init_game_vars
-		
+		call	init_multithread_script_engine
+
+; C -  Actor ID
+; HL - H=X,L=Y 2D location
+; IY - ptr struct
+; return
+;   [new_actor_ptr] - ptr actor str
+		;ld		hl,.carryon
+		;push	hl				;***
+		ld		iy,player
+		ld		c, PROTA_ID
+		ld		h, 3*16 -8
+		ld		l, 8*16 -8
+		call	AddFixedActor	;it does an extra pop inside***
+
+.carryon:
 		call	setup_graphic_mode_and_blitter
 
 		ei
@@ -389,7 +403,7 @@ GameMain:
 1:
 		;;;;;debug_line 1
 
-		call	update_player_variables					;listen controllers and update player variables
+		;call	update_player_variables					;listen controllers and update player variables
 
 		;call	update_player_scroll		;TODO: sure isoX & isoY are the latest?
 		

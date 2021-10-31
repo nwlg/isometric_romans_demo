@@ -5,11 +5,10 @@
 ;figlet -w 160 -f banner text
 
 
-ENEMY_1_ID                  equ     1
-WEAPONLASER_ID              equ     2
-REGULAREXPLOSION_ID			equ		3
-PROTA_ID	                equ     #FE
-
+PROTA_ID	                equ     1
+ENEMY_1_ID                  equ     2
+WEAPONLASER_ID              equ     3
+REGULAREXPLOSION_ID			equ		4
 
 
 
@@ -30,8 +29,6 @@ PROTA_ID	                equ     #FE
 ; return
 ;   [new_actor_ptr] - ptr actor str
 AddEnemy:	
-		push    ix      ;(****)
-
 		;search iy on actors for space
 		;free slot is that one which:
 		; ACTOR.id==0 && ACTOR.ControlFlags bit7 is 0
@@ -54,7 +51,19 @@ AddEnemy:
 		bit		7,(iy+ACTOR.ControlFlags)
 		jr		nz,.next_slot		;got back, search another slot
 		;free slot found!
+
+; *************************************
+; Adds Actor in a fixed struc position
+; *************************************
+;C -  Actor ID
+;HL - H=X,L=Y 2D location
+;iy - ptr struct
+; return
+;   [new_actor_ptr] - ptr actor str
+AddFixedActor:
+
 .add_enemy1:		;leave this label, it's a way to create a new actor give already a free slot
+		push    ix      ;(****)
 
 		ld		[iy + ACTOR.id],c
 		ld		[iy + ACTOR.X],h
@@ -184,7 +193,7 @@ AddEnemy:
 ;#     #  ####  #    # #     # ###### ###### ####### #    # ###### #    # # ######  ####  #######  ####   ####  #  ####
 
 RunAllEnemiesLogic:
-		ld		ix,laser;actors
+		ld		ix,player;laser;actors
 .loop:
 		ld		a,(ix)
 		inc		a					;#ff? end of the list?
@@ -647,6 +656,7 @@ ShotCollisionRegular:
 
 init_enemy_by_id_table:
         dw      #ffff           	 	;empty  0
+		dw		init_player_variables	;PROTA_ID
         dw      InitEnemy_1     	 	;ENEMY_1_ID
 		dw      Init_WeaponLaser     	;WEAPONLASER_ID
 		dw		Init_RegularExplosion	;REGULAREXPLOSION_ID
@@ -663,6 +673,15 @@ init_enemy_by_id_table:
 ;shot_collision_ptr						word
 ;shape_info_ptr	
 ActorSetupInfoTable:
+;PROTA_ID
+	db	0, 10, 00001000b, SCENE_PLAYER_0	;player controlled
+	dw	update_player_variables
+	dw	EnemyRegularKill
+	dw	#ffff
+	dw	#ffff
+	dw	update_player_scene
+	dw	#FFFF							;not in use
+
 ;ENEMY_1_ID
 	db	1, 10, 01100000b, SCENE_ENEMY_0
 	dw	LogicEnemy_1
