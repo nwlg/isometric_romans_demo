@@ -62,13 +62,11 @@ GameInit:
 ; IY - ptr struct
 ; return
 ;   [new_actor_ptr] - ptr actor str
-		;ld		hl,.carryon
-		;push	hl				;***
 		ld		iy,player
 		ld		c, PROTA_ID
 		ld		h, 3*16 -8
 		ld		l, 8*16 -8
-		call	AddFixedActor	;it does an extra pop inside***
+		call	AddFixedActor
 
 .carryon:
 		call	setup_graphic_mode_and_blitter

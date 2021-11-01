@@ -504,6 +504,55 @@ CM02_SET_ACTOR_SPEED:
 
 
 
+;2 parms:	1 byte:index actors list index (0 player, 1 laser, ...)
+;			1 byte:index actors_script_list slot
+CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT:
+; a 	- index actors list index
+; [hl] 	- index actors_script_list slot
+		ex		de,hl			;save hl on de
+		ld		bc,player
+		ld		h,0
+		ld		l,a
+[6]		add		hl,hl		;x64
+		add		hl,bc
+		push	hl
+		
+		ex		de,hl
+		ld		a,[hl]
+		
+		ld		hl,actors_script_list
+		call	ADD_HL_2A
+
+		pop		bc
+		ld		[hl],c
+		inc		hl
+		ld		[hl],b
+		ret
+
+
+; parms
+; A 	- index on actors_script_list
+; [HL]	- ACTOR struct field offset
+; [HL+1]- value to set
+CM04_SET_ACTOR_VALUE:
+		push	hl
+		ld		hl,actors_script_list
+		call	ADD_HL_2A
+		ex		de,hl
+		pop		hl
+		ld		a,[hl]
+		inc		hl
+		ld		b,[hl]
+		ex		de,hl		
+		ld		e,[hl]
+		inc		hl
+		ld		d,[hl]
+		ex		de,hl		
+		;hl - base address str actor
+		ADD_HL_A			;apply field offset
+		ld		[hl],b		;set value
+		ret
+
 
 /*
 
@@ -737,7 +786,7 @@ NO_IMPLEMENTED	equ	#FFFF
 
 
 PARAMETERS:
-	db 	1, 5, 6, 2, 1, 4, 1, 1, 1, 1
+	db 	1, 5, 6, 3, 4, 1, 1, 1, 1, 1
 	db 	3, 3, 1, 1, 1, 1, 1, 1, 1, 1
 	ds	(#E0-20), 1
 	db	1, 1, 2, 1, 1, 1, 1, 1, 1, 1
@@ -750,7 +799,8 @@ PARAMETERS:
 ;#E0 - #FF  control structures and reserved commands
 COMMAND_TABLE:
 
-	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
+	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT, CM04_SET_ACTOR_VALUE
+	dw	NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	ds	(#E0-20)*2, #FF
 ;from #E0
@@ -759,7 +809,7 @@ COMMAND_TABLE:
     dw	CMF4_DO_LOOP, CMF5_GOTO
 
 
-     
+
 
 /*
 SCRIPT_0_ADD_BASIC_ENEMY:	 
@@ -773,6 +823,7 @@ SCRIPT_0_ADD_BASIC_ENEMY:
 	db	KILLTHREAD
 */
 
+/*
 SCRIPT_0_ADD_BASIC_ENEMY:	 
 	db	SPAWN_ACTOR, ENEMY_1_ID, 4*16 -8, 14*16 -8, 0
 SCRIPT_1_ADD_BASIC_ENEMY_LOOP:	
@@ -797,6 +848,37 @@ SCRIPT_1_ADD_BASIC_ENEMY_LOOP:
 	db		YIELD
 	db	END_LOOP
 	db	GOTO_SCRIPT, #01 ;SCRIPT_1_ADD_BASIC_ENEMY_LOOP
+
+*/
+
+
+SCRIPT_0_ADD_BASIC_ENEMY:	 
+	db	ASSIGN_EXISTING_ACTOR_TO_SLOT, #0, #0
+	db	SET_ACTOR_VALUE, #0, ACTOR.ControlFlags	, #10
+	db	SET_ACTOR_VALUE, #0, ACTOR.Moving		, #01
+SCRIPT_1_ADD_BASIC_ENEMY_LOOP:	
+	db	SET_ACTOR_SPEED, 0
+	dw						#0000, -#0180	;x,y
+	db	DO_LOOP, 30
+	db		YIELD
+	db	END_LOOP
+	db	SET_ACTOR_SPEED, 0
+	dw						#0180, #0000	;x,y
+	db	DO_LOOP, 30
+	db		YIELD
+	db	END_LOOP
+	db	SET_ACTOR_SPEED, 0
+	dw						#0000, #0180	;x,y
+	db	DO_LOOP, 30
+	db		YIELD
+	db	END_LOOP
+	db	SET_ACTOR_SPEED, 0
+	dw						-#0180, #0000	;x,y
+	db	DO_LOOP, 30
+	db		YIELD
+	db	END_LOOP
+	db	GOTO_SCRIPT, #01 ;SCRIPT_1_ADD_BASIC_ENEMY_LOOP
+
 
 
 
@@ -932,12 +1014,33 @@ HALT_				EQU	#06		;0 parm
 */
 
 SPAWN_ACTOR			EQU	#01			;Spawns new actor
-									;4 parameters: ACTOR_ID, 2d x, 2d y, actors_script_list index
+									;4 parameters: 
+									;		ACTOR_ID, 
+									;		2d x, 2d y,
+									;		actors_script_list index where is going to be kept
 									;example 	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0
 
 SET_ACTOR_SPEED		EQU	#02			;Assigns new speed values
-									;5 parameters:1 byte: actors_script_list index,    2words: word SpeedX, word SpeedY 
+									;5 parameters:
+									;		1 byte: actors_script_list index
+									;		2 words: word SpeedX, word SpeedY 
 									;example   #00, #0100, #0000
+
+ASSIGN_EXISTING_ACTOR_TO_SLOT	EQU	#03	;assigns an actor from actors list to actors_script_list slot
+									;2 parameters: 
+									;		1 byte:index actors list index (0 player, 1 laser, ...)
+									;		1 byte:index actors_script_list slot
+									;exampl		#00, #00
+
+SET_ACTOR_VALUE		EQU	#04			;Set value to an actor field on actors_script_list index
+									;3 parameter:
+									;		1 byte:index actors_script_list slot
+									;		1 byte:actor field offset
+									;		1 byte:value
+									;example	#00, ACTOR.ControlFlags, #10
+
+
+
 
 
 SETFLAG				EQU	#0A				;Sets flag value (global variable) 2 parameteres: flag number, value

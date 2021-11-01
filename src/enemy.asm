@@ -244,7 +244,7 @@ RunEnemyLogic:
 
 		;if ScriptControlled, don't run its logic
 		bit		4,(ix+ACTOR.ControlFlags)			;what a nice instruction!
-		jp		nz,.after_update_enemy_particular_logic		;do engine stuff straight away if ScriptControlled
+		jp		nz,.after_update_enemy_particular_logic		;do script engine stuff straight away if ScriptControlled
 		;
 		ld		de,.after_update_enemy_particular_logic
 		push	de
@@ -254,7 +254,8 @@ RunEnemyLogic:
 		jp		(hl)
 
 .after_update_enemy_particular_logic:
-		call	MoveActor					;TODO: next code is MoveActor. Remove this jp
+		bit		3,[ix + ACTOR.ControlFlags]	; Human controlled? NZ-> yes
+		call	z,MoveActor					; TODO: next code is MoveActor. Remove this jp
 
 		ld		l,(ix+ACTOR.update_scenes_ptr+0)
 		ld		h,(ix+ACTOR.update_scenes_ptr+1)		
@@ -671,14 +672,16 @@ init_enemy_by_id_table:
 ;update_logic_ptr						word
 ;kill_logic_ptr							word
 ;shot_collision_ptr						word
-;shape_info_ptr	
+;shape_info_ptr							word
+;update_scenes_ptr						word
+
 ActorSetupInfoTable:
 ;PROTA_ID
 	db	0, 10, 00001000b, SCENE_PLAYER_0	;player controlled
 	dw	update_player_variables
 	dw	EnemyRegularKill
-	dw	#ffff
-	dw	#ffff
+	dw	#ffff							;main loop controls that
+	dw	#ffff							;main loop controls that
 	dw	update_player_scene
 	dw	#FFFF							;not in use
 

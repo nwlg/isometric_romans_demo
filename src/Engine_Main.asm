@@ -786,10 +786,7 @@ update_player_variables:
 		ld		h,(ix+ACTOR.X)
 		ld		l,(ix+ACTOR.Y)	
 		ld		iy,laser
-		jp		AddFixedActor			;this should be JP but	
-										;AddEnemy.add_enemy1 ends doing an extra pop ix
-										;so this call AddEnemy.add_enemy1 will add an extra push
-										;to balance that pop ix
+		jp		AddFixedActor			
 
 
 .right:
