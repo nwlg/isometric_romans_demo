@@ -737,6 +737,7 @@ setIM2tableAndHook:
 	;include		"copy_queue.asm"
 	include		"sound.asm"
 	include		"multithread_script.asm"
+	include  	"triggers_logic.asm"
 
 
 

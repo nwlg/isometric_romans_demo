@@ -119,11 +119,12 @@ floor_2Dmap:			ds	256
 
 
 
-
-
-
-
-
+;;;; TRIGGERS STUFF
+ACTUAL_ROOM_TRIGGERS_TABLE	ds MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE,#FF; max 4 triggers, 4 bytes each
+									;1 byte: script number index at SCRIPT_TABLE
+									;    #FF means trigger not in use
+									;2 bytes: ptr trigger handler
+									;4 byte: parameters
 ;;;; MULTI THREAD SCRIPT ENGINE
 SCRIPT_TABLE:		ds	2*4,0
 ;	dw	SC00, SC01, SC02, SC03

@@ -234,6 +234,8 @@ GameInit:
 		call	AddEnemy
 
 
+		call	init_trigger_list
+
 
 		xor		a
 		ld		(no_commands),a
@@ -413,8 +415,8 @@ GameMain:
 
 		call	ChkPlayerCollisions
 
-		call	checkIfCreateNewActor		;//TEMPORARY!!
-
+		;call	checkIfCreateNewActor		;//TEMPORARY!!
+		call	process_triggers_list
 
 
 
