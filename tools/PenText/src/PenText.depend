@@ -1,0 +1,86 @@
+# depslib dependency file v1.0
+1356094771 source:/home/luis/Dropbox/Desarrollo/Pentext/PenText/src/PenText.cpp
+	"../include/PenText.h"
+
+1356094750 /home/luis/Dropbox/Desarrollo/Pentext/PenText/include/PenText.h
+	<iostream>
+	<vector>
+	"../include/parser.h"
+
+1231745196 /home/luis/Dropbox/Desarrollo/Pentext/PenText/include/parser.h
+
+1356098022 source:/home/luis/Dropbox/Desarrollo/Pentext/src/src/PenText.cpp
+	"../include/PenText.h"
+
+1356103242 /home/luis/Dropbox/Desarrollo/Pentext/src/include/PenText.h
+	<iostream>
+	<vector>
+	"../include/parser.h"
+	"../include/constantes.h"
+
+1231745196 /home/luis/Dropbox/Desarrollo/Pentext/src/include/parser.h
+
+1356094896 source:/home/luis/Dropbox/Desarrollo/Pentext/src/src/main.cpp
+	"../include/main.h"
+
+1356094832 /home/luis/Dropbox/Desarrollo/Pentext/src/include/main.h
+	<iostream>
+	<string.h>
+	"../include/parser.h"
+	"../include/PenText.h"
+
+1356094678 source:/home/luis/Dropbox/Desarrollo/Pentext/src/src/parser.cpp
+	"../include/parser.h"
+
+1356095433 /home/luis/Dropbox/Desarrollo/Pentext/src/include/constantes.h
+
+1356094896 source:/home/luis/Dropbox/Desarrollo/PenText/src/src/main.cpp
+	"../include/main.h"
+
+1356094832 /home/luis/Dropbox/Desarrollo/PenText/src/include/main.h
+	<iostream>
+	<string.h>
+	"../include/parser.h"
+	"../include/PenText.h"
+
+1231745196 /home/luis/Dropbox/Desarrollo/PenText/src/include/parser.h
+
+1371158319 /home/luis/Dropbox/Desarrollo/PenText/src/include/PenText.h
+	<iostream>
+	<vector>
+	"../include/parser.h"
+	"../include/constantes.h"
+
+1371158334 /home/luis/Dropbox/Desarrollo/PenText/src/include/constantes.h
+
+1356094678 source:/home/luis/Dropbox/Desarrollo/PenText/src/src/parser.cpp
+	"../include/parser.h"
+
+1371158319 source:/home/luis/Dropbox/Desarrollo/PenText/src/src/PenText.cpp
+	"../include/PenText.h"
+
+1356094896 source:/Users/luis/Dropbox/desarrollo/PenText/src/src/main.cpp
+	"../include/main.h"
+
+1356094832 /Users/luis/Dropbox/desarrollo/PenText/src/include/main.h
+	<iostream>
+	<string.h>
+	"../include/parser.h"
+	"../include/PenText.h"
+
+1231745196 /Users/luis/Dropbox/desarrollo/PenText/src/include/parser.h
+
+1371158319 /Users/luis/Dropbox/desarrollo/PenText/src/include/PenText.h
+	<iostream>
+	<vector>
+	"../include/parser.h"
+	"../include/constantes.h"
+
+1371158334 /Users/luis/Dropbox/desarrollo/PenText/src/include/constantes.h
+
+1356094678 source:/Users/luis/Dropbox/desarrollo/PenText/src/src/parser.cpp
+	"../include/parser.h"
+
+1388603698 source:/Users/luis/Dropbox/desarrollo/PenText/src/src/PenText.cpp
+	"../include/PenText.h"
+

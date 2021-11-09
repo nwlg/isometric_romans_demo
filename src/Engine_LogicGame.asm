@@ -313,6 +313,10 @@ startPanel:
 */
 
 create_new_actor:
+
+
+
+
 		ld		(hl), SHOOTING_CADENCE
 
 		ld		c,ENEMY_1_ID
@@ -343,6 +347,11 @@ delete_actor:
 		jp		.loop
 */
 add_script:
+
+		ld		a,0
+		call	extract_text_index
+		ret
+
 		ld		c,0
 		jp		hook_script_thread
 
@@ -415,8 +424,8 @@ GameMain:
 
 		call	ChkPlayerCollisions
 
-		;call	checkIfCreateNewActor		;//TEMPORARY!!
-		call	process_triggers_list
+		call	checkIfCreateNewActor		;//TEMPORARY!!
+		;call	process_triggers_list
 
 
 

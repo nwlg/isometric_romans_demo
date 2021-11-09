@@ -1,0 +1,40 @@
+# Project: PenText
+# Makefile created by Dev-C++ 4.9.9.2
+
+CPP  = g++.exe
+CC   = gcc.exe
+WINDRES = windres.exe
+#RES  = obj/Release/src/Project1_private.res
+OBJ  = obj/Release/src/PenText.o obj/Release/src/main.o obj/Release/src/parser.o $(RES)
+LINKOBJ  = obj/Release/src/PenText.o obj/Release/src/main.o obj/Release/src/parser.o 
+#$(RES)
+LIBS =  -L"C:/Dev-Cpp/lib"  
+INCS =  -I"C:/Dev-Cpp/include" 
+CXXINCS =  -I"C:/Dev-Cpp/lib/gcc/mingw32/3.4.2/include"  -I"C:/Dev-Cpp/include/c++/3.4.2/backward"  -I"C:/Dev-Cpp/include/c++/3.4.2/mingw32"  -I"C:/Dev-Cpp/include/c++/3.4.2"  -I"C:/Dev-Cpp/include" 
+BIN  = ../PenText.exe
+CXXFLAGS = $(CXXINCS)  
+CFLAGS = $(INCS)  
+RM = rm -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before ../PenText.exe all-after
+
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o "..\PenText.exe" $(LIBS)
+
+obj/Release/src/PenText.o: src/PenText.cpp
+	$(CPP) -c src/PenText.cpp -o obj/Release/src/PenText.o $(CXXFLAGS)
+
+obj/Release/src/main.o: src/main.cpp
+	$(CPP) -c src/main.cpp -o obj/Release/src/main.o $(CXXFLAGS)
+
+obj/Release/src/parser.o: src/parser.cpp
+	$(CPP) -c src/parser.cpp -o obj/Release/src/parser.o $(CXXFLAGS)
+
+#obj/Release/src/Project1_private.res: Project1_private.rc 
+#	$(WINDRES) -i Project1_private.rc --input-format=rc -o obj/Release/src/Project1_private.res -O coff 
