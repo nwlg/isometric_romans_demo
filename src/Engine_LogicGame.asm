@@ -88,14 +88,18 @@ GameInit:
 		G9kWriteReg G9K_SPR_PAL_CTRL,#00					;base palette offset 0
 		G9kWriteReg	G9K_CTRL,#82
 		
-		G9kWriteReg	G9K_BACK_DROP_COLOR,0
-		
+		G9kWriteReg	G9K_BACK_DROP_COLOR,01					;color 1 is always black
+															;don't use color 0 as back drop color
+															;because it will be text color
 		
 		ld		a,#c9
 		ld		[HINT],a                                ;;;;TODO: remove this
 
 
-		call	set_border_color_to_pitch_black
+		;call	set_border_color_to_pitch_black
+		ld		hl,#1f1f
+		ld		b,#1f
+		call	set_border_color_to_any_color
 
 		ld		hl,vram_doublebuffer_clean_512x256_block
 		ld		de,#1111			;4 pixels !!
@@ -110,10 +114,16 @@ GameInit:
 		ld		hl,vram_panel0_256x82_block
 		call	load_bitmap
 
+		ld		de,font_info
+		ld		hl,vram_font_location_256x24
+		call	load_bitmap
 
+		
 		ld		hl,floor_2Dmap							;TODO: floor tiles origin can be in another place
 		call	paintFloor
 
+		;di
+		;jr		$
 
 
 		G9kWriteReg	G9K_INT_ENABLE,00000011b
@@ -348,8 +358,41 @@ delete_actor:
 */
 add_script:
 
-		ld		a,0
+		ld		a,2
 		call	extract_text_index
+		ld		HL,STRING_BUFFER
+		ld		BC, #0107
+		call	PRINTSTR
+
+		ld		a,3
+		call	extract_text_index
+		ld		HL,STRING_BUFFER
+		ld		BC, #0207
+		call	PRINTSTR
+
+		ld		a,4
+		call	extract_text_index
+		ld		HL,STRING_BUFFER
+		ld		BC, #0307
+		call	PRINTSTR
+
+		ld		a,1
+		call	extract_text_index
+		; PRINTSTR: Prints string pointed by HL at BC coords. BC = y,x
+		; C (Column) coordinate is counted like 6 píxels columns
+		ld		HL,STRING_BUFFER
+		ld		BC, #0407
+		call	PRINTSTR
+
+		ld		a,5
+		call	extract_text_index
+		; PRINTSTR: Prints string pointed by HL at BC coords. BC = y,x
+		; C (Column) coordinate is counted like 6 píxels columns
+		ld		HL,STRING_BUFFER
+		ld		BC, #0507
+		call	PRINTSTR
+
+
 		ret
 
 		ld		c,0

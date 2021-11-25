@@ -120,6 +120,9 @@ floor_2Dmap:			ds	256
 ;;;; TEXT
 STRING_BUFFER			ds BUFFER_SIZE
 TEXT_ATTR				dw	#0000
+copy_letter_struct		db 0,00000010b	;extra 512 x charset in VRAM
+						dw 0,0,0
+						dw 6,8
 
 ;;;; TRIGGERS STUFF
 ACTUAL_ROOM_TRIGGERS_TABLE	ds MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE,#FF; max 4 triggers, 4 bytes each

@@ -2063,6 +2063,10 @@ vram_panel0_256x82_block:
 		dw		1536,0
 		dw		256,82		;width & height
 
+vram_font_location_256x24:
+		dw		512,256		;x,y
+		dw		256,24		;width & height
+
 
 
 bitmap0:
@@ -2079,6 +2083,9 @@ panel0:
 		db	4, 4
 		dw	panel0_end - #8000
 
+font_info:
+		db	8,8
+		dw	font_end - #8000
 
 
 

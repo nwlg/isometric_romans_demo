@@ -18,9 +18,11 @@ extract_text_index:
 ; PRINTSTR: Prints string pointed by HL at BC coords. BC = y,x
 ; C (Column) coordinate is counted like 6 píxels columns
 PRINTSTR:
+        G9kWriteReg G9K_LOP,G9K_LOP_WCSC
+
         ld      a, (hl)
         and     a
-        ret     z
+        jr      z,.end
 
         cp      1               ;text is \01
         jr.     z, SET_ATTR
@@ -37,7 +39,9 @@ PRINTSTR:
         inc     hl
         inc     c
         jr      PRINTSTR
-
+.end:
+        G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP
+        ret
 
 SET_ATTR
         inc     hl
@@ -62,7 +66,7 @@ NEWLINE:
         ;;ld      c, a
         ld      c, TEXT_X_INIT
         ld      a, b
-        cp      Y_LIMIT
+        cp      TEXT_Y_LIMIT
         jr      z, NL_LIMIT
         inc     b
         ret
@@ -78,12 +82,12 @@ NL_HOOK:
 ; PRINTCHR: Prints char from A at BC coordinates
 ; Input:  A = Input char, BC = y,x
 ; Output: DE = Dirección donde está el carácter
-; C (Column) coordinate is counted like 6 píxels columns
+; C (Column) coordinate is counted in 6 píxels columns
 PRINTCHR:
 	push	        af
 	ld		a,[TEXT_ATTR]
-	cp		#07	
-	jp		nz,far_call_5				
+	or              a	
+	jp		nz,#ffff;far_call_5				
 	;jp		nz,PRINTCHR_COLOR
 
 	pop		af
@@ -94,53 +98,68 @@ PRINTCHR:
 [3]	sla		b			;dest y  x8
 	push	        bc			;preserve b
 	;dest x x6
-	ld		h,6
-	ld		e,c			
-	call	        Mul8b		;dest x x6
+;since 6*A  = 4*A + 2*A we can do it fast
+        ld              h,0
+        ld              l,c
+        add             hl,hl           ;Xx2
+        ld              d,h
+        ld              e,l             
+        add             hl,hl           ;Xx4
+        add             hl,de           ;done 6*X
 
-.x8fontsize_entry_point:
-	
-	;ld		l,c			;x
-	ld		[lmmm_font_str+4],hl
+.x8fontsize_entry_point
+	;DEST X
+        ;hl holds pure X coord, but destX is + #0600
+        set             1,h
+        set             2,h             ; so now hl=hl+#0600
+        ;ld              a,h
+        ;or              #06
+        ;ld              h,a             ; so now hl=hl+#0600
+
+	ld		[copy_letter_struct+4],hl
+        ;DEST Y
 	pop		bc			;restore b		;TODO: this could be optimized!!!
-	ld		h,1			;y high always first page !!!!!!!!!!!!!!!!!!!!!!!!!!
+	ld		h,0			;y is above
 	ld		l,b			;y
 [2]	inc		l			; a little bit of offset on Y (un poco mas abajo) ***************
-	ld		[lmmm_font_str+6],hl
+	ld		[copy_letter_struct+6],hl
 
 
 ;32 characters per row
 	sub		' '			;first character is SPACE (ascii 32) after sub is 0
 	cp		32			;first row 0-31
 	jr		nc,.second_row
-	ld		bc,160+768				;first font row (third page, y=160)
+	ld		bc,256				;first font row (y=256)
 	jr		.cont
 .second_row:
-	cp		64					;third row?
+	cp		64				;third row?
 	jr		nc,.third_row
-	ld		bc,160+768+8	;second row
+	ld		bc,256+8	;second row
 	sub		32					;
 	jr		.cont
 .third_row:
-	ld		bc,160+768+8+8	;third row
+	ld		bc,256+8+8	;third row
 	sub		64
 		
 		
 .cont:
 	push	ix
-	ld		ix,lmmm_font_str
+	ld		ix,copy_letter_struct
+        ;SRC Y
 	;setting src y
 	ld		[ix+2],c
 	ld		[ix+3],b
-	;src x
+	;SRC X
+        ;src x
 [3]	sla		a				;char index x8		
-	ld		h,0				;source starts at 768 (page 3) hexa is #03 #xx
-	ld		l,a
-	ld		[ix+0],l
-	ld		[ix+1],h
+                                                        ;source starts at 512, so let's add 512
+	;ld		h,00000010b                      ;extra 512
+	;ld		l,a
+	ld		[ix+0],a;l
+	;ld		[ix+1],00000010b 
 
-	ld		hl,lmmm_font_str
-	call	#c009;#c000		;DoCopy_plain	;DoCopy		;FARCALL
+	ld		hl,copy_letter_struct
+	call	        G9kCopyXYToXY;#c009;#c000		;DoCopy_plain	;DoCopy		;FARCALL
 
 	pop		ix			;TODO:... check if we should get rid of this
 	pop		de			;TODO ... check if we should get rid of this

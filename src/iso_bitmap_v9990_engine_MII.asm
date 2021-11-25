@@ -773,7 +773,7 @@ panel0_end:
 		org	#8000
 memory_initial_values:
 		incbin		"memory.out"
-memory_initial_values_end:		
+memory_initial_values_end:
 		ds	#c000-$
 ;;;PAGE5 END
 
@@ -841,4 +841,12 @@ PT_nogetnewbyte:        rl      c                       ;Introducir el bit extra
 
 	ds	#c000-$
 ;;;PAGE7 END
+
+;;;PAGE8
+		org	#8000
+font:
+		incbin		"../resources/fonts/charset_reverse_0.raw"
+font_end:
+		ds	#c000-$
+;;;PAGE8 END
 
