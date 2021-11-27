@@ -24,63 +24,69 @@ extract_text_index:
 ; HL - PTR String to print (usually STRING_BUFFER)
 ; BC - yx coords (X is 6px chars)
 PRINTSTR_FORMAT:
-     exx                        ; Vamos a usar los registros alternativos para no cargarnos los datos de entrada
 
-     ld hl, TOKEN_BUFFER
-     ld de, TOKEN_BUFFER+1
-     ld bc, TOKEN_BUFFER_SIZE - 1
-     ld (hl), 0
-     ldir                       ; Limpiamos el buffer de tokens
+        G9kWriteReg G9K_LOP,G9K_LOP_WCSC               ;no transpararencia
 
-     exx                        ; Recuperamos nuestros datos de entrada
+        exx                        ; Vamos a usar los registros alternativos para no cargarnos los datos de entrada
 
-     ld de, TOKEN_BUFFER
+        ld hl, TOKEN_BUFFER
+        ld de, TOKEN_BUFFER+1
+        ld bc, TOKEN_BUFFER_SIZE - 1
+        ld (hl), 0
+        ldir                       ; Limpiamos el buffer de tokens
 
-     ex af, af'
-     xor a                      ; A' va a ser el contador de la longitud de la palabra
-     ex af, af'
+        exx                        ; Recuperamos nuestros datos de entrada
+
+        ld de, TOKEN_BUFFER
+
+        ex af, af'
+        xor a                      ; A' va a ser el contador de la longitud de la palabra
+        ex af, af'
 
 PSTR_FORMAT_LOOP0:
 
-     ld a, (hl)
+        ld a, (hl)
 
-     cp 32                      ; El carácter actual es un espacio?
-     jr z, PSTR_FORMAT_HOOK0    ; Si es que sí: se acaba la palabra
-     and a                      ; Si es un 0, se acaba la frase, pero la última palabra también hay que escribirla
-     jr z, PSTR_FORMAT_HOOK0
+        cp 32                      ; El carácter actual es un espacio?
+        jr z, PSTR_FORMAT_HOOK0    ; Si es que sí: se acaba la palabra
+        and a                      ; Si es un 0, se acaba la frase, pero la última palabra también hay que escribirla
+        jr z, PSTR_FORMAT_HOOK0
 
-     ld (de), a                 ; Ponlo en el búffer
-     inc de                     ; Y pasamos al siguiente
-     inc hl
-     cp 32
-     jr c, PSTR_FORMAT_LOOP0    ; Por debajo de 32 son códigos de control, y no cuentan para el formateo
-     ex af, af'
-     inc a                      ; Y sumamos uno a la duración de la palabra
-     ex af, af'
-     jr PSTR_FORMAT_LOOP0
+        ld (de), a                 ; Ponlo en el búffer
+        inc de                     ; Y pasamos al siguiente
+        inc hl
+        cp 32
+        jr c, PSTR_FORMAT_LOOP0    ; Por debajo de 32 son códigos de control, y no cuentan para el formateo
+        ex af, af'
+        inc a                      ; Y sumamos uno a la duración de la palabra
+        ex af, af'
+        jr PSTR_FORMAT_LOOP0
 
 PSTR_FORMAT_HOOK0:
 
-     push hl
+        push hl
 
-     ex af, af'
-     add a, c                   ; Sumamos a A' (Longitud de la palabra) la Columna actual
-     cp TEXT_LINE_X_LIMIT                 ; Lo comparamos con el límite
-     call nc, NEWLINE           ; Si nos pasamos, nueva línea
+        ex af, af'
+        add a, c                   ; Sumamos a A' (Longitud de la palabra) la Columna actual
+        cp TEXT_LINE_X_LIMIT                 ; Lo comparamos con el límite
+        call nc, NEWLINE           ; Si nos pasamos, nueva línea
 
-     ld hl, TOKEN_BUFFER
-     call PRINTSTR
-     pop hl
+        ld hl, TOKEN_BUFFER
+        call PRINTSTR
+        pop hl
 
-     ld a, (hl)                 ; Si el primer carácter a imprimir es un 0
-     and a                      ; es que ya has terminado, y te puedes volver
-     ret z
+        ld a, (hl)                 ; Si el primer carácter a imprimir es un 0
+        and a                      ; es que ya has terminado, y te puedes volver
+        jr z,.end
 
-     inc hl                     ; Ahora hay que saltarse el espacio: En la frase original...
-     inc c                      ; next X
+        inc hl                     ; Ahora hay que saltarse el espacio: En la frase original...
+        inc c                      ; next X
 
-     jr PRINTSTR_FORMAT
+        jr PRINTSTR_FORMAT
+.end:
 
+        G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
+        ret
 
 
 
@@ -121,11 +127,10 @@ NL_HOOK:
 ; PRINTSTR: Prints string pointed by HL at BC coords. BC = y,x
 ; C (Column) coordinate is counted like 6 píxels columns
 PRINTSTR:
-        G9kWriteReg G9K_LOP,G9K_LOP_WCSC
 
         ld      a, (hl)
         and     a
-        jr      z,.end
+        ret     z
 
         cp      1               ;text is \01
         jr.     z, SET_ATTR
@@ -142,16 +147,19 @@ PRINTSTR:
         inc     hl
         inc     c
         jr      PRINTSTR
-.end:
-        G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP
-        ret
+
 
 SET_ATTR
         inc     hl
-        ld      a, (hl)
+        ld      a, (hl)       
         inc     hl     
-        ld      (TEXT_ATTR+1), a
         ld      (TEXT_ATTR), a
+        cp      #10
+        jr      nz,1f
+        G9kWriteReg G9K_LOP,G9K_LOP_WCSC                ;no transparencia
+        jr      PRINTSTR
+1:
+        G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
         jr      PRINTSTR
 
      
@@ -171,16 +179,8 @@ CODE_NEWLINE:
 ; C (Column) coordinate is counted in 6 píxels columns
 PRINTCHR:
 	push	        af
-	ld		a,[TEXT_ATTR]
-	or              a	
-	jp		nz,#ffff;far_call_5				
-	;jp		nz,PRINTCHR_COLOR
 
-	pop		af
-
-	push	        bc
-	
-	;base str is lmmm_font_str
+        ;first DEST X & DEST Y
 [3]	sla		b			;dest y  x8
 	push	        bc			;preserve b
 	;dest x x6
@@ -193,24 +193,29 @@ PRINTCHR:
         add             hl,hl           ;Xx4
         add             hl,de           ;done 6*X
 
-.x8fontsize_entry_point
 	;DEST X
         ;hl holds pure X coord, but destX is + #0600
         set             1,h
         set             2,h             ; so now hl=hl+#0600
-        ;ld              a,h
-        ;or              #06
-        ;ld              h,a             ; so now hl=hl+#0600
+        ex              de,hl           ; save DEST Y on DE
 
-	ld		[copy_letter_struct+4],hl
-        ;DEST Y
+        ; DEST Y
 	pop		bc			;restore b		;TODO: this could be optimized!!!
 	ld		h,0			;y is above
 	ld		l,b			;y
 [2]	inc		l			; a little bit of offset on Y (un poco mas abajo) ***************
-	ld		[copy_letter_struct+6],hl
 
+        ;So now HL = DEST Y , DE = DEST X
+        ld              (copy_letter_struct+4),de       ;dst x
+        ld              (copy_letter_struct+6),hl       ;dst y
 
+	ld		a,[TEXT_ATTR]
+	cp              #10       ;#10 => regular color	
+	call		nz,.DRAW_COLORED_RECTANGLE				
+
+	pop		af
+
+        ;now SRC Y and SRC X
 ;32 characters per row
 	sub		' '			;first character is SPACE (ascii 32) after sub is 0
 	cp		32			;first row 0-31
@@ -230,23 +235,40 @@ PRINTCHR:
 		
 .cont:
 	push	ix
-	ld		ix,copy_letter_struct
+	;;;;ld		ix,copy_letter_struct
         ;SRC Y
 	;setting src y
-	ld		[ix+2],c
-	ld		[ix+3],b
+        ld              (copy_letter_struct+2),bc
+	;;;;ld		[ix+2],c
+	;;;;ld		[ix+3],b
 	;SRC X
         ;src x
 [3]	sla		a				;char index x8		
                                                         ;source starts at 512, so let's add 512
 	;ld		h,00000010b                      ;extra 512
 	;ld		l,a
-	ld		[ix+0],a;l
+	;;;;ld		[ix+0],a;l
+        ld              (copy_letter_struct+0),a
 	;ld		[ix+1],00000010b 
 
 	ld		hl,copy_letter_struct
 	call	        G9kCopyXYToXY;#c009;#c000		;DoCopy_plain	;DoCopy		;FARCALL
 
 	pop		ix			;TODO:... check if we should get rid of this
-	pop		de			;TODO ... check if we should get rid of this
 	ret
+
+
+;HL = DEST Y , DE = DEST X - never mind ...
+;A color palette index
+.DRAW_COLORED_RECTANGLE:
+        ;reusing last bit of copy_letter_struct
+
+	ld	hl,copy_letter_struct+4 
+        ld      d,a
+[4]     rlca       
+        and     #f0
+        or      d
+	ld	d,a			        ;2 pixels per byte
+        ld      e,d
+        ;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP;?????
+	jp	G9kDrawFilledBox

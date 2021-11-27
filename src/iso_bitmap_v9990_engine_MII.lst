@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2021.11.27 - 00:01:40]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2021.11.27 - 10:49:40]
 
 iso_bitmap_v9990_engine_MII.asm
 Errors: 0
@@ -378,24 +378,24 @@ Errors: 0
      280.  00:4000  (00:E816)           STRING_BUFFER: equ 0000E816h
      281.  00:4000  (00:E8C5)           TOKEN_BUFFER: equ 0000E8C5h
      282.  00:4000  (00:E8E8)           TEXT_ATTR: equ 0000E8E8h
-     283.  00:4000  (00:E8EA)           copy_letter_struct: equ 0000E8EAh
-     284.  00:4000  (00:E8F6)           ACTUAL_ROOM_TRIGGERS_TABLE: equ 0000E8F6h
-     285.  00:4000  (00:E912)           SCRIPT_TABLE: equ 0000E912h
-     286.  00:4000  (00:E91A)           FLAGS: equ 0000E91Ah
-     287.  00:4000  (00:E91A)           FLAG0: equ 0000E91Ah
-     288.  00:4000  (00:E91B)           FLAG1: equ 0000E91Bh
-     289.  00:4000  (00:E91C)           FLAG2: equ 0000E91Ch
-     290.  00:4000  (00:E91D)           FLAG3: equ 0000E91Dh
-     291.  00:4000  (00:E91E)           FLAGS_END: equ 0000E91Eh
-     292.  00:4000  (00:E91E)           THREADS_0: equ 0000E91Eh
-     293.  00:4000  (00:E95E)           THREADS_1: equ 0000E95Eh
-     294.  00:4000  (00:E99E)           THREADS_2: equ 0000E99Eh
-     295.  00:4000  (00:E9DE)           THREADS_3: equ 0000E9DEh
-     296.  00:4000  (00:EA1E)           THREADS_END: equ 0000EA1Eh
-     297.  00:4000  (00:EA1E)           save_sp_for_later: equ 0000EA1Eh
-     298.  00:4000  (00:EA20)           thread_finished: equ 0000EA20h
-     299.  00:4000  (00:EA21)           list_pending_threads: equ 0000EA21h
-     300.  00:4000  (00:EA26)           mem_end: equ 0000EA26h
+     283.  00:4000  (00:E8E9)           copy_letter_struct: equ 0000E8E9h
+     284.  00:4000  (00:E8F5)           ACTUAL_ROOM_TRIGGERS_TABLE: equ 0000E8F5h
+     285.  00:4000  (00:E911)           SCRIPT_TABLE: equ 0000E911h
+     286.  00:4000  (00:E919)           FLAGS: equ 0000E919h
+     287.  00:4000  (00:E919)           FLAG0: equ 0000E919h
+     288.  00:4000  (00:E91A)           FLAG1: equ 0000E91Ah
+     289.  00:4000  (00:E91B)           FLAG2: equ 0000E91Bh
+     290.  00:4000  (00:E91C)           FLAG3: equ 0000E91Ch
+     291.  00:4000  (00:E91D)           FLAGS_END: equ 0000E91Dh
+     292.  00:4000  (00:E91D)           THREADS_0: equ 0000E91Dh
+     293.  00:4000  (00:E95D)           THREADS_1: equ 0000E95Dh
+     294.  00:4000  (00:E99D)           THREADS_2: equ 0000E99Dh
+     295.  00:4000  (00:E9DD)           THREADS_3: equ 0000E9DDh
+     296.  00:4000  (00:EA1D)           THREADS_END: equ 0000EA1Dh
+     297.  00:4000  (00:EA1D)           save_sp_for_later: equ 0000EA1Dh
+     298.  00:4000  (00:EA1F)           thread_finished: equ 0000EA1Fh
+     299.  00:4000  (00:EA20)           list_pending_threads: equ 0000EA20h
+     300.  00:4000  (00:EA25)           mem_end: equ 0000EA25h
        9   00:4000                      
       10   00:4000                      
       11   00:4000                      
@@ -3314,7 +3314,7 @@ Errors: 0
     2107.  00:4B6A  32 FF 77          >   ld (#77FF), A
     2108.  00:4B6D  21 00 80                    ld      hl,memory_initial_values
     2109.  00:4B70  11 00 C0                    ld      de,mem_start
-    2110.  00:4B73  01 26 2A                    ld      bc,mem_end - mem_start
+    2110.  00:4B73  01 25 2A                    ld      bc,mem_end - mem_start
     2111.  00:4B76  ED B0                       ldir    
     2112.  00:4B78                      		SetASCII16Bank2 1
     2112.  00:4B78                    > 
@@ -5727,35 +5727,35 @@ Errors: 0
       18.  00:5394                      		
       19.  00:5394                      init_multithread_script_engine:
       20.  00:5394                      	;clean flags
-      21.  00:5394  21 1A E9            	ld		hl,FLAGS
+      21.  00:5394  21 19 E9            	ld		hl,FLAGS
       22.  00:5397  36 00               	ld		[hl],0
-      23.  00:5399  11 1B E9            	ld		de,FLAGS+1
+      23.  00:5399  11 1A E9            	ld		de,FLAGS+1
       24.  00:539C  01 03 00            	ld		bc,FLAGS_END-FLAGS-1
       25.  00:539F  ED B0               	ldir
       26.  00:53A1                      
       27.  00:53A1                      
       28.  00:53A1                      	;clean  threads heap
-      29.  00:53A1  21 1E E9            	ld		hl,THREADS_0
+      29.  00:53A1  21 1D E9            	ld		hl,THREADS_0
       30.  00:53A4  36 00               	ld		[hl],0
-      31.  00:53A6  11 1F E9            	ld		de,THREADS_0+1
+      31.  00:53A6  11 1E E9            	ld		de,THREADS_0+1
       32.  00:53A9  01 FF 00            	ld		bc,THREADS_END - THREADS_0 - 1
       33.  00:53AC  ED B0               	ldir
       34.  00:53AE                      
-      35.  00:53AE  21 21 EA            	ld		hl,list_pending_threads
+      35.  00:53AE  21 20 EA            	ld		hl,list_pending_threads
       36.  00:53B1  36 FF               	ld		[hl],#FF
-      37.  00:53B3  11 22 EA            	ld		de,list_pending_threads+1
+      37.  00:53B3  11 21 EA            	ld		de,list_pending_threads+1
       38.  00:53B6  01 04 00            	ld		bc,MAX_NUMBER_THREADS - 1 + 1 ; last list item must be always #FF
       39.  00:53B9  ED B0                   ldir	
       40.  00:53BB                      
       41.  00:53BB                      ;scripts table init
-      42.  00:53BB  21 12 E9            	ld		hl,SCRIPT_TABLE
-      43.  00:53BE  11 13 E9            	ld		de,SCRIPT_TABLE+1		
+      42.  00:53BB  21 11 E9            	ld		hl,SCRIPT_TABLE
+      43.  00:53BE  11 12 E9            	ld		de,SCRIPT_TABLE+1		
       44.  00:53C1  36 00               	ld		(hl),0
       45.  00:53C3  01 07 00            	ld		bc,(MAX_NUMBER_SCRIPTS*2)-1
       46.  00:53C6  ED B0               	ldir	
       47.  00:53C8                      
       48.  00:53C8  21 D4 53            	ld		hl,scripts_demo_stage
-      49.  00:53CB  11 12 E9            	ld		de,SCRIPT_TABLE
+      49.  00:53CB  11 11 E9            	ld		de,SCRIPT_TABLE
       50.  00:53CE  01 04 00            	ld		bc,scripts_demo_stage_end - scripts_demo_stage
       51.  00:53D1  ED B0               	ldir
       52.  00:53D3  C9                      ret
@@ -5796,7 +5796,7 @@ Errors: 0
       87.  00:53D8                      
       88.  00:53D8                      ;B - script number	
       89.  00:53D8                      RUNSCRIPT:
-      90.  00:53D8  21 12 E9            	ld 		hl, SCRIPT_TABLE
+      90.  00:53D8  21 11 E9            	ld 		hl, SCRIPT_TABLE
       91.  00:53DB  78                  	ld 		a, b
       92.  00:53DC  CD 54 43            	call 	GET_WORD_TABLE
       93.  00:53DF  EB                  	ex 		de, hl					;now first script token is pointed by HL
@@ -5903,7 +5903,7 @@ Errors: 0
      194.  00:5434                      
      195.  00:5434                      round_robin_threads:
      196.  00:5434  06 04               		ld		b,4						;number of threads
-     197.  00:5436  DD 21 1E E9         		ld		ix,THREADS_0			;first thread
+     197.  00:5436  DD 21 1D E9         		ld		ix,THREADS_0			;first thread
      198.  00:543A                      .loop:
      199.  00:543A                      
      200.  00:543A  DD 7E 00            		ld		a,[ix]
@@ -5911,21 +5911,21 @@ Errors: 0
      202.  00:5440  28 21               		jr.		z,.skip
      203.  00:5442                      
      204.  00:5442  AF                  		xor		a
-     205.  00:5443  32 20 EA            		ld		[thread_finished],a
+     205.  00:5443  32 1F EA            		ld		[thread_finished],a
      206.  00:5446                      		
      207.  00:5446  C5                  		push	bc
      208.  00:5447  DD E5               		push	ix
      209.  00:5449                      		
      210.  00:5449  21 00 00            		ld		hl,0
      211.  00:544C  39                  		add		hl,sp
-     212.  00:544D  22 1E EA            		ld		[save_sp_for_later],hl
+     212.  00:544D  22 1D EA            		ld		[save_sp_for_later],hl
      213.  00:5450                      		
      214.  00:5450  CD A7 54            		call	run_thread
      215.  00:5453                      .we_are_back:		
      216.  00:5453  DD E1               		pop		ix
      217.  00:5455  C1                  		pop		bc
      218.  00:5456                      		
-     219.  00:5456  3A 20 EA            		ld		a,[thread_finished]
+     219.  00:5456  3A 1F EA            		ld		a,[thread_finished]
      220.  00:5459  B7                  		or		a
      221.  00:545A  28 07               		jr		z,.skip
      222.  00:545C                      		;kill thread
@@ -5953,7 +5953,7 @@ Errors: 0
      244.  00:546D                      ;c - script number
      245.  00:546D                      hook_script_thread:
      246.  00:546D                      		;first look for a empty thread
-     247.  00:546D  DD 21 1E E9         		ld		ix,THREADS_0	;first thread
+     247.  00:546D  DD 21 1D E9         		ld		ix,THREADS_0	;first thread
      248.  00:5471  06 04               		ld		b,4				;number of threads
      249.  00:5473                      .loop:
      250.  00:5473  DD 7E 00            		ld		a,[ix]
@@ -5962,7 +5962,7 @@ Errors: 0
      253.  00:547B                      		
      254.  00:547B                      		
      255.  00:547B                      		
-     256.  00:547B  21 12 E9            		ld 		hl, SCRIPT_TABLE
+     256.  00:547B  21 11 E9            		ld 		hl, SCRIPT_TABLE
      257.  00:547E  79                  		ld 		a, c
      258.  00:547F  CD 54 43            		call 	GET_WORD_TABLE
      259.  00:5482                      		;de					;now first script token is pointed by DE		
@@ -6028,7 +6028,7 @@ Errors: 0
      319.  00:54C4  DD 74 03            		ld		[ix+THREAD_RECORD.local_sp_address+1],h
      320.  00:54C7                      		
      321.  00:54C7  F3                  		di
-     322.  00:54C8  2A 1E EA            		ld		hl,[save_sp_for_later]
+     322.  00:54C8  2A 1D EA            		ld		hl,[save_sp_for_later]
      323.  00:54CB  F9                  		ld		sp,hl
      324.  00:54CC                      		
      325.  00:54CC  21 53 54            		ld		hl,round_robin_threads.we_are_back
@@ -6041,7 +6041,7 @@ Errors: 0
      332.  00:54D1                      ;TAGS thread to be killed.
      333.  00:54D1                      CME1_KILLTHREAD:
      334.  00:54D1  3E 01               		ld		a,1
-     335.  00:54D3  32 20 EA            		ld		[thread_finished],a
+     335.  00:54D3  32 1F EA            		ld		[thread_finished],a
      336.  00:54D6  18 DF               		jr.		CME0_YIELD					;yield is called in order to finish this thread
      337.  00:54D8                      
      338.  00:54D8                      
@@ -6055,7 +6055,7 @@ Errors: 0
      346.  00:54D8                      		;A holds script number
      347.  00:54D8  0E 04               		ld		c,MAX_NUMBER_THREADS		;max number of threads
      348.  00:54DA  F5                  		push	af
-     349.  00:54DB  21 21 EA            		ld		hl,list_pending_threads
+     349.  00:54DB  21 20 EA            		ld		hl,list_pending_threads
      350.  00:54DE                      .loop:
      351.  00:54DE  7E                  		ld		a,[hl]
      352.  00:54DF  FE FF               		cp		#ff							; we cannot have a #FF script ever!
@@ -6077,7 +6077,7 @@ Errors: 0
      368.  00:54EC                      
      369.  00:54EC                      
      370.  00:54EC                      start_pending_threads:
-     371.  00:54EC  21 21 EA            		ld		hl,list_pending_threads		;list_pending_threads last item must always be #FF ... if the list holds 4 values, the 5th must alwasy be #FF
+     371.  00:54EC  21 20 EA            		ld		hl,list_pending_threads		;list_pending_threads last item must always be #FF ... if the list holds 4 values, the 5th must alwasy be #FF
      372.  00:54EF                      .loop:
      373.  00:54EF  7E                  		ld		a,[hl]
      374.  00:54F0  FE FF               		cp		#ff
@@ -6102,7 +6102,7 @@ Errors: 0
      393.  00:54FF  EB                  	ex 		de, hl
      394.  00:5500  06 00               	ld 		b, 0
      395.  00:5502  4F                  	ld 		c, a
-     396.  00:5503  21 1A E9            	ld 		hl, FLAGS
+     396.  00:5503  21 19 E9            	ld 		hl, FLAGS
      397.  00:5506  09                  	add 	hl, bc
      398.  00:5507  7E                  	ld 		a, [hl]
      399.  00:5508  EB                  	ex 		de, hl
@@ -6375,7 +6375,7 @@ Errors: 0
      661.  00:5587                      	
      662.  00:5587  16 00               	ld		d,0
      663.  00:5589  5F                  	ld		e,a
-     664.  00:558A  21 1A E9            	ld		hl,FLAGS
+     664.  00:558A  21 19 E9            	ld		hl,FLAGS
      665.  00:558D  19                  	add		hl,de
      666.  00:558E  70                  	ld		[hl],b			;save FLAG value
      667.  00:558F                      	
@@ -6482,7 +6482,7 @@ Errors: 0
      768.  00:55D0                      ; 1 parameter
      769.  00:55D0                      CMF5_GOTO:
      770.  00:55D0                      	; A holds script number
-     771.  00:55D0  21 12 E9            	ld 		hl, SCRIPT_TABLE
+     771.  00:55D0  21 11 E9            	ld 		hl, SCRIPT_TABLE
      772.  00:55D3  CD 54 43            	call 	GET_WORD_TABLE
      773.  00:55D6  EB                  	ex 		de, hl					;HL holds the new STP pointing at the beginning of the new script
      774.  00:55D7  F1                  	pop 	af
@@ -6816,7 +6816,7 @@ Errors: 0
        1.  00:58F3                      init_trigger_list: 
        2.  00:58F3                      ;TODO: tmp code.
        3.  00:58F3  21 FF 58                ld  hl,TRIGGER_LIST_ROOM_0
-       4.  00:58F6  11 F6 E8                ld  de,ACTUAL_ROOM_TRIGGERS_TABLE
+       4.  00:58F6  11 F5 E8                ld  de,ACTUAL_ROOM_TRIGGERS_TABLE
        5.  00:58F9  01 07 00                ld  bc,1*TRIGGER_RECORD_SIZE
        6.  00:58FC  ED B0                   ldir
        7.  00:58FE  C9                      ret
@@ -6843,7 +6843,7 @@ Errors: 0
       28.  00:5906                      process_triggers_list:
       29.  00:5906  06 04                   ld      b,MAX_TRIGGERS_PER_ROOM
       30.  00:5908  11 07 00                ld      de,TRIGGER_RECORD_SIZE
-      31.  00:590B  FD 21 F6 E8             ld      iy,ACTUAL_ROOM_TRIGGERS_TABLE
+      31.  00:590B  FD 21 F5 E8             ld      iy,ACTUAL_ROOM_TRIGGERS_TABLE
       32.  00:590F                      .loop:    
       33.  00:590F  FD 7E 00                ld      a,[iy+0]
       34.  00:5912  3C                      inc     a           ;#FF?
@@ -6946,7 +6946,7 @@ Errors: 0
        9.  00:5976  21 60 80                    ld      hl,test_text.txt_INDEX
       10.  00:5979  CD 40 43                    call    getPointerHL2A
       11.  00:597C                              ;HL points at indexed packed text
-      12.  00:597C  CD 1B 82                    call    PENTEXT
+      12.  00:597C  CD 47 82                    call    PENTEXT
       13.  00:597F  3E 01                       ld      a,1
       14.  00:5981  32 00 70                    ld      [#7000],a
       15.  00:5984  C9                          ret
@@ -6961,248 +6961,282 @@ Errors: 0
       24.  00:5985                      ; HL - PTR String to print (usually STRING_BUFFER)
       25.  00:5985                      ; BC - yx coords (X is 6px chars)
       26.  00:5985                      PRINTSTR_FORMAT:
-      27.  00:5985  D9                       exx                        ; Vamos a usar los registros alternativos para no cargarnos los datos de entrada
-      28.  00:5986                      
-      29.  00:5986  21 C5 E8                 ld hl, TOKEN_BUFFER
-      30.  00:5989  11 C6 E8                 ld de, TOKEN_BUFFER+1
-      31.  00:598C  01 22 00                 ld bc, TOKEN_BUFFER_SIZE - 1
-      32.  00:598F  36 00                    ld (hl), 0
-      33.  00:5991  ED B0                    ldir                       ; Limpiamos el buffer de tokens
-      34.  00:5993                      
-      35.  00:5993  D9                       exx                        ; Recuperamos nuestros datos de entrada
-      36.  00:5994                      
-      37.  00:5994  11 C5 E8                 ld de, TOKEN_BUFFER
-      38.  00:5997                      
-      39.  00:5997  08                       ex af, af'
-      40.  00:5998  AF                       xor a                      ; A' va a ser el contador de la longitud de la palabra
-      41.  00:5999  08                       ex af, af'
-      42.  00:599A                      
-      43.  00:599A                      PSTR_FORMAT_LOOP0:
-      44.  00:599A                      
-      45.  00:599A  7E                       ld a, (hl)
-      46.  00:599B                      
-      47.  00:599B  FE 20                    cp 32                      ; El carácter actual es un espacio?
-      48.  00:599D  28 0F                    jr z, PSTR_FORMAT_HOOK0    ; Si es que sí: se acaba la palabra
-      49.  00:599F  A7                       and a                      ; Si es un 0, se acaba la frase, pero la última palabra también hay que escribirla
-      50.  00:59A0  28 0C                    jr z, PSTR_FORMAT_HOOK0
-      51.  00:59A2                      
-      52.  00:59A2  12                       ld (de), a                 ; Ponlo en el búffer
-      53.  00:59A3  13                       inc de                     ; Y pasamos al siguiente
-      54.  00:59A4  23                       inc hl
-      55.  00:59A5  FE 20                    cp 32
-      56.  00:59A7  38 F1                    jr c, PSTR_FORMAT_LOOP0    ; Por debajo de 32 son códigos de control, y no cuentan para el formateo
-      57.  00:59A9  08                       ex af, af'
-      58.  00:59AA  3C                       inc a                      ; Y sumamos uno a la duración de la palabra
-      59.  00:59AB  08                       ex af, af'
-      60.  00:59AC  18 EC                    jr PSTR_FORMAT_LOOP0
-      61.  00:59AE                      
-      62.  00:59AE                      PSTR_FORMAT_HOOK0:
-      63.  00:59AE                      
-      64.  00:59AE  E5                       push hl
-      65.  00:59AF                      
-      66.  00:59AF  08                       ex af, af'
-      67.  00:59B0  81                       add a, c                   ; Sumamos a A' (Longitud de la palabra) la Columna actual
-      68.  00:59B1  FE 2A                    cp TEXT_LINE_X_LIMIT                 ; Lo comparamos con el límite
-      69.  00:59B3  D4 C4 59                 call nc, NEWLINE           ; Si nos pasamos, nueva línea
-      70.  00:59B6                      
-      71.  00:59B6  21 C5 E8                 ld hl, TOKEN_BUFFER
-      72.  00:59B9  CD D6 59                 call PRINTSTR
-      73.  00:59BC  E1                       pop hl
-      74.  00:59BD                      
-      75.  00:59BD  7E                       ld a, (hl)                 ; Si el primer carácter a imprimir es un 0
-      76.  00:59BE  A7                       and a                      ; es que ya has terminado, y te puedes volver
-      77.  00:59BF  C8                       ret z
-      78.  00:59C0                      
-      79.  00:59C0  23                       inc hl                     ; Ahora hay que saltarse el espacio: En la frase original...
-      80.  00:59C1  0C                       inc c                      ; next X
-      81.  00:59C2                      
-      82.  00:59C2  18 C1                    jr PRINTSTR_FORMAT
-      83.  00:59C4                      
-      84.  00:59C4                      
-      85.  00:59C4                      
-      86.  00:59C4                      
-      87.  00:59C4                      NEWLINE:
-      88.  00:59C4  0E 07                       ld      c, TEXT_X_INIT
-      89.  00:59C6  78                          ld      a, b
-      90.  00:59C7  FE 05                       cp      TEXT_Y_LIMIT
-      91.  00:59C9  28 02                       jr      z, NL_LIMIT
-      92.  00:59CB  04                          inc     b
-      93.  00:59CC  C9                          ret
-      94.  00:59CD                      
-      95.  00:59CD                      NL_LIMIT:
-      96.  00:59CD                      	;call	#c003           ;WAITFORKEYR
-      97.  00:59CD                              ;we need to think about this ... it mustn't block the main loop
-      98.  00:59CD  18 FE                       jr      $
-      99.  00:59CF                      NL_HOOK:
-     100.  00:59CF  CD 06 C0                    call	#c006	        ;SHOW_PERGAMINO
-     101.  00:59D2  01 07 01                    ld      bc, #0107       ; Restauramos BC para que empiece a escribir al principio del pergamino
-     102.  00:59D5  C9                          ret
-     103.  00:59D6                      
-     104.  00:59D6                      
-     105.  00:59D6                      
-     106.  00:59D6                      
-     107.  00:59D6                      
-     108.  00:59D6                      
-     109.  00:59D6                      
-     110.  00:59D6                      
-     111.  00:59D6                      
-     112.  00:59D6                      
-     113.  00:59D6                      
-     114.  00:59D6                      
-     115.  00:59D6                      
-     116.  00:59D6                      
-     117.  00:59D6                      
-     118.  00:59D6                      
-     119.  00:59D6                      
-     120.  00:59D6                      
-     121.  00:59D6                      ; PRINTSTR: Prints string pointed by HL at BC coords. BC = y,x
-     122.  00:59D6                      ; C (Column) coordinate is counted like 6 píxels columns
-     123.  00:59D6                      PRINTSTR:
-     124.  00:59D6                              G9kWriteReg G9K_LOP,G9K_LOP_WCSC
-     124.  00:59D6                    > 
-     124.  00:59D6                    > 
-     124.  00:59D6  3E 2D             >   LD A,register
-     124.  00:59D8  D3 64             >   OUT (G9K_REG_SELECT),A
-     124.  00:59DA  3E 0C             >   LD A,data
-     124.  00:59DC  D3 63             >   OUT (G9K_REG_DATA),A
-     125.  00:59DE                      
-     126.  00:59DE  7E                          ld      a, (hl)
-     127.  00:59DF  A7                          and     a
-     128.  00:59E0  28 13                       jr      z,.end
-     129.  00:59E2                      
-     130.  00:59E2  FE 01                       cp      1               ;text is \01
-     131.  00:59E4  28 18                       jr.     z, SET_ATTR
-     132.  00:59E6                      
-     133.  00:59E6  FE 0D                       cp      13              ;text is \13
-     134.  00:59E8  28 1F                       jr.     z, CODE_NEWLINE
-     135.  00:59EA                      
-     136.  00:59EA  E5                          push    hl
-     137.  00:59EB  C5                          push    bc
-     138.  00:59EC  CD 11 5A                    call    PRINTCHR
-     139.  00:59EF  C1                          pop     bc
-     140.  00:59F0  E1                          pop     hl
-     141.  00:59F1                      
-     142.  00:59F1  23                          inc     hl
-     143.  00:59F2  0C                          inc     c
-     144.  00:59F3  18 E1                       jr      PRINTSTR
-     145.  00:59F5                      .end:
-     146.  00:59F5                              G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP
-     146.  00:59F5                    > 
-     146.  00:59F5                    > 
-     146.  00:59F5  3E 2D             >   LD A,register
-     146.  00:59F7  D3 64             >   OUT (G9K_REG_SELECT),A
-     146.  00:59F9  3E 1C             >   LD A,data
-     146.  00:59FB  D3 63             >   OUT (G9K_REG_DATA),A
-     147.  00:59FD  C9                          ret
-     148.  00:59FE                      
-     149.  00:59FE                      SET_ATTR
-     150.  00:59FE  23                          inc     hl
-     151.  00:59FF  7E                          ld      a, (hl)
-     152.  00:5A00  23                          inc     hl     
-     153.  00:5A01  32 E9 E8                    ld      (TEXT_ATTR+1), a
-     154.  00:5A04  32 E8 E8                    ld      (TEXT_ATTR), a
-     155.  00:5A07  18 CD                       jr      PRINTSTR
-     156.  00:5A09                      
-     157.  00:5A09                           
-     158.  00:5A09                      CODE_NEWLINE:
-     159.  00:5A09  E5                          push    hl
-     160.  00:5A0A  CD C4 59                    call    NEWLINE
-     161.  00:5A0D  E1                          pop     hl
-     162.  00:5A0E  23                          inc     hl
-     163.  00:5A0F  18 C5                       jr      PRINTSTR
-     164.  00:5A11                      
-     165.  00:5A11                      
-     166.  00:5A11                      
-     167.  00:5A11                      
-     168.  00:5A11                      ; PRINTCHR: Prints char from A at BC coordinates
-     169.  00:5A11                      ; Input:  A = Input char, BC = y,x
-     170.  00:5A11                      ; Output: DE = Dirección donde está el carácter
-     171.  00:5A11                      ; C (Column) coordinate is counted in 6 píxels columns
-     172.  00:5A11                      PRINTCHR:
-     173.  00:5A11  F5                  	push	        af
-     174.  00:5A12  3A E8 E8            	ld		a,[TEXT_ATTR]
-     175.  00:5A15  B7                  	or              a	
-     176.  00:5A16  C2 FF FF            	jp		nz,#ffff;far_call_5				
-     177.  00:5A19                      	;jp		nz,PRINTCHR_COLOR
-     178.  00:5A19                      
-     179.  00:5A19  F1                  	pop		af
-     180.  00:5A1A                      
-     181.  00:5A1A  C5                  	push	        bc
-     182.  00:5A1B                      	
-     183.  00:5A1B                      	;base str is lmmm_font_str
-     184.  00:5A1B  CB 20 CB 20 CB 20   [3]	sla		b			;dest y  x8
-     185.  00:5A21  C5                  	push	        bc			;preserve b
-     186.  00:5A22                      	;dest x x6
-     187.  00:5A22                      ;since 6*A  = 4*A + 2*A we can do it fast
-     188.  00:5A22  26 00                       ld              h,0
-     189.  00:5A24  69                          ld              l,c
-     190.  00:5A25  29                          add             hl,hl           ;Xx2
-     191.  00:5A26  54                          ld              d,h
-     192.  00:5A27  5D                          ld              e,l             
-     193.  00:5A28  29                          add             hl,hl           ;Xx4
-     194.  00:5A29  19                          add             hl,de           ;done 6*X
-     195.  00:5A2A                      
-     196.  00:5A2A                      .x8fontsize_entry_point
-     197.  00:5A2A                      	;DEST X
-     198.  00:5A2A                              ;hl holds pure X coord, but destX is + #0600
-     199.  00:5A2A  CB CC                       set             1,h
-     200.  00:5A2C  CB D4                       set             2,h             ; so now hl=hl+#0600
-     201.  00:5A2E                              ;ld              a,h
-     202.  00:5A2E                              ;or              #06
-     203.  00:5A2E                              ;ld              h,a             ; so now hl=hl+#0600
-     204.  00:5A2E                      
-     205.  00:5A2E  22 EE E8            	ld		[copy_letter_struct+4],hl
-     206.  00:5A31                              ;DEST Y
-     207.  00:5A31  C1                  	pop		bc			;restore b		;TODO: this could be optimized!!!
-     208.  00:5A32  26 00               	ld		h,0			;y is above
-     209.  00:5A34  68                  	ld		l,b			;y
-     210.  00:5A35  2C 2C               [2]	inc		l			; a little bit of offset on Y (un poco mas abajo) ***************
-     211.  00:5A37  22 F0 E8            	ld		[copy_letter_struct+6],hl
-     212.  00:5A3A                      
-     213.  00:5A3A                      
-     214.  00:5A3A                      ;32 characters per row
-     215.  00:5A3A  D6 20               	sub		' '			;first character is SPACE (ascii 32) after sub is 0
-     216.  00:5A3C  FE 20               	cp		32			;first row 0-31
-     217.  00:5A3E  30 05               	jr		nc,.second_row
-     218.  00:5A40  01 00 01            	ld		bc,256				;first font row (y=256)
-     219.  00:5A43  18 10               	jr		.cont
-     220.  00:5A45                      .second_row:
-     221.  00:5A45  FE 40               	cp		64				;third row?
-     222.  00:5A47  30 07               	jr		nc,.third_row
-     223.  00:5A49  01 08 01            	ld		bc,256+8	;second row
-     224.  00:5A4C  D6 20               	sub		32					;
-     225.  00:5A4E  18 05               	jr		.cont
-     226.  00:5A50                      .third_row:
-     227.  00:5A50  01 10 01            	ld		bc,256+8+8	;third row
-     228.  00:5A53  D6 40               	sub		64
-     229.  00:5A55                      		
-     230.  00:5A55                      		
-     231.  00:5A55                      .cont:
-     232.  00:5A55  DD E5               	push	ix
-     233.  00:5A57  DD 21 EA E8         	ld		ix,copy_letter_struct
-     234.  00:5A5B                              ;SRC Y
-     235.  00:5A5B                      	;setting src y
-     236.  00:5A5B  DD 71 02            	ld		[ix+2],c
-     237.  00:5A5E  DD 70 03            	ld		[ix+3],b
-     238.  00:5A61                      	;SRC X
-     239.  00:5A61                              ;src x
-     240.  00:5A61  CB 27 CB 27 CB 27   [3]	sla		a				;char index x8		
-     241.  00:5A67                                                                              ;source starts at 512, so let's add 512
-     242.  00:5A67                      	;ld		h,00000010b                      ;extra 512
-     243.  00:5A67                      	;ld		l,a
-     244.  00:5A67  DD 77 00            	ld		[ix+0],a;l
-     245.  00:5A6A                      	;ld		[ix+1],00000010b 
-     246.  00:5A6A                      
-     247.  00:5A6A  21 EA E8            	ld		hl,copy_letter_struct
-     248.  00:5A6D  CD 29 4E            	call	        G9kCopyXYToXY;#c009;#c000		;DoCopy_plain	;DoCopy		;FARCALL
-     249.  00:5A70                      
-     250.  00:5A70  DD E1               	pop		ix			;TODO:... check if we should get rid of this
-     251.  00:5A72  D1                  	pop		de			;TODO ... check if we should get rid of this
-     252.  00:5A73  C9                  	ret
-     742   00:5A74                      
-     743   00:5A74                      
-     744   00:5A74                      
-     745   00:5A74  00 (9612)           	ds	#8000-$
+      27.  00:5985                      
+      28.  00:5985                              G9kWriteReg G9K_LOP,G9K_LOP_WCSC               ;no transpararencia
+      28.  00:5985                    > 
+      28.  00:5985                    > 
+      28.  00:5985  3E 2D             >   LD A,register
+      28.  00:5987  D3 64             >   OUT (G9K_REG_SELECT),A
+      28.  00:5989  3E 0C             >   LD A,data
+      28.  00:598B  D3 63             >   OUT (G9K_REG_DATA),A
+      29.  00:598D                      
+      30.  00:598D  D9                          exx                        ; Vamos a usar los registros alternativos para no cargarnos los datos de entrada
+      31.  00:598E                      
+      32.  00:598E  21 C5 E8                    ld hl, TOKEN_BUFFER
+      33.  00:5991  11 C6 E8                    ld de, TOKEN_BUFFER+1
+      34.  00:5994  01 22 00                    ld bc, TOKEN_BUFFER_SIZE - 1
+      35.  00:5997  36 00                       ld (hl), 0
+      36.  00:5999  ED B0                       ldir                       ; Limpiamos el buffer de tokens
+      37.  00:599B                      
+      38.  00:599B  D9                          exx                        ; Recuperamos nuestros datos de entrada
+      39.  00:599C                      
+      40.  00:599C  11 C5 E8                    ld de, TOKEN_BUFFER
+      41.  00:599F                      
+      42.  00:599F  08                          ex af, af'
+      43.  00:59A0  AF                          xor a                      ; A' va a ser el contador de la longitud de la palabra
+      44.  00:59A1  08                          ex af, af'
+      45.  00:59A2                      
+      46.  00:59A2                      PSTR_FORMAT_LOOP0:
+      47.  00:59A2                      
+      48.  00:59A2  7E                          ld a, (hl)
+      49.  00:59A3                      
+      50.  00:59A3  FE 20                       cp 32                      ; El carácter actual es un espacio?
+      51.  00:59A5  28 0F                       jr z, PSTR_FORMAT_HOOK0    ; Si es que sí: se acaba la palabra
+      52.  00:59A7  A7                          and a                      ; Si es un 0, se acaba la frase, pero la última palabra también hay que escribirla
+      53.  00:59A8  28 0C                       jr z, PSTR_FORMAT_HOOK0
+      54.  00:59AA                      
+      55.  00:59AA  12                          ld (de), a                 ; Ponlo en el búffer
+      56.  00:59AB  13                          inc de                     ; Y pasamos al siguiente
+      57.  00:59AC  23                          inc hl
+      58.  00:59AD  FE 20                       cp 32
+      59.  00:59AF  38 F1                       jr c, PSTR_FORMAT_LOOP0    ; Por debajo de 32 son códigos de control, y no cuentan para el formateo
+      60.  00:59B1  08                          ex af, af'
+      61.  00:59B2  3C                          inc a                      ; Y sumamos uno a la duración de la palabra
+      62.  00:59B3  08                          ex af, af'
+      63.  00:59B4  18 EC                       jr PSTR_FORMAT_LOOP0
+      64.  00:59B6                      
+      65.  00:59B6                      PSTR_FORMAT_HOOK0:
+      66.  00:59B6                      
+      67.  00:59B6  E5                          push hl
+      68.  00:59B7                      
+      69.  00:59B7  08                          ex af, af'
+      70.  00:59B8  81                          add a, c                   ; Sumamos a A' (Longitud de la palabra) la Columna actual
+      71.  00:59B9  FE 2A                       cp TEXT_LINE_X_LIMIT                 ; Lo comparamos con el límite
+      72.  00:59BB  D4 D6 59                    call nc, NEWLINE           ; Si nos pasamos, nueva línea
+      73.  00:59BE                      
+      74.  00:59BE  21 C5 E8                    ld hl, TOKEN_BUFFER
+      75.  00:59C1  CD E8 59                    call PRINTSTR
+      76.  00:59C4  E1                          pop hl
+      77.  00:59C5                      
+      78.  00:59C5  7E                          ld a, (hl)                 ; Si el primer carácter a imprimir es un 0
+      79.  00:59C6  A7                          and a                      ; es que ya has terminado, y te puedes volver
+      80.  00:59C7  28 04                       jr z,.end
+      81.  00:59C9                      
+      82.  00:59C9  23                          inc hl                     ; Ahora hay que saltarse el espacio: En la frase original...
+      83.  00:59CA  0C                          inc c                      ; next X
+      84.  00:59CB                      
+      85.  00:59CB  18 B8                       jr PRINTSTR_FORMAT
+      86.  00:59CD                      .end:
+      87.  00:59CD                      
+      88.  00:59CD                              G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
+      88.  00:59CD                    > 
+      88.  00:59CD                    > 
+      88.  00:59CD  3E 2D             >   LD A,register
+      88.  00:59CF  D3 64             >   OUT (G9K_REG_SELECT),A
+      88.  00:59D1  3E 1C             >   LD A,data
+      88.  00:59D3  D3 63             >   OUT (G9K_REG_DATA),A
+      89.  00:59D5  C9                          ret
+      90.  00:59D6                      
+      91.  00:59D6                      
+      92.  00:59D6                      
+      93.  00:59D6                      NEWLINE:
+      94.  00:59D6  0E 07                       ld      c, TEXT_X_INIT
+      95.  00:59D8  78                          ld      a, b
+      96.  00:59D9  FE 05                       cp      TEXT_Y_LIMIT
+      97.  00:59DB  28 02                       jr      z, NL_LIMIT
+      98.  00:59DD  04                          inc     b
+      99.  00:59DE  C9                          ret
+     100.  00:59DF                      
+     101.  00:59DF                      NL_LIMIT:
+     102.  00:59DF                      	;call	#c003           ;WAITFORKEYR
+     103.  00:59DF                              ;we need to think about this ... it mustn't block the main loop
+     104.  00:59DF  18 FE                       jr      $
+     105.  00:59E1                      NL_HOOK:
+     106.  00:59E1  CD 06 C0                    call	#c006	        ;SHOW_PERGAMINO
+     107.  00:59E4  01 07 01                    ld      bc, #0107       ; Restauramos BC para que empiece a escribir al principio del pergamino
+     108.  00:59E7  C9                          ret
+     109.  00:59E8                      
+     110.  00:59E8                      
+     111.  00:59E8                      
+     112.  00:59E8                      
+     113.  00:59E8                      
+     114.  00:59E8                      
+     115.  00:59E8                      
+     116.  00:59E8                      
+     117.  00:59E8                      
+     118.  00:59E8                      
+     119.  00:59E8                      
+     120.  00:59E8                      
+     121.  00:59E8                      
+     122.  00:59E8                      
+     123.  00:59E8                      
+     124.  00:59E8                      
+     125.  00:59E8                      
+     126.  00:59E8                      
+     127.  00:59E8                      ; PRINTSTR: Prints string pointed by HL at BC coords. BC = y,x
+     128.  00:59E8                      ; C (Column) coordinate is counted like 6 píxels columns
+     129.  00:59E8                      PRINTSTR:
+     130.  00:59E8                      
+     131.  00:59E8  7E                          ld      a, (hl)
+     132.  00:59E9  A7                          and     a
+     133.  00:59EA  C8                          ret     z
+     134.  00:59EB                      
+     135.  00:59EB  FE 01                       cp      1               ;text is \01
+     136.  00:59ED  28 0F                       jr.     z, SET_ATTR
+     137.  00:59EF                      
+     138.  00:59EF  FE 0D                       cp      13              ;text is \13
+     139.  00:59F1  28 29                       jr.     z, CODE_NEWLINE
+     140.  00:59F3                      
+     141.  00:59F3  E5                          push    hl
+     142.  00:59F4  C5                          push    bc
+     143.  00:59F5  CD 24 5A                    call    PRINTCHR
+     144.  00:59F8  C1                          pop     bc
+     145.  00:59F9  E1                          pop     hl
+     146.  00:59FA                      
+     147.  00:59FA  23                          inc     hl
+     148.  00:59FB  0C                          inc     c
+     149.  00:59FC  18 EA                       jr      PRINTSTR
+     150.  00:59FE                      
+     151.  00:59FE                      
+     152.  00:59FE                      SET_ATTR
+     153.  00:59FE  23                          inc     hl
+     154.  00:59FF  7E                          ld      a, (hl)       
+     155.  00:5A00  23                          inc     hl     
+     156.  00:5A01  32 E8 E8                    ld      (TEXT_ATTR), a
+     157.  00:5A04  FE 10                       cp      #10
+     158.  00:5A06  20 0A                       jr      nz,1f
+     159.  00:5A08                              G9kWriteReg G9K_LOP,G9K_LOP_WCSC                ;no transparencia
+     159.  00:5A08                    > 
+     159.  00:5A08                    > 
+     159.  00:5A08  3E 2D             >   LD A,register
+     159.  00:5A0A  D3 64             >   OUT (G9K_REG_SELECT),A
+     159.  00:5A0C  3E 0C             >   LD A,data
+     159.  00:5A0E  D3 63             >   OUT (G9K_REG_DATA),A
+     160.  00:5A10  18 D6                       jr      PRINTSTR
+     161.  00:5A12                      1:
+     162.  00:5A12                              G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
+     162.  00:5A12                    > 
+     162.  00:5A12                    > 
+     162.  00:5A12  3E 2D             >   LD A,register
+     162.  00:5A14  D3 64             >   OUT (G9K_REG_SELECT),A
+     162.  00:5A16  3E 1C             >   LD A,data
+     162.  00:5A18  D3 63             >   OUT (G9K_REG_DATA),A
+     163.  00:5A1A  18 CC                       jr      PRINTSTR
+     164.  00:5A1C                      
+     165.  00:5A1C                           
+     166.  00:5A1C                      CODE_NEWLINE:
+     167.  00:5A1C  E5                          push    hl
+     168.  00:5A1D  CD D6 59                    call    NEWLINE
+     169.  00:5A20  E1                          pop     hl
+     170.  00:5A21  23                          inc     hl
+     171.  00:5A22  18 C4                       jr      PRINTSTR
+     172.  00:5A24                      
+     173.  00:5A24                      
+     174.  00:5A24                      
+     175.  00:5A24                      
+     176.  00:5A24                      ; PRINTCHR: Prints char from A at BC coordinates
+     177.  00:5A24                      ; Input:  A = Input char, BC = y,x
+     178.  00:5A24                      ; Output: DE = Dirección donde está el carácter
+     179.  00:5A24                      ; C (Column) coordinate is counted in 6 píxels columns
+     180.  00:5A24                      PRINTCHR:
+     181.  00:5A24  F5                  	push	        af
+     182.  00:5A25                      
+     183.  00:5A25                              ;first DEST X & DEST Y
+     184.  00:5A25  CB 20 CB 20 CB 20   [3]	sla		b			;dest y  x8
+     185.  00:5A2B  C5                  	push	        bc			;preserve b
+     186.  00:5A2C                      	;dest x x6
+     187.  00:5A2C                      ;since 6*A  = 4*A + 2*A we can do it fast
+     188.  00:5A2C  26 00                       ld              h,0
+     189.  00:5A2E  69                          ld              l,c
+     190.  00:5A2F  29                          add             hl,hl           ;Xx2
+     191.  00:5A30  54                          ld              d,h
+     192.  00:5A31  5D                          ld              e,l             
+     193.  00:5A32  29                          add             hl,hl           ;Xx4
+     194.  00:5A33  19                          add             hl,de           ;done 6*X
+     195.  00:5A34                      
+     196.  00:5A34                      	;DEST X
+     197.  00:5A34                              ;hl holds pure X coord, but destX is + #0600
+     198.  00:5A34  CB CC                       set             1,h
+     199.  00:5A36  CB D4                       set             2,h             ; so now hl=hl+#0600
+     200.  00:5A38  EB                          ex              de,hl           ; save DEST Y on DE
+     201.  00:5A39                      
+     202.  00:5A39                              ; DEST Y
+     203.  00:5A39  C1                  	pop		bc			;restore b		;TODO: this could be optimized!!!
+     204.  00:5A3A  26 00               	ld		h,0			;y is above
+     205.  00:5A3C  68                  	ld		l,b			;y
+     206.  00:5A3D  2C 2C               [2]	inc		l			; a little bit of offset on Y (un poco mas abajo) ***************
+     207.  00:5A3F                      
+     208.  00:5A3F                              ;So now HL = DEST Y , DE = DEST X
+     209.  00:5A3F  ED 53 ED E8                 ld              (copy_letter_struct+4),de       ;dst x
+     210.  00:5A43  22 EF E8                    ld              (copy_letter_struct+6),hl       ;dst y
+     211.  00:5A46                      
+     212.  00:5A46  3A E8 E8            	ld		a,[TEXT_ATTR]
+     213.  00:5A49  FE 10               	cp              #10       ;#10 => regular color	
+     214.  00:5A4B  C4 82 5A            	call		nz,.DRAW_COLORED_RECTANGLE				
+     215.  00:5A4E                      
+     216.  00:5A4E  F1                  	pop		af
+     217.  00:5A4F                      
+     218.  00:5A4F                              ;now SRC Y and SRC X
+     219.  00:5A4F                      ;32 characters per row
+     220.  00:5A4F  D6 20               	sub		' '			;first character is SPACE (ascii 32) after sub is 0
+     221.  00:5A51  FE 20               	cp		32			;first row 0-31
+     222.  00:5A53  30 05               	jr		nc,.second_row
+     223.  00:5A55  01 00 01            	ld		bc,256				;first font row (y=256)
+     224.  00:5A58  18 10               	jr		.cont
+     225.  00:5A5A                      .second_row:
+     226.  00:5A5A  FE 40               	cp		64				;third row?
+     227.  00:5A5C  30 07               	jr		nc,.third_row
+     228.  00:5A5E  01 08 01            	ld		bc,256+8	;second row
+     229.  00:5A61  D6 20               	sub		32					;
+     230.  00:5A63  18 05               	jr		.cont
+     231.  00:5A65                      .third_row:
+     232.  00:5A65  01 10 01            	ld		bc,256+8+8	;third row
+     233.  00:5A68  D6 40               	sub		64
+     234.  00:5A6A                      		
+     235.  00:5A6A                      		
+     236.  00:5A6A                      .cont:
+     237.  00:5A6A  DD E5               	push	ix
+     238.  00:5A6C                      	;;;;ld		ix,copy_letter_struct
+     239.  00:5A6C                              ;SRC Y
+     240.  00:5A6C                      	;setting src y
+     241.  00:5A6C  ED 43 EB E8                 ld              (copy_letter_struct+2),bc
+     242.  00:5A70                      	;;;;ld		[ix+2],c
+     243.  00:5A70                      	;;;;ld		[ix+3],b
+     244.  00:5A70                      	;SRC X
+     245.  00:5A70                              ;src x
+     246.  00:5A70  CB 27 CB 27 CB 27   [3]	sla		a				;char index x8		
+     247.  00:5A76                                                                              ;source starts at 512, so let's add 512
+     248.  00:5A76                      	;ld		h,00000010b                      ;extra 512
+     249.  00:5A76                      	;ld		l,a
+     250.  00:5A76                      	;;;;ld		[ix+0],a;l
+     251.  00:5A76  32 E9 E8                    ld              (copy_letter_struct+0),a
+     252.  00:5A79                      	;ld		[ix+1],00000010b 
+     253.  00:5A79                      
+     254.  00:5A79  21 E9 E8            	ld		hl,copy_letter_struct
+     255.  00:5A7C  CD 29 4E            	call	        G9kCopyXYToXY;#c009;#c000		;DoCopy_plain	;DoCopy		;FARCALL
+     256.  00:5A7F                      
+     257.  00:5A7F  DD E1               	pop		ix			;TODO:... check if we should get rid of this
+     258.  00:5A81  C9                  	ret
+     259.  00:5A82                      
+     260.  00:5A82                      
+     261.  00:5A82                      ;HL = DEST Y , DE = DEST X - never mind ...
+     262.  00:5A82                      ;A color palette index
+     263.  00:5A82                      .DRAW_COLORED_RECTANGLE:
+     264.  00:5A82                              ;reusing last bit of copy_letter_struct
+     265.  00:5A82                      
+     266.  00:5A82  21 ED E8            	ld	hl,copy_letter_struct+4 
+     267.  00:5A85  57                          ld      d,a
+     268.  00:5A86  07 07 07 07         [4]     rlca       
+     269.  00:5A8A  E6 F0                       and     #f0
+     270.  00:5A8C  B2                          or      d
+     271.  00:5A8D  57                  	ld	d,a			        ;2 pixels per byte
+     272.  00:5A8E  5A                          ld      e,d
+     273.  00:5A8F                              ;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP;?????
+     274.  00:5A8F  C3 FA 4D            	jp	G9kDrawFilledBox
+     742   00:5A92                      
+     743   00:5A92                      
+     744   00:5A92                      
+     745   00:5A92  00 (9582)           	ds	#8000-$
      746   00:8000                      ;;;PAGE0 END
      747   00:8000                      
      748   00:8000                      
@@ -7232,9 +7266,9 @@ Errors: 0
      772   00:C000                      ;;;PAGE5
      773   00:C000                      		org	#8000
      774   00:8000                      memory_initial_values:
-     775   00:8000  (2A26)              		incbin		"memory.out"
-     776   00:AA26                      memory_initial_values_end:
-     777   00:AA26  00 (5594)           		ds	#c000-$
+     775   00:8000  (2A25)              		incbin		"memory.out"
+     776   00:AA25                      memory_initial_values_end:
+     777   00:AA25  00 (5595)           		ds	#c000-$
      778   00:C000                      ;;;PAGE5 END
      779   00:C000                      
      780   00:C000                      ;;;PAGE6
@@ -7256,85 +7290,85 @@ Errors: 0
      796   00:8000                      	include "text/test_text.txt.asm"
        1.  00:8000                      ; Header file generated by PenText
        2.  00:8000                      
-       3.  00:8000                      ;BUFFER_SIZE equ 171
+       3.  00:8000                      ;BUFFER_SIZE equ 189
        4.  00:8000                      
        5.  00:8000                      COMPRESS_TABLE:
        6.  00:8000  (0060)               incbin "test_text.txt.5tt"
        7.  00:8060                      
        8.  00:8060                      test_text.txt_INDEX:
        9.  00:8060                       DEFW test_text.txt000, test_text.txt001, test_text.txt002, test_text.txt003, test_text.txt004, test_text.txt005, test_text.txt006, test_text.txt007
-       9.  00:8060  70 80 B0 80 C4 80 F1 80 11 81 25 81 93 81 14 82 
+       9.  00:8060  70 80 B8 80 CE 80 FD 80 1D 81 32 81 9F 81 40 82 
       10.  00:8070                      
       11.  00:8070                      test_text.txt000:
-      12.  00:8070  (0040)               incbin "test_text.txt_000.5tx"
-      13.  00:80B0                      
-      14.  00:80B0                      test_text.txt001:
-      15.  00:80B0  (0014)               incbin "test_text.txt_001.5tx"
-      16.  00:80C4                      
-      17.  00:80C4                      test_text.txt002:
-      18.  00:80C4  (002D)               incbin "test_text.txt_002.5tx"
-      19.  00:80F1                      
-      20.  00:80F1                      test_text.txt003:
-      21.  00:80F1  (0020)               incbin "test_text.txt_003.5tx"
-      22.  00:8111                      
-      23.  00:8111                      test_text.txt004:
-      24.  00:8111  (0014)               incbin "test_text.txt_004.5tx"
-      25.  00:8125                      
-      26.  00:8125                      test_text.txt005:
-      27.  00:8125  (006E)               incbin "test_text.txt_005.5tx"
-      28.  00:8193                      
-      29.  00:8193                      test_text.txt006:
-      30.  00:8193  (0081)               incbin "test_text.txt_006.5tx"
-      31.  00:8214                      
-      32.  00:8214                      test_text.txt007:
-      33.  00:8214  (0007)               incbin "test_text.txt_007.5tx"
-      34.  00:821B                      
-     797   00:821B                      
-     798   00:821B                      ; ============================================================================================================================
-     799   00:821B                      ; PENTEXT: Descomprime el texto indicado en HL
-     800   00:821B                      ; ============================================================================================================================
-     801   00:821B                      
-     802   00:821B  D9                  PENTEXT:                exx                             ;Mantener HL en el set alternativo
-     803   00:821C  11 15 E8                                    ld      de, STRING_BUFFER-1     ;Buffer para escribir, empieza con -1 para contrarestar el primer incremento
-     804   00:821F  06 80                                       ld      b, 128                  ;Bitstream: solo el bit marcador. De B pasará a A
-     805   00:8221  21 00 80            PT_loop:                ld      hl, COMPRESS_TABLE      ;HL apunta a la tabla principal
-     806   00:8224  13                                          inc     de                      ;Apuntar a la siguiente posición
-     807   00:8225  78                  PT_next5bits:           ld      a, b                    ;El bitstream en A
-     808   00:8226  01 08 00                                    ld      bc, 8                   ;El bit marcador empieza estando en el bit 3 del registro C. Tras 5 rotaciones,
-     809   00:8229                                                                              ;  saldrá y activará el flag carry. B lo ponemos a 0 para sumar posteriormente a HL
-     810   00:8229  87                  PT_getnewbit:           add     a, a                    ;Extraer un bit a la izquierda
-     811   00:822A  20 05                                       jr      nz, PT_nogetnewbyte     ;Si sigue habiendo bits en el bitstream, no hace falta leer nada de la memoria
-     812   00:822C  D9                                          exx                             ;Restaurar HL para que apunte a los datos comprimidos que estamos leyendo
-     813   00:822D  7E                                          ld      a, (hl)                 ;Leer siguiente byte en el bitstream
-     814   00:822E  23                                          inc     hl                      ;Apuntar al siguiente
-     815   00:822F  D9                                          exx                             ;HL vuelve al registro alternativo
-     816   00:8230  8F                                          adc     a, a                    ;Extraer un bit a la izquierda, y al mismo tiempo meter el bit marcador en el bit 0
-     817   00:8231  CB 11               PT_nogetnewbyte:        rl      c                       ;Introducir el bit extraido (y mover el bit marcador) hacia la izquierda. Cuando
-     818   00:8233                                                                              ;  salga el bit marcador, activará el carry.
-     819   00:8233  30 F4                                       jr      nc, PT_getnewbit        ;Si no hay carry, sigue leyendo bits
-     820   00:8235                      
-     821   00:8235  09                                          add     hl, bc                  ;Añadir a HL el valor de 5 bits leido. Ahora HL apunta al siguiente caracter
-     822   00:8236  47                                          ld      b, a                    ;Guardar bitstream actual en el registro B
-     823   00:8237  7E                                          ld      a, (hl)                 ;Leer byte en A
-     824   00:8238  12                                          ld      (de),a                  ;Escribirlo. Si es un número negativo, ya lo sobreescribiremos
-     825   00:8239                                                                              ;   en la siguiente pasada con el valor correcto
-     826   00:8239  A7                                          and     a                       ;Comprobar valor
-     827   00:823A  C8                                          ret     z                       ;Si era 0, salir de la rutina
-     828   00:823B  F2 21 82                                    jp      p, PT_loop              ;Si es positivo, repetir para el siguiente valor
-     829   00:823E                                             
-     830   00:823E  1F                                          rra                             ;Comprobar bit 0 (rotando a la derecha, el valor sale en carry)
-     831   00:823F  21 20 80                                    ld      hl, COMPRESS_TABLE+32   ;En principio la segunda
-     832   00:8242  38 E1                                       jr      c, PT_next5bits         ;Si salió el bit 1, es que teníamos $FF -> ir a leer el valor de la segunda tabla
-     833   00:8244  21 40 80                                    ld      hl, COMPRESS_TABLE+64   ;Si salió el 0, pues usamos la tercera
-     834   00:8247  18 DC                                       jr      PT_next5bits            ;Ir a leer el valor de la tercera tabla
-     835   00:8249                      
-     836   00:8249                      ; ============================================================================================================================
-     837   00:8249                      
-     838   00:8249                      ; Y si el byte bajo de la COMPRESS_TABLE no está posicionado entre 192 y 223, se puede ahorrar otro byte en la penúltima línea,
-     839   00:8249                      ;     haciendo ld l, (COMPRESS_TABLE+64)%256... De hecho, se podría ahorrar otro más si dicho byte bajo está entre 0 y 160, ya
-     840   00:8249                      ;     que el valor de H no variaría.
-     841   00:8249                      
-     842   00:8249  00 (15799)          	ds	#c000-$
+      12.  00:8070  (0048)               incbin "test_text.txt_000.5tx"
+      13.  00:80B8                      
+      14.  00:80B8                      test_text.txt001:
+      15.  00:80B8  (0016)               incbin "test_text.txt_001.5tx"
+      16.  00:80CE                      
+      17.  00:80CE                      test_text.txt002:
+      18.  00:80CE  (002F)               incbin "test_text.txt_002.5tx"
+      19.  00:80FD                      
+      20.  00:80FD                      test_text.txt003:
+      21.  00:80FD  (0020)               incbin "test_text.txt_003.5tx"
+      22.  00:811D                      
+      23.  00:811D                      test_text.txt004:
+      24.  00:811D  (0015)               incbin "test_text.txt_004.5tx"
+      25.  00:8132                      
+      26.  00:8132                      test_text.txt005:
+      27.  00:8132  (006D)               incbin "test_text.txt_005.5tx"
+      28.  00:819F                      
+      29.  00:819F                      test_text.txt006:
+      30.  00:819F  (00A1)               incbin "test_text.txt_006.5tx"
+      31.  00:8240                      
+      32.  00:8240                      test_text.txt007:
+      33.  00:8240  (0007)               incbin "test_text.txt_007.5tx"
+      34.  00:8247                      
+     797   00:8247                      
+     798   00:8247                      ; ============================================================================================================================
+     799   00:8247                      ; PENTEXT: Descomprime el texto indicado en HL
+     800   00:8247                      ; ============================================================================================================================
+     801   00:8247                      
+     802   00:8247  D9                  PENTEXT:                exx                             ;Mantener HL en el set alternativo
+     803   00:8248  11 15 E8                                    ld      de, STRING_BUFFER-1     ;Buffer para escribir, empieza con -1 para contrarestar el primer incremento
+     804   00:824B  06 80                                       ld      b, 128                  ;Bitstream: solo el bit marcador. De B pasará a A
+     805   00:824D  21 00 80            PT_loop:                ld      hl, COMPRESS_TABLE      ;HL apunta a la tabla principal
+     806   00:8250  13                                          inc     de                      ;Apuntar a la siguiente posición
+     807   00:8251  78                  PT_next5bits:           ld      a, b                    ;El bitstream en A
+     808   00:8252  01 08 00                                    ld      bc, 8                   ;El bit marcador empieza estando en el bit 3 del registro C. Tras 5 rotaciones,
+     809   00:8255                                                                              ;  saldrá y activará el flag carry. B lo ponemos a 0 para sumar posteriormente a HL
+     810   00:8255  87                  PT_getnewbit:           add     a, a                    ;Extraer un bit a la izquierda
+     811   00:8256  20 05                                       jr      nz, PT_nogetnewbyte     ;Si sigue habiendo bits en el bitstream, no hace falta leer nada de la memoria
+     812   00:8258  D9                                          exx                             ;Restaurar HL para que apunte a los datos comprimidos que estamos leyendo
+     813   00:8259  7E                                          ld      a, (hl)                 ;Leer siguiente byte en el bitstream
+     814   00:825A  23                                          inc     hl                      ;Apuntar al siguiente
+     815   00:825B  D9                                          exx                             ;HL vuelve al registro alternativo
+     816   00:825C  8F                                          adc     a, a                    ;Extraer un bit a la izquierda, y al mismo tiempo meter el bit marcador en el bit 0
+     817   00:825D  CB 11               PT_nogetnewbyte:        rl      c                       ;Introducir el bit extraido (y mover el bit marcador) hacia la izquierda. Cuando
+     818   00:825F                                                                              ;  salga el bit marcador, activará el carry.
+     819   00:825F  30 F4                                       jr      nc, PT_getnewbit        ;Si no hay carry, sigue leyendo bits
+     820   00:8261                      
+     821   00:8261  09                                          add     hl, bc                  ;Añadir a HL el valor de 5 bits leido. Ahora HL apunta al siguiente caracter
+     822   00:8262  47                                          ld      b, a                    ;Guardar bitstream actual en el registro B
+     823   00:8263  7E                                          ld      a, (hl)                 ;Leer byte en A
+     824   00:8264  12                                          ld      (de),a                  ;Escribirlo. Si es un número negativo, ya lo sobreescribiremos
+     825   00:8265                                                                              ;   en la siguiente pasada con el valor correcto
+     826   00:8265  A7                                          and     a                       ;Comprobar valor
+     827   00:8266  C8                                          ret     z                       ;Si era 0, salir de la rutina
+     828   00:8267  F2 4D 82                                    jp      p, PT_loop              ;Si es positivo, repetir para el siguiente valor
+     829   00:826A                                             
+     830   00:826A  1F                                          rra                             ;Comprobar bit 0 (rotando a la derecha, el valor sale en carry)
+     831   00:826B  21 20 80                                    ld      hl, COMPRESS_TABLE+32   ;En principio la segunda
+     832   00:826E  38 E1                                       jr      c, PT_next5bits         ;Si salió el bit 1, es que teníamos $FF -> ir a leer el valor de la segunda tabla
+     833   00:8270  21 40 80                                    ld      hl, COMPRESS_TABLE+64   ;Si salió el 0, pues usamos la tercera
+     834   00:8273  18 DC                                       jr      PT_next5bits            ;Ir a leer el valor de la tercera tabla
+     835   00:8275                      
+     836   00:8275                      ; ============================================================================================================================
+     837   00:8275                      
+     838   00:8275                      ; Y si el byte bajo de la COMPRESS_TABLE no está posicionado entre 192 y 223, se puede ahorrar otro byte en la penúltima línea,
+     839   00:8275                      ;     haciendo ld l, (COMPRESS_TABLE+64)%256... De hecho, se podría ahorrar otro más si dicho byte bajo está entre 0 y 160, ya
+     840   00:8275                      ;     que el valor de H no variaría.
+     841   00:8275                      
+     842   00:8275  00 (15755)          	ds	#c000-$
      843   00:C000                      ;;;PAGE7 END
      844   00:C000                      
      845   00:C000                      ;;;PAGE8
@@ -7630,24 +7664,24 @@ Errors: 0
 00:0000E816   STRING_BUFFER
 00:0000E8C5   TOKEN_BUFFER
 00:0000E8E8   TEXT_ATTR
-00:0000E8EA   copy_letter_struct
-00:0000E8F6   ACTUAL_ROOM_TRIGGERS_TABLE
-00:0000E912   SCRIPT_TABLE
-00:0000E91A   FLAGS
-00:0000E91A X FLAG0
-00:0000E91B X FLAG1
-00:0000E91C X FLAG2
-00:0000E91D X FLAG3
-00:0000E91E   FLAGS_END
-00:0000E91E   THREADS_0
-00:0000E95E X THREADS_1
-00:0000E99E X THREADS_2
-00:0000E9DE X THREADS_3
-00:0000EA1E   THREADS_END
-00:0000EA1E   save_sp_for_later
-00:0000EA20   thread_finished
-00:0000EA21   list_pending_threads
-00:0000EA26   mem_end
+00:0000E8E9   copy_letter_struct
+00:0000E8F5   ACTUAL_ROOM_TRIGGERS_TABLE
+00:0000E911   SCRIPT_TABLE
+00:0000E919   FLAGS
+00:0000E919 X FLAG0
+00:0000E91A X FLAG1
+00:0000E91B X FLAG2
+00:0000E91C X FLAG3
+00:0000E91D   FLAGS_END
+00:0000E91D   THREADS_0
+00:0000E95D X THREADS_1
+00:0000E99D X THREADS_2
+00:0000E9DD X THREADS_3
+00:0000EA1D   THREADS_END
+00:0000EA1D   save_sp_for_later
+00:0000EA1F   thread_finished
+00:0000EA20   list_pending_threads
+00:0000EA25   mem_end
 00:00004000 X romheader
 00:00004010   figure_where_rom_is
 00:0000402F   figure_where_ram_is
@@ -8030,23 +8064,23 @@ Errors: 0
 00:0000596D   TRIGGER_ON_ACTOR_2D_COORDS.no_collision
 00:0000596F   extract_text_index
 00:00005985   PRINTSTR_FORMAT
-00:0000599A   PSTR_FORMAT_LOOP0
-00:000059AE   PSTR_FORMAT_HOOK0
-00:000059C4   NEWLINE
-00:000059CD   NL_LIMIT
-00:000059CF X NL_HOOK
-00:000059D6   PRINTSTR
-00:000059F5   PRINTSTR.end
+00:000059A2   PSTR_FORMAT_LOOP0
+00:000059B6   PSTR_FORMAT_HOOK0
+00:000059CD   PSTR_FORMAT_HOOK0.end
+00:000059D6   NEWLINE
+00:000059DF   NL_LIMIT
+00:000059E1 X NL_HOOK
+00:000059E8   PRINTSTR
 00:000059FE   SET_ATTR
-00:00005A09   CODE_NEWLINE
-00:00005A11   PRINTCHR
-00:00005A2A X PRINTCHR.x8fontsize_entry_point
-00:00005A45   PRINTCHR.second_row
-00:00005A50   PRINTCHR.third_row
-00:00005A55   PRINTCHR.cont
+00:00005A1C   CODE_NEWLINE
+00:00005A24   PRINTCHR
+00:00005A5A   PRINTCHR.second_row
+00:00005A65   PRINTCHR.third_row
+00:00005A6A   PRINTCHR.cont
+00:00005A82   PRINTCHR.DRAW_COLORED_RECTANGLE
 00:00009E00   panel0_end
 00:00008000   memory_initial_values
-00:0000AA26 X memory_initial_values_end
+00:0000AA25 X memory_initial_values_end
 00:00008000   rom_isoTileArrayOfLists
 00:0000A000   rom_isoTileArrayOfLists_end
 00:0000A000   rom_first_floor_2Dmap
@@ -8056,18 +8090,18 @@ Errors: 0
 00:00008000   COMPRESS_TABLE
 00:00008060   test_text.txt_INDEX
 00:00008070   test_text.txt000
-00:000080B0   test_text.txt001
-00:000080C4   test_text.txt002
-00:000080F1   test_text.txt003
-00:00008111   test_text.txt004
-00:00008125   test_text.txt005
-00:00008193   test_text.txt006
-00:00008214   test_text.txt007
-00:0000821B   PENTEXT
-00:00008221   PT_loop
-00:00008225   PT_next5bits
-00:00008229   PT_getnewbit
-00:00008231   PT_nogetnewbyte
+00:000080B8   test_text.txt001
+00:000080CE   test_text.txt002
+00:000080FD   test_text.txt003
+00:0000811D   test_text.txt004
+00:00008132   test_text.txt005
+00:0000819F   test_text.txt006
+00:00008240   test_text.txt007
+00:00008247   PENTEXT
+00:0000824D   PT_loop
+00:00008251   PT_next5bits
+00:00008255   PT_getnewbit
+00:0000825D   PT_nogetnewbyte
 00:00008000 X font
 00:00008C00   font_end
 

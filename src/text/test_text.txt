@@ -1,5 +1,6 @@
 # MAX  5 LINES*35 CHAR PER LINE = 175 CHARS ... bit use 170
 # 0
+# Color code \01\colorhexa ... regular color \1F ... colors must be from \01 to \0F
 EN UN LUGAR DE LA MANCHA DE CUYO NOMBRE NO QUIERO ACORDARME VIVIA UN TIO MAJO LLAMADO PERICO
 THIS LINE INDEXED AS NUMBER 1
 AND THIS IS ANOTHER GREAT EXAMPLE OF WHAT TEXT WOULD LOOK LIKE
@@ -7,5 +8,5 @@ SHORT TEXT    WITH    PLENTY    OF   SPACES
 FEW WEIRD CHARS *+=-?@
 # 5
 .0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 .Fin
-Que te voy a decir?, que mas. Manana vamos a comprar Xmas wreth ... creo que se escribe asi. Xi ... jejeje Te voy a echar un pedo muy fuerte.
+\01\02Esta\01\10 \01\03es\01\10 \01\04una\01\10 \01\05prueba\01\10 \01\06con\01\10 \01\02texto largo\01\10. \01\02Vamos\01\10 a \01\02ver\01\10 \01\02que tal\01\10 se \01\0Dmuestra en la pantalla\01\10, aunque la fuente \01\05no tenga acentos ni caracteres\01\10 en castellano.
 LAST LINE
