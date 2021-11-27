@@ -341,6 +341,7 @@ Anim3FramesActor:                                           ; ...
 
 
 
+
 UpdateControls:
         call    update_controllers_status
         ld      (control_status),a
@@ -446,6 +447,7 @@ check_4th_keyboard_row:
 		cpl
 		
 		ret	
+
 
 
 

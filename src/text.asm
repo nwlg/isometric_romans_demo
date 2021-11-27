@@ -15,6 +15,109 @@ extract_text_index:
         ret
 
 
+
+
+
+
+
+
+; HL - PTR String to print (usually STRING_BUFFER)
+; BC - yx coords (X is 6px chars)
+PRINTSTR_FORMAT:
+     exx                        ; Vamos a usar los registros alternativos para no cargarnos los datos de entrada
+
+     ld hl, TOKEN_BUFFER
+     ld de, TOKEN_BUFFER+1
+     ld bc, TOKEN_BUFFER_SIZE - 1
+     ld (hl), 0
+     ldir                       ; Limpiamos el buffer de tokens
+
+     exx                        ; Recuperamos nuestros datos de entrada
+
+     ld de, TOKEN_BUFFER
+
+     ex af, af'
+     xor a                      ; A' va a ser el contador de la longitud de la palabra
+     ex af, af'
+
+PSTR_FORMAT_LOOP0:
+
+     ld a, (hl)
+
+     cp 32                      ; El carácter actual es un espacio?
+     jr z, PSTR_FORMAT_HOOK0    ; Si es que sí: se acaba la palabra
+     and a                      ; Si es un 0, se acaba la frase, pero la última palabra también hay que escribirla
+     jr z, PSTR_FORMAT_HOOK0
+
+     ld (de), a                 ; Ponlo en el búffer
+     inc de                     ; Y pasamos al siguiente
+     inc hl
+     cp 32
+     jr c, PSTR_FORMAT_LOOP0    ; Por debajo de 32 son códigos de control, y no cuentan para el formateo
+     ex af, af'
+     inc a                      ; Y sumamos uno a la duración de la palabra
+     ex af, af'
+     jr PSTR_FORMAT_LOOP0
+
+PSTR_FORMAT_HOOK0:
+
+     push hl
+
+     ex af, af'
+     add a, c                   ; Sumamos a A' (Longitud de la palabra) la Columna actual
+     cp TEXT_LINE_X_LIMIT                 ; Lo comparamos con el límite
+     call nc, NEWLINE           ; Si nos pasamos, nueva línea
+
+     ld hl, TOKEN_BUFFER
+     call PRINTSTR
+     pop hl
+
+     ld a, (hl)                 ; Si el primer carácter a imprimir es un 0
+     and a                      ; es que ya has terminado, y te puedes volver
+     ret z
+
+     inc hl                     ; Ahora hay que saltarse el espacio: En la frase original...
+     inc c                      ; next X
+
+     jr PRINTSTR_FORMAT
+
+
+
+
+NEWLINE:
+        ld      c, TEXT_X_INIT
+        ld      a, b
+        cp      TEXT_Y_LIMIT
+        jr      z, NL_LIMIT
+        inc     b
+        ret
+
+NL_LIMIT:
+	;call	#c003           ;WAITFORKEYR
+        ;we need to think about this ... it mustn't block the main loop
+        jr      $
+NL_HOOK:
+        call	#c006	        ;SHOW_PERGAMINO
+        ld      bc, #0107       ; Restauramos BC para que empiece a escribir al principio del pergamino
+        ret
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ; PRINTSTR: Prints string pointed by HL at BC coords. BC = y,x
 ; C (Column) coordinate is counted like 6 píxels columns
 PRINTSTR:
@@ -60,23 +163,6 @@ CODE_NEWLINE:
         jr      PRINTSTR
 
 
-NEWLINE:
-        ;      ld hl, LINES_IN_A_ROW
-        ;;ld      a, (X_INIT)
-        ;;ld      c, a
-        ld      c, TEXT_X_INIT
-        ld      a, b
-        cp      TEXT_Y_LIMIT
-        jr      z, NL_LIMIT
-        inc     b
-        ret
-
-NL_LIMIT:
-	call	#c003           ;DoCopyCurrentDisplayedPage??
-NL_HOOK:
-        call	#c006	        ;SHOW_PERGAMINO
-        ld      bc, #1307 ;;;;$1407        ; Restauramos BC para que empiece a escribir al principio del pergamino
-        ret
 
 
 ; PRINTCHR: Prints char from A at BC coordinates

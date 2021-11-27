@@ -65,9 +65,12 @@ SHOOTING_CADENCE    equ     10
 STATUS_LOGIC_PANEL  EQU     6
 
 ;;;;;;;; TEXT
-BUFFER_SIZE     equ 92
-TEXT_X_INIT     equ 6*8
-TEXT_Y_LIMIT    equ 21
+
+TEXT_X_INIT         equ 7   ;6px column
+TOKEN_BUFFER_SIZE   equ 35
+TEXT_LINE_X_LIMIT   equ TOKEN_BUFFER_SIZE+TEXT_X_INIT  ;max number of chars per line on panel
+TEXT_Y_LIMIT        equ 5
+BUFFER_SIZE         equ 5*TOKEN_BUFFER_SIZE
 
 ;;;;;;;;; TRIGGERS
 MAX_TRIGGERS_PER_ROOM   EQU 4

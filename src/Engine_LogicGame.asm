@@ -357,7 +357,7 @@ delete_actor:
 		jp		.loop
 */
 add_script:
-
+/*
 		ld		a,2
 		call	extract_text_index
 		ld		HL,STRING_BUFFER
@@ -391,6 +391,14 @@ add_script:
 		ld		HL,STRING_BUFFER
 		ld		BC, #0507
 		call	PRINTSTR
+*/
+; HL - PTR String to print (usually STRING_BUFFER)
+; BC - yx coords (X is 6px chars)
+		ld		a,6
+		call	extract_text_index
+		ld		hl,STRING_BUFFER
+		ld		bc,#0107
+		call	PRINTSTR_FORMAT
 
 
 		ret
