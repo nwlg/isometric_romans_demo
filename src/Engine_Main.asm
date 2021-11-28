@@ -2065,9 +2065,9 @@ vram_panel0_256x82_block:
 		dw		1536,0
 		dw		256,82		;width & height
 
-vram_font_location_256x24:
+vram_font_location_256x96:
 		dw		512,256		;x,y
-		dw		256,24		;width & height
+		dw		256,96		;width & height
 
 
 

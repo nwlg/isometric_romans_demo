@@ -134,6 +134,12 @@ G9kSpritesDisable:
 
 
 G9kDrawFilledBox:
+
+.loop:
+		ld		a,(no_commands)
+		or		a
+		jp      nz,.loop
+
 ; HL = pointer to parameters (format: left,top,width,height)
 ; DE = Color
 		LD      A,G9K_DS_X

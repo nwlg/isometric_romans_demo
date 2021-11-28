@@ -25,7 +25,7 @@ extract_text_index:
 ; BC - yx coords (X is 6px chars)
 PRINTSTR_FORMAT:
 
-        G9kWriteReg G9K_LOP,G9K_LOP_WCSC               ;no transpararencia
+        ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC               ;no transpararencia
 
         exx                        ; Vamos a usar los registros alternativos para no cargarnos los datos de entrada
 
@@ -85,7 +85,7 @@ PSTR_FORMAT_HOOK0:
         jr PRINTSTR_FORMAT
 .end:
 
-        G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
+        ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
         ret
 
 
@@ -149,17 +149,17 @@ PRINTSTR:
         jr      PRINTSTR
 
 
-SET_ATTR
+SET_ATTR:
         inc     hl
         ld      a, (hl)       
         inc     hl     
         ld      (TEXT_ATTR), a
-        cp      #10
-        jr      nz,1f
-        G9kWriteReg G9K_LOP,G9K_LOP_WCSC                ;no transparencia
-        jr      PRINTSTR
-1:
-        G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
+        ;;;cp      #10
+        ;;;jr      nz,1f
+        ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC                ;no transparencia
+        ;;;jr      PRINTSTR
+;;;1:
+        ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
         jr      PRINTSTR
 
      
@@ -178,8 +178,6 @@ CODE_NEWLINE:
 ; Output: DE = Dirección donde está el carácter
 ; C (Column) coordinate is counted in 6 píxels columns
 PRINTCHR:
-	push	        af
-
         ;first DEST X & DEST Y
 [3]	sla		b			;dest y  x8
 	push	        bc			;preserve b
@@ -209,11 +207,7 @@ PRINTCHR:
         ld              (copy_letter_struct+4),de       ;dst x
         ld              (copy_letter_struct+6),hl       ;dst y
 
-	ld		a,[TEXT_ATTR]
-	cp              #10       ;#10 => regular color	
-	call		nz,.DRAW_COLORED_RECTANGLE				
-
-	pop		af
+	;pop		af
 
         ;now SRC Y and SRC X
 ;32 characters per row
@@ -234,41 +228,22 @@ PRINTCHR:
 		
 		
 .cont:
-	push	ix
-	;;;;ld		ix,copy_letter_struct
         ;SRC Y
-	;setting src y
-        ld              (copy_letter_struct+2),bc
-	;;;;ld		[ix+2],c
-	;;;;ld		[ix+3],b
+        ld              hl,(TEXT_ATTR)
+        dec             l       ;attrib -1
+        ;l*24=l*(16 + 8)
+[3]     add             hl,hl        ;x8
+        ld              d,h
+        ld              e,l
+        add             hl,hl        ;x16
+        add             hl,de
+        add             hl,bc
+        ld              (copy_letter_struct+2),hl;bc
 	;SRC X
-        ;src x
 [3]	sla		a				;char index x8		
-                                                        ;source starts at 512, so let's add 512
-	;ld		h,00000010b                      ;extra 512
-	;ld		l,a
-	;;;;ld		[ix+0],a;l
         ld              (copy_letter_struct+0),a
-	;ld		[ix+1],00000010b 
 
 	ld		hl,copy_letter_struct
-	call	        G9kCopyXYToXY;#c009;#c000		;DoCopy_plain	;DoCopy		;FARCALL
+	call	        G9kCopyXYToXY
 
-	pop		ix			;TODO:... check if we should get rid of this
 	ret
-
-
-;HL = DEST Y , DE = DEST X - never mind ...
-;A color palette index
-.DRAW_COLORED_RECTANGLE:
-        ;reusing last bit of copy_letter_struct
-
-	ld	hl,copy_letter_struct+4 
-        ld      d,a
-[4]     rlca       
-        and     #f0
-        or      d
-	ld	d,a			        ;2 pixels per byte
-        ld      e,d
-        ;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP;?????
-	jp	G9kDrawFilledBox

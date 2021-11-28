@@ -115,7 +115,7 @@ GameInit:
 		call	load_bitmap
 
 		ld		de,font_info
-		ld		hl,vram_font_location_256x24
+		ld		hl,vram_font_location_256x96
 		call	load_bitmap
 
 		
