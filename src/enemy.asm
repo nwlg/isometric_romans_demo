@@ -804,7 +804,7 @@ SCENE_REGULAREXPLOSION_2	equ		10
 
 
 
-	
+	/*
 player_scene_0:
 ;		x		y		
 ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
@@ -813,6 +813,17 @@ player_scene_0:
 player_scene_1:
 	dw	ISO_SPRITES_X_BASE + 16*1, ISO_SPRITES_Y_BASE
 	dw	 16,	21,		-8, -18 
+*/
+player_scene_0:
+;		x		y		
+;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
+	dw	ISO_SPRITES_X_BASE + 16*12,	ISO_SPRITES_Y_BASE
+	dw	 25,	35,		-13, -34;31
+player_scene_1:
+	dw	ISO_SPRITES_X_BASE + 16*14, ISO_SPRITES_Y_BASE
+	dw	 24,	35,		-13, -34 
+
+
 
 
 enemy_scene_0:

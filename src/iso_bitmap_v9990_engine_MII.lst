@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2021.11.28 - 12:28:57]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2021.11.29 - 00:21:26]
 
 iso_bitmap_v9990_engine_MII.asm
 Errors: 0
@@ -5419,59 +5419,70 @@ Errors: 0
      804.  00:522E                      
      805.  00:522E                      
      806.  00:522E                      
-     807.  00:522E                      	
-     808.  00:522E                      player_scene_0:
-     809.  00:522E                      ;		x		y		
-     810.  00:522E                      ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
-     811.  00:522E  00 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*0,	ISO_SPRITES_Y_BASE
-     812.  00:5232                      	dw	 16,	19,		-8, -16
-     812.  00:5232  10 00 13 00 F8 FF F0 FF 
-     813.  00:523A                      player_scene_1:
-     814.  00:523A  10 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*1, ISO_SPRITES_Y_BASE
-     815.  00:523E                      	dw	 16,	21,		-8, -18 
-     815.  00:523E  10 00 15 00 F8 FF EE FF 
-     816.  00:5246                      
-     817.  00:5246                      
-     818.  00:5246                      enemy_scene_0:
-     819.  00:5246  20 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*2, ISO_SPRITES_Y_BASE
-     820.  00:524A                      	dw	 16,	20,		-8, -16 
-     820.  00:524A  10 00 14 00 F8 FF F0 FF 
-     821.  00:5252                      enemy_scene_1:
-     822.  00:5252  30 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*3, ISO_SPRITES_Y_BASE
-     823.  00:5256                      	dw	 16,	24,		-8, -21 
-     823.  00:5256  10 00 18 00 F8 FF EB FF 
-     824.  00:525E                      enemy_scene_2:
-     825.  00:525E  40 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*4, ISO_SPRITES_Y_BASE
-     826.  00:5262                      	dw	 16,	29,		-8, -26 
-     826.  00:5262  10 00 1D 00 F8 FF E6 FF 
-     827.  00:526A                      enemy_scene_3:
-     828.  00:526A  50 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*5, ISO_SPRITES_Y_BASE
-     829.  00:526E                      	dw	 16,	24,		-8, -21 
-     829.  00:526E  10 00 18 00 F8 FF EB FF 
-     830.  00:5276                      
-     831.  00:5276                      
-     832.  00:5276                      weaponlaser_0:
-     833.  00:5276  60 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*6, ISO_SPRITES_Y_BASE
-     834.  00:527A                      	dw	 16,	18,		-8, -14 
-     834.  00:527A  10 00 12 00 F8 FF F2 FF 
-     835.  00:5282                      weaponlaser_1:
-     836.  00:5282  70 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*7, ISO_SPRITES_Y_BASE
-     837.  00:5286                      	dw	 16,	18,		-8, -14 	
-     837.  00:5286  10 00 12 00 F8 FF F2 FF 
-     838.  00:528E                      
-     839.  00:528E                      
-     840.  00:528E                      regularExplosion_0:
-     841.  00:528E  80 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*8, ISO_SPRITES_Y_BASE
-     842.  00:5292                      	dw	 16,	18,		-8, -14 	
-     842.  00:5292  10 00 12 00 F8 FF F2 FF 
-     843.  00:529A                      regularExplosion_1:
-     844.  00:529A  90 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*9, ISO_SPRITES_Y_BASE
-     845.  00:529E                      	dw	 16,	13,		-8, -10 	
-     845.  00:529E  10 00 0D 00 F8 FF F6 FF 
-     846.  00:52A6                      regularExplosion_2:
-     847.  00:52A6  A0 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*10, ISO_SPRITES_Y_BASE
-     848.  00:52AA                      	dw	 16,	8,		-8, -6 	
-     848.  00:52AA  10 00 08 00 F8 FF FA FF 
+     807.  00:522E                      	/*
+     808.  00:522E                    ~ player_scene_0:
+     809.  00:522E                    ~ ;		x		y		
+     810.  00:522E                    ~ ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
+     811.  00:522E                    ~ 	dw	ISO_SPRITES_X_BASE + 16*0,	ISO_SPRITES_Y_BASE
+     812.  00:522E                    ~ 	dw	 16,	19,		-8, -16
+     813.  00:522E                    ~ player_scene_1:
+     814.  00:522E                    ~ 	dw	ISO_SPRITES_X_BASE + 16*1, ISO_SPRITES_Y_BASE
+     815.  00:522E                    ~ 	dw	 16,	21,		-8, -18 
+     816.  00:522E                    ~ */
+     817.  00:522E                      player_scene_0:
+     818.  00:522E                      ;		x		y		
+     819.  00:522E                      ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
+     820.  00:522E  C0 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*12,	ISO_SPRITES_Y_BASE
+     821.  00:5232                      	dw	 25,	35,		-13, -34;31
+     821.  00:5232  19 00 23 00 F3 FF DE FF 
+     822.  00:523A                      player_scene_1:
+     823.  00:523A  E0 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*14, ISO_SPRITES_Y_BASE
+     824.  00:523E                      	dw	 24,	35,		-13, -34 
+     824.  00:523E  18 00 23 00 F3 FF DE FF 
+     825.  00:5246                      
+     826.  00:5246                      
+     827.  00:5246                      
+     828.  00:5246                      
+     829.  00:5246                      enemy_scene_0:
+     830.  00:5246  20 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*2, ISO_SPRITES_Y_BASE
+     831.  00:524A                      	dw	 16,	20,		-8, -16 
+     831.  00:524A  10 00 14 00 F8 FF F0 FF 
+     832.  00:5252                      enemy_scene_1:
+     833.  00:5252  30 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*3, ISO_SPRITES_Y_BASE
+     834.  00:5256                      	dw	 16,	24,		-8, -21 
+     834.  00:5256  10 00 18 00 F8 FF EB FF 
+     835.  00:525E                      enemy_scene_2:
+     836.  00:525E  40 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*4, ISO_SPRITES_Y_BASE
+     837.  00:5262                      	dw	 16,	29,		-8, -26 
+     837.  00:5262  10 00 1D 00 F8 FF E6 FF 
+     838.  00:526A                      enemy_scene_3:
+     839.  00:526A  50 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*5, ISO_SPRITES_Y_BASE
+     840.  00:526E                      	dw	 16,	24,		-8, -21 
+     840.  00:526E  10 00 18 00 F8 FF EB FF 
+     841.  00:5276                      
+     842.  00:5276                      
+     843.  00:5276                      weaponlaser_0:
+     844.  00:5276  60 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*6, ISO_SPRITES_Y_BASE
+     845.  00:527A                      	dw	 16,	18,		-8, -14 
+     845.  00:527A  10 00 12 00 F8 FF F2 FF 
+     846.  00:5282                      weaponlaser_1:
+     847.  00:5282  70 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*7, ISO_SPRITES_Y_BASE
+     848.  00:5286                      	dw	 16,	18,		-8, -14 	
+     848.  00:5286  10 00 12 00 F8 FF F2 FF 
+     849.  00:528E                      
+     850.  00:528E                      
+     851.  00:528E                      regularExplosion_0:
+     852.  00:528E  80 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*8, ISO_SPRITES_Y_BASE
+     853.  00:5292                      	dw	 16,	18,		-8, -14 	
+     853.  00:5292  10 00 12 00 F8 FF F2 FF 
+     854.  00:529A                      regularExplosion_1:
+     855.  00:529A  90 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*9, ISO_SPRITES_Y_BASE
+     856.  00:529E                      	dw	 16,	13,		-8, -10 	
+     856.  00:529E  10 00 0D 00 F8 FF F6 FF 
+     857.  00:52A6                      regularExplosion_2:
+     858.  00:52A6  A0 01 00 01         	dw	ISO_SPRITES_X_BASE + 16*10, ISO_SPRITES_Y_BASE
+     859.  00:52AA                      	dw	 16,	8,		-8, -6 	
+     859.  00:52AA  10 00 08 00 F8 FF FA FF 
      736   00:52B2                      	include		"enemyLogicIncludes.asm"
        1.  00:52B2                      
        2.  00:52B2                      
@@ -7121,106 +7132,75 @@ Errors: 0
      178.  00:5A05                      ; Output: DE = Dirección donde está el carácter
      179.  00:5A05                      ; C (Column) coordinate is counted in 6 píxels columns
      180.  00:5A05                      PRINTCHR:
-     181.  00:5A05                      	;push	        af
-     182.  00:5A05                      
-     183.  00:5A05                              ;first DEST X & DEST Y
-     184.  00:5A05  CB 20 CB 20 CB 20   [3]	sla		b			;dest y  x8
-     185.  00:5A0B  C5                  	push	        bc			;preserve b
-     186.  00:5A0C                      	;dest x x6
-     187.  00:5A0C                      ;since 6*A  = 4*A + 2*A we can do it fast
-     188.  00:5A0C  26 00                       ld              h,0
-     189.  00:5A0E  69                          ld              l,c
-     190.  00:5A0F  29                          add             hl,hl           ;Xx2
-     191.  00:5A10  54                          ld              d,h
-     192.  00:5A11  5D                          ld              e,l             
-     193.  00:5A12  29                          add             hl,hl           ;Xx4
-     194.  00:5A13  19                          add             hl,de           ;done 6*X
-     195.  00:5A14                      
-     196.  00:5A14                      	;DEST X
-     197.  00:5A14                              ;hl holds pure X coord, but destX is + #0600
-     198.  00:5A14  CB CC                       set             1,h
-     199.  00:5A16  CB D4                       set             2,h             ; so now hl=hl+#0600
-     200.  00:5A18  EB                          ex              de,hl           ; save DEST Y on DE
-     201.  00:5A19                      
-     202.  00:5A19                              ; DEST Y
-     203.  00:5A19  C1                  	pop		bc			;restore b		;TODO: this could be optimized!!!
-     204.  00:5A1A  26 00               	ld		h,0			;y is above
-     205.  00:5A1C  68                  	ld		l,b			;y
-     206.  00:5A1D  2C 2C               [2]	inc		l			; a little bit of offset on Y (un poco mas abajo) ***************
-     207.  00:5A1F                      
-     208.  00:5A1F                              ;So now HL = DEST Y , DE = DEST X
-     209.  00:5A1F  ED 53 EE E8                 ld              (copy_letter_struct+4),de       ;dst x
-     210.  00:5A23  22 F0 E8                    ld              (copy_letter_struct+6),hl       ;dst y
+     181.  00:5A05                              ;first DEST X & DEST Y
+     182.  00:5A05  CB 20 CB 20 CB 20   [3]	sla		b			;dest y  x8
+     183.  00:5A0B  C5                  	push	        bc			;preserve b
+     184.  00:5A0C                      	;dest x x6
+     185.  00:5A0C                      ;since 6*A  = 4*A + 2*A we can do it fast
+     186.  00:5A0C  26 00                       ld              h,0
+     187.  00:5A0E  69                          ld              l,c
+     188.  00:5A0F  29                          add             hl,hl           ;Xx2
+     189.  00:5A10  54                          ld              d,h
+     190.  00:5A11  5D                          ld              e,l             
+     191.  00:5A12  29                          add             hl,hl           ;Xx4
+     192.  00:5A13  19                          add             hl,de           ;done 6*X
+     193.  00:5A14                      
+     194.  00:5A14                      	;DEST X
+     195.  00:5A14                              ;hl holds pure X coord, but destX is + #0600
+     196.  00:5A14  CB CC                       set             1,h
+     197.  00:5A16  CB D4                       set             2,h             ; so now hl=hl+#0600
+     198.  00:5A18  EB                          ex              de,hl           ; save DEST Y on DE
+     199.  00:5A19                      
+     200.  00:5A19                              ; DEST Y
+     201.  00:5A19  C1                  	pop		bc			;restore b		;TODO: this could be optimized!!!
+     202.  00:5A1A  26 00               	ld		h,0			;y is above
+     203.  00:5A1C  68                  	ld		l,b			;y
+     204.  00:5A1D  2C 2C               [2]	inc		l			; a little bit of offset on Y (un poco mas abajo) ***************
+     205.  00:5A1F                      
+     206.  00:5A1F                              ;So now HL = DEST Y , DE = DEST X
+     207.  00:5A1F  ED 53 EE E8                 ld              (copy_letter_struct+4),de       ;dst x
+     208.  00:5A23  22 F0 E8                    ld              (copy_letter_struct+6),hl       ;dst y
+     209.  00:5A26                      
+     210.  00:5A26                      	;pop		af
      211.  00:5A26                      
-     212.  00:5A26                      	;pop		af
-     213.  00:5A26                      
-     214.  00:5A26                              ;now SRC Y and SRC X
-     215.  00:5A26                      ;32 characters per row
-     216.  00:5A26  D6 20               	sub		' '			;first character is SPACE (ascii 32) after sub is 0
-     217.  00:5A28  FE 20               	cp		32			;first row 0-31
-     218.  00:5A2A  30 05               	jr		nc,.second_row
-     219.  00:5A2C  01 00 01            	ld		bc,256				;first font row (y=256)
-     220.  00:5A2F  18 10               	jr		.cont
-     221.  00:5A31                      .second_row:
-     222.  00:5A31  FE 40               	cp		64				;third row?
-     223.  00:5A33  30 07               	jr		nc,.third_row
-     224.  00:5A35  01 08 01            	ld		bc,256+8	;second row
-     225.  00:5A38  D6 20               	sub		32					;
-     226.  00:5A3A  18 05               	jr		.cont
-     227.  00:5A3C                      .third_row:
-     228.  00:5A3C  01 10 01            	ld		bc,256+8+8	;third row
-     229.  00:5A3F  D6 40               	sub		64
-     230.  00:5A41                      		
-     231.  00:5A41                      		
-     232.  00:5A41                      .cont:
-     233.  00:5A41                      	;push	ix
-     234.  00:5A41                      	;;;;ld		ix,copy_letter_struct
-     235.  00:5A41                              ;SRC Y
-     236.  00:5A41                      	;setting src y
-     237.  00:5A41  2A E8 E8                    ld              hl,(TEXT_ATTR)
-     238.  00:5A44  2D                          dec             l       ;attrib -1
-     239.  00:5A45                              ;l*24=l*(16 + 8)
-     240.  00:5A45  29 29 29            [3]     add             hl,hl        ;x8
-     241.  00:5A48  54                          ld              d,h
-     242.  00:5A49  5D                          ld              e,l
-     243.  00:5A4A  29                          add             hl,hl        ;x16
-     244.  00:5A4B  19                          add             hl,de
-     245.  00:5A4C  09                          add             hl,bc
-     246.  00:5A4D  22 EC E8                    ld              (copy_letter_struct+2),hl;bc
-     247.  00:5A50                      	;;;;ld		[ix+2],c
-     248.  00:5A50                      	;;;;ld		[ix+3],b
-     249.  00:5A50                      	;SRC X
-     250.  00:5A50                              ;src x
-     251.  00:5A50  CB 27 CB 27 CB 27   [3]	sla		a				;char index x8		
-     252.  00:5A56                                                                              ;source starts at 512, so let's add 512
-     253.  00:5A56                      	;ld		h,00000010b                      ;extra 512
-     254.  00:5A56                      	;ld		l,a
-     255.  00:5A56                      	;;;;ld		[ix+0],a;l
-     256.  00:5A56  32 EA E8                    ld              (copy_letter_struct+0),a
-     257.  00:5A59                      	;ld		[ix+1],00000010b 
-     258.  00:5A59                      
-     259.  00:5A59  21 EA E8            	ld		hl,copy_letter_struct
-     260.  00:5A5C  CD 30 4E            	call	        G9kCopyXYToXY;#c009;#c000		;DoCopy_plain	;DoCopy		;FARCALL
-     261.  00:5A5F                      
-     262.  00:5A5F                      	;pop		ix			;TODO:... check if we should get rid of this
-     263.  00:5A5F  C9                  	ret
-     264.  00:5A60                      
-     265.  00:5A60                      /*
-     266.  00:5A60                    ~ ;HL = DEST Y , DE = DEST X - never mind ...
-     267.  00:5A60                    ~ ;A color palette index
-     268.  00:5A60                    ~ .DRAW_COLORED_RECTANGLE:
-     269.  00:5A60                    ~         ;reusing last bit of copy_letter_struct
-     270.  00:5A60                    ~ 
-     271.  00:5A60                    ~ 	ld	hl,copy_letter_struct+4 
-     272.  00:5A60                    ~         ld      d,a
-     273.  00:5A60                    ~ [4]     rlca       
-     274.  00:5A60                    ~         and     #f0
-     275.  00:5A60                    ~         or      d
-     276.  00:5A60                    ~ 	ld	d,a			        ;2 pixels per byte
-     277.  00:5A60                    ~         ld      e,d
-     278.  00:5A60                    ~         ;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP;?????
-     279.  00:5A60                    ~ 	jp	G9kDrawFilledBox
-     280.  00:5A60                    ~         */
+     212.  00:5A26                              ;now SRC Y and SRC X
+     213.  00:5A26                      ;32 characters per row
+     214.  00:5A26  D6 20               	sub		' '			;first character is SPACE (ascii 32) after sub is 0
+     215.  00:5A28  FE 20               	cp		32			;first row 0-31
+     216.  00:5A2A  30 05               	jr		nc,.second_row
+     217.  00:5A2C  01 00 01            	ld		bc,256				;first font row (y=256)
+     218.  00:5A2F  18 10               	jr		.cont
+     219.  00:5A31                      .second_row:
+     220.  00:5A31  FE 40               	cp		64				;third row?
+     221.  00:5A33  30 07               	jr		nc,.third_row
+     222.  00:5A35  01 08 01            	ld		bc,256+8	;second row
+     223.  00:5A38  D6 20               	sub		32					;
+     224.  00:5A3A  18 05               	jr		.cont
+     225.  00:5A3C                      .third_row:
+     226.  00:5A3C  01 10 01            	ld		bc,256+8+8	;third row
+     227.  00:5A3F  D6 40               	sub		64
+     228.  00:5A41                      		
+     229.  00:5A41                      		
+     230.  00:5A41                      .cont:
+     231.  00:5A41                              ;SRC Y
+     232.  00:5A41  2A E8 E8                    ld              hl,(TEXT_ATTR)
+     233.  00:5A44  2D                          dec             l       ;attrib -1
+     234.  00:5A45                              ;l*24=l*(16 + 8)
+     235.  00:5A45  29 29 29            [3]     add             hl,hl        ;x8
+     236.  00:5A48  54                          ld              d,h
+     237.  00:5A49  5D                          ld              e,l
+     238.  00:5A4A  29                          add             hl,hl        ;x16
+     239.  00:5A4B  19                          add             hl,de
+     240.  00:5A4C  09                          add             hl,bc
+     241.  00:5A4D  22 EC E8                    ld              (copy_letter_struct+2),hl;bc
+     242.  00:5A50                      	;SRC X
+     243.  00:5A50  CB 27 CB 27 CB 27   [3]	sla		a				;char index x8		
+     244.  00:5A56  32 EA E8                    ld              (copy_letter_struct+0),a
+     245.  00:5A59                      
+     246.  00:5A59  21 EA E8            	ld		hl,copy_letter_struct
+     247.  00:5A5C  CD 30 4E            	call	        G9kCopyXYToXY
+     248.  00:5A5F                      
+     249.  00:5A5F  C9                  	ret
      742   00:5A60                      
      743   00:5A60                      
      744   00:5A60                      
