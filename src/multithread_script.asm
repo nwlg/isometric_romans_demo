@@ -412,44 +412,21 @@ SEARCH_LOCAL_BYTE: ; pone en A el valor de ese flag. (HL apunta al siguiente val
 
 
 
-/*
-
-;hl - table
-; a - word index
-; ret 
-;  de - word  table(A) 
-GET_WORD_TABLE:
-	ld 		e, a
-	ld 		d, 0
-	add 	hl, de
-	add 	hl, de
-	ld 		e, (hl)
-	inc 	hl
-	ld 		d, (hl)
-	ret
-
-;hl - table
-; a - byte index
-;
-; ret 
-; 	a  - value byte table(A)
-; uses 
-;  	de 
-GET_BYTE_TABLE:
-	ld 		e, a
-	ld 		d, 0
-	add 	hl, de
-	ld 		a, [hl]
-	ret
-
-*/
 
 ;-----------------------------------------------
 ; Custom script commands
 
 
+
 ;;a - ACTOR_ID  , [hl] - x, [hl+1] - y, [hl+2] - actors_script_list index
 CM01_SPAWN_ACTOR:
+		push	af
+		SetASCII16Bank2 9
+		pop		af
+		call	CM01_SPAWN_ACTOR_FARCALL
+		SetASCII16Bank2 1
+		ret
+/*
 		ld		c,a;ENEMY_1_ID
 		ld		a,[hl]
 		inc		hl
@@ -474,9 +451,17 @@ CM01_SPAWN_ACTOR:
 		add		hl,de
 		set		4,[hl]
 		ret
+		*/
 
 ;5 parameters:1 byte: actors_script_list index,    2words: word SpeedX, word SpeedY 
 CM02_SET_ACTOR_SPEED:
+		push	af
+		SetASCII16Bank2 9
+		pop		af
+		call	CM02_SET_ACTOR_SPEED_FARCALL
+		SetASCII16Bank2 1
+		ret
+		/*
 		push	ix			;save?
 		push	hl
 		ld		hl,actors_script_list
@@ -501,7 +486,7 @@ CM02_SET_ACTOR_SPEED:
 
 		pop		ix			;restore?
 		ret
-
+*/
 
 
 ;2 parms:	1 byte:index actors list index (0 player, 1 laser, ...)
@@ -509,6 +494,15 @@ CM02_SET_ACTOR_SPEED:
 CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT:
 ; a 	- index actors list index
 ; [hl] 	- index actors_script_list slot
+
+		push	af
+		SetASCII16Bank2 9
+		pop		af
+		call	CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT_FARCALL
+		SetASCII16Bank2 1
+		ret
+
+/*
 		ex		de,hl			;save hl on de
 		ld		bc,player
 		ld		h,0
@@ -528,13 +522,21 @@ CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT:
 		inc		hl
 		ld		[hl],b
 		ret
-
+*/
 
 ; parms
 ; A 	- index on actors_script_list
 ; [HL]	- ACTOR struct field offset
 ; [HL+1]- value to set
 CM04_SET_ACTOR_VALUE:
+		push	af
+		SetASCII16Bank2 9
+		pop		af
+		call	CM04_SET_ACTOR_VALUE_FARCALL
+		SetASCII16Bank2 1
+		ret
+
+/*
 		push	hl
 		ld		hl,actors_script_list
 		call	ADD_HL_2A
@@ -552,7 +554,7 @@ CM04_SET_ACTOR_VALUE:
 		ADD_HL_A			;apply field offset
 		ld		[hl],b		;set value
 		ret
-
+*/
 
 /*
 
@@ -848,8 +850,8 @@ SCRIPT_1_ADD_BASIC_ENEMY_LOOP:
 	db		YIELD
 	db	END_LOOP
 	db	GOTO_SCRIPT, #01 ;SCRIPT_1_ADD_BASIC_ENEMY_LOOP
-
 */
+
 
 
 SCRIPT_0_ADD_BASIC_ENEMY:	 

@@ -1,4 +1,344 @@
 
+InitSound:
+        ;detect OPL4
+        in		a,[#c4]
+        inc		a			;#ff?
+        jr		z,$								;HANG if OPL4 not detected
+;------------------------------------------------------------
+        ;;;;call	load_OPL4_data
 
-UpdateSound:
+        ;waves are loaded ... now it's time the setup the replayer		
+        
+/*
+        ;set up ints for opl4 Timer1 .. 50Hz
+        ld		bc,#0207				;fm port #02 value #07 (timer1 50Hz)
+        call	write_fm_regs_opl4
+        ld		bc,#0401				;fm port #04 value #01 (activate timer1 )
+        call	write_fm_regs_opl4
+*/		
+        
+
+
+
+		;load samples
+			;activate reading/writting
+			;setup OPL4 (parte FM)
+			;enable new2:wave registers						(Manual pag 42)
+			ld       a,5
+			out      [#c6],a                                ;#c4+2
+			ld       a,2
+			out      [#c7],a                                ;#c4+2+1
+
+			ld 		bc,#0210				;device ID 0, Wave table header 100b = 5 => from wave 384 to 511 starts at #200000 (Check manual pages 14,15)
+			call    write_opl4_port
+		  
+			ld      b,2
+			call    read_opl4_port
+			or      1                                        ;bit 0 to 1 => reading/writting wave memory
+		   
+;           ld      b,2                                      ;b keeps value
+			ld      c,a
+			call    write_opl4_port
+   
+		   
+		   	;restore regular operation (play music!)
+			ld      b,2
+			call    read_opl4_port
+			and     11111110b                                    ;bit 0 to 0 => reading/writting wave memory disabled
+;           ld                            b,2                    ;b keeps value
+			ld      c,a
+			call    write_opl4_port		;will ret from here
+
+
+			in	a,[#c4]
+
+
+
+.init_sound_vars:
+
+        ld		a,11
+        ld		[music_current_page],a
+        ld		[#77FF],a		
+        ld		hl,#8000
+        ld		[replayer_current_index],hl
+        
+        ld		hl,0
+        ld		[ticks],hl
+        ld              a,1
+        ld              (soundon),a
         ret
+
+
+
+
+
+
+UpdateSound:                
+        ld      a,(soundon)
+        or      a
+        ret     z
+        ld      a,1
+        ld      [still_playing_frame],a
+        call	play_frame        
+        xor     a
+        ld      [still_playing_frame],a
+        ret
+
+
+
+
+
+
+
+
+
+
+play_frame:
+        ld		a,[music_current_page]
+        ld		[#77FF],a
+
+        xor		a
+        ld		[frame_over],a
+
+.loop:
+        ld		a,[frame_over]
+        or		a
+        jp		nz,.done
+        
+        ld		de,[replayer_current_index]
+
+        ;return to loop
+        ld		hl,.loop
+        push	hl
+        
+        ld		a,[de]
+        ld		l,a
+        ld		h,0
+        add		hl,hl		;x2
+        ;getting ready next replayer index
+        inc		de
+        ld		[replayer_current_index],de		
+        
+        ld		de,command_actions_table
+        add		hl,de
+        ld		e,[hl]
+        inc		hl
+        ld		d,[hl]
+        ex		de,hl			;hl pointer to routine to jump
+        jp		[hl]			;let's go
+
+
+
+.done:
+        ld              a, (previous_megarom_page2)
+        ;ld		a,1
+        ld		[#77FF],a		
+
+        ret
+
+
+
+command_actions_table:
+;#00
+        dw		command_new_block
+;#01
+        dw		command_wait_frame
+;#02
+        dw		command_end
+;#03
+        dw		command_write_port0
+;#04
+        dw		command_write_port1
+;#05
+        dw		command_write_port2			
+
+
+
+
+
+command_write_port0:
+		ld		hl,[replayer_current_index]		
+		ld		e,[hl]
+		inc		hl
+		ld		d,[hl]
+		inc		hl
+		ld		[replayer_current_index],hl
+		
+;FM1:	
+		jp	 	SafeWriteRegister
+
+
+command_write_port1:
+		ld		hl,[replayer_current_index]		
+		ld		e,[hl]
+		inc		hl
+		ld		d,[hl]
+		inc		hl
+		ld		[replayer_current_index],hl
+		
+;FM2:	
+		jp	 	SafeWriteRegister2
+
+
+command_write_port2:
+		ld		hl,[replayer_current_index]		
+		ld		e,[hl]
+		inc		hl
+		ld		d,[hl]
+		inc		hl
+		ld		[replayer_current_index],hl
+		
+;Wave:	
+		jp	 	SafeWriteRegisterWave
+
+
+
+		
+
+
+command_wait_frame:
+                ld		a,1
+                ld		[frame_over],a
+                ret
+
+
+command_end:
+command_no_implemented:
+                ld		a,1
+                ld		[frame_over],a
+                jp              InitSound.init_sound_vars
+                ;jp		$
+
+
+
+
+command_new_block:
+                ld		hl,#8000
+                ld		[replayer_current_index],hl
+                ld		a,[music_current_page]
+                inc		a
+                ld		[music_current_page],a
+                ld		[#77FF],a			
+                ret
+
+
+
+
+	; e = register
+	; d = value
+SafeWriteRegister:
+		ld a,e
+		cp 20H
+		jr c,.MaskControl
+	; a = register
+	; d = value
+.WriteRegister:
+		out (#c4),a
+		nop     ; wait 56 cycles (5.9 bus cycles)
+		ld a,d
+		out (#c5),a
+		ret
+.MaskControl:
+		cp 8H
+		jr z,.WriteRegister
+		ret
+
+
+
+	; e = register
+	; d = value
+SafeWriteRegister2:
+		ld a,e
+	; a = register
+	; d = value
+.WriteRegister2:
+		out (#c6),a
+		nop     ; wait 56 cycles (5.9 bus cycles)
+		ld a,d
+		out (#c7),a
+		ret
+
+
+
+	; e = register
+	; d = value
+SafeWriteRegisterWave:
+;java removes this for me
+		ld a,e
+;;		cp 8H
+;;		ret c
+	; a = register
+	; d = value
+.WriteRegisterWave:
+		out (#7e),a
+		cp (ix)  ; wait 88 cycles (9.3 bus cycles, but 9 works)
+		ld a,d
+		out (#7f),a
+		ret
+
+
+
+
+
+
+
+
+;TODO: CHAPUZA!!! ... adaptar el codigo viejo al nuevo :-P
+;b - port number
+;c - data
+write_opl4_port:
+		push	de
+		ld		e,b
+		ld		d,c
+		call	SafeWriteRegisterWave
+		pop		de
+		ret
+/*
+
+			;port
+			ld      a,b
+			out     [#7e],a
+			call	wait_opl4
+			ld      a,c	
+			;nop
+			;nop			
+			;data
+			out     [#7f],a
+			call	wait_opl4
+			ret
+*/		   
+		   
+
+;b - port number
+; returns
+; a - value read
+read_opl4_port:
+                ;port
+                ld     a,b
+                out    [#7e],a
+                nop
+                nop
+                nop
+                ;data
+                in     a,[#7f]
+                ret
+        
+        
+;set the right page on the megarom before calling this guy
+load_16kb_chunk:
+                push	af
+                ld      hl,#8000
+                ld      de,#4000			;16kb
+                ld      b,#06                                                     ;read/write OPL4 wave register
+loop_data:
+                ld      c,[hl]
+                
+                call    write_opl4_port
+                inc     hl
+                dec     de
+                ld      a,d
+                or      e
+                jr      nz,loop_data
+                pop		af
+                ret	
+

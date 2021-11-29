@@ -107,6 +107,9 @@ playerDying			db	0		;0 false 1 true
 new_actor_ptr		dw	0
 actors_script_list	ds	2*4		;up to 4 actors. It's a pointer every 2 bytes 
 
+
+previous_megarom_page2	db	1
+
 ; RAM Big chunks
 ;;;;;;;;;;;;;;;;;;;
 isoTileArrayOfLists:	ds	8*1024
@@ -124,6 +127,16 @@ TEXT_ATTR				dw #0001 ; #10 means regular color
 copy_letter_struct		db 0,00000010b	;extra 512 x charset in VRAM
 						dw 0,0,0
 						dw 6,8
+
+
+;;;; MUSIC
+replayer_current_index	dw	#0000
+ticks					dw	#0000
+music_current_page		db	#0
+frame_over				db	#0
+soundon					db	#0
+still_playing_frame		db	#0
+
 
 ;;;; TRIGGERS STUFF
 ACTUAL_ROOM_TRIGGERS_TABLE	ds MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE,#FF; max 4 triggers, 4 bytes each

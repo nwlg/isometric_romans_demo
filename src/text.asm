@@ -4,14 +4,16 @@
 extract_text_index:
         ld      b,a
         ld      a,7
-        ld      [#7000],a
+        ld      (previous_megarom_page2),a
+        ld      [#77FF],a
         ld      a,b
         ld      hl,test_text.txt_INDEX
         call    getPointerHL2A
         ;HL points at indexed packed text
         call    PENTEXT
         ld      a,1
-        ld      [#7000],a
+        ld      (previous_megarom_page2),a
+        ld      [#77FF],a
         ret
 
 

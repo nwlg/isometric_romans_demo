@@ -250,6 +250,9 @@ GameInit:
 		xor		a
 		ld		(no_commands),a
 
+
+		call	InitSound
+
         ei
 
 		;wait until queue is empty and there are not more commands		
@@ -392,6 +395,8 @@ add_script:
 		ld		BC, #0507
 		call	PRINTSTR
 */
+
+
 ; HL - PTR String to print (usually STRING_BUFFER)
 ; BC - yx coords (X is 6px chars)
 		ld		a,6
@@ -403,9 +408,10 @@ add_script:
 
 		ret
 
+/*
 		ld		c,0
 		jp		hook_script_thread
-
+*/
 		;ret
 
 

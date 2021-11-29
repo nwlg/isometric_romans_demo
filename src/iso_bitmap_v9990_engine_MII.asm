@@ -577,9 +577,12 @@ vertical_retrace:
         ld      (GameTickFlag), a       ; Ha terminado de ejecutarse la l�gica del juego
 
 .skip:
+		ld		a,(still_playing_frame)
+		or		a
+		ret		nz
         jp	    UpdateSound
-
-
+;.skip
+;		ret
 
 
 scroll_half_screen:
@@ -849,4 +852,134 @@ font:
 font_end:
 		ds	#c000-$
 ;;;PAGE8 END
+
+;;;PAGE9
+		org	#8000
+
+CM01_SPAWN_ACTOR_FARCALL:		
+
+		ld		c,a;ENEMY_1_ID
+		ld		a,[hl]
+		inc		hl
+		push	hl
+		ld		l,[hl]
+		ld		h,a
+		;ld		h,;4*16 -8
+		;ld		l,;14*16 -8
+		
+		call	AddEnemy
+		pop		hl						;get pointer to params
+		inc		hl						;hl+2
+		ld		a,[hl]
+		ld		hl,actors_script_list
+		call	ADD_HL_2A
+		ld		de,[new_actor_ptr]		
+		ld		[hl],e
+		inc		hl
+		ld		[hl],d
+		;set this actor as ScriptControlled
+		ld		hl,ACTOR.ControlFlags
+		add		hl,de
+		set		4,[hl]
+		ret
+
+
+
+CM02_SET_ACTOR_SPEED_FARCALL:
+		push	ix			;save?
+		push	hl
+		ld		hl,actors_script_list
+		;a already assigned
+		call	getPointerHL2A
+		;get pointer
+		push	hl
+		pop		ix
+		pop		hl
+
+		ld		e,[hl]
+		inc		hl
+		ld		d,[hl]
+		inc		hl
+		ld		a,[hl]
+		inc		hl
+		ld		h,[hl]
+		ld		l,a
+;	DE = SpeedX
+;   HL = SpeedY
+		call	SetActorSpeed
+
+		pop		ix			;restore?
+		ret
+
+
+
+
+CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT_FARCALL:
+; a 	- index actors list index
+; [hl] 	- index actors_script_list slot
+		ex		de,hl			;save hl on de
+		ld		bc,player
+		ld		h,0
+		ld		l,a
+[6]		add		hl,hl		;x64
+		add		hl,bc
+		push	hl
+		
+		ex		de,hl
+		ld		a,[hl]
+		
+		ld		hl,actors_script_list
+		call	ADD_HL_2A
+
+		pop		bc
+		ld		[hl],c
+		inc		hl
+		ld		[hl],b
+		ret
+
+
+
+CM04_SET_ACTOR_VALUE_FARCALL:
+		push	hl
+		ld		hl,actors_script_list
+		call	ADD_HL_2A
+		ex		de,hl
+		pop		hl
+		ld		a,[hl]
+		inc		hl
+		ld		b,[hl]
+		ex		de,hl		
+		ld		e,[hl]
+		inc		hl
+		ld		d,[hl]
+		ex		de,hl		
+		;hl - base address str actor
+		ADD_HL_A			;apply field offset
+		ld		[hl],b		;set value
+		ret
+
+
+
+
+		ds	#c000-$
+;;;PAGE9 END
+
+
+
+
+;;;PAGE10
+		org	#8000
+			incbin		"sound/basename_0"
+		ds	#c000-$
+;;;PAGE10 END
+;;;PAGE11
+		org	#8000
+			incbin		"sound/basename_1"
+		ds	#c000-$
+;;;PAGE11 END
+;;;PAGE12
+		org	#8000
+			incbin		"sound/basename_2"
+		ds	#c000-$
+;;;PAGE12 END
 
