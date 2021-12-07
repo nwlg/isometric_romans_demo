@@ -3,7 +3,7 @@ InitSound:
         ;detect OPL4
         in		a,[#c4]
         inc		a			;#ff?
-        jr		z,$								;HANG if OPL4 not detected
+       ;;;; jr		z,$								;HANG if OPL4 not detected
 ;------------------------------------------------------------
         ;;;;call	load_OPL4_data
 
