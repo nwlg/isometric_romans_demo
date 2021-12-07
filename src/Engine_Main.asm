@@ -349,11 +349,23 @@ UpdateControls:
 
 
 
+
+
+;controls
+; directions - cursors or joystick directions
+; X or joystick Fire 1  - shooting  
+; Y or joystick Fire 2  - use
+; S						- extra
+;
+;
+
+
 ;depends on the next rountine
 ;	returns 
-;	a - 0P2TRLDU
+;	a - 1s2TRLDU			-T joystick trigger 1 (key z), 2 joystick trigger 2 (key x), s key S, 1 is F1
+
 update_controllers_status:
-		call	check_8th_keyboard_row
+		call	check_8th_keyboard_row					;directions
 [4]		rrc		a
 		ld		b,a		;save for later  xxxTRDUL
 		
@@ -362,7 +374,7 @@ update_controllers_status:
 		sla		a		;now 00000L00
 		ld		c,a		;save for later
 		
-		ld		a,b		;again we've got xxxTRDUL. I am interested on leaving 000000DU on a
+		ld		a,b		;again we've got xxxxRDUL. I am interested on leaving 000000DU on a
 		srl		a
 		and		00000011b
 						;we've got 000000DU on a
@@ -370,38 +382,36 @@ update_controllers_status:
 		ld		c,a		;save for later
 		
 		ld		a,b
-		and		00011000b ;we've got 000TR000
+		and		00001000b ;we've got 0000R000
 		or		c
-		;finally		000TRLDU    
+		;finally		0000RLDU    
 		
-		;and		00000100			;preserve just 				
+
+			
 		ld		b,a		;save for later
-		call	check_4th_keyboard_row			;check M & P
-		push	af
-		and		00000100b						;filter just M
-		add		a
-		add		a								
-		add		a								;shift 3th to 6th bit
-		or		b								;merge with previous
-		ld		b,a
+		call	check_5th_keyboard_row			;check Z X and S
+				;1s2T -> f1SZXxxxx
+												;ZxXxxxxS
+		and		10100001b
+		rrca									;SZ0X0000		
+		ld		c,a
+		res		4,c								;SZ000000
+		rrc		c								;0SZ00000
+		and		00010000b						;000X0000
+		or		c								;0SZX0000
+		or		b								;0000RLDU || 0SZX0000 = 0SZXRLDU (just keys)
+		ld		b,a								;save for later
 		
 		call	read_joy_0
 		and		00111111b	;we want just 002TRLDU  from joystick		(2 is second trigger)
-		or		b			;added 000TRLDU from keyboard
-		ld		b,a			;save for later
-		pop		af			; let's check on P
-		
-		and		00100000b
-		add		a			;P status on 6th bit  ... so 0P2TRLDU
-		or		b
-
+		or		b			;added 0SZXRLDU from keyboard
 		ret
 
 
 ;ret 
-;	a -            xx2TRLDU	
+;	a -            xxxTRLDU	
 read_joy_0:
-			;di poner de nuevo
+			di
 			ld		a,15
 			out		[PSG_A],a
 			in		a,[PSG_R]
@@ -413,7 +423,7 @@ read_joy_0:
 			out		[PSG_A],a
 			in		a,[PSG_R]
 			
-			;ei poner de nuevo
+			ei
 			cpl
 			
 			ret	
@@ -422,31 +432,32 @@ read_joy_0:
 ;ret
 ;	a -			RDULxxxT
 check_8th_keyboard_row:
-		;di poner de nuevo
+		di
 		in		a,(#aa)
 		and		#f0
 		or		8
 		out		(#aa),a
 		in		a,(#a9)
-		;ei poner de nuevo
+		ei
 		cpl		
 		
 		ret	
 
 
 ;ret
-;	a -			xxxxxMxx
-check_4th_keyboard_row:
-		;di poner de nuevo
+;	a -			ZxXxxxxS
+check_5th_keyboard_row:
+		di
 		in		a,(#aa)
 		and		#f0
-		or		4
+		or		5
 		out		(#aa),a
 		in		a,(#a9)
-		;ei poner de nuevo
+		ei
 		cpl
 		
 		ret	
+	
 
 
 
