@@ -22,11 +22,12 @@ character_tmp_isoY_center		word	;Y sprite center on screen location
 ;-----
 Moving									byte	; 0 not moving
 Life									byte
-ControlFlags							byte		;b7:killing this actor(0no,1yes), 
+ControlFlags							byte		;b7:killing this actor(0no,1yes), (if it's dying) 
 													;b6 = Check player shots(0no,1yes)
 													;b5 = Check player collision(0no,1yes)
 													;b4 = Script_controlled, 0 not, 1 yes
 													;b3 = Player controlled, 0 not, 1 yes
+													;b2 = Usable, 0 not, 1 yes (must be collisionable b5=1)
 										;ControlFlags
 SpriteId								byte		;from 0 to N
 update_logic_ptr						word

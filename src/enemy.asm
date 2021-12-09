@@ -9,7 +9,7 @@ PROTA_ID	                equ     1
 ENEMY_1_ID                  equ     2
 WEAPONLASER_ID              equ     3
 REGULAREXPLOSION_ID			equ		4
-
+NPC_1_ID					equ		5
 
 
 
@@ -347,8 +347,6 @@ ChkPlayerCollisions:
 					jr		z,.next
 					bit     5, (iy+ACTOR.ControlFlags) 	;bit5, check player collision with this actor
 					jr		z,.next
-
-
 					; In:
 					;   IX = Pointer to prota structure
 					;   IY = Pointer to enemy structure
@@ -357,8 +355,22 @@ ChkPlayerCollisions:
 					;	NC = no collision , C = collision
 					;;;;;;ahora si se mata al prota y al enemigo o no etc
 					jr		nc,.next
-					;;; prota is killed
+					;so there is contact player/actor
+					;two options: usable or kill it
+					;
+					;check usable: bit2 and usable button , if not, kill
+					bit     2, (iy+ACTOR.ControlFlags)
+					jr		z,.kill
+					ld		a,(control_status)			;1s2TRLDU
+					bit		5,a							;second trigger
+					jr		z,.next						;if not pressed, player is not killed, just check next actor
+					ld		c,2
+					jp		hook_script_thread
 					
+					;jr		$ ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+.kill:
+					;;; prota is killed				
 					ld		a,1
 					ld		(playerDying),a
 					call	nextStatus
@@ -555,6 +567,21 @@ ChkProtaHitByEnemy3:
 
 
 
+;Usually player calls this routine to use a close object/actor
+; navigates through other actors looking for 'usable flag'
+; if that flag is found , checks distance.
+; if distance is so close, runs script on found actor
+
+; ix - actor who will use whatever object/actor around
+UseAnyActorAround:
+
+
+
+
+				ret
+
+
+
 
 
 
@@ -661,7 +688,7 @@ init_enemy_by_id_table:
         dw      InitEnemy_1     	 	;ENEMY_1_ID
 		dw      Init_WeaponLaser     	;WEAPONLASER_ID
 		dw		Init_RegularExplosion	;REGULAREXPLOSION_ID
-
+		dw		InitNpc_1				;NPC_1_ID
 
 
 
@@ -711,6 +738,24 @@ ActorSetupInfoTable:
 	dw	#ffff				;N/A
 	dw	NoAnim				;N/A
 	dw	#FFFF							;not in use
+
+;NPC_1_ID
+	db	0, #FF, 00100100b, SCENE_ENEMY_0
+	dw	LogicNpc_1
+	dw	EnemyRegularKill
+	dw	ShotCollisionRegular
+	dw	IMPACT_SHAPE_COMMON
+	dw	Npc1UpdateScene
+	dw	#FFFF	
+
+
+
+
+
+
+
+
+
 
 NoAnim:
 	ret

@@ -35,7 +35,7 @@ LogicPanel:
 
 .regularOperation:       
         call    UpdateControls
-        ld      a,(control_status)      ;0P2TRLDU
+        ld      a,(control_status)      ;1s2TRLDU
         ld      hl,trigger_still_on
         bit     6,a
         jp      z,.trigger_off

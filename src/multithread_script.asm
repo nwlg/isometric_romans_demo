@@ -54,6 +54,7 @@ init_multithread_script_engine:
 scripts_demo_stage:
 	dw	SCRIPT_0_ADD_BASIC_ENEMY
 	dw	SCRIPT_1_ADD_BASIC_ENEMY_LOOP
+	dw	SCRIPT_2_NPC_TALKS
 scripts_demo_stage_end:
 
 
@@ -536,25 +537,26 @@ CM04_SET_ACTOR_VALUE:
 		SetASCII16Bank2 1
 		ret
 
-/*
-		push	hl
-		ld		hl,actors_script_list
-		call	ADD_HL_2A
-		ex		de,hl
-		pop		hl
-		ld		a,[hl]
-		inc		hl
-		ld		b,[hl]
-		ex		de,hl		
-		ld		e,[hl]
-		inc		hl
-		ld		d,[hl]
-		ex		de,hl		
-		;hl - base address str actor
-		ADD_HL_A			;apply field offset
-		ld		[hl],b		;set value
-		ret
-*/
+
+
+; parms
+; A 	- actor portrait index
+; [HL]	- text index
+CM05_ACTOR_SAYS:
+		;** nothing to do with A at the moment **
+
+		;clean dashboard area
+	
+		;draw portrait
+
+		;draw text	
+		ld		a,(hl)
+		call	extract_text_index
+		ld		hl,STRING_BUFFER
+		ld		bc,#0107
+		jp		PRINTSTR_FORMAT
+
+
 
 /*
 
@@ -788,7 +790,7 @@ NO_IMPLEMENTED	equ	#FFFF
 
 
 PARAMETERS:
-	db 	1, 5, 6, 3, 4, 1, 1, 1, 1, 1
+	db 	1, 5, 6, 3, 4, 3, 1, 1, 1, 1
 	db 	3, 3, 1, 1, 1, 1, 1, 1, 1, 1
 	ds	(#E0-20), 1
 	db	1, 1, 2, 1, 1, 1, 1, 1, 1, 1
@@ -802,7 +804,7 @@ PARAMETERS:
 COMMAND_TABLE:
 
 	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT, CM04_SET_ACTOR_VALUE
-	dw	NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
+	dw	CM05_ACTOR_SAYS, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	ds	(#E0-20)*2, #FF
 ;from #E0
@@ -882,6 +884,10 @@ SCRIPT_1_ADD_BASIC_ENEMY_LOOP:
 	db	GOTO_SCRIPT, #01 ;SCRIPT_1_ADD_BASIC_ENEMY_LOOP
 
 
+
+SCRIPT_2_NPC_TALKS:
+	db	ACTOR_SAYS, #00, #06
+	db	KILLTHREAD
 
 
 /*
@@ -1041,8 +1047,10 @@ SET_ACTOR_VALUE		EQU	#04			;Set value to an actor field on actors_script_list in
 									;		1 byte:value
 									;example	#00, ACTOR.ControlFlags, #10
 
-
-
+ACTOR_SAYS			EQU	#05			;Clean and Writes a message on dashboard panel displaying character portrait
+									;2 parameters:
+									;		1 byte: index actor portrait
+									;		1 byte: index text
 
 
 SETFLAG				EQU	#0A				;Sets flag value (global variable) 2 parameteres: flag number, value

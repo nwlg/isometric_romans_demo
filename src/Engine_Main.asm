@@ -775,9 +775,12 @@ update_player_variables:
 		;ld		ix,player
 		;call	update_controllers_status
 		ld		a,(control_status)
-		;	a - 0P2TRLDU
+		;	a - 1s2TRLDU
+
+		;bit		5,a
+		;jr.		nz,.use ;we check for use on ChkPlayerCollisions at the moment
 		bit		4,a
-		jr		nz,.fire
+		jr.		nz,.fire
 		bit		0,a
 		jp		nz,.up
 		bit		1,a
@@ -787,6 +790,9 @@ update_player_variables:
 		bit		3,a
 		jp		nz,.right
 		ret		z
+.use:
+
+
 
 .fire:
 		ld		a,(laser+ACTOR.id)

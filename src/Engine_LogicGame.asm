@@ -238,7 +238,7 @@ GameInit:
 		call	AddEnemy
 
 */
-		ld		c,ENEMY_1_ID
+		ld		c,NPC_1_ID
 		ld		h,10*16 -8
 		ld		l,9*16 -8			;TODO:optimize
 		call	AddEnemy
@@ -305,10 +305,10 @@ checkIfCreateNewActor:
 		;call	update_controllers_status
 		ld		a,(control_status)
 ;a - 0P2TRLDU
-		bit		5,a
-		jr.		nz,create_new_actor
 		bit		6,a
-		jr.		nz,add_script;startPanel			;delete_actor
+		jr.		nz,create_new_actor
+		;bit		6,a
+		;jr.		nz,add_script;startPanel			;delete_actor
 
        	xor		a
         ld      (trigger_still_on),a
