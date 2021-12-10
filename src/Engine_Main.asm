@@ -536,6 +536,79 @@ getPTRcharacterScene:
 
 
 
+
+;check for actors up down left rigth before advancing
+; ix - ptr character (player most of the times)
+; ret
+;	NC - there is NO contact, C - there is contact
+check_another_actor_up:
+		ld		b,[ix+ACTOR.X]
+		ld		a,[ix+ACTOR.Y]
+		add		-CHARACTER_SPEED
+		ld		c,a
+; B = X
+; C = Y
+; ret
+;		NC - there is NO contact, C - there is contact
+		jp		ChkPlayerCollisionsToDontStepOnOtherActors
+
+
+
+; ix - ptr character (player most of the times)
+; ret
+;	NC - there is NO contact, C - there is contact
+check_another_actor_down:
+		ld		b,[ix+ACTOR.X]
+		ld		a,[ix+ACTOR.Y]
+		add		CHARACTER_SPEED
+		ld		c,a
+; B = X
+; C = Y
+; ret
+;		NC - there is NO contact, C - there is contact
+		jp		ChkPlayerCollisionsToDontStepOnOtherActors
+
+
+
+; ix - ptr character (player most of the times)
+; ret
+;	NC - there is NO contact, C - there is contact
+check_another_actor_left:
+		ld		c,[ix+ACTOR.Y]
+		ld		a,[ix+ACTOR.X]
+		add		-CHARACTER_SPEED
+		ld		b,a
+; B = X
+; C = Y
+; ret
+;		NC - there is NO contact, C - there is contact
+		jp		ChkPlayerCollisionsToDontStepOnOtherActors
+
+
+
+; ix - ptr character (player most of the times)
+; ret
+;	NC - there is NO contact, C - there is contact
+check_another_actor_right:
+		ld		c,[ix+ACTOR.Y]
+		ld		a,[ix+ACTOR.X]
+		add		CHARACTER_SPEED
+		ld		b,a
+; B = X
+; C = Y
+; ret
+;		NC - there is NO contact, C - there is contact
+		jp		ChkPlayerCollisionsToDontStepOnOtherActors
+
+
+
+
+
+
+
+
+
+
 ;CHARACTER.X & CHARACTER.Y must be ready
 ; ix - ptr character
 ;ret 
@@ -812,6 +885,10 @@ update_player_variables:
 		call	character_can_move_right
 		or		a
 		jp		z,.end
+		;ix
+		call	check_another_actor_right
+		ret		c
+
 		;call	might_change_scene
 		ld		a,[ix + ACTOR.X]
 [CHARACTER_SPEED]		inc		a
@@ -825,6 +902,10 @@ update_player_variables:
 		call	character_can_move_up
 		or		a
 		jp		z,.end	
+		;ix
+		call	check_another_actor_up
+		ret		c
+
 		;call	might_change_scene			
 		ld		a,[ix + ACTOR.Y]
 [CHARACTER_SPEED]		dec		a
@@ -836,6 +917,11 @@ update_player_variables:
 		call	character_can_move_down
 		or		a
 		jp		z,.end
+		;ix
+		call	check_another_actor_down
+		ret		c
+
+
 		;call	might_change_scene
 		ld		a,[ix + ACTOR.Y]
 [CHARACTER_SPEED]		inc		a
@@ -847,6 +933,10 @@ update_player_variables:
 		call	character_can_move_left
 		or		a
 		jp		z,.end
+		;ix
+		call	check_another_actor_left
+		ret		c
+
 		;call	might_change_scene
 		ld		a,[ix + ACTOR.X]
 [CHARACTER_SPEED]		dec		a

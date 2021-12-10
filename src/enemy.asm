@@ -378,13 +378,63 @@ ChkPlayerCollisions:
 
 					;jp		EnemyRegularKill	;shows explosion
 
+.next:
+					ld		de,ACTOR
+					add		iy,de
+					jr		.loop
 
 
+
+
+
+
+
+
+
+
+; Thinner version of ChkPlayerCollisions
+; point to analize BC
+; B = X
+; C = Y
+; ret
+;		NC - there is NO contact, C - there is contact
+ChkPlayerCollisionsToDontStepOnOtherActors:
+					ld		iy,actors								
+.loop:
+					ld		a,(iy+ACTOR.id)
+					inc		a							;#ff?
+					ret		z							;NC is set if a was #FF before inc a
+;					dec		a							;0? skip itself TODO: remove this!!!
+;					jr		z,.next
+					bit     5, (iy+ACTOR.ControlFlags) 	;bit5, check player collision with this actor
+					jr		z,.next
+					; In:
+					;   IX = Pointer to prota structure
+					;   IY = Pointer to enemy structure
+					call	ChkPointXYHitByEnemy
+					
+					; Out:
+					;	NC = no collision , C = collision
+					
+					ret		c				;exit if collision, returning C
 
 .next:
 					ld		de,ACTOR
 					add		iy,de
 					jr		.loop
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -560,6 +610,52 @@ ChkProtaHitByEnemy3:
                     ret										; C means collision, NC no collision
 					;ret     nc                             ; Different X range
 
+
+
+
+
+
+;TODO: check if we cannot duplicate much code
+;similar to ChkProtaHitByEnemy
+; In:
+;   BC = B=X,C=Y
+;   IY = Pointer to enemy structure
+; Out:
+;	NC = no collision , C = collision
+ChkPointXYHitByEnemy:
+					;ld		l,(iy+ACTOR.shape_info_ptr+0)
+					;ld		h,(iy+ACTOR.shape_info_ptr+1)
+					ld		hl,IMPACT_SHAPE_NPC_USE
+					;out if #ffff, actually if just h==#ff
+					inc		h
+					ret		z			;out if h==#ff	and NC no collision
+					dec		h
+
+                    ld      a, (iy+ACTOR.Y)                 ; Enemy Y
+                    add     a, (hl)                         ; Actor shape offsetY
+                    inc     hl
+                    sub     c			              		; Point Y
+                    jr      nc, ChkPointXYHitByEnemy2
+
+                    neg
+
+ChkPointXYHitByEnemy2: 
+                    cp      (hl)                            ; Detection area radious Y (NY / 2)
+                    ret     nc                              ; Different Y range
+															; C means collision, NC no collision
+
+                    inc     hl
+                    ld      a, (iy+ACTOR.X)                 ; Enemy X
+                    add     a, (hl)                         ; Add shape/size offset X
+                    inc     hl
+                    sub     b								; Point X
+                    jr      nc, ChkPointXYHitByEnemy3
+
+                    neg
+
+ChkPointXYHitByEnemy3: 
+                    cp      (hl)                            ; Shape radious X
+                    ret										; C means collision, NC no collision
 
 
 
@@ -793,14 +889,16 @@ life_enemy_by_id_table:
 
 IMPACT_SHAPE_COMMON			equ				ImpactAreasInfo+0
 IMPACT_SHAPE_LARGE			equ				ImpactAreasInfo+4
+IMPACT_SHAPE_NPC_USE		equ				ImpactAreasInfo+8
 ;----------------------------------------------------------------------------
 ; Shapes/sizes of actors used to check "touch" events
 ;
 ; Offset Y, radius Y, offset X, radius X
 ;----------------------------------------------------------------------------
 ImpactAreasInfo:    
-					db 	0,  7,  0,  7			;Común 											;IMPACT_SHAPE_COMMON
+					db 	0,  9,  0,  9			;Común 											;IMPACT_SHAPE_COMMON
 					db  8,  7,  16,15			;Large											;IMPACT_SHAPE_LARGE
+					db	0,  6, 0, 6				;Npc use										;IMPACT_SHAPE_NPC_USE
 					;db  24,16,  24,16			;Boss Cangrejo 									;
 					;db	4,  6,  4,  6			;Boss Kraken ojo								;
 
