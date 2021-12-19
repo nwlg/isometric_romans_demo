@@ -1,4 +1,4 @@
-	output "iso_bitmap_v9990_engine_MII.rom"
+	output "iso_romans_demo.rom"
 
 
 

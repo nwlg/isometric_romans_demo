@@ -1,9 +1,9 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2021.12.10 - 15:16:56]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2021.12.11 - 22:38:11]
 
-iso_bitmap_v9990_engine_MII.asm
+iso_romans_demo.asm
 Errors: 0
 
-       1   00:0000                      	output "iso_bitmap_v9990_engine_MII.rom"
+       1   00:0000                      	output "iso_romans_demo.rom"
        2   00:4000                      
        3   00:4000                      
        4   00:4000                      
@@ -8929,7 +8929,7 @@ Errors: 0
 00:00008057   CM04_SET_ACTOR_VALUE_FARCALL
 
 
- Output: iso_bitmap_v9990_engine_MII.out
+ Output: iso_romans_demo.out
 -------------------------------------------------
 
  Page: 00
@@ -8937,7 +8937,7 @@ Errors: 0
 
     No output
 
- Output: iso_bitmap_v9990_engine_MII.rom
+ Output: iso_romans_demo.rom
 -------------------------------------------------
 
  Page: 00

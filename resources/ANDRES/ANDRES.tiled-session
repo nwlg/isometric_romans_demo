@@ -1,0 +1,792 @@
+{
+    "Map/SizeTest": {
+        "height": 4300,
+        "width": 2
+    },
+    "activeFile": "WORKBENCH/demo_romans_iso_map.tmx",
+    "expandedProjectPaths": [
+        "WORKBENCH"
+    ],
+    "exportAsImage.drawTileGrid": false,
+    "exportAsImage.includeBackgroundColor": true,
+    "exportAsImage.useCurrentScale": false,
+    "exportAsImage.visibleLayersOnly": true,
+    "file.lastUsedOpenFilter": "All Files (*)",
+    "fileStates": {
+        "/home/bitvision/.local/share/tiled/resources/stage1_plus.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 595,
+                "y": 32
+            }
+        },
+        "/home/bitvision/Downloads/exolon/maps/L01S01.tmx": {
+            "scale": 2,
+            "selectedLayer": 2,
+            "viewCenter": {
+                "x": 293,
+                "y": 194.5
+            }
+        },
+        "/home/bitvision/Downloads/exolon/maps/L01S02.tmx": {
+            "scale": 0.8204545454545454,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 496.0664819944599,
+                "y": 215.7340720221607
+            }
+        },
+        "/home/bitvision/Downloads/exolon/maps/L03S25.tmx": {
+            "scale": 1.8802083333333333,
+            "selectedLayer": 5,
+            "viewCenter": {
+                "x": 272.31024930747924,
+                "y": 192.00000000000003
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/ALEHOP_PLUS/resources/background_stage2.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 256,
+                "y": 32
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/ALEHOP_PLUS/resources/stage1_plus.tmx": {
+            "scale": 4,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 116.25,
+                "y": 31.75
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/ALEHOP_PLUS/resources/stage2.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1023,
+                "y": 32
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/ALEHOP_PLUS/resources/stage2_plus.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 4755.333333333333,
+                "y": 32
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/ALEHOP_PLUS/resources/stage3.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1023,
+                "y": 32
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/ALEHOP_PLUS/resources/stage4.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1023,
+                "y": 32
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/FER_DISASSEMBLY/resources/background_stage1.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 255.5,
+                "y": 31.5
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/FER_DISASSEMBLY/resources/background_stage2.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 255.66666666666666,
+                "y": 31.666666666666664
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/FER_DISASSEMBLY/resources/background_stage3.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 255.5,
+                "y": 31.5
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/FER_DISASSEMBLY/resources/background_stage4.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 255.66666666666666,
+                "y": 31.666666666666664
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/FER_DISASSEMBLY/resources/background_stage5.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 255.5,
+                "y": 31.5
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/FER_DISASSEMBLY/resources/background_stage6.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 255.66666666666666,
+                "y": 31.666666666666664
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/FER_DISASSEMBLY/resources/stage1.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1681.6666666666665,
+                "y": 32
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/FER_DISASSEMBLY/resources/stage2.tmx": {
+            "scale": 0.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1022,
+                "y": 30
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/FER_DISASSEMBLY/resources/stage3.tmx": {
+            "scale": 0.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1022,
+                "y": 30
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/FER_DISASSEMBLY/resources/stage4.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1023,
+                "y": 31
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/FER_DISASSEMBLY/resources/stage5.tmx": {
+            "scale": 4,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 311.5,
+                "y": 31.75
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/FER_DISASSEMBLY/resources/stage6.tmx": {
+            "scale": 0.75,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1022.6666666666666,
+                "y": 30.666666666666664
+            }
+        },
+        "/home/bitvision/GAMES/MSX/ALEHOP_HACK/stage1_new.tmx": {
+            "scale": 0.33,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1003.030303030303,
+                "y": 30.303030303030305
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/resources/MAP_AND_TILES/mapa1.bmp_458_8x8Tileset.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 4
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/resources/MAP_AND_TILES/mapa1.tsx": {
+            "scaleInDock": 0.75,
+            "scaleInEditor": 2
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/resources/MAP_AND_TILES/mapa_en_tiles_8x8.tmx": {
+            "scale": 5.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 145.63636363636363,
+                "y": 95.0909090909091
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/resources/mapa_with_485tileset.tmx": {
+            "scale": 0.3671875,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 3594.8936170212764,
+                "y": 65.36170212765967
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/GBERET/GREEN_BERET_SC4/test_delete.tmx": {
+            "scale": 0.75,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 512.6666666666666,
+                "y": 585.3333333333334
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/GBERET/GREEN_BERET_SC4/testingmap.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 114.33333333333331,
+                "y": 179.33333333333334
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/SHAOLINSROAD/stage1.tmx": {
+            "scale": 4,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 168,
+                "y": 93
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/ORIGINALS/MAPS/map01.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 336,
+                "y": 529.3333333333333
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map01.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 787.75,
+                "y": 866
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map01.tmx#tileset01": {
+            "scaleInDock": 2
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map02.tmx": {
+            "scale": 0.6016666666666666,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1689.4736842105267,
+                "y": 1204.9861495844877
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map02.tmx#tileset02": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map02.tmx#tileset04": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map02.tmx#tileset05": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map03.tmx": {
+            "scale": 0.6016666666666666,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1689.4736842105267,
+                "y": 1204.9861495844877
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map03.tmx#tileset02": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map03.tmx#tileset03": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map04.tmx": {
+            "scale": 0.7847826086956522,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 704.0166204986149,
+                "y": 554.2936288088644
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map04.tmx#tileset01": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map04.tmx#tileset04": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map05.tmx": {
+            "scale": 0.6016666666666666,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 430.47091412742395,
+                "y": 718.8365650969531
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map05.tmx#tileset04": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/amoresdebrunilda/MSX/resources/PAGANTIPACO/MAPS/map05.tmx#tileset05": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/V9990/CURSO_INICIACION_V9990/CAP2/V9990_ESQUELETO/resources/Map/ZELDA_LIKE_8X8_TILESET.tsx": {
+            "scaleInDock": 3,
+            "scaleInEditor": 4
+        },
+        "/home/bitvision/GAMES/MSX/V9990/CURSO_INICIACION_V9990/CAP2/V9990_ESQUELETO/resources/Map/zeldaliketestmap.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 202,
+                "y": 203
+            }
+        },
+        "/home/bitvision/GAMES/MSX/V9990/DEV/BEATEMUP/src/bin/test_map.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 510,
+                "y": 88
+            }
+        },
+        "/home/bitvision/GAMES/MSX/V9990/DEV/COMMANDO/maps/map_test.tmx": {
+            "scale": 1,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 127,
+                "y": 1639
+            }
+        },
+        "/home/bitvision/GAMES/MSX/V9990/DEV/FAST_MULTI_SCROLL_8x8/resources/CENGINE_NEWMAP/cengine_test_map_64x64.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 664,
+                "y": 295.3333333333333
+            }
+        },
+        "/home/bitvision/GAMES/MSX/V9990/DEV/FAST_MULTI_SCROLL_8x8/resources/ChaosTest_64x64.tmx": {
+            "scale": 4,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 772.75,
+                "y": 229.75
+            }
+        },
+        "/home/bitvision/GAMES/MSX/V9990/DEV/FAST_MULTI_SCROLL_8x8/resources/testmap.tmx": {
+            "scale": 0.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 510,
+                "y": 512
+            }
+        },
+        "/home/bitvision/GAMES/MSX/V9990/DEV/FAST_MULTI_SCROLL_8x8/resources/untitled.tmx": {
+            "scale": 0.75,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 510.66666666666663,
+                "y": 510.66666666666663
+            }
+        },
+        "/home/bitvision/GAMES/MSX/V9990/DEV/ZELDALIKE/project/resources/16x16_zelda_tiles_desert_8x8tiles.tmx": {
+            "scale": 2,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 598.5,
+                "y": 222.5
+            }
+        },
+        "/home/bitvision/GAMES/MSX/V9990/DEV/ZELDALIKE/project/resources/CapaDurezas.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 179.33333333333331,
+                "y": 59.33333333333333
+            }
+        },
+        "/home/bitvision/GAMES/MSX/V9990/DEV/ZELDALIKE/project/resources/TESTMAP/16x16_zelda_tiles_desert_8x8tiles.tmx": {
+            "scale": 2,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 765.5,
+                "y": 222
+            }
+        },
+        "/home/bitvision/GAMES/MSX/V9990/DEV/ZELDALIKE/project/resources/TESTMAP/new_testmap16x16.tmx": {
+            "scale": 3,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 205.66666666666666,
+                "y": 730.3333333333333
+            }
+        },
+        "/home/bitvision/GAMES/MSX/V9990/DEV/ZELDALIKE/project/resources/TESTMAP/testmap16x16.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 512,
+                "y": 475
+            }
+        },
+        "/home/bitvision/GAMES/MSX/V9990/DEV/ZELDALIKE/project/resources/untitled.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 561,
+                "y": 329.5
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/DEMO_ROMANS/ISO_DEMO_ROMANS/resources/firttilesetaftertiledgeneratedobjectpic.tsx": {
+            "scaleInDock": 2
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/DEMO_ROMANS/ISO_DEMO_ROMANS/resources/scenario_after_toolsfinished.tmx": {
+            "scale": 5.5,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 67.27272727272728,
+                "y": 23.27272727272728
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/OTHER/MSXPrototype/resources/scenario.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 255.33333333333331,
+                "y": 127.99999999999997
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/OTHER/MSXPrototype/resources/scenario_after_toolsfinished.tmx": {
+            "scale": 3,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 206.66666666666666,
+                "y": 132.66666666666669
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/OTHER/MSXPrototype/resources/tiles_background_object_definition_map.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 161.5,
+                "y": 127
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/OTHER/MSXPrototype/resources/untitled.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 127.66666666666666,
+                "y": 63.33333333333334
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/OTHER/MSXPrototype_v9990_mark2/resources/ANDRES/Tiles_romano_isometrico/Bitvision_sample_iso_tileset_01.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/OTHER/MSXPrototype_v9990_mark2/resources/ANDRES/Tiles_romano_isometrico/test_iso_01.tmx": {
+            "scale": 3,
+            "selectedLayer": 6,
+            "viewCenter": {
+                "x": 311.5,
+                "y": 106.99999999999999
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/OTHER/MSXPrototype_v9990_mark2/resources/background_tiles_categories_object_number.tsx": {
+            "scaleInDock": 4
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/OTHER/MSXPrototype_v9990_mark2/resources/firttilesetaftertiledgeneratedobjectpic.tsx": {
+            "scaleInDock": 1.5
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/OTHER/MSXPrototype_v9990_mark2/resources/manuel.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 98.16666666666669,
+                "y": 35.999999999999986
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/OTHER/MSXPrototype_v9990_mark2/resources/scenario_after_toolsfinished.tmx": {
+            "scale": 2,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 221.75,
+                "y": 118.5
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/OTHER/MSXPrototype_v9990_mark2/resources/tiles_background_object_definition_map.tmx": {
+            "scale": 3.08030303030303,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 127.90949335956714,
+                "y": 123.8514510575504
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/OTHER/PARA_ANDRES/MSXPrototype/resources/tiles_background_object_definition_map.tmx": {
+            "scale": 3.3609848484848484,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 128.08745632818665,
+                "y": 124.07077651301702
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/newAttempt/kenneyDungeonPack_2.3/Samples/Tiled Sample/Sample.tmx": {
+            "scale": 0.5,
+            "selectedLayer": 2,
+            "viewCenter": {
+                "x": 7126,
+                "y": 2704
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/newAttempt/prueba2.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 127.66666666666666,
+                "y": 63.666666666666664
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/newAttempt/test.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 127.33333333333333,
+                "y": 64
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/MUTANTS/FER/PARA_MANUEL/MAPAS_NUEVOS/stage1.tmx": {
+            "scale": 4,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1098.375,
+                "y": 88
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/MUTANTS/FER/PARA_MANUEL/MAPAS_NUEVOS/stage2.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 21.5,
+                "y": 664
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/MUTANTS/FER/PARA_MANUEL/MAPAS_NUEVOS/stage3.tmx": {
+            "scale": 0.7295703124999999,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 644.2148096589389,
+                "y": 90.46420731380846
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/MUTANTS/FER/PARA_MANUEL/MAPAS_NUEVOS/stage4.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 639.5,
+                "y": 87.99999999999999
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/MUTANTS/FER/PARA_MANUEL/MAPAS_NUEVOS/stage5.tmx": {
+            "scale": 0.7295703124999999,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 644.2148096589389,
+                "y": 90.46420731380846
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/MUTANTS/FER/PARA_MANUEL/MAPAS_NUEVOS/stage6.tmx": {
+            "scale": 5.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 140.63636363636365,
+                "y": 397.8181818181818
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/MUTANTS/FER/PARA_MANUEL/MAPAS_NUEVOS/stage7.tmx": {
+            "scale": 4,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1125.375,
+                "y": 62.5
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/MUTANTS/FER/PARA_MANUEL/TILESETS/Mutants-Tileset-Stage1.tsx": {
+            "scaleInDock": 3
+        },
+        "/home/bitvision/GAMES/MSX/dev/MUTANTS/FER/PARA_MANUEL/TILESETS/Mutants-Tileset-Stage2.tsx": {
+            "scaleInDock": 3
+        },
+        "/home/bitvision/GAMES/MSX/dev/MUTANTS/FER/PARA_MANUEL/TILESETS/Mutants-Tileset-Stage4.tsx": {
+            "scaleInDock": 3
+        },
+        "/home/bitvision/GAMES/MSX/dev/MUTANTS/FER/PARA_MANUEL/TILESETS/Mutants-Tileset-Stage6.tsx": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/dev/MUTANTS/FER/PARA_MANUEL/TILESETS/Mutants-Tileset-Stage7.tsx": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/dev/SWORDOFIANNA_SRC/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01d.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 127.25,
+                "y": 87
+            }
+        },
+        "/home/bitvision/GAMES/MSX/dev/SWORDOFIANNA_SRC/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01d.tmx#Durezas": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/dev/SWORDOFIANNA_SRC/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01d.tmx#Objetos": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/dev/SWORDOFIANNA_SRC/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01d.tmx#STILES": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/dev/SWORDOFIANNA_SRC/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01d.tmx#divisiones": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01_dalgurak.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 122.66666666666666,
+                "y": 70.66666666666669
+            }
+        },
+        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01_dalgurak.tmx#Durezas": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01_dalgurak.tmx#Objetos": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01_dalgurak.tmx#STILES": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01_dalgurak.tmx#divisiones": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01d.tmx": {
+            "scale": 1,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 639,
+                "y": 718
+            }
+        },
+        "/home/bitvision/GAMES/MSX/tmp/untitled.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 160,
+                "y": 160
+            }
+        },
+        "7Dic2021/Bitvision_sample_iso_tileset_01.tsx": {
+            "scaleInDock": 5.5,
+            "scaleInEditor": 3
+        },
+        "7Dic2021/test_iso_01.tmx": {
+            "scale": 3,
+            "selectedLayer": 5,
+            "viewCenter": {
+                "x": 356.83333333333326,
+                "y": 89.33333333333331
+            }
+        },
+        "WORKBENCH/Bitvision_sample_iso_tileset_01.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "WORKBENCH/VRAM_ISOTILES_212x128.tsx": {
+            "scaleInDock": 3,
+            "scaleInEditor": 5.5
+        },
+        "WORKBENCH/VRAM_ISOTILES_212x128_tiled.tsx": {
+            "scaleInDock": 2,
+            "scaleInEditor": 1
+        },
+        "WORKBENCH/demo_romans_iso_map.tmx": {
+            "scale": 4,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 51,
+                "y": 148.25
+            }
+        },
+        "WORKBENCH/demo_romans_map_extended.tmx": {
+            "scale": 0.75,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 489.33333333333326,
+                "y": 145.33333333333326
+            }
+        },
+        "WORKBENCH/iso_demo_romans_map.tmx": {
+            "scale": 3,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 119.16666666666666,
+                "y": 136.66666666666669
+            }
+        },
+        "WORKBENCH/iso_romans_demo.tmx": {
+            "scale": 1.9890625,
+            "selectedLayer": 5,
+            "viewCenter": {
+                "x": 168.92380204241948,
+                "y": 32.678711704634736
+            }
+        },
+        "WORKBENCH/test_iso_01.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 3,
+            "viewCenter": {
+                "x": 230.33333333333331,
+                "y": 127.99999999999997
+            }
+        },
+        "WORKBENCH/untitled.tmx": {
+            "scale": 4,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": -9.5,
+                "y": 25
+            }
+        }
+    },
+    "last.exportedFilePath": "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/DEMO_ROMANS/ISO_DEMO_ROMANS/resources/ANDRES/WORKBENCH",
+    "last.imagePath": "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/DEMO_ROMANS/ISO_DEMO_ROMANS/resources/ANDRES/WORKBENCH",
+    "map.fixedSize": true,
+    "map.height": 16,
+    "map.lastUsedExportFilter": "CSV files (*.csv)",
+    "map.lastUsedFormat": "tmx",
+    "map.orientation": null,
+    "map.tileHeight": 16,
+    "map.tileWidth": 32,
+    "map.width": 16,
+    "openFiles": [
+        "WORKBENCH/demo_romans_iso_map.tmx"
+    ],
+    "project": "ANDRES.tiled-project",
+    "property.type": "int",
+    "recentFiles": [
+        "WORKBENCH/demo_romans_map_extended.tmx",
+        "WORKBENCH/demo_romans_iso_map.tmx",
+        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/DEMO_ROMANS/ISO_DEMO_ROMANS/resources/scenario_after_toolsfinished.tmx",
+        "WORKBENCH/untitled.tmx",
+        "WORKBENCH/VRAM_ISOTILES_212x128_tiled.tsx",
+        "WORKBENCH/iso_demo_romans_map.tmx",
+        "WORKBENCH/VRAM_ISOTILES_212x128.tsx",
+        "7Dic2021/test_iso_01.tmx",
+        "WORKBENCH/iso_romans_demo.tmx",
+        "WORKBENCH/Bitvision_sample_iso_tileset_01.tsx",
+        "WORKBENCH/test_iso_01.tmx",
+        "7Dic2021/Bitvision_sample_iso_tileset_01.tsx"
+    ],
+    "resizeMap.removeObjects": false,
+    "tileset.embedInMap": false,
+    "tileset.lastUsedFormat": "tsx",
+    "tileset.margin": 0,
+    "tileset.spacing": 0,
+    "tileset.tileSize": {
+        "height": 64,
+        "width": 32
+    },
+    "tileset.transparentColor": "#ff70db",
+    "tileset.type": 0,
+    "tileset.useTransparentColor": true
+}
