@@ -742,7 +742,10 @@ setIM2tableAndHook:
 	include		"multithread_script.asm"
 	include  	"triggers_logic.asm"
 	include		"text.asm"
-
+floorIso2VRAMMap:
+	incbin		"../resources/floorIsoObject2VRAMMap.dat"
+palette_file:
+	incbin		"../resources/palette.pal"
 
 
 	ds	#8000-$
@@ -758,17 +761,17 @@ setIM2tableAndHook:
 
 ;;;PAGE2
 		org	#8000
-		incbin	"../resources/isotilesvram_512x96_0.raw"
+		incbin	"../resources/Input_ISOTILES_256X256_VRAM_0.raw"	;isometric tiles on VRAM
 		ds	#c000-$
 ;;;PAGE2 END
 ;;;PAGE3
 		org	#8000
-		incbin	"../resources/isotilesvram_512x96_1.raw"
+		incbin	"../resources/Input_SPRITES_256X128_0.raw"			;sprites on VRAM
 		ds	#c000-$
 ;;;PAGE3 END
 ;;;PAGE4
 		org	#8000
-		incbin	"../resources/panel_256x60_0.raw"
+		incbin	"../resources/panel/panel_256x60_0.raw"
 panel0_end:		
 		ds	#c000-$
 ;;;PAGE4 END
@@ -783,13 +786,13 @@ memory_initial_values_end:
 ;;;PAGE6
 	org	#8000
 rom_isoTileArrayOfLists:		;8KB
-	incbin		"../resources/resultado.dat"
+	incbin		"../resources/demo_romans_map_extended_Ground_isometric_cube.dat"
 rom_isoTileArrayOfLists_end:
 rom_first_floor_2Dmap:			;256Bytes
-	incbin		"../resources/scenario_1stfloor.dat"		;used as background colision 2d map
+	incbin		"../resources/demo_romans_map_extended_Ground.bin"		
 rom_first_floor_2Dmap_end:
 rom_floor_2Dmap:				;256Bytes
-	incbin		"../resources/scenario_floor.dat"			;just 2d background representation
+	incbin		"../resources/demo_romans_map_extended_Floor.bin"			;just floor representation
 rom_floor_2Dmap_end:
 	ds	#c000-$
 ;;;PAGE6 END

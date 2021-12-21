@@ -106,8 +106,12 @@ GameInit:
 		call	G9kDrawFilledBox
 
 
-		ld		de,bitmap0
-		ld		hl,vram_isotilesvram_512x96_block
+		ld		de,bitmap_vram_isometric_tiles
+		ld		hl,bitmap_vram_isometric_tiles_block
+		call	load_bitmap								; load tiles on VRAM
+
+		ld		de,bitmap_vram_sprites
+		ld		hl,bitmap_vram_sprites_block
 		call	load_bitmap								; load tiles on VRAM
 
 		ld		de,panel0
@@ -117,9 +121,14 @@ GameInit:
 		ld		de,font_info
 		ld		hl,vram_font_location_256x96
 		call	load_bitmap
-
-		
+				
 		ld		hl,floor_2Dmap							;TODO: floor tiles origin can be in another place
+		ld		ix,copy_generic_struct
+	;width & height	;this is common to all tiles painted on next routine
+	ld		[ix+8],16
+	ld		[ix+9],0
+	ld		[ix+10],8
+	ld		[ix+11],0		
 		call	paintFloor
 
 		;di
@@ -160,24 +169,14 @@ GameInit:
 		ld		ix,player
 		call	getObjectIsoFrom2dPx
 		;[isoX][isoY] ready ... beware of the current page!!!
-/*
-		ld		ix,player
-		ld		b,0		;first buffer page
-		call	save_background_object		
-*/		
+
 		ld		ix,player
 		call	addObjectQueueIsoCoord
 		
-	
-		ld		a,[isoY]
-		ld		h,#01
-		ld		l,a
-		ld		[isoY],hl			;save sprite second page on double buffer
-/*		
-		ld		ix,player
-		ld		b,1		;first buffer page
-		call	save_background_object
-*/		
+		ld		hl,isoX+1
+		set		1,[hl]						;get ready next page
+
+
 		ld		ix,player
 		call	addObjectQueueIsoCoord
 

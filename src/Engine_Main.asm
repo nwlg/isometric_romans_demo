@@ -1913,13 +1913,13 @@ paintFloor:
 
 ;[isoX,isoY] [cartX,cartY] must be up to date
 ;hl - 2dmap ptr
+;ix - copy struct (copy_generic_struct for example). Width and height must be set already
 ; paints tile id from 2dmap[cartX,cartY] to vram[[isoX+256,isoY]
 paint_floor_tile:
 	push	hl
-	ld		ix,copy_generic_struct
 	
 	;hl contains the table base
-	ex		de,hl
+	ex		de,hl			;??????????????????????????????
 ;	2dmap[cartY,cartX]
 ;	2dmap+(cartY*MAP2D_TILES_WIDTH+cartX)	
 	ld		h,0
@@ -1930,25 +1930,79 @@ paint_floor_tile:
 	ld		a,[cartX]
 	ld		c,a
 	add		hl,bc			;offset ready!!
-	add		hl,de			;plus offset
+	add		hl,de			;offset plus table base
 	ld		a,[hl]			;a holds tile id!
 
+
+;it's going to be 4 tiles 2x2 16x8 tiles
+	ld		hl,floorIso2VRAMMap
+[2]	sla		a					; ax4
+	call	ADD_HL_A
+	;next 4 bytes are 16x8 tile id on VRAM
+	
+	ld		a,[hl]
+	push	hl
+	call	paintFloorIsoTile
+	pop		hl
+	inc		hl
+
+	ld		a,[hl]
+	push	hl
+	ld		de,16
+	ld		hl,[isoX]
+	add		hl,de
+	ld		[isoX],hl
+	call	paintFloorIsoTile
+	pop		hl
+	inc		hl
+
+	ld		a,[hl]
+	push	hl
+	ld		de,8
+	ld		hl,[isoY]
+	add		hl,de
+	ld		[isoY],hl
+	ld		de,-16
+	ld		hl,[isoX]
+	add		hl,de
+	ld		[isoX],hl
+	call	paintFloorIsoTile
+	pop		hl
+	inc		hl
+
+	ld		a,[hl]
+	ld		de,16
+	ld		hl,[isoX]
+	add		hl,de
+	ld		[isoX],hl
+	call	paintFloorIsoTile
+
+	pop		hl
+	ret
+
+
+
+
+
+paintFloorIsoTile:
+	ld		b,a				;save for later
 	;srcX
+	and		00001111b		; mod 16
 	ld		h,0
 	ld		l,a
-[5]	add		hl,hl			;*32 (whole tile width)
+[4]	add		hl,hl			;*16 (whole tile width)
 	ld		[ix+0],l
 	ld		[ix+1],h	
 	
 	;srcY
-	;width & height	;this is common to all tiles, so it must be moved to the caller TODO:
-	ld		[ix+2],ISO_TILES_Y_BASE & 0xFF;#00
-	ld		[ix+3],ISO_TILES_Y_BASE>>8 & 0xFF;#02
-	;width & height	;this is common to all tiles, so it must be moved to the caller TODO:
-	ld		[ix+8],32
-	ld		[ix+9],0
-	ld		[ix+10],16
-	ld		[ix+11],0
+[4]	srl		b				;/16	;use b
+	ld		h,0
+	ld		l,b
+[3]	add		hl,hl			;*8 (whole tile height)
+	inc		h				;+256 (tiles image starts from 256)
+	ld		[ix+2],l
+	ld		[ix+3],h	
+
 
 	;dst X
 	ld		hl,[isoX]	
@@ -1964,11 +2018,13 @@ paint_floor_tile:
 
 	;let's copy !!!! COPY TIME!!!
 	ld		hl,copy_generic_struct
-	call	G9kCopyXYToXY
-	;call	PerformCopyCheckingOnQueue
-	
-	pop		hl
-	ret
+	jp		G9kCopyXYToXY
+
+
+
+
+
+
 
 
 
@@ -2157,10 +2213,14 @@ vram_first_buffer_to_third_buffer:
 
 
 
-vram_isotilesvram_512x96_block:
-;isotilesvram_512x96
+bitmap_vram_isometric_tiles_block:
 		dw		0,256		;y below vram double buffer 0
-		dw		512,128		;width & height
+		dw		256,128		;width & height
+bitmap_vram_sprites_block:
+		dw		256,256		;y below vram double buffer 0
+		dw		256,128		;width & height
+
+
 
 vram_doublebuffer_clean_512x256_block:
 		dw		0,0		
@@ -2178,15 +2238,24 @@ vram_font_location_256x96:
 
 
 
-bitmap0:
+
+
+
+
+bitmap_vram_isometric_tiles:
 		;	byte first page, byte last page
 		;   word bytes last page
 		;db	2, 9
 		;dw	#4000
-		
-		;isotilesvram_512x96
-		db	2,	3
+
+		db	2,2
 		dw	#4000
+
+bitmap_vram_sprites:
+		db	3,3
+		dw	#4000
+
+
 
 panel0:
 		db	4, 4
@@ -2195,14 +2264,6 @@ panel0:
 font_info:
 		db	8,8
 		dw	font_end - #8000
-
-
-
-
-palette_file:
-	;incbin		"../resources/testimg.pal"
-	incbin		"../resources/isotilesvram_512x96.pal"
-
 
 
 
