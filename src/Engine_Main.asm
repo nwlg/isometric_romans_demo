@@ -29,7 +29,6 @@ GameStatusLogic:
         dw      LogicGame
 		dw		LogicBeforeGameOver
         dw      LogicGameOver
-		;dw		LogicPanel			;logic at Engine_LogicPanel.asm
 
 
 
@@ -62,7 +61,7 @@ LogicStartLevel:
 
 
         jp      nextStatus
-;LogicGame:
+
 
 LogicBeforeGameOver:
 		jp		GameMain
@@ -1030,7 +1029,7 @@ update_player_scroll:
 		jp		.assign_scrollViewPortY
 		
 .greater_than_105:		
-		cp		149+22
+		cp		149+22+16
 		jp		nc,.greater_than_149
 		; 105 < x < 149
 		sub		105-22
@@ -1038,7 +1037,7 @@ update_player_scroll:
 		
 .greater_than_149:		
 		; x > 149
-		ld		a,88;44;+22
+		ld		a,104   ;88;44;+22
 		
 .assign_scrollViewPortY:		
 		ld		[scrollViewPortY],a

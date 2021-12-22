@@ -31,6 +31,7 @@ LogicGame:
 		call	jumpIndex
 
 		dw	    GameInit
+		dw		GameNewRoom
 		dw	    GameMain
 		dw	    GameBoss
 		dw	    GameNextStage
@@ -268,6 +269,7 @@ GameInit:
         jp	nextSubStatus
 
 
+
 ; A = 0 not yet, 1 = don't wait, this is over
 loop_wait_commands:		
 		ld		hl,(current_copy_queue_item_pointer_read)
@@ -283,6 +285,16 @@ loop_wait_commands:
 .notyet:
 		xor		a
 		ret
+
+
+
+
+
+GameNewRoom:
+        jp	nextSubStatus
+
+
+
 
 
 
