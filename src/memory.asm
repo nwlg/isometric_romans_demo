@@ -9,10 +9,6 @@ mem_start:
 slotvar					db	0
 wait_for_vdp_int		db	0
 
-;save_scroll_x			dw	0
-;save_scroll_y			dw	0
-;line_scrolly2			dw	0
-;line_scrollyx			dw	0
 line_number				db	0
 trigger_still_on		db	0
 
@@ -109,6 +105,12 @@ actors_script_list	ds	2*4		;up to 4 actors. It's a pointer every 2 bytes
 
 
 previous_megarom_page2	db	1
+
+
+;;;;;;;;
+room_number			db		0
+initial_room_data	ds		4+(3*8)
+
 
 ; RAM Big chunks
 ;;;;;;;;;;;;;;;;;;;

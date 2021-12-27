@@ -783,6 +783,9 @@ memory_initial_values_end:
 		ds	#c000-$
 ;;;PAGE5 END
 
+
+
+
 ;;;PAGE6
 	org	#8000
 rom_isoTileArrayOfLists:		;8KB
@@ -796,6 +799,11 @@ rom_floor_2Dmap:				;256Bytes
 rom_floor_2Dmap_end:
 	ds	#c000-$
 ;;;PAGE6 END
+
+
+
+
+
 
 ;;;PAGE7
 	org	#8000
@@ -986,3 +994,69 @@ CM04_SET_ACTOR_VALUE_FARCALL:
 		ds	#c000-$
 ;;;PAGE12 END
 
+
+
+;;;PAGE13
+		org	#8000
+		ds	#c000-$
+;;;PAGE13 END
+;;;PAGE14
+		org	#8000
+		ds	#c000-$
+;;;PAGE14 END
+;;;PAGE15
+		org	#8000
+		ds	#c000-$
+;;;PAGE15 END
+
+
+
+
+
+;;;PAGE16
+	org	#8000
+rom_isoTileArrayOfLists_2:		;8KB
+	incbin		"../resources/demo_romans_map_extended_2_Ground_isometric_cube.dat"
+rom_isoTileArrayOfLists_end_2:
+rom_first_floor_2Dmap_2:			;256Bytes
+	incbin		"../resources/demo_romans_map_extended_2_Ground.bin"		
+rom_first_floor_2Dmap_end_2:
+rom_floor_2Dmap_2:				;256Bytes
+	incbin		"../resources/demo_romans_map_extended_2_Floor.bin"			;just floor representation
+rom_floor_2Dmap_end_2:
+	ds	#c000-$
+;;;PAGE16 END
+
+
+
+
+
+;;;PAGE17
+	org	#8000
+rooms_list:
+	dw	room0
+	dw	room1
+
+
+room0:
+	db	6		;zbuffer, 2d floor and ground level page number
+	db	2		;on enter room script id (#ff no script)
+	db	(.actors_end - .actors_begin)/3
+	db	.actors_end-room0					;number of bytes
+.actors_begin	
+	db	ENEMY_1_ID, 4*16 -8, 14*16 -8		;extra parameters?
+	db	ENEMY_1_ID, 6*16 -8, 12*16 -8
+.actors_end
+
+
+room1:
+	db	16
+	db	#ff
+	db	(.actors_end - .actors_begin)/3
+	db	.actors_end-room0					;
+.actors_begin	
+	db	ENEMY_1_ID, 4*16 -8, 14*16 -8		;extra parameters?
+.actors_end
+
+	ds	#c000-$
+;;;PAGE17 END

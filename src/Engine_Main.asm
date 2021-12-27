@@ -25,7 +25,7 @@ GameStatusLogic:
 
 		dw		LogicOpening
         dw      LogicMenu
-        dw      LogicStartLevel
+        dw      LogicStartChapter
         dw      LogicGame
 		dw		LogicBeforeGameOver
         dw      LogicGameOver
@@ -38,26 +38,36 @@ LogicOpening:
         jp      nextStatus
 LogicMenu:
         jp      nextStatus
-LogicStartLevel:
+LogicStartChapter:
 
-		di
-		SetASCII16Bank2 6
 
-		ld		hl,rom_isoTileArrayOfLists
-		ld		de,isoTileArrayOfLists
-		ld		bc,rom_isoTileArrayOfLists_end-rom_isoTileArrayOfLists
-		ldir
-		ld		hl,rom_first_floor_2Dmap
-		ld		de,first_floor_2Dmap
-		ld		bc,rom_first_floor_2Dmap_end-rom_first_floor_2Dmap
-		ldir
-		ld		hl,rom_floor_2Dmap
-		ld		de,floor_2Dmap
-		ld		bc,rom_floor_2Dmap_end-rom_floor_2Dmap
-		ldir
+		call	setup_graphic_mode_and_blitter
 
-		SetASCII16Bank2 1
 		ei
+		;halt	
+		CALL    G9kDisplayEnable
+
+        di
+
+		;load palette
+		ld		a,16
+		ld		c,0
+		ld		hl,palette_file
+		call	carga_paleta_g9b
+		
+		G9kWriteReg G9K_SPR_PAL_CTRL,#00					;base palette offset 0
+		G9kWriteReg	G9K_CTRL,#82
+		
+		G9kWriteReg	G9K_BACK_DROP_COLOR,01					;color 1 is always black
+															;don't use color 0 as back drop color
+															;because it will be text color
+		
+		ld		a,#c9
+		ld		[HINT],a                                ;;;;TODO: remove this
+
+		ld		hl,#1f1f
+		ld		b,#1f
+		call	set_border_color_to_any_color
 
 
         jp      nextStatus

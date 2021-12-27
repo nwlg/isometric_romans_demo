@@ -51,10 +51,31 @@ init_multithread_script_engine:
 	ldir
     ret
 
+
+	; Cleans first 3 script slots. The 4th could survive among rooms
+clean_script_table_on_entering_new_room:
+	ld		hl,THREADS_0
+	ld		[hl],0
+	ld		de,THREADS_0+1
+	ld		bc,THREADS_3 - THREADS_0 - 1
+	ldir
+
+	ld		hl,list_pending_threads
+	ld		[hl],#FF
+	ld		de,list_pending_threads+1
+	ld		bc,MAX_NUMBER_THREADS - 1 + 1 ; last list item must be always #FF
+	ldir
+
+	ret
+
+
+
+
 scripts_demo_stage:
-	dw	SCRIPT_0_ADD_BASIC_ENEMY
-	dw	SCRIPT_1_ADD_BASIC_ENEMY_LOOP
-	dw	SCRIPT_2_NPC_TALKS
+	dw	SCRIPT_3_CHANGE_ROOM
+	;dw	SCRIPT_0_ADD_BASIC_ENEMY
+	;dw	SCRIPT_1_ADD_BASIC_ENEMY_LOOP
+	;dw	SCRIPT_2_NPC_TALKS
 scripts_demo_stage_end:
 
 
@@ -558,6 +579,17 @@ CM05_ACTOR_SAYS:
 
 
 
+CM06_CHANGE_ROOM:
+		ld		a,[room_number]
+		inc		a
+		and		#01
+		ld		[room_number],a
+
+		ld		hl,SubStatus
+		ld		[hl],1
+		ret
+
+
 /*
 
 ;a- X, [hl] - y, [hl+1] - text number
@@ -804,7 +836,7 @@ PARAMETERS:
 COMMAND_TABLE:
 
 	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT, CM04_SET_ACTOR_VALUE
-	dw	CM05_ACTOR_SAYS, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
+	dw	CM05_ACTOR_SAYS, CM06_CHANGE_ROOM, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	ds	(#E0-20)*2, #FF
 ;from #E0
@@ -887,6 +919,12 @@ SCRIPT_1_ADD_BASIC_ENEMY_LOOP:
 
 SCRIPT_2_NPC_TALKS:
 	db	ACTOR_SAYS, #00, #06
+	db	KILLTHREAD
+
+
+
+SCRIPT_3_CHANGE_ROOM:
+	db	CHANGE_ROOM
 	db	KILLTHREAD
 
 
@@ -1051,6 +1089,10 @@ ACTOR_SAYS			EQU	#05			;Clean and Writes a message on dashboard panel displaying
 									;2 parameters:
 									;		1 byte: index actor portrait
 									;		1 byte: index text
+
+CHANGE_ROOM			EQU	#06			;Updates [room_number] and set SubStatus to GameNewRoom
+									; no parms
+
 
 
 SETFLAG				EQU	#0A				;Sets flag value (global variable) 2 parameteres: flag number, value
