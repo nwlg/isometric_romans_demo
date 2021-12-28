@@ -134,6 +134,15 @@ loop_wait_commands:
 
 GameNewRoom:
 
+		call    G9kDisplayDisable
+
+;;;; clean actors list
+		ld		hl,laser
+		ld		de,laser+1
+		ld		[hl],0
+		ld		bc,(ACTOR*(MAX_ACTORS+1))-1
+		ldir
+
 ;;;; spawn room actors & load [initial_room_data]
 		call	spawn_room_actors
 
@@ -215,6 +224,10 @@ GameNewRoom:
 		ld		ix,player
 		call	update_player_scroll
 
+		ei
+[3]		halt		;helps engine to get ready
+
+		call    G9kDisplayEnable
 
         jp	nextSubStatus
 
