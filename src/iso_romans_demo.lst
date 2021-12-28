@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2021.12.28 - 21:35:41]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2021.12.28 - 22:06:21]
 
 iso_romans_demo.asm
 Errors: 0
@@ -1238,7 +1238,7 @@ Errors: 0
       52.  00:4306                      		;load palette
       53.  00:4306  3E 10               		ld		a,16
       54.  00:4308  0E 00               		ld		c,0
-      55.  00:430A  21 1B 5D            		ld		hl,palette_file
+      55.  00:430A  21 49 5D            		ld		hl,palette_file
       56.  00:430D  CD DA 4F            		call	carga_paleta_g9b
       57.  00:4310                      		
       58.  00:4310                      		G9kWriteReg G9K_SPR_PAL_CTRL,#00					;base palette offset 0
@@ -3169,7 +3169,7 @@ Errors: 0
     1944.  00:4A4F                      
     1945.  00:4A4F                      
     1946.  00:4A4F                      ;it's going to be 4 tiles 2x2 16x8 tiles
-    1947.  00:4A4F  21 E7 5C            	ld		hl,floorIso2VRAMMap
+    1947.  00:4A4F  21 15 5D            	ld		hl,floorIso2VRAMMap
     1948.  00:4A52  CB 27 CB 27         [2]	sla		a					; ax4
     1949.  00:4A56  CD 3F 43            	call	ADD_HL_A
     1950.  00:4A59                      	;next 4 bytes are 16x8 tile id on VRAM
@@ -3967,10 +3967,10 @@ Errors: 0
      400.  00:4D85                      ; HL - PTR String to print (usually STRING_BUFFER)
      401.  00:4D85                      ; BC - yx coords (X is 6px chars)
      402.  00:4D85  3E 06               		ld		a,6
-     403.  00:4D87  CD F7 5B            		call	extract_text_index
+     403.  00:4D87  CD 25 5C            		call	extract_text_index
      404.  00:4D8A  21 36 E8            		ld		hl,STRING_BUFFER
      405.  00:4D8D  01 07 01            		ld		bc,#0107
-     406.  00:4D90  CD 13 5C            		call	PRINTSTR_FORMAT
+     406.  00:4D90  CD 41 5C            		call	PRINTSTR_FORMAT
      407.  00:4D93                      
      408.  00:4D93                      
      409.  00:4D93  C9                  		ret
@@ -7056,10 +7056,10 @@ Errors: 0
      572.  00:57DB                      
      573.  00:57DB                      		;draw text	
      574.  00:57DB  7E                  		ld		a,(hl)
-     575.  00:57DC  CD F7 5B            		call	extract_text_index
+     575.  00:57DC  CD 25 5C            		call	extract_text_index
      576.  00:57DF  21 36 E8            		ld		hl,STRING_BUFFER
      577.  00:57E2  01 07 01            		ld		bc,#0107
-     578.  00:57E5  C3 13 5C            		jp		PRINTSTR_FORMAT
+     578.  00:57E5  C3 41 5C            		jp		PRINTSTR_FORMAT
      579.  00:57E8                      
      580.  00:57E8                      
      581.  00:57E8                      
@@ -7722,7 +7722,7 @@ Errors: 0
       66.  00:5BC6                      ;   a == 0 condition false
       67.  00:5BC6                      ;   a != 0 condition true
       68.  00:5BC6                      
-      69.  00:5BC6                      ;(iy+3) = Controller AND MASK
+      69.  00:5BC6                      ;(iy+3) = Controller AND MASTRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
       70.  00:5BC6                      TRIGGER_ON_CONTROLLER_PRESSED:
       71.  00:5BC6  3A 0B C0                ld      a,(control_status)
       72.  00:5BC9  FD A6 03                and     (iy+3)              ;0-no pressed , != pressed
@@ -7737,292 +7737,323 @@ Errors: 0
       81.  00:5BCE                      
       82.  00:5BCE                      ;(iy+3)(iy+4) = actor str
       83.  00:5BCE                      ;(iy+5)(iy+6) = center x,y
-      84.  00:5BCE                      TRIGGER_ON_ACTOR_2D_COORDS:
-      85.  00:5BCE  FD 6E 03                ld      l,(iy+3)
-      86.  00:5BD1  FD 66 04                ld      h,(iy+4)   
-      87.  00:5BD4  11 02 00                ld      de,ACTOR.Y
-      88.  00:5BD7  19                      add     hl,de           ;hl pointing at actor Y
-      89.  00:5BD8                      ;Y
-      90.  00:5BD8  7E                      ld      a,(hl)
-      91.  00:5BD9  FD 96 06                sub     (iy+6)          ;sub Y center
-      92.  00:5BDC  30 02                   jr      nc, .checkDistY
-      93.  00:5BDE  ED 44                   neg
-      94.  00:5BE0                      .checkDistY
-      95.  00:5BE0  FE 08                   cp      8   ; radio
-      96.  00:5BE2  30 11                   jr.     nc,.no_collision      
-      97.  00:5BE4                      ;X
-      98.  00:5BE4  23 23               [2] inc     hl              ;hl pointing Actor.X
-      99.  00:5BE6  7E                      ld      a,(hl)
-     100.  00:5BE7  FD 96 05                sub     (iy+5)          ;sub X center
-     101.  00:5BEA  30 02                   jr      nc, .checkDistX
-     102.  00:5BEC  ED 44                   neg
-     103.  00:5BEE                      .checkDistX 
-     104.  00:5BEE  FE 08                   cp      8   ; radio
-     105.  00:5BF0  30 03                   jr      nc,.no_collision
-     106.  00:5BF2  3E 01                   ld      a,1
-     107.  00:5BF4  C9                      ret
-     108.  00:5BF5                      .no_collision
-     109.  00:5BF5  AF                      xor     a
-     110.  00:5BF6  C9                      ret
-     744   00:5BF7                      	include		"text.asm"
-       1.  00:5BF7                      ;A - text index
-       2.  00:5BF7                      ; return
-       3.  00:5BF7                      ;   STRING_BUFFER contains unpacked text
-       4.  00:5BF7                      extract_text_index:
-       5.  00:5BF7  47                          ld      b,a
-       6.  00:5BF8  3E 07                       ld      a,7
-       7.  00:5BFA  32 16 C6                    ld      (previous_megarom_page2),a
-       8.  00:5BFD  32 FF 77                    ld      [#77FF],a
-       9.  00:5C00  78                          ld      a,b
-      10.  00:5C01  21 60 80                    ld      hl,test_text.txt_INDEX
-      11.  00:5C04  CD 4F 43                    call    getPointerHL2A
-      12.  00:5C07                              ;HL points at indexed packed text
-      13.  00:5C07  CD 2C 82                    call    PENTEXT
-      14.  00:5C0A  3E 01                       ld      a,1
-      15.  00:5C0C  32 16 C6                    ld      (previous_megarom_page2),a
-      16.  00:5C0F  32 FF 77                    ld      [#77FF],a
-      17.  00:5C12  C9                          ret
-      18.  00:5C13                      
-      19.  00:5C13                      
-      20.  00:5C13                      
-      21.  00:5C13                      
-      22.  00:5C13                      
-      23.  00:5C13                      
-      24.  00:5C13                      
-      25.  00:5C13                      
-      26.  00:5C13                      ; HL - PTR String to print (usually STRING_BUFFER)
-      27.  00:5C13                      ; BC - yx coords (X is 6px chars)
-      28.  00:5C13                      PRINTSTR_FORMAT:
-      29.  00:5C13                      
-      30.  00:5C13                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC               ;no transpararencia
-      31.  00:5C13                      
-      32.  00:5C13  D9                          exx                        ; Vamos a usar los registros alternativos para no cargarnos los datos de entrada
-      33.  00:5C14                      
-      34.  00:5C14  21 E5 E8                    ld hl, TOKEN_BUFFER
-      35.  00:5C17  11 E6 E8                    ld de, TOKEN_BUFFER+1
-      36.  00:5C1A  01 22 00                    ld bc, TOKEN_BUFFER_SIZE - 1
-      37.  00:5C1D  36 00                       ld (hl), 0
-      38.  00:5C1F  ED B0                       ldir                       ; Limpiamos el buffer de tokens
-      39.  00:5C21                      
-      40.  00:5C21  D9                          exx                        ; Recuperamos nuestros datos de entrada
-      41.  00:5C22                      
-      42.  00:5C22  11 E5 E8                    ld de, TOKEN_BUFFER
-      43.  00:5C25                      
-      44.  00:5C25  08                          ex af, af'
-      45.  00:5C26  AF                          xor a                      ; A' va a ser el contador de la longitud de la palabra
-      46.  00:5C27  08                          ex af, af'
-      47.  00:5C28                      
-      48.  00:5C28                      PSTR_FORMAT_LOOP0:
-      49.  00:5C28                      
-      50.  00:5C28  7E                          ld a, (hl)
-      51.  00:5C29                      
-      52.  00:5C29  FE 20                       cp 32                      ; El carácter actual es un espacio?
-      53.  00:5C2B  28 0F                       jr z, PSTR_FORMAT_HOOK0    ; Si es que sí: se acaba la palabra
-      54.  00:5C2D  A7                          and a                      ; Si es un 0, se acaba la frase, pero la última palabra también hay que escribirla
-      55.  00:5C2E  28 0C                       jr z, PSTR_FORMAT_HOOK0
-      56.  00:5C30                      
-      57.  00:5C30  12                          ld (de), a                 ; Ponlo en el búffer
-      58.  00:5C31  13                          inc de                     ; Y pasamos al siguiente
-      59.  00:5C32  23                          inc hl
-      60.  00:5C33  FE 20                       cp 32
-      61.  00:5C35  38 F1                       jr c, PSTR_FORMAT_LOOP0    ; Por debajo de 32 son códigos de control, y no cuentan para el formateo
-      62.  00:5C37  08                          ex af, af'
-      63.  00:5C38  3C                          inc a                      ; Y sumamos uno a la duración de la palabra
-      64.  00:5C39  08                          ex af, af'
-      65.  00:5C3A  18 EC                       jr PSTR_FORMAT_LOOP0
-      66.  00:5C3C                      
-      67.  00:5C3C                      PSTR_FORMAT_HOOK0:
-      68.  00:5C3C                      
-      69.  00:5C3C  E5                          push hl
-      70.  00:5C3D                      
-      71.  00:5C3D  08                          ex af, af'
-      72.  00:5C3E  81                          add a, c                   ; Sumamos a A' (Longitud de la palabra) la Columna actual
-      73.  00:5C3F  FE 2A                       cp TEXT_LINE_X_LIMIT                 ; Lo comparamos con el límite
-      74.  00:5C41  D4 54 5C                    call nc, NEWLINE           ; Si nos pasamos, nueva línea
-      75.  00:5C44                      
-      76.  00:5C44  21 E5 E8                    ld hl, TOKEN_BUFFER
-      77.  00:5C47  CD 66 5C                    call PRINTSTR
-      78.  00:5C4A  E1                          pop hl
-      79.  00:5C4B                      
-      80.  00:5C4B  7E                          ld a, (hl)                 ; Si el primer carácter a imprimir es un 0
-      81.  00:5C4C  A7                          and a                      ; es que ya has terminado, y te puedes volver
-      82.  00:5C4D  28 04                       jr z,.end
-      83.  00:5C4F                      
-      84.  00:5C4F  23                          inc hl                     ; Ahora hay que saltarse el espacio: En la frase original...
-      85.  00:5C50  0C                          inc c                      ; next X
-      86.  00:5C51                      
-      87.  00:5C51  18 C0                       jr PRINTSTR_FORMAT
-      88.  00:5C53                      .end:
-      89.  00:5C53                      
-      90.  00:5C53                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
-      91.  00:5C53  C9                          ret
-      92.  00:5C54                      
-      93.  00:5C54                      
-      94.  00:5C54                      
-      95.  00:5C54                      NEWLINE:
-      96.  00:5C54  0E 07                       ld      c, TEXT_X_INIT
-      97.  00:5C56  78                          ld      a, b
-      98.  00:5C57  FE 05                       cp      TEXT_Y_LIMIT
-      99.  00:5C59  28 02                       jr      z, NL_LIMIT
-     100.  00:5C5B  04                          inc     b
-     101.  00:5C5C  C9                          ret
-     102.  00:5C5D                      
-     103.  00:5C5D                      NL_LIMIT:
-     104.  00:5C5D                      	;call	#c003           ;WAITFORKEYR
-     105.  00:5C5D                              ;we need to think about this ... it mustn't block the main loop
-     106.  00:5C5D  18 FE                       jr      $
-     107.  00:5C5F                      NL_HOOK:
-     108.  00:5C5F  CD 06 C0                    call	#c006	        ;SHOW_PERGAMINO
-     109.  00:5C62  01 07 01                    ld      bc, #0107       ; Restauramos BC para que empiece a escribir al principio del pergamino
-     110.  00:5C65  C9                          ret
-     111.  00:5C66                      
-     112.  00:5C66                      
-     113.  00:5C66                      
-     114.  00:5C66                      
-     115.  00:5C66                      
-     116.  00:5C66                      
-     117.  00:5C66                      
-     118.  00:5C66                      
-     119.  00:5C66                      
-     120.  00:5C66                      
-     121.  00:5C66                      
-     122.  00:5C66                      
-     123.  00:5C66                      
-     124.  00:5C66                      
-     125.  00:5C66                      
-     126.  00:5C66                      
-     127.  00:5C66                      
-     128.  00:5C66                      
-     129.  00:5C66                      ; PRINTSTR: Prints string pointed by HL at BC coords. BC = y,x
-     130.  00:5C66                      ; C (Column) coordinate is counted like 6 píxels columns
-     131.  00:5C66                      PRINTSTR:
-     132.  00:5C66                      
-     133.  00:5C66  7E                          ld      a, (hl)
-     134.  00:5C67  A7                          and     a
-     135.  00:5C68  C8                          ret     z
-     136.  00:5C69                      
-     137.  00:5C69  FE 01                       cp      1               ;text is \01
-     138.  00:5C6B  28 0F                       jr.     z, SET_ATTR
-     139.  00:5C6D                      
-     140.  00:5C6D  FE 0D                       cp      13              ;text is \13
-     141.  00:5C6F  28 13                       jr.     z, CODE_NEWLINE
-     142.  00:5C71                      
-     143.  00:5C71  E5                          push    hl
-     144.  00:5C72  C5                          push    bc
-     145.  00:5C73  CD 8C 5C                    call    PRINTCHR
-     146.  00:5C76  C1                          pop     bc
-     147.  00:5C77  E1                          pop     hl
-     148.  00:5C78                      
-     149.  00:5C78  23                          inc     hl
-     150.  00:5C79  0C                          inc     c
-     151.  00:5C7A  18 EA                       jr      PRINTSTR
-     152.  00:5C7C                      
-     153.  00:5C7C                      
-     154.  00:5C7C                      SET_ATTR:
-     155.  00:5C7C  23                          inc     hl
-     156.  00:5C7D  7E                          ld      a, (hl)       
-     157.  00:5C7E  23                          inc     hl     
-     158.  00:5C7F  32 08 E9                    ld      (TEXT_ATTR), a
-     159.  00:5C82                              ;;;cp      #10
-     160.  00:5C82                              ;;;jr      nz,1f
-     161.  00:5C82                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC                ;no transparencia
-     162.  00:5C82                              ;;;jr      PRINTSTR
-     163.  00:5C82                      ;;;1:
-     164.  00:5C82                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
-     165.  00:5C82  18 E2                       jr      PRINTSTR
-     166.  00:5C84                      
-     167.  00:5C84                           
-     168.  00:5C84                      CODE_NEWLINE:
-     169.  00:5C84  E5                          push    hl
-     170.  00:5C85  CD 54 5C                    call    NEWLINE
-     171.  00:5C88  E1                          pop     hl
-     172.  00:5C89  23                          inc     hl
-     173.  00:5C8A  18 DA                       jr      PRINTSTR
-     174.  00:5C8C                      
-     175.  00:5C8C                      
-     176.  00:5C8C                      
-     177.  00:5C8C                      
-     178.  00:5C8C                      ; PRINTCHR: Prints char from A at BC coordinates
-     179.  00:5C8C                      ; Input:  A = Input char, BC = y,x
-     180.  00:5C8C                      ; Output: DE = Dirección donde está el carácter
-     181.  00:5C8C                      ; C (Column) coordinate is counted in 6 píxels columns
-     182.  00:5C8C                      PRINTCHR:
-     183.  00:5C8C                              ;first DEST X & DEST Y
-     184.  00:5C8C  CB 20 CB 20 CB 20   [3]	sla		b			;dest y  x8
-     185.  00:5C92  C5                  	push	        bc			;preserve b
-     186.  00:5C93                      	;dest x x6
-     187.  00:5C93                      ;since 6*A  = 4*A + 2*A we can do it fast
-     188.  00:5C93  26 00                       ld              h,0
-     189.  00:5C95  69                          ld              l,c
-     190.  00:5C96  29                          add             hl,hl           ;Xx2
-     191.  00:5C97  54                          ld              d,h
-     192.  00:5C98  5D                          ld              e,l             
-     193.  00:5C99  29                          add             hl,hl           ;Xx4
-     194.  00:5C9A  19                          add             hl,de           ;done 6*X
-     195.  00:5C9B                      
-     196.  00:5C9B                      	;DEST X
-     197.  00:5C9B                              ;hl holds pure X coord, but destX is + #0600
-     198.  00:5C9B  CB CC                       set             1,h
-     199.  00:5C9D  CB D4                       set             2,h             ; so now hl=hl+#0600
-     200.  00:5C9F  EB                          ex              de,hl           ; save DEST Y on DE
-     201.  00:5CA0                      
-     202.  00:5CA0                              ; DEST Y
-     203.  00:5CA0  C1                  	pop		bc			;restore b		;TODO: this could be optimized!!!
-     204.  00:5CA1  26 00               	ld		h,0			;y is above
-     205.  00:5CA3  68                  	ld		l,b			;y
-     206.  00:5CA4  2C 2C               [2]	inc		l			; a little bit of offset on Y (un poco mas abajo) ***************
-     207.  00:5CA6                      
-     208.  00:5CA6                              ;So now HL = DEST Y , DE = DEST X
-     209.  00:5CA6  ED 53 0E E9                 ld              (copy_letter_struct+4),de       ;dst x
-     210.  00:5CAA  22 10 E9                    ld              (copy_letter_struct+6),hl       ;dst y
-     211.  00:5CAD                      
-     212.  00:5CAD                      	;pop		af
-     213.  00:5CAD                      
-     214.  00:5CAD                              ;now SRC Y and SRC X
-     215.  00:5CAD                      ;32 characters per row
-     216.  00:5CAD  D6 20               	sub		' '			;first character is SPACE (ascii 32) after sub is 0
-     217.  00:5CAF  FE 20               	cp		32			;first row 0-31
-     218.  00:5CB1  30 05               	jr		nc,.second_row
-     219.  00:5CB3  01 00 01            	ld		bc,256				;first font row (y=256)
-     220.  00:5CB6  18 10               	jr		.cont
-     221.  00:5CB8                      .second_row:
-     222.  00:5CB8  FE 40               	cp		64				;third row?
-     223.  00:5CBA  30 07               	jr		nc,.third_row
-     224.  00:5CBC  01 08 01            	ld		bc,256+8	;second row
-     225.  00:5CBF  D6 20               	sub		32					;
-     226.  00:5CC1  18 05               	jr		.cont
-     227.  00:5CC3                      .third_row:
-     228.  00:5CC3  01 10 01            	ld		bc,256+8+8	;third row
-     229.  00:5CC6  D6 40               	sub		64
-     230.  00:5CC8                      		
-     231.  00:5CC8                      		
-     232.  00:5CC8                      .cont:
-     233.  00:5CC8                              ;SRC Y
-     234.  00:5CC8  2A 08 E9                    ld              hl,(TEXT_ATTR)
-     235.  00:5CCB  2D                          dec             l       ;attrib -1
-     236.  00:5CCC                              ;l*24=l*(16 + 8)
-     237.  00:5CCC  29 29 29            [3]     add             hl,hl        ;x8
-     238.  00:5CCF  54                          ld              d,h
-     239.  00:5CD0  5D                          ld              e,l
-     240.  00:5CD1  29                          add             hl,hl        ;x16
-     241.  00:5CD2  19                          add             hl,de
-     242.  00:5CD3  09                          add             hl,bc
-     243.  00:5CD4  22 0C E9                    ld              (copy_letter_struct+2),hl;bc
-     244.  00:5CD7                      	;SRC X
-     245.  00:5CD7  CB 27 CB 27 CB 27   [3]	sla		a				;char index x8		
-     246.  00:5CDD  32 0A E9                    ld              (copy_letter_struct+0),a
-     247.  00:5CE0                      
-     248.  00:5CE0  21 0A E9            	ld		hl,copy_letter_struct
-     249.  00:5CE3  CD 00 4F            	call	        G9kCopyXYToXY
-     250.  00:5CE6                      
-     251.  00:5CE6  C9                  	ret
-     745   00:5CE7                      floorIso2VRAMMap:
-     746   00:5CE7  (0034)              	incbin		"../resources/floorIsoObject2VRAMMap.dat"
-     747   00:5D1B                      palette_file:
-     748   00:5D1B  (0030)              	incbin		"../resources/palette.pal"
-     749   00:5D4B                      
-     750   00:5D4B                      
-     751   00:5D4B  00 (8885)           	ds	#8000-$
+      84.  00:5BCE                      ;RADIUS!!
+      85.  00:5BCE                      TRIGGER_ON_ACTOR_2D_COORDS:
+      86.  00:5BCE  FD 6E 03                ld      l,(iy+3)
+      87.  00:5BD1  FD 66 04                ld      h,(iy+4)   
+      88.  00:5BD4  11 02 00                ld      de,ACTOR.Y
+      89.  00:5BD7  19                      add     hl,de           ;hl pointing at actor Y
+      90.  00:5BD8                      ;Y
+      91.  00:5BD8  7E                      ld      a,(hl)
+      92.  00:5BD9  FD 96 06                sub     (iy+6)          ;sub Y center
+      93.  00:5BDC  30 02                   jr      nc, .checkDistY
+      94.  00:5BDE  ED 44                   neg
+      95.  00:5BE0                      .checkDistY
+      96.  00:5BE0  FE 08                   cp      8   ; radio
+      97.  00:5BE2  30 11                   jr.     nc,.no_collision      
+      98.  00:5BE4                      ;X
+      99.  00:5BE4  23 23               [2] inc     hl              ;hl pointing Actor.X
+     100.  00:5BE6  7E                      ld      a,(hl)
+     101.  00:5BE7  FD 96 05                sub     (iy+5)          ;sub X center
+     102.  00:5BEA  30 02                   jr      nc, .checkDistX
+     103.  00:5BEC  ED 44                   neg
+     104.  00:5BEE                      .checkDistX 
+     105.  00:5BEE  FE 08                   cp      8   ; radio
+     106.  00:5BF0  30 03                   jr      nc,.no_collision
+     107.  00:5BF2  3E 01                   ld      a,1
+     108.  00:5BF4  C9                      ret
+     109.  00:5BF5                      .no_collision
+     110.  00:5BF5  AF                      xor     a
+     111.  00:5BF6  C9                      ret
+     112.  00:5BF7                      
+     113.  00:5BF7                      
+     114.  00:5BF7                      ;(iy+3)(iy+4) = x, y
+     115.  00:5BF7                      ;(iy+5)(iy+6) = width, height
+     116.  00:5BF7                      TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE:
+     117.  00:5BF7  DD E5                   push    ix
+     118.  00:5BF9  DD 21 05 C3             ld      ix,player
+     119.  00:5BFD                          ;horizontal X
+     120.  00:5BFD  FD 7E 03                ld      a,[iy+3]            ;RectX
+     121.  00:5C00  DD BE 04                cp      [ix+ACTOR.X]        ;Ax
+     122.  00:5C03  30 1C                   jr      nc,.false           ;ret if RectX>Ax
+     123.  00:5C05  FD 86 05                add     [iy+5]              ;RectX+width
+     124.  00:5C08  DD BE 04                cp      [ix+ACTOR.X]        ;Ax
+     125.  00:5C0B  38 14                   jr      c,.false            ;ret if RectX+width<Ax    
+     126.  00:5C0D                          
+     127.  00:5C0D                          ;vertical Y
+     128.  00:5C0D  FD 7E 04                ld      a,[iy+4]            ;RectY
+     129.  00:5C10  DD BE 02                cp      [ix+ACTOR.Y]        ;Ay
+     130.  00:5C13  30 0C                   jr      nc,.false           ;ret if RectY>Ay
+     131.  00:5C15  FD 86 06                add     [iy+6]              ;RectY+height
+     132.  00:5C18  DD BE 02                cp      [ix+ACTOR.Y]        ;Ay
+     133.  00:5C1B  38 04                   jr      c,.false            ;ret if RectY+width<Ay
+     134.  00:5C1D                      ;.true:
+     135.  00:5C1D  3E 01                   ld      a,1    
+     136.  00:5C1F  18 01                   jr      1f
+     137.  00:5C21                      .false:
+     138.  00:5C21  AF                      xor     a
+     139.  00:5C22                      1:
+     140.  00:5C22  DD E1                   pop     ix
+     141.  00:5C24  C9                      ret
+     744   00:5C25                      	include		"text.asm"
+       1.  00:5C25                      ;A - text index
+       2.  00:5C25                      ; return
+       3.  00:5C25                      ;   STRING_BUFFER contains unpacked text
+       4.  00:5C25                      extract_text_index:
+       5.  00:5C25  47                          ld      b,a
+       6.  00:5C26  3E 07                       ld      a,7
+       7.  00:5C28  32 16 C6                    ld      (previous_megarom_page2),a
+       8.  00:5C2B  32 FF 77                    ld      [#77FF],a
+       9.  00:5C2E  78                          ld      a,b
+      10.  00:5C2F  21 60 80                    ld      hl,test_text.txt_INDEX
+      11.  00:5C32  CD 4F 43                    call    getPointerHL2A
+      12.  00:5C35                              ;HL points at indexed packed text
+      13.  00:5C35  CD 2C 82                    call    PENTEXT
+      14.  00:5C38  3E 01                       ld      a,1
+      15.  00:5C3A  32 16 C6                    ld      (previous_megarom_page2),a
+      16.  00:5C3D  32 FF 77                    ld      [#77FF],a
+      17.  00:5C40  C9                          ret
+      18.  00:5C41                      
+      19.  00:5C41                      
+      20.  00:5C41                      
+      21.  00:5C41                      
+      22.  00:5C41                      
+      23.  00:5C41                      
+      24.  00:5C41                      
+      25.  00:5C41                      
+      26.  00:5C41                      ; HL - PTR String to print (usually STRING_BUFFER)
+      27.  00:5C41                      ; BC - yx coords (X is 6px chars)
+      28.  00:5C41                      PRINTSTR_FORMAT:
+      29.  00:5C41                      
+      30.  00:5C41                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC               ;no transpararencia
+      31.  00:5C41                      
+      32.  00:5C41  D9                          exx                        ; Vamos a usar los registros alternativos para no cargarnos los datos de entrada
+      33.  00:5C42                      
+      34.  00:5C42  21 E5 E8                    ld hl, TOKEN_BUFFER
+      35.  00:5C45  11 E6 E8                    ld de, TOKEN_BUFFER+1
+      36.  00:5C48  01 22 00                    ld bc, TOKEN_BUFFER_SIZE - 1
+      37.  00:5C4B  36 00                       ld (hl), 0
+      38.  00:5C4D  ED B0                       ldir                       ; Limpiamos el buffer de tokens
+      39.  00:5C4F                      
+      40.  00:5C4F  D9                          exx                        ; Recuperamos nuestros datos de entrada
+      41.  00:5C50                      
+      42.  00:5C50  11 E5 E8                    ld de, TOKEN_BUFFER
+      43.  00:5C53                      
+      44.  00:5C53  08                          ex af, af'
+      45.  00:5C54  AF                          xor a                      ; A' va a ser el contador de la longitud de la palabra
+      46.  00:5C55  08                          ex af, af'
+      47.  00:5C56                      
+      48.  00:5C56                      PSTR_FORMAT_LOOP0:
+      49.  00:5C56                      
+      50.  00:5C56  7E                          ld a, (hl)
+      51.  00:5C57                      
+      52.  00:5C57  FE 20                       cp 32                      ; El carácter actual es un espacio?
+      53.  00:5C59  28 0F                       jr z, PSTR_FORMAT_HOOK0    ; Si es que sí: se acaba la palabra
+      54.  00:5C5B  A7                          and a                      ; Si es un 0, se acaba la frase, pero la última palabra también hay que escribirla
+      55.  00:5C5C  28 0C                       jr z, PSTR_FORMAT_HOOK0
+      56.  00:5C5E                      
+      57.  00:5C5E  12                          ld (de), a                 ; Ponlo en el búffer
+      58.  00:5C5F  13                          inc de                     ; Y pasamos al siguiente
+      59.  00:5C60  23                          inc hl
+      60.  00:5C61  FE 20                       cp 32
+      61.  00:5C63  38 F1                       jr c, PSTR_FORMAT_LOOP0    ; Por debajo de 32 son códigos de control, y no cuentan para el formateo
+      62.  00:5C65  08                          ex af, af'
+      63.  00:5C66  3C                          inc a                      ; Y sumamos uno a la duración de la palabra
+      64.  00:5C67  08                          ex af, af'
+      65.  00:5C68  18 EC                       jr PSTR_FORMAT_LOOP0
+      66.  00:5C6A                      
+      67.  00:5C6A                      PSTR_FORMAT_HOOK0:
+      68.  00:5C6A                      
+      69.  00:5C6A  E5                          push hl
+      70.  00:5C6B                      
+      71.  00:5C6B  08                          ex af, af'
+      72.  00:5C6C  81                          add a, c                   ; Sumamos a A' (Longitud de la palabra) la Columna actual
+      73.  00:5C6D  FE 2A                       cp TEXT_LINE_X_LIMIT                 ; Lo comparamos con el límite
+      74.  00:5C6F  D4 82 5C                    call nc, NEWLINE           ; Si nos pasamos, nueva línea
+      75.  00:5C72                      
+      76.  00:5C72  21 E5 E8                    ld hl, TOKEN_BUFFER
+      77.  00:5C75  CD 94 5C                    call PRINTSTR
+      78.  00:5C78  E1                          pop hl
+      79.  00:5C79                      
+      80.  00:5C79  7E                          ld a, (hl)                 ; Si el primer carácter a imprimir es un 0
+      81.  00:5C7A  A7                          and a                      ; es que ya has terminado, y te puedes volver
+      82.  00:5C7B  28 04                       jr z,.end
+      83.  00:5C7D                      
+      84.  00:5C7D  23                          inc hl                     ; Ahora hay que saltarse el espacio: En la frase original...
+      85.  00:5C7E  0C                          inc c                      ; next X
+      86.  00:5C7F                      
+      87.  00:5C7F  18 C0                       jr PRINTSTR_FORMAT
+      88.  00:5C81                      .end:
+      89.  00:5C81                      
+      90.  00:5C81                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
+      91.  00:5C81  C9                          ret
+      92.  00:5C82                      
+      93.  00:5C82                      
+      94.  00:5C82                      
+      95.  00:5C82                      NEWLINE:
+      96.  00:5C82  0E 07                       ld      c, TEXT_X_INIT
+      97.  00:5C84  78                          ld      a, b
+      98.  00:5C85  FE 05                       cp      TEXT_Y_LIMIT
+      99.  00:5C87  28 02                       jr      z, NL_LIMIT
+     100.  00:5C89  04                          inc     b
+     101.  00:5C8A  C9                          ret
+     102.  00:5C8B                      
+     103.  00:5C8B                      NL_LIMIT:
+     104.  00:5C8B                      	;call	#c003           ;WAITFORKEYR
+     105.  00:5C8B                              ;we need to think about this ... it mustn't block the main loop
+     106.  00:5C8B  18 FE                       jr      $
+     107.  00:5C8D                      NL_HOOK:
+     108.  00:5C8D  CD 06 C0                    call	#c006	        ;SHOW_PERGAMINO
+     109.  00:5C90  01 07 01                    ld      bc, #0107       ; Restauramos BC para que empiece a escribir al principio del pergamino
+     110.  00:5C93  C9                          ret
+     111.  00:5C94                      
+     112.  00:5C94                      
+     113.  00:5C94                      
+     114.  00:5C94                      
+     115.  00:5C94                      
+     116.  00:5C94                      
+     117.  00:5C94                      
+     118.  00:5C94                      
+     119.  00:5C94                      
+     120.  00:5C94                      
+     121.  00:5C94                      
+     122.  00:5C94                      
+     123.  00:5C94                      
+     124.  00:5C94                      
+     125.  00:5C94                      
+     126.  00:5C94                      
+     127.  00:5C94                      
+     128.  00:5C94                      
+     129.  00:5C94                      ; PRINTSTR: Prints string pointed by HL at BC coords. BC = y,x
+     130.  00:5C94                      ; C (Column) coordinate is counted like 6 píxels columns
+     131.  00:5C94                      PRINTSTR:
+     132.  00:5C94                      
+     133.  00:5C94  7E                          ld      a, (hl)
+     134.  00:5C95  A7                          and     a
+     135.  00:5C96  C8                          ret     z
+     136.  00:5C97                      
+     137.  00:5C97  FE 01                       cp      1               ;text is \01
+     138.  00:5C99  28 0F                       jr.     z, SET_ATTR
+     139.  00:5C9B                      
+     140.  00:5C9B  FE 0D                       cp      13              ;text is \13
+     141.  00:5C9D  28 13                       jr.     z, CODE_NEWLINE
+     142.  00:5C9F                      
+     143.  00:5C9F  E5                          push    hl
+     144.  00:5CA0  C5                          push    bc
+     145.  00:5CA1  CD BA 5C                    call    PRINTCHR
+     146.  00:5CA4  C1                          pop     bc
+     147.  00:5CA5  E1                          pop     hl
+     148.  00:5CA6                      
+     149.  00:5CA6  23                          inc     hl
+     150.  00:5CA7  0C                          inc     c
+     151.  00:5CA8  18 EA                       jr      PRINTSTR
+     152.  00:5CAA                      
+     153.  00:5CAA                      
+     154.  00:5CAA                      SET_ATTR:
+     155.  00:5CAA  23                          inc     hl
+     156.  00:5CAB  7E                          ld      a, (hl)       
+     157.  00:5CAC  23                          inc     hl     
+     158.  00:5CAD  32 08 E9                    ld      (TEXT_ATTR), a
+     159.  00:5CB0                              ;;;cp      #10
+     160.  00:5CB0                              ;;;jr      nz,1f
+     161.  00:5CB0                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC                ;no transparencia
+     162.  00:5CB0                              ;;;jr      PRINTSTR
+     163.  00:5CB0                      ;;;1:
+     164.  00:5CB0                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
+     165.  00:5CB0  18 E2                       jr      PRINTSTR
+     166.  00:5CB2                      
+     167.  00:5CB2                           
+     168.  00:5CB2                      CODE_NEWLINE:
+     169.  00:5CB2  E5                          push    hl
+     170.  00:5CB3  CD 82 5C                    call    NEWLINE
+     171.  00:5CB6  E1                          pop     hl
+     172.  00:5CB7  23                          inc     hl
+     173.  00:5CB8  18 DA                       jr      PRINTSTR
+     174.  00:5CBA                      
+     175.  00:5CBA                      
+     176.  00:5CBA                      
+     177.  00:5CBA                      
+     178.  00:5CBA                      ; PRINTCHR: Prints char from A at BC coordinates
+     179.  00:5CBA                      ; Input:  A = Input char, BC = y,x
+     180.  00:5CBA                      ; Output: DE = Dirección donde está el carácter
+     181.  00:5CBA                      ; C (Column) coordinate is counted in 6 píxels columns
+     182.  00:5CBA                      PRINTCHR:
+     183.  00:5CBA                              ;first DEST X & DEST Y
+     184.  00:5CBA  CB 20 CB 20 CB 20   [3]	sla		b			;dest y  x8
+     185.  00:5CC0  C5                  	push	        bc			;preserve b
+     186.  00:5CC1                      	;dest x x6
+     187.  00:5CC1                      ;since 6*A  = 4*A + 2*A we can do it fast
+     188.  00:5CC1  26 00                       ld              h,0
+     189.  00:5CC3  69                          ld              l,c
+     190.  00:5CC4  29                          add             hl,hl           ;Xx2
+     191.  00:5CC5  54                          ld              d,h
+     192.  00:5CC6  5D                          ld              e,l             
+     193.  00:5CC7  29                          add             hl,hl           ;Xx4
+     194.  00:5CC8  19                          add             hl,de           ;done 6*X
+     195.  00:5CC9                      
+     196.  00:5CC9                      	;DEST X
+     197.  00:5CC9                              ;hl holds pure X coord, but destX is + #0600
+     198.  00:5CC9  CB CC                       set             1,h
+     199.  00:5CCB  CB D4                       set             2,h             ; so now hl=hl+#0600
+     200.  00:5CCD  EB                          ex              de,hl           ; save DEST Y on DE
+     201.  00:5CCE                      
+     202.  00:5CCE                              ; DEST Y
+     203.  00:5CCE  C1                  	pop		bc			;restore b		;TODO: this could be optimized!!!
+     204.  00:5CCF  26 00               	ld		h,0			;y is above
+     205.  00:5CD1  68                  	ld		l,b			;y
+     206.  00:5CD2  2C 2C               [2]	inc		l			; a little bit of offset on Y (un poco mas abajo) ***************
+     207.  00:5CD4                      
+     208.  00:5CD4                              ;So now HL = DEST Y , DE = DEST X
+     209.  00:5CD4  ED 53 0E E9                 ld              (copy_letter_struct+4),de       ;dst x
+     210.  00:5CD8  22 10 E9                    ld              (copy_letter_struct+6),hl       ;dst y
+     211.  00:5CDB                      
+     212.  00:5CDB                      	;pop		af
+     213.  00:5CDB                      
+     214.  00:5CDB                              ;now SRC Y and SRC X
+     215.  00:5CDB                      ;32 characters per row
+     216.  00:5CDB  D6 20               	sub		' '			;first character is SPACE (ascii 32) after sub is 0
+     217.  00:5CDD  FE 20               	cp		32			;first row 0-31
+     218.  00:5CDF  30 05               	jr		nc,.second_row
+     219.  00:5CE1  01 00 01            	ld		bc,256				;first font row (y=256)
+     220.  00:5CE4  18 10               	jr		.cont
+     221.  00:5CE6                      .second_row:
+     222.  00:5CE6  FE 40               	cp		64				;third row?
+     223.  00:5CE8  30 07               	jr		nc,.third_row
+     224.  00:5CEA  01 08 01            	ld		bc,256+8	;second row
+     225.  00:5CED  D6 20               	sub		32					;
+     226.  00:5CEF  18 05               	jr		.cont
+     227.  00:5CF1                      .third_row:
+     228.  00:5CF1  01 10 01            	ld		bc,256+8+8	;third row
+     229.  00:5CF4  D6 40               	sub		64
+     230.  00:5CF6                      		
+     231.  00:5CF6                      		
+     232.  00:5CF6                      .cont:
+     233.  00:5CF6                              ;SRC Y
+     234.  00:5CF6  2A 08 E9                    ld              hl,(TEXT_ATTR)
+     235.  00:5CF9  2D                          dec             l       ;attrib -1
+     236.  00:5CFA                              ;l*24=l*(16 + 8)
+     237.  00:5CFA  29 29 29            [3]     add             hl,hl        ;x8
+     238.  00:5CFD  54                          ld              d,h
+     239.  00:5CFE  5D                          ld              e,l
+     240.  00:5CFF  29                          add             hl,hl        ;x16
+     241.  00:5D00  19                          add             hl,de
+     242.  00:5D01  09                          add             hl,bc
+     243.  00:5D02  22 0C E9                    ld              (copy_letter_struct+2),hl;bc
+     244.  00:5D05                      	;SRC X
+     245.  00:5D05  CB 27 CB 27 CB 27   [3]	sla		a				;char index x8		
+     246.  00:5D0B  32 0A E9                    ld              (copy_letter_struct+0),a
+     247.  00:5D0E                      
+     248.  00:5D0E  21 0A E9            	ld		hl,copy_letter_struct
+     249.  00:5D11  CD 00 4F            	call	        G9kCopyXYToXY
+     250.  00:5D14                      
+     251.  00:5D14  C9                  	ret
+     745   00:5D15                      floorIso2VRAMMap:
+     746   00:5D15  (0034)              	incbin		"../resources/floorIsoObject2VRAMMap.dat"
+     747   00:5D49                      palette_file:
+     748   00:5D49  (0030)              	incbin		"../resources/palette.pal"
+     749   00:5D79                      
+     750   00:5D79                      
+     751   00:5D79  00 (8839)           	ds	#8000-$
      752   00:8000                      ;;;PAGE0 END
      753   00:8000                      
      754   00:8000                      
@@ -8388,32 +8419,36 @@ Errors: 0
     1074   00:8019                          ;db  01000000b,0,0,0       ;'P'
     1075   00:8019                      
     1076   00:8019  00                      db  #00
-    1077   00:801A  CE 5B                   dw  TRIGGER_ON_ACTOR_2D_COORDS
-    1078   00:801C  05 C3                   dw  player
-    1079   00:801E  B8 01                   db  11*16 +8, 0*16 +1;+8     
-    1080   00:8020                          ;db  4*16 -8, 14*16 -8     
-    1081   00:8020                      
-    1082   00:8020  FF (21)             	ds	TRIGGER_LIST_ROOM_0+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
-    1083   00:8035                      
-    1084   00:8035                      
-    1085   00:8035                      TRIGGER_LIST_ROOM_1:
-    1086   00:8035  00                      db  #00
-    1087   00:8036  CE 5B                   dw  TRIGGER_ON_ACTOR_2D_COORDS
-    1088   00:8038  05 C3                   dw  player
-    1089   00:803A  C8 FF                   db  12*16 +8, 16*16 -1
-    1090   00:803C  FF (21)             	ds	TRIGGER_LIST_ROOM_1+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
-    1091   00:8051                      
-    1092   00:8051                      
-    1093   00:8051                      
-    1094   00:8051                      
+    1077   00:801A                          ;dw  TRIGGER_ON_ACTOR_2D_COORDS
+    1078   00:801A  F7 5B               	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+    1079   00:801C                          ;dw  player
+    1080   00:801C  A0 01 30 08             db	 10*16,0*16+1, 3*16,8
+    1081   00:8020                      	;db  11*16 +8, 0*16 +1;+8     
+    1082   00:8020                      	
+    1083   00:8020                      
+    1084   00:8020  FF (21)             	ds	TRIGGER_LIST_ROOM_0+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
+    1085   00:8035                      
+    1086   00:8035                      
+    1087   00:8035                      TRIGGER_LIST_ROOM_1:
+    1088   00:8035  00                      db  #00
+    1089   00:8036                          ;dw  TRIGGER_ON_ACTOR_2D_COORDS
+    1090   00:8036  F7 5B               	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+    1091   00:8038                          ;dw  player
+    1092   00:8038  B0 F4 30 08         	db	 11*16,15*16+4, 3*16,8
+    1093   00:803C                          ;db  12*16 +8, 16*16 -1
+    1094   00:803C  FF (21)             	ds	TRIGGER_LIST_ROOM_1+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
     1095   00:8051                      
     1096   00:8051                      
     1097   00:8051                      
     1098   00:8051                      
     1099   00:8051                      
     1100   00:8051                      
-    1101   00:8051  00 (16303)          	ds	#c000-$
-    1102   00:C000                      ;;;PAGE17 END
+    1101   00:8051                      
+    1102   00:8051                      
+    1103   00:8051                      
+    1104   00:8051                      
+    1105   00:8051  00 (16303)          	ds	#c000-$
+    1106   00:C000                      ;;;PAGE17 END
 
     LABELS
 -------------------------------------------------
@@ -9156,27 +9191,29 @@ Errors: 0
 00:00005BC3   process_triggers_list.ret_address
 00:00005BC6 X TRIGGER_ON_CONTROLLER_PRESSED
 00:00005BCD X TRIGGER_ON_ACTORS_COLISION
-00:00005BCE   TRIGGER_ON_ACTOR_2D_COORDS
+00:00005BCE X TRIGGER_ON_ACTOR_2D_COORDS
 00:00005BE0   TRIGGER_ON_ACTOR_2D_COORDS.checkDistY
 00:00005BEE   TRIGGER_ON_ACTOR_2D_COORDS.checkDistX
 00:00005BF5   TRIGGER_ON_ACTOR_2D_COORDS.no_collision
-00:00005BF7   extract_text_index
-00:00005C13   PRINTSTR_FORMAT
-00:00005C28   PSTR_FORMAT_LOOP0
-00:00005C3C   PSTR_FORMAT_HOOK0
-00:00005C53   PSTR_FORMAT_HOOK0.end
-00:00005C54   NEWLINE
-00:00005C5D   NL_LIMIT
-00:00005C5F X NL_HOOK
-00:00005C66   PRINTSTR
-00:00005C7C   SET_ATTR
-00:00005C84   CODE_NEWLINE
-00:00005C8C   PRINTCHR
-00:00005CB8   PRINTCHR.second_row
-00:00005CC3   PRINTCHR.third_row
-00:00005CC8   PRINTCHR.cont
-00:00005CE7   floorIso2VRAMMap
-00:00005D1B   palette_file
+00:00005BF7   TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+00:00005C21   TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE.false
+00:00005C25   extract_text_index
+00:00005C41   PRINTSTR_FORMAT
+00:00005C56   PSTR_FORMAT_LOOP0
+00:00005C6A   PSTR_FORMAT_HOOK0
+00:00005C81   PSTR_FORMAT_HOOK0.end
+00:00005C82   NEWLINE
+00:00005C8B   NL_LIMIT
+00:00005C8D X NL_HOOK
+00:00005C94   PRINTSTR
+00:00005CAA   SET_ATTR
+00:00005CB2   CODE_NEWLINE
+00:00005CBA   PRINTCHR
+00:00005CE6   PRINTCHR.second_row
+00:00005CF1   PRINTCHR.third_row
+00:00005CF6   PRINTCHR.cont
+00:00005D15   floorIso2VRAMMap
+00:00005D49   palette_file
 00:00009E00   panel0_end
 00:00008000   memory_initial_values
 00:0000AA4E X memory_initial_values_end

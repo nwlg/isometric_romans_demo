@@ -1074,19 +1074,23 @@ TRIGGER_LIST_ROOM_0:
     ;db  01000000b,0,0,0       ;'P'
 
     db  #00
-    dw  TRIGGER_ON_ACTOR_2D_COORDS
-    dw  player
-    db  11*16 +8, 0*16 +1;+8     
-    ;db  4*16 -8, 14*16 -8     
+    ;dw  TRIGGER_ON_ACTOR_2D_COORDS
+	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+    ;dw  player
+    db	 10*16,0*16+1, 3*16,8
+	;db  11*16 +8, 0*16 +1;+8     
+	
 
 	ds	TRIGGER_LIST_ROOM_0+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
 
 
 TRIGGER_LIST_ROOM_1:
     db  #00
-    dw  TRIGGER_ON_ACTOR_2D_COORDS
-    dw  player
-    db  12*16 +8, 16*16 -1
+    ;dw  TRIGGER_ON_ACTOR_2D_COORDS
+	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+    ;dw  player
+	db	 11*16,15*16+4, 3*16,8
+    ;db  12*16 +8, 16*16 -1
 	ds	TRIGGER_LIST_ROOM_1+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
 
 

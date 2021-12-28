@@ -66,7 +66,7 @@ process_triggers_list:
 ;   a == 0 condition false
 ;   a != 0 condition true
 
-;(iy+3) = Controller AND MASK
+;(iy+3) = Controller AND MASTRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
 TRIGGER_ON_CONTROLLER_PRESSED:
     ld      a,(control_status)
     and     (iy+3)              ;0-no pressed , != pressed
@@ -81,6 +81,7 @@ TRIGGER_ON_ACTORS_COLISION:
 
 ;(iy+3)(iy+4) = actor str
 ;(iy+5)(iy+6) = center x,y
+;RADIUS!!
 TRIGGER_ON_ACTOR_2D_COORDS:
     ld      l,(iy+3)
     ld      h,(iy+4)   
@@ -107,4 +108,34 @@ TRIGGER_ON_ACTOR_2D_COORDS:
     ret
 .no_collision
     xor     a
+    ret
+
+
+;(iy+3)(iy+4) = x, y
+;(iy+5)(iy+6) = width, height
+TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE:
+    push    ix
+    ld      ix,player
+    ;horizontal X
+    ld      a,[iy+3]            ;RectX
+    cp      [ix+ACTOR.X]        ;Ax
+    jr      nc,.false           ;ret if RectX>Ax
+    add     [iy+5]              ;RectX+width
+    cp      [ix+ACTOR.X]        ;Ax
+    jr      c,.false            ;ret if RectX+width<Ax    
+    
+    ;vertical Y
+    ld      a,[iy+4]            ;RectY
+    cp      [ix+ACTOR.Y]        ;Ay
+    jr      nc,.false           ;ret if RectY>Ay
+    add     [iy+6]              ;RectY+height
+    cp      [ix+ACTOR.Y]        ;Ay
+    jr      c,.false            ;ret if RectY+width<Ay
+;.true:
+    ld      a,1    
+    jr      1f
+.false:
+    xor     a
+1:
+    pop     ix
     ret
