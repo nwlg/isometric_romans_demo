@@ -109,7 +109,7 @@ previous_megarom_page2	db	1
 
 ;;;;;;;;
 room_number			db		0
-initial_room_data	ds		4+(3*8)
+initial_room_data	ds		6+(3*8)
 
 
 ; RAM Big chunks

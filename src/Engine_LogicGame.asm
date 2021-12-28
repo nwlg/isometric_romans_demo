@@ -134,7 +134,7 @@ loop_wait_commands:
 
 GameNewRoom:
 
-;;;; spawn room actors
+;;;; spawn room actors & load [initial_room_data]
 		call	spawn_room_actors
 
 ;;;; start room script
@@ -145,8 +145,6 @@ GameNewRoom:
 		ld		l,9*16 -8			;TODO:optimize
 		call	AddEnemy
 */
-
-		call	init_trigger_list
 
 ;;;;    load zbuffer and csv floor and ground maps
 
@@ -242,14 +240,19 @@ spawn_room_actors:
 		ldir
 
 		;initial_room_data contains all the structure
-		ld		ix,initial_room_data+4	;+4 because we set ix+0 first actor on the list
+		ld		ix,initial_room_data+6	;+6 because we set ix+0 first actor on the list
 
-		ld		b,[ix-2]				;number of actor records (3 bytes per record)
+		ld		l,[ix-2]
+		ld		h,[ix-1]
+		call	init_trigger_list
+
+
+		ld		b,[ix-4]				;number of actor records (3 bytes per record)
 		dec		b
 		inc		b				;if was 0 originally -> Zflag is set
 		jr		z,1f
 
-		ld		a,[ix-4]				;megarom page number
+		ld		a,[ix-6]				;megarom page number
 		ld		[#7700],a
 .loop:
 		push	bc

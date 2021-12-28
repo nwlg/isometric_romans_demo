@@ -1033,6 +1033,7 @@ rom_floor_2Dmap_end_2:
 
 ;;;PAGE17
 	org	#8000
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 rooms_list:
 	dw	room0
 	dw	room1
@@ -1043,6 +1044,7 @@ room0:
 	db	2		;on enter room script id (#ff no script)
 	db	(.actors_end - .actors_begin)/3
 	db	.actors_end-room0					;number of bytes
+	dw	TRIGGER_LIST_ROOM_0
 .actors_begin	
 	db	ENEMY_1_ID, 4*16 -8, 14*16 -8		;extra parameters?
 	db	ENEMY_1_ID, 6*16 -8, 12*16 -8
@@ -1053,10 +1055,48 @@ room1:
 	db	16
 	db	#ff
 	db	(.actors_end - .actors_begin)/3
-	db	.actors_end-room0					;
+	db	.actors_end-room1					;
+	dw	TRIGGER_LIST_ROOM_1
 .actors_begin	
 	db	ENEMY_1_ID, 4*16 -8, 14*16 -8		;extra parameters?
 .actors_end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Trigger lists
+
+   ;1 byte: script number index at SCRIPT_TABLE to be triggered if condition is fullfilled
+    ;    #FF means trigger not in use
+    ;2 bytes: ptr trigger handler
+    ;4 byte: parameters
+TRIGGER_LIST_ROOM_0:
+    ;db  #00
+    ;dw  TRIGGER_ON_CONTROLLER_PRESSED
+    ;db  01000000b,0,0,0       ;'P'
+
+    db  #00
+    dw  TRIGGER_ON_ACTOR_2D_COORDS
+    dw  player
+    db  11*16 +8, 0*16 +8     
+    ;db  4*16 -8, 14*16 -8     
+
+	ds	TRIGGER_LIST_ROOM_0+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
+
+
+TRIGGER_LIST_ROOM_1:
+    db  #00
+    dw  TRIGGER_ON_ACTOR_2D_COORDS
+    dw  player
+    db  12*16 +8, 15*16 -8     
+	ds	TRIGGER_LIST_ROOM_1+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
+
+
+
+
+
+
+
+
+
 
 	ds	#c000-$
 ;;;PAGE17 END

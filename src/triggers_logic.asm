@@ -1,28 +1,16 @@
+
+
+; hl - ptr to Trigger List , for example TRIGGER_LIST_ROOM_0
+; megarom page must be already set!!!
 init_trigger_list: 
-;TODO: tmp code.
-    ld  hl,TRIGGER_LIST_ROOM_0
+    ;ld  hl,TRIGGER_LIST_ROOM_0
     ld  de,ACTUAL_ROOM_TRIGGERS_TABLE
-    ld  bc,1*TRIGGER_RECORD_SIZE
+    ld  bc,MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE
     ldir
     ret
 
 
-;TODO: move this to megarom page
 
-    ;1 byte: script number index at SCRIPT_TABLE
-    ;    #FF means trigger not in use
-    ;2 bytes: ptr trigger handler
-    ;4 byte: parameters
-TRIGGER_LIST_ROOM_0:
-    ;db  #00
-    ;dw  TRIGGER_ON_CONTROLLER_PRESSED
-    ;db  01000000b,0,0,0       ;'P'
-
-    db  #00
-    dw  TRIGGER_ON_ACTOR_2D_COORDS
-    dw  player
-    db  11*16 +8, 0*16 +8     
-    ;db  4*16 -8, 14*16 -8     
 
 
 
