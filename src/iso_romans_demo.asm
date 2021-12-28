@@ -1076,7 +1076,7 @@ TRIGGER_LIST_ROOM_0:
     db  #00
     dw  TRIGGER_ON_ACTOR_2D_COORDS
     dw  player
-    db  11*16 +8, 0*16 +8     
+    db  11*16 +8, 0*16 +1;+8     
     ;db  4*16 -8, 14*16 -8     
 
 	ds	TRIGGER_LIST_ROOM_0+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF

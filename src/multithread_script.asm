@@ -580,6 +580,9 @@ CM05_ACTOR_SAYS:
 
 
 CM06_CHANGE_ROOM:
+
+		call    G9kDisplayDisable			;quite important!
+
 		ld		a,[room_number]
 		inc		a
 		and		#01
@@ -587,6 +590,22 @@ CM06_CHANGE_ROOM:
 
 		ld		hl,SubStatus
 		ld		[hl],1
+
+		push	ix
+		ld		ix,player
+		ld		a,[ix+ACTOR.Y]
+		cp		128
+		jr		c,.up_to_down
+;down_to_up
+		ld		a,1*16
+		jr		1f
+.up_to_down:
+		ld		a,15*16
+1:
+		ld		[ix+ACTOR.Y],a
+		pop		ix
+
+
 		ret
 
 

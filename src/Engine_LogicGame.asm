@@ -133,8 +133,8 @@ loop_wait_commands:
 
 
 GameNewRoom:
-
-		call    G9kDisplayDisable
+		;CM06_CHANGE_ROOM is disabling screen (previous to this routine)
+		;call    G9kDisplayDisable
 
 ;;;; clean actors list
 		ld		hl,laser
