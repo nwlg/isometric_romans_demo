@@ -98,7 +98,7 @@ AddFixedActor:
 		push	iy
 		pop		de			;de ready
 
-		ld		bc,14;12
+		ld		bc,15;14;12
 		ldir				;copies al initial values from ACTOR.Moving to ACTOR.shape_info_ptr
 
 		;pop		iy
@@ -364,7 +364,7 @@ ChkPlayerCollisions:
 					ld		a,(control_status)			;1s2TRLDU
 					bit		5,a							;second trigger
 					jr		z,.next						;if not pressed, player is not killed, just check next actor
-					ld		c,2
+					ld		c,(iy+ACTOR.usable_script_table_index) ; script to be Run when this actor is going to be 'used'
 					jp		hook_script_thread
 					
 					;jr		$ ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -797,6 +797,8 @@ init_enemy_by_id_table:
 ;shot_collision_ptr						word
 ;shape_info_ptr							word
 ;update_scenes_ptr						word
+;usable_script_table_index				byte
+;NOTINUSEYET							byte
 
 ActorSetupInfoTable:
 ;PROTA_ID
@@ -806,7 +808,8 @@ ActorSetupInfoTable:
 	dw	#ffff							;main loop controls that
 	dw	#ffff							;main loop controls that
 	dw	update_player_scene
-	dw	#FFFF							;not in use
+	db	#ff								;usable_script_table_index
+	db	#ff								;not in use
 
 ;ENEMY_1_ID
 	db	1, 10, 01100000b, SCENE_ENEMY_0
@@ -815,7 +818,9 @@ ActorSetupInfoTable:
 	dw	ShotCollisionRegular
 	dw	IMPACT_SHAPE_COMMON
 	dw	Enemy1UpdateScene
-	dw	#FFFF							;not in use
+	db	#ff								;usable_script_table_index
+	db	#ff								;not in use
+
 
 ;WEAPONLASER_ID
 	db	1, #FF, 00000000b, SCENE_WEAPONLASER_0
@@ -824,7 +829,8 @@ ActorSetupInfoTable:
 	dw	#ffff				;N/A
 	dw	#ffff				;N/A
 	dw	NoAnim				;N/A
-	dw	#FFFF							;not in use
+	db	#ff								;usable_script_table_index
+	db	#ff								;not in use
 
 ;REGULAREXPLOSION_ID
 	db	0, #FF, 00000000b, SCENE_REGULAREXPLOSION_0
@@ -833,7 +839,8 @@ ActorSetupInfoTable:
 	dw	#ffff				;N/A	
 	dw	#ffff				;N/A
 	dw	NoAnim				;N/A
-	dw	#FFFF							;not in use
+	db	#ff								;usable_script_table_index
+	db	#ff								;not in use
 
 ;NPC_1_ID
 	db	0, #FF, 00100100b, SCENE_ENEMY_0
@@ -842,7 +849,8 @@ ActorSetupInfoTable:
 	dw	ShotCollisionRegular
 	dw	IMPACT_SHAPE_COMMON
 	dw	Npc1UpdateScene
-	dw	#FFFF	
+	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
+	db	#ff								;not in use
 
 
 
@@ -957,6 +965,7 @@ player_scene_1:
 	dw	ISO_SPRITES_X_BASE + 16*1, ISO_SPRITES_Y_BASE
 	dw	 16,	21,		-8, -18 
 */
+;usable_script_table_index centro de la baldosa)
 player_scene_0:
 ;		x		y		
 ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)

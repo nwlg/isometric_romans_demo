@@ -1040,8 +1040,8 @@ rooms_list:
 
 
 room0:
-	db	6		;zbuffer, 2d floor and ground level page number
-	db	2		;on enter room script id (#ff no script)
+	db	6									;zbuffer, 2d floor and ground level page number
+	db	SCRIPT_INDEX_4_SHOW_OR_NOT_NPC		;on enter room script id (#ff no script)
 	db	(.actors_end - .actors_begin)/3
 	db	.actors_end-room0					;number of bytes
 	dw	TRIGGER_LIST_ROOM_0
@@ -1073,7 +1073,7 @@ TRIGGER_LIST_ROOM_0:
     ;dw  TRIGGER_ON_CONTROLLER_PRESSED
     ;db  01000000b,0,0,0       ;'P'
 
-    db  #00
+    db  #03
     ;dw  TRIGGER_ON_ACTOR_2D_COORDS
 	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
     ;dw  player
@@ -1085,7 +1085,7 @@ TRIGGER_LIST_ROOM_0:
 
 
 TRIGGER_LIST_ROOM_1:
-    db  #00
+    db  #03
     ;dw  TRIGGER_ON_ACTOR_2D_COORDS
 	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
     ;dw  player

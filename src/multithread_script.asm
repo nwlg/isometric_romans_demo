@@ -37,7 +37,7 @@ init_multithread_script_engine:
 	ld		de,list_pending_threads+1
 	ld		bc,MAX_NUMBER_THREADS - 1 + 1 ; last list item must be always #FF
     ldir	
-
+/*
 ;scripts table init
 	ld		hl,SCRIPT_TABLE
 	ld		de,SCRIPT_TABLE+1		
@@ -48,12 +48,12 @@ init_multithread_script_engine:
 	ld		hl,scripts_demo_stage
 	ld		de,SCRIPT_TABLE
 	ld		bc,scripts_demo_stage_end - scripts_demo_stage
-	ldir
+	ldir*/
     ret
 
 
 	; Cleans first 3 script slots. The 4th could survive among rooms
-clean_script_table_on_entering_new_room:
+clean_threads_table_on_entering_new_room:
 	ld		hl,THREADS_0
 	ld		[hl],0
 	ld		de,THREADS_0+1
@@ -866,6 +866,28 @@ COMMAND_TABLE:
 
 
 
+
+SCRIPT_TABLE:	;MAX 255 (0-254)
+	;0
+	dw	SCRIPT_0_ADD_BASIC_ENEMY
+	dw	SCRIPT_1_ADD_BASIC_ENEMY_LOOP
+	dw	SCRIPT_2_NPC_TALKS
+	dw	SCRIPT_3_CHANGE_ROOM
+	dw	SCRIPT_4_SHOW_OR_NOT_NPC
+	;5
+	dw	SCRIPT_5_INIT_GAME_VALUES
+	;...
+
+
+
+SCRIPT_INDEX_0_ADD_BASIC_ENEMY			equ		0
+SCRIPT_INDEX_1_ADD_BASIC_ENEMY_LOOP		equ		1
+SCRIPT_INDEX_2_NPC_TALKS				equ		2
+SCRIPT_INDEX_3_CHANGE_ROOM				equ		3
+SCRIPT_INDEX_4_SHOW_OR_NOT_NPC			equ		4
+SCRIPT_INDEX_5_INIT_GAME_VALUES			equ		5
+
+
 /*
 SCRIPT_0_ADD_BASIC_ENEMY:	 
 	db	SET_LOCAL_BYTE,#00, #01
@@ -937,6 +959,7 @@ SCRIPT_1_ADD_BASIC_ENEMY_LOOP:
 
 
 SCRIPT_2_NPC_TALKS:
+	db	SETFLAG, #00, #01		;flag0 = 1 => don't spawn me anymore
 	db	ACTOR_SAYS, #00, #06
 	db	KILLTHREAD
 
@@ -944,6 +967,18 @@ SCRIPT_2_NPC_TALKS:
 
 SCRIPT_3_CHANGE_ROOM:
 	db	CHANGE_ROOM
+	db	KILLTHREAD
+
+
+
+SCRIPT_4_SHOW_OR_NOT_NPC:
+	db	IF_FLAG_EQ, #00, #00
+	db		SPAWN_ACTOR, NPC_1_ID, 4*16 -8, 14*16 -8, 0
+	db	END_IF
+	db	KILLTHREAD
+
+SCRIPT_5_INIT_GAME_VALUES:
+	db	SETFLAG, #00, #00		;flag0 = 0
 	db	KILLTHREAD
 
 

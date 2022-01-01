@@ -104,6 +104,11 @@ GameInit:
 		call	load_bitmap								;
 
 
+
+		ld		c,SCRIPT_INDEX_5_INIT_GAME_VALUES
+		call	hook_script_thread
+		call	round_robin_threads		;just one round should be enough
+
 		call	InitSound
 
         ei
@@ -143,11 +148,12 @@ GameNewRoom:
 		ld		bc,(ACTOR*(MAX_ACTORS+1))-1
 		ldir
 
+;;;; start room script
+		call	clean_threads_table_on_entering_new_room
+
 ;;;; spawn room actors & load [initial_room_data]
 		call	spawn_room_actors
 
-;;;; start room script
-		call	clean_script_table_on_entering_new_room
 /*
 		ld		c,NPC_1_ID
 		ld		h,10*16 -8
@@ -282,8 +288,13 @@ spawn_room_actors:
 		djnz	.loop
 1:
 		SetASCII16Bank2 1
-		ret
 
+		ld		a,[initial_room_data+1]		;holds "on enter room script id (#ff no script)"
+		inc		a
+		ret		z							;#ff script means no script , ... out!
+		dec		a
+		ld		c,a
+		jp		hook_script_thread
 
 
 

@@ -147,7 +147,7 @@ ACTUAL_ROOM_TRIGGERS_TABLE	ds MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE,#FF; max
 									;2 bytes: ptr trigger handler
 									;4 byte: parameters
 ;;;; MULTI THREAD SCRIPT ENGINE
-SCRIPT_TABLE:		ds	2*4,0
+;SCRIPT_TABLE:		ds	2*4,0
 ;	dw	SC00, SC01, SC02, SC03
 
 FLAGS:	
