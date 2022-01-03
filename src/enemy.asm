@@ -812,7 +812,7 @@ ActorSetupInfoTable:
 	db	#ff								;not in use
 
 ;ENEMY_1_ID
-	db	1, 10, 01100000b, SCENE_ENEMY_0
+	db	1, 10, 01100000b, SCENE_GUY_RIGHT_0;SCENE_ENEMY_0
 	dw	LogicEnemy_1
 	dw	EnemyRegularKill
 	dw	ShotCollisionRegular
@@ -976,6 +976,39 @@ SCENE_REGULAREXPLOSION_2	equ			24
 		dw	regularExplosion_2
 
 
+SCENE_GUY_UP_0			equ			25
+SCENE_GUY_UP_1			equ			26
+SCENE_GUY_UP_2			equ			27
+SCENE_GUY_UP_3			equ			28
+SCENE_GUY_RIGHT_0		equ			29
+SCENE_GUY_RIGHT_1		equ			30
+SCENE_GUY_RIGHT_2		equ			31
+SCENE_GUY_RIGHT_3		equ			32
+SCENE_GUY_DOWN_0			equ			33
+SCENE_GUY_DOWN_1			equ			34
+SCENE_GUY_DOWN_2			equ			35
+SCENE_GUY_DOWN_3			equ			36
+SCENE_GUY_LEFT_0			equ			37
+SCENE_GUY_LEFT_1			equ			38
+SCENE_GUY_LEFT_2			equ			39
+SCENE_GUY_LEFT_3			equ			40
+		dw	guy_scene_up_0
+		dw	guy_scene_up_1
+		dw	guy_scene_up_2	
+		dw	guy_scene_up_1
+		dw	guy_scene_right_0
+		dw	guy_scene_right_1
+		dw	guy_scene_right_2
+		dw	guy_scene_right_1
+		dw	guy_scene_down_0
+		dw	guy_scene_down_1
+		dw	guy_scene_down_2
+		dw	guy_scene_down_1
+		dw	guy_scene_left_0
+		dw	guy_scene_left_1
+		dw	guy_scene_left_2
+		dw	guy_scene_left_1
+
 
 
 
@@ -1070,4 +1103,68 @@ player_scene_right_1:
 
 player_scene_right_2:
 	dw	ISO_SPRITES_X_BASE + 32, ISO_SPRITES_Y_BASE + 34
+	dw	18, 	31,		 -12,	-30
+
+
+
+
+
+
+
+
+
+guy_scene_up_0:
+;		x		y		
+;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
+	dw	ISO_SPRITES_X_BASE + 54 +106, ISO_SPRITES_Y_BASE + 34
+	dw	17, 	30,		-10,	-30
+
+guy_scene_up_1:
+	dw	ISO_SPRITES_X_BASE + 72 +106, ISO_SPRITES_Y_BASE + 33
+	dw	14, 	32,		 -8,	-31
+
+guy_scene_up_2:
+	dw	ISO_SPRITES_X_BASE + 87 +106, ISO_SPRITES_Y_BASE + 34
+	dw	18, 	31,		 -10,	-30
+
+
+
+guy_scene_down_0:
+	dw	ISO_SPRITES_X_BASE + 0 +106, ISO_SPRITES_Y_BASE + 1
+	dw	16, 	31,		-10,	-31
+
+guy_scene_down_1:
+	dw	ISO_SPRITES_X_BASE + 17 +106, ISO_SPRITES_Y_BASE + 0
+	dw	14, 	32,		 -8,	-31
+
+guy_scene_down_2:
+	dw	ISO_SPRITES_X_BASE + 32 +106, ISO_SPRITES_Y_BASE + 1
+	dw	21, 	31,		 -11,	-30
+
+
+
+guy_scene_left_0:
+	dw	ISO_SPRITES_X_BASE + 54 +106, ISO_SPRITES_Y_BASE + 1
+	dw	17, 	30,		  -9,	-30
+
+guy_scene_left_1:
+	dw	ISO_SPRITES_X_BASE + 72 +106, ISO_SPRITES_Y_BASE + 0
+	dw	14, 	32,		 -8,	-31
+
+guy_scene_left_2:
+	dw	ISO_SPRITES_X_BASE + 87 +106, ISO_SPRITES_Y_BASE + 1
+	dw	18, 	31,		 -10,	-30
+
+
+
+guy_scene_right_0:
+	dw	ISO_SPRITES_X_BASE + 0 +106, ISO_SPRITES_Y_BASE + 34
+	dw	16, 	31,		  -9,	-30
+
+guy_scene_right_1:
+	dw	ISO_SPRITES_X_BASE + 17 +106, ISO_SPRITES_Y_BASE + 33
+	dw	14, 	32,		 -8,	-31
+
+guy_scene_right_2:
+	dw	ISO_SPRITES_X_BASE + 32 +106, ISO_SPRITES_Y_BASE + 34
 	dw	18, 	31,		 -12,	-30

@@ -550,6 +550,10 @@ vertical_retrace:
 
 		;;;;debug_line	10
 
+        call	    UpdateSound
+
+
+
         ld	    hl,InterruptTicks
         inc	    (hl)
 
@@ -577,6 +581,9 @@ vertical_retrace:
         ld      (GameTickFlag), a       ; Ha terminado de ejecutarse la l�gica del juego
 
 .skip:
+		ret
+
+
 		ld		a,(still_playing_frame)
 		or		a
 		ret		nz
@@ -1058,7 +1065,7 @@ room1:
 	db	.actors_end-room1					;
 	dw	TRIGGER_LIST_ROOM_1
 .actors_begin	
-	db	ENEMY_1_ID, 4*16 -8, 14*16 -8		;extra parameters?
+	db	ENEMY_1_ID, 6*16 -8, 12*16 -8		;extra parameters?
 .actors_end
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
