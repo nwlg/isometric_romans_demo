@@ -343,6 +343,24 @@ Anim3FramesActor:                                           ; ...
 
 
 
+; Alternate N in a row frames
+;   HL - H escena min   L escena max
+;    B = Timer mask
+;
+;----------------------------------------------------------------------------
+AnimNFramesActor:                                           ; ...
+                    ld      a, (ix+ACTOR.ANIM_CNT)
+                    and     b
+                    ret     nz                              ; Do not animate in this iteration
+
+                    ld      a,(ix+ACTOR.SpriteId)
+                    cp		l
+                    jr		z,.reset
+                    inc		(ix+ACTOR.SpriteId)
+                    ret
+.reset:
+					ld      (ix+ACTOR.SpriteId),h
+					ret
 
 
 
@@ -831,8 +849,28 @@ init_player_variables:
 
 
 update_player_scene:
-		ld		b,3
-		jp		Anim2FramesActor
+		ld		a,(player+ACTOR.enemy_direction)
+		call	jumpIndex
+
+		dw	    .PlayerSceneRight
+		dw		.PlayerSceneDown
+		dw	    .PlayerSceneLeft
+		dw	    .PlayerSceneUp
+
+.PlayerSceneRight:
+		ld		hl,#0407
+		jr		1f
+.PlayerSceneDown:
+		ld		hl,#080B
+		jr		1f
+.PlayerSceneLeft:
+		ld		hl,#0C0F
+		jr		1f
+.PlayerSceneUp:	
+		ld		hl,#0003
+1:
+		ld		b,7
+		jp		AnimNFramesActor
 
 
 
@@ -903,6 +941,9 @@ update_player_variables:
 [CHARACTER_SPEED]		inc		a
 		ld		[ix + ACTOR.X],a
 		xor		a
+		cp		[ix+ACTOR.enemy_direction]
+		jr		z,.end
+		ld		[ix+ACTOR.SpriteId],SCENE_PLAYER_RIGHT_0
 		;jp		.end
 .end:		
 		ld		[ix+ACTOR.enemy_direction],a
@@ -920,6 +961,9 @@ update_player_variables:
 [CHARACTER_SPEED]		dec		a
 		ld		[ix + ACTOR.Y],a		
 		ld		a,3
+		cp		[ix+ACTOR.enemy_direction]
+		jr		z,.end
+		ld		[ix+ACTOR.SpriteId],SCENE_PLAYER_UP_0
 		jp		.end
 		
 .down:
@@ -936,6 +980,9 @@ update_player_variables:
 [CHARACTER_SPEED]		inc		a
 		ld		[ix + ACTOR.Y],a
 		ld		a,1		
+		cp		[ix+ACTOR.enemy_direction]
+		jr		z,.end
+		ld		[ix+ACTOR.SpriteId],SCENE_PLAYER_DOWN_0
 		jp		.end
 		
 .left:
@@ -951,6 +998,9 @@ update_player_variables:
 [CHARACTER_SPEED]		dec		a
 		ld		[ix + ACTOR.X],a
 		ld		a,2
+		cp		[ix+ACTOR.enemy_direction]
+		jr		z,.end
+		ld		[ix+ACTOR.SpriteId],SCENE_PLAYER_LEFT_0
 		jp		.end
 		
 

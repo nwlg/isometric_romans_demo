@@ -3,7 +3,7 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "",
+    "activeFile": "WORKBENCH/demo_romans_map_extended_2.tmx",
     "expandedProjectPaths": [
         "WORKBENCH"
     ],
@@ -691,6 +691,9 @@
             "scaleInDock": 1,
             "scaleInEditor": 1
         },
+        "WORKBENCH/IsometricObjectsExtended.tsx": {
+            "scaleInDock": 1
+        },
         "WORKBENCH/VRAM_ISOTILES_212x128.tsx": {
             "scaleInDock": 3,
             "scaleInEditor": 5.5
@@ -767,10 +770,12 @@
     "map.tileWidth": 32,
     "map.width": 16,
     "openFiles": [
+        "WORKBENCH/demo_romans_map_extended_2.tmx"
     ],
     "project": "ANDRES.tiled-project",
     "property.type": "int",
     "recentFiles": [
+        "WORKBENCH/demo_romans_map_extended_2.tmx",
         "WORKBENCH/demo_romans_map_extended.tmx",
         "WORKBENCH/demo_romans_iso_map.tmx",
         "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/DEMO_ROMANS/ISO_DEMO_ROMANS/resources/scenario_after_toolsfinished.tmx",
@@ -781,8 +786,7 @@
         "7Dic2021/test_iso_01.tmx",
         "WORKBENCH/iso_romans_demo.tmx",
         "WORKBENCH/Bitvision_sample_iso_tileset_01.tsx",
-        "WORKBENCH/test_iso_01.tmx",
-        "7Dic2021/Bitvision_sample_iso_tileset_01.tsx"
+        "WORKBENCH/test_iso_01.tmx"
     ],
     "resizeMap.removeObjects": false,
     "tileset.embedInMap": false,

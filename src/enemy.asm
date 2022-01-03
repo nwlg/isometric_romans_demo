@@ -802,7 +802,7 @@ init_enemy_by_id_table:
 
 ActorSetupInfoTable:
 ;PROTA_ID
-	db	0, 10, 00001000b, SCENE_PLAYER_0	;player controlled
+	db	0, 10, 00001000b, SCENE_PLAYER_RIGHT_0	;player controlled
 	dw	update_player_variables
 	dw	EnemyRegularKill
 	dw	#ffff							;main loop controls that
@@ -918,94 +918,156 @@ ImpactAreasInfo:
 
 
 scenes_table:
-SCENE_PLAYER_0		equ			0
-	dw	player_scene_0
-SCENE_PLAYER_1		equ			1
-	dw	player_scene_1
-
-SCENE_ENEMY_0		equ			2
-	dw	enemy_scene_0
-SCENE_ENEMY_1		equ			3
-	dw	enemy_scene_1
-SCENE_ENEMY_2		equ			4
-	dw	enemy_scene_2
-	;dw	enemy_scene_3
-SCENE_ENEMY_3		equ			5
-	dw	enemy_scene_3
-
-SCENE_WEAPONLASER_0	equ			6		;up down  3 , 1
-	dw	weaponlaser_0
-SCENE_WEAPONLASER_1	equ			7		;left right 2, 0
-	dw	weaponlaser_1
-
-SCENE_REGULAREXPLOSION_0	equ		8
-	dw	regularExplosion_0
-SCENE_REGULAREXPLOSION_1	equ		9
-	dw	regularExplosion_1
-SCENE_REGULAREXPLOSION_2	equ		10
-	dw	regularExplosion_2
-
-
-
-
-
-
-
-
+SCENE_PLAYER_UP_0			equ			0
+SCENE_PLAYER_UP_1			equ			1
+SCENE_PLAYER_UP_2			equ			2
+SCENE_PLAYER_UP_3			equ			3
+SCENE_PLAYER_RIGHT_0		equ			4
+SCENE_PLAYER_RIGHT_1		equ			5
+SCENE_PLAYER_RIGHT_2		equ			6
+SCENE_PLAYER_RIGHT_3		equ			7
+SCENE_PLAYER_DOWN_0			equ			8
+SCENE_PLAYER_DOWN_1			equ			9
+SCENE_PLAYER_DOWN_2			equ			10
+SCENE_PLAYER_DOWN_3			equ			11
+SCENE_PLAYER_LEFT_0			equ			12
+SCENE_PLAYER_LEFT_1			equ			13
+SCENE_PLAYER_LEFT_2			equ			14
+SCENE_PLAYER_LEFT_3			equ			15
+		dw	player_scene_up_0
+		dw	player_scene_up_1
+		dw	player_scene_up_2	
+		dw	player_scene_up_1
+		dw	player_scene_right_0
+		dw	player_scene_right_1
+		dw	player_scene_right_2
+		dw	player_scene_right_1
+		dw	player_scene_down_0
+		dw	player_scene_down_1
+		dw	player_scene_down_2
+		dw	player_scene_down_1
+		dw	player_scene_left_0
+		dw	player_scene_left_1
+		dw	player_scene_left_2
+		dw	player_scene_left_1				
 
 
+SCENE_ENEMY_0				equ			16
+SCENE_ENEMY_1				equ			17
+SCENE_ENEMY_2				equ			18
+SCENE_ENEMY_3				equ			19
+		dw	enemy_scene_0
+		dw	enemy_scene_1
+		dw	enemy_scene_2
+		dw	enemy_scene_3
 
-	/*
-player_scene_0:
-;		x		y		
-;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
-	dw	ISO_SPRITES_X_BASE + 16*0,	ISO_SPRITES_Y_BASE
-	dw	 16,	19,		-8, -16
-player_scene_1:
-	dw	ISO_SPRITES_X_BASE + 16*1, ISO_SPRITES_Y_BASE
-	dw	 16,	21,		-8, -18 
-*/
-;usable_script_table_index centro de la baldosa)
-player_scene_0:
-;		x		y		
-;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
-	dw	ISO_SPRITES_X_BASE + 16*12,	ISO_SPRITES_Y_BASE
-	dw	 25,	35,		-13, -34;31
-player_scene_1:
-	dw	ISO_SPRITES_X_BASE + 16*14, ISO_SPRITES_Y_BASE
-	dw	 24,	35,		-13, -34 
+
+SCENE_WEAPONLASER_0			equ			20		;up down  3 , 1
+SCENE_WEAPONLASER_1			equ			21		;left right 2, 0
+		dw	weaponlaser_0
+		dw	weaponlaser_1
+
+
+SCENE_REGULAREXPLOSION_0	equ			22
+SCENE_REGULAREXPLOSION_1	equ			23
+SCENE_REGULAREXPLOSION_2	equ			24
+		dw	regularExplosion_0
+		dw	regularExplosion_1
+		dw	regularExplosion_2
+
+
 
 
 
 
 enemy_scene_0:
-	dw	ISO_SPRITES_X_BASE + 16*2, ISO_SPRITES_Y_BASE
+	dw	ISO_SPRITES_X_BASE + 16*2, ISO_SPRITES_Y_BASE + 65
 	dw	 16,	20,		-8, -16 
 enemy_scene_1:
-	dw	ISO_SPRITES_X_BASE + 16*3, ISO_SPRITES_Y_BASE
+	dw	ISO_SPRITES_X_BASE + 16*3, ISO_SPRITES_Y_BASE + 65
 	dw	 16,	24,		-8, -21 
 enemy_scene_2:
-	dw	ISO_SPRITES_X_BASE + 16*4, ISO_SPRITES_Y_BASE
+	dw	ISO_SPRITES_X_BASE + 16*4, ISO_SPRITES_Y_BASE + 65
 	dw	 16,	29,		-8, -26 
 enemy_scene_3:
-	dw	ISO_SPRITES_X_BASE + 16*5, ISO_SPRITES_Y_BASE
+	dw	ISO_SPRITES_X_BASE + 16*5, ISO_SPRITES_Y_BASE + 65
 	dw	 16,	24,		-8, -21 
 
 
 weaponlaser_0:
-	dw	ISO_SPRITES_X_BASE + 16*6, ISO_SPRITES_Y_BASE
+	dw	ISO_SPRITES_X_BASE + 16*6, ISO_SPRITES_Y_BASE + 65
 	dw	 16,	18,		-8, -14 
 weaponlaser_1:
-	dw	ISO_SPRITES_X_BASE + 16*7, ISO_SPRITES_Y_BASE
+	dw	ISO_SPRITES_X_BASE + 16*7, ISO_SPRITES_Y_BASE + 65
 	dw	 16,	18,		-8, -14 	
 
 
 regularExplosion_0:
-	dw	ISO_SPRITES_X_BASE + 16*8, ISO_SPRITES_Y_BASE
+	dw	ISO_SPRITES_X_BASE + 16*8, ISO_SPRITES_Y_BASE + 65
 	dw	 16,	18,		-8, -14 	
 regularExplosion_1:
-	dw	ISO_SPRITES_X_BASE + 16*9, ISO_SPRITES_Y_BASE
+	dw	ISO_SPRITES_X_BASE + 16*9, ISO_SPRITES_Y_BASE + 65
 	dw	 16,	13,		-8, -10 	
 regularExplosion_2:
-	dw	ISO_SPRITES_X_BASE + 16*10, ISO_SPRITES_Y_BASE
+	dw	ISO_SPRITES_X_BASE + 16*10, ISO_SPRITES_Y_BASE + 65
 	dw	 16,	8,		-8, -6 	
+
+
+
+
+
+player_scene_up_0:
+;		x		y		
+;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
+	dw	ISO_SPRITES_X_BASE + 54, ISO_SPRITES_Y_BASE + 34
+	dw	17, 	30,		-10,	-30
+
+player_scene_up_1:
+	dw	ISO_SPRITES_X_BASE + 72, ISO_SPRITES_Y_BASE + 33
+	dw	14, 	32,		 -8,	-31
+
+player_scene_up_2:
+	dw	ISO_SPRITES_X_BASE + 87, ISO_SPRITES_Y_BASE + 34
+	dw	18, 	31,		 -10,	-30
+
+
+
+player_scene_down_0:
+	dw	ISO_SPRITES_X_BASE + 0, ISO_SPRITES_Y_BASE + 1
+	dw	16, 	31,		-10,	-31
+
+player_scene_down_1:
+	dw	ISO_SPRITES_X_BASE + 17, ISO_SPRITES_Y_BASE + 0
+	dw	14, 	32,		 -8,	-31
+
+player_scene_down_2:
+	dw	ISO_SPRITES_X_BASE + 32, ISO_SPRITES_Y_BASE + 1
+	dw	21, 	31,		 -11,	-30
+
+
+
+player_scene_left_0:
+	dw	ISO_SPRITES_X_BASE + 54, ISO_SPRITES_Y_BASE + 1
+	dw	17, 	30,		  -9,	-30
+
+player_scene_left_1:
+	dw	ISO_SPRITES_X_BASE + 72, ISO_SPRITES_Y_BASE + 0
+	dw	14, 	32,		 -8,	-31
+
+player_scene_left_2:
+	dw	ISO_SPRITES_X_BASE + 87, ISO_SPRITES_Y_BASE + 1
+	dw	18, 	31,		 -10,	-30
+
+
+
+player_scene_right_0:
+	dw	ISO_SPRITES_X_BASE + 0, ISO_SPRITES_Y_BASE + 34
+	dw	16, 	31,		  -9,	-30
+
+player_scene_right_1:
+	dw	ISO_SPRITES_X_BASE + 17, ISO_SPRITES_Y_BASE + 33
+	dw	14, 	32,		 -8,	-31
+
+player_scene_right_2:
+	dw	ISO_SPRITES_X_BASE + 32, ISO_SPRITES_Y_BASE + 34
+	dw	18, 	31,		 -12,	-30
