@@ -1,27 +1,16 @@
+
+
+; hl - ptr to Trigger List , for example TRIGGER_LIST_ROOM_0
+; megarom page must be already set!!!
 init_trigger_list: 
-;TODO: tmp code.
-    ld  hl,TRIGGER_LIST_ROOM_0
+    ;ld  hl,TRIGGER_LIST_ROOM_0
     ld  de,ACTUAL_ROOM_TRIGGERS_TABLE
-    ld  bc,1*TRIGGER_RECORD_SIZE
+    ld  bc,MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE
     ldir
     ret
 
 
-;TODO: move this to megarom page
 
-    ;1 byte: script number index at SCRIPT_TABLE
-    ;    #FF means trigger not in use
-    ;2 bytes: ptr trigger handler
-    ;4 byte: parameters
-TRIGGER_LIST_ROOM_0:
-    ;db  #00
-    ;dw  TRIGGER_ON_CONTROLLER_PRESSED
-    ;db  01000000b,0,0,0       ;'P'
-
-    db  #00
-    dw  TRIGGER_ON_ACTOR_2D_COORDS
-    dw  player
-    db  4*16 -8, 14*16 -8     
 
 
 
@@ -77,7 +66,7 @@ process_triggers_list:
 ;   a == 0 condition false
 ;   a != 0 condition true
 
-;(iy+3) = Controller AND MASK
+;(iy+3) = Controller AND MASTRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
 TRIGGER_ON_CONTROLLER_PRESSED:
     ld      a,(control_status)
     and     (iy+3)              ;0-no pressed , != pressed
@@ -92,6 +81,7 @@ TRIGGER_ON_ACTORS_COLISION:
 
 ;(iy+3)(iy+4) = actor str
 ;(iy+5)(iy+6) = center x,y
+;RADIUS!!
 TRIGGER_ON_ACTOR_2D_COORDS:
     ld      l,(iy+3)
     ld      h,(iy+4)   
@@ -111,11 +101,41 @@ TRIGGER_ON_ACTOR_2D_COORDS:
     sub     (iy+5)          ;sub X center
     jr      nc, .checkDistX
     neg
-.checkDistX
-    cp      8
+.checkDistX 
+    cp      8   ; radio
     jr      nc,.no_collision
     ld      a,1
     ret
 .no_collision
     xor     a
+    ret
+
+
+;(iy+3)(iy+4) = x, y
+;(iy+5)(iy+6) = width, height
+TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE:
+    push    ix
+    ld      ix,player
+    ;horizontal X
+    ld      a,[iy+3]            ;RectX
+    cp      [ix+ACTOR.X]        ;Ax
+    jr      nc,.false           ;ret if RectX>Ax
+    add     [iy+5]              ;RectX+width
+    cp      [ix+ACTOR.X]        ;Ax
+    jr      c,.false            ;ret if RectX+width<Ax    
+    
+    ;vertical Y
+    ld      a,[iy+4]            ;RectY
+    cp      [ix+ACTOR.Y]        ;Ay
+    jr      nc,.false           ;ret if RectY>Ay
+    add     [iy+6]              ;RectY+height
+    cp      [ix+ACTOR.Y]        ;Ay
+    jr      c,.false            ;ret if RectY+width<Ay
+;.true:
+    ld      a,1    
+    jr      1f
+.false:
+    xor     a
+1:
+    pop     ix
     ret

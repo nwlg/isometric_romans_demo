@@ -14,7 +14,7 @@ InitEnemy_1:
 			ld		[ix+ACTOR.enemy_direction],a
 
 
-			ld		[ix+ACTOR.SpriteId], SCENE_ENEMY_0
+			
 
 ;   DE = SpeedX
 ;   HL = SpeedY
@@ -58,6 +58,32 @@ LogicEnemy_1:
 		and		#03
 		ld		[ix+ACTOR.enemy_direction],a
 
+		push	af
+
+		call	jumpIndex
+		dw	    .Enemy1StartSceneRight
+		dw		.Enemy1StartSceneDown
+		dw	    .Enemy1StartSceneLeft
+		dw	    .Enemy1StartSceneUp
+
+.Enemy1StartSceneRight:
+		ld		a,SCENE_GUY_RIGHT_0
+		jr		1f
+.Enemy1StartSceneDown:
+		ld		a,SCENE_GUY_DOWN_0
+		jr		1f
+.Enemy1StartSceneLeft:
+		ld		a,SCENE_GUY_LEFT_0
+		jr		1f
+.Enemy1StartSceneUp:
+		ld		a,SCENE_GUY_UP_0
+
+1:
+		ld		(ix+ACTOR.SpriteId),a
+
+		pop		af
+
+
 [2]		rlca	;Ax4			;4 bytes per index
 		
 		ld		d,0
@@ -97,10 +123,38 @@ checkIfICanMoveDependingOnDirection:
 Enemy1UpdateScene:
 //update_enemy1_variables:
 		;call	might_change_scene	
-		ld		h,SCENE_ENEMY_0
+		/*ld		h,SCENE_ENEMY_0
 		ld		l,SCENE_ENEMY_3
 		ld		b,3
-		jp		Anim3FramesActor
+		jp		Anim3FramesActor*/
+
+
+
+;		ld		hl,#191c ; SCENE_GUY_UP_3<<8 | SCENE_GUY_UP_0
+;		ld		b,7
+;		jp		AnimNFramesActor
+		ld		a,(ix+ACTOR.enemy_direction)
+		call	jumpIndex
+
+		dw	    .Enemy1SceneRight
+		dw		.Enemy1SceneDown
+		dw	    .Enemy1SceneLeft
+		dw	    .Enemy1SceneUp
+
+.Enemy1SceneRight:
+		ld		hl,#1d20
+		jr		1f
+.Enemy1SceneDown:
+		ld		hl,#2124
+		jr		1f
+.Enemy1SceneLeft:
+		ld		hl,#2528
+		jr		1f
+.Enemy1SceneUp:	
+		ld		hl,#191c
+1:
+		ld		b,3
+		jp		AnimNFramesActor
 
 
 

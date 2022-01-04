@@ -31,8 +31,8 @@ LogicGame:
 		call	jumpIndex
 
 		dw	    GameInit
+		dw		GameNewRoom
 		dw	    GameMain
-		dw	    GameBoss
 		dw	    GameNextStage
 
 
@@ -69,71 +69,7 @@ GameInit:
 		call	AddFixedActor
 
 .carryon:
-		call	setup_graphic_mode_and_blitter
-
-		ei
-		;halt	
-		CALL    G9kDisplayEnable
-
-        di
-
-		;load palette
-		ld		a,16
-		ld		c,0
-		ld		hl,palette_file
-		call	carga_paleta_g9b
 		
-
-
-		G9kWriteReg G9K_SPR_PAL_CTRL,#00					;base palette offset 0
-		G9kWriteReg	G9K_CTRL,#82
-		
-		G9kWriteReg	G9K_BACK_DROP_COLOR,01					;color 1 is always black
-															;don't use color 0 as back drop color
-															;because it will be text color
-		
-		ld		a,#c9
-		ld		[HINT],a                                ;;;;TODO: remove this
-
-
-		;call	set_border_color_to_pitch_black
-		ld		hl,#1f1f
-		ld		b,#1f
-		call	set_border_color_to_any_color
-
-		ld		hl,vram_doublebuffer_clean_512x256_block
-		ld		de,#1111			;4 pixels !!
-		call	G9kDrawFilledBox
-
-
-		ld		de,bitmap_vram_isometric_tiles
-		ld		hl,bitmap_vram_isometric_tiles_block
-		call	load_bitmap								; load tiles on VRAM
-
-		ld		de,bitmap_vram_sprites
-		ld		hl,bitmap_vram_sprites_block
-		call	load_bitmap								; load tiles on VRAM
-
-		ld		de,panel0
-		ld		hl,vram_panel0_256x82_block
-		call	load_bitmap
-
-		ld		de,font_info
-		ld		hl,vram_font_location_256x96
-		call	load_bitmap
-				
-		ld		hl,floor_2Dmap							;TODO: floor tiles origin can be in another place
-		ld		ix,copy_generic_struct
-	;width & height	;this is common to all tiles painted on next routine
-	ld		[ix+8],16
-	ld		[ix+9],0
-	ld		[ix+10],8
-	ld		[ix+11],0		
-		call	paintFloor
-
-		;di
-		;jr		$
-
 
 		G9kWriteReg	G9K_INT_ENABLE,00000011b
         ;set up first horizontal line int number
@@ -145,16 +81,125 @@ GameInit:
 		ld		(int_line_number),a
 
 
+		xor		a
+		ld		(no_commands),a
+		ld		[room_number],a
+
+
+		;;;; init VRAM stuff: tileset & sprites, panel and font
+		ld		de,bitmap_vram_isometric_tiles
+		ld		hl,bitmap_vram_isometric_tiles_block
+		call	load_bitmap								; load tiles on VRAM
+
+		ld		de,bitmap_vram_sprites
+		ld		hl,bitmap_vram_sprites_block
+		call	load_bitmap								; load data on VRAM
+
+		ld		de,panel0
+		ld		hl,vram_panel0_256x82_block
+		call	load_bitmap								;
+
+		ld		de,font_info
+		ld		hl,vram_font_location_256x96
+		call	load_bitmap								;
+
+
+
+		ld		c,SCRIPT_INDEX_5_INIT_GAME_VALUES
+		call	hook_script_thread
+		call	round_robin_threads		;just one round should be enough
+
+		call	InitSound
+
+        ei
+
+        jp	nextSubStatus
+
+
+
+; A = 0 not yet, 1 = don't wait, this is over
+loop_wait_commands:		
+		ld		hl,(current_copy_queue_item_pointer_read)
+		ld		a,(hl)
+		inc		a
+		jr		nz,.notyet
+		IN      A,(G9K_STATUS)				;check on bit0
+		RRA
+		jr		c,.notyet		
+		ld		a,1
+		ret
+
+.notyet:
+		xor		a
+		ret
+
+
+
+
+
+GameNewRoom:
+		;CM06_CHANGE_ROOM is disabling screen (previous to this routine)
+		;call    G9kDisplayDisable
+
+;;;; clean actors list
+		ld		hl,laser
+		ld		de,laser+1
+		ld		[hl],0
+		ld		bc,(ACTOR*(MAX_ACTORS+1))-1
+		ldir
+
+;;;; start room script
+		call	clean_threads_table_on_entering_new_room
+
+;;;; spawn room actors & load [initial_room_data]
+		call	spawn_room_actors
+
+/*
+		ld		c,NPC_1_ID
+		ld		h,10*16 -8
+		ld		l,9*16 -8			;TODO:optimize
+		call	AddEnemy
+*/
+
+;;;;    load zbuffer and csv floor and ground maps
+
+		ld		a,[initial_room_data]
+
+		di
+		SetASCII16Bank2 a
+
+		ld		hl,#8000;rom_isoTileArrayOfLists
+		ld		de,isoTileArrayOfLists
+		ld		bc,#2000 + 256 + 256;rom_isoTileArrayOfLists_end-rom_isoTileArrayOfLists
+		ldir	;populates isoTileArrayOfLists, first_floor_2Dmap & floor_2Dmap
+
+		SetASCII16Bank2 1
+		ei
+
+
+		ld		hl,vram_doublebuffer_clean_512x256_block
+		ld		de,#1111			;4 pixels !!
+		call	G9kDrawFilledBox
+
+
+
+		ld		hl,floor_2Dmap							;TODO: floor tiles origin can be in another place
+		ld		ix,copy_generic_struct
+	;width & height	;this is common to all tiles painted on next routine
+		ld		[ix+8],16
+		ld		[ix+9],0
+		ld		[ix+10],8
+		ld		[ix+11],0		
+		call	paintFloor
+
 		ld		hl,isoTileArrayOfLists					;Z buffer
 		call	paintWholeRoom
-
-		
 		call	copyFirstVRAMBufferToSecondAndThirdVRAMBuffer		
+
 
 		di
 
 		xor		a
-		;ld		(scrollViewPortY+1),a
 		ld		(current_page_writting),a
 		ld		(cadence),a
 		ld		(playerDying),a
@@ -185,104 +230,71 @@ GameInit:
 		ld		ix,player
 		call	update_player_scroll
 
+		ei
+[3]		halt		;helps engine to get ready
 
-
-
-
-
-
-/*
-		ld		c,ENEMY_1_ID
-		ld		h,4*16 -8
-		ld		l,14*16 -8			;TODO:optimize
-		call	AddEnemy
-
-
-		ld		c,ENEMY_1_ID
-		ld		h,4*16 -8
-		ld		l,12*16 -8			;TODO:optimize
-		call	AddEnemy
-
-
-		ld		c,ENEMY_1_ID
-		ld		h,4*16 -8
-		ld		l,10*16 -8			;TODO:optimize
-		call	AddEnemy
-
-
-
-;----------------------------
-
-		ld		c,ENEMY_1_ID
-		ld		h,4*16 -8
-		ld		l,14*16 -8			;TODO:optimize
-		call	AddEnemy
-
-
-		ld		c,ENEMY_1_ID
-		ld		h,4*16 -8
-		ld		l,12*16 -8			;TODO:optimize
-		call	AddEnemy
-
-
-		ld		c,ENEMY_1_ID
-		ld		h,4*16 -8
-		ld		l,10*16 -8			;TODO:optimize
-		call	AddEnemy
-
-
-		ld		c,ENEMY_1_ID
-		ld		h,4*16 -8
-		ld		l,8*16 -8			;TODO:optimize
-		call	AddEnemy
-
-*/
-		ld		c,NPC_1_ID
-		ld		h,10*16 -8
-		ld		l,9*16 -8			;TODO:optimize
-		call	AddEnemy
-
-
-		call	init_trigger_list
-
-
-		xor		a
-		ld		(no_commands),a
-
-
-		call	InitSound
-
-        ei
-
-		;wait until queue is empty and there are not more commands		
-;.loopwait:
-;		di
-;		call	loop_wait_commands
-;		ei
-;		or		a
-;		jr		z,.loopwait
-
-
-		;;;;call	init_copies_queues
+		call    G9kDisplayEnable
 
         jp	nextSubStatus
 
 
-; A = 0 not yet, 1 = don't wait, this is over
-loop_wait_commands:		
-		ld		hl,(current_copy_queue_item_pointer_read)
-		ld		a,(hl)
-		inc		a
-		jr		nz,.notyet
-		IN      A,(G9K_STATUS)				;check on bit0
-		RRA
-		jr		c,.notyet		
-		ld		a,1
-		ret
 
-.notyet:
-		xor		a
-		ret
+
+;[initial_room_data] is populated and spawn actors for this [room_number]
+spawn_room_actors:
+		SetASCII16Bank2 17
+
+		ld		hl,rooms_list
+		ld		a,[room_number]
+		call	getPointerHL2A
+
+		ld		bc,3	;offset into init room structure
+						;we want the .end_address
+		push	hl
+		add		hl,bc
+		ld		b,0
+		ld		c,[hl]
+		pop		hl		
+		ld		de,initial_room_data
+		ldir
+
+		;initial_room_data contains all the structure
+		ld		ix,initial_room_data+6	;+6 because we set ix+0 first actor on the list
+
+		ld		l,[ix-2]
+		ld		h,[ix-1]
+		call	init_trigger_list
+
+
+		ld		b,[ix-4]				;number of actor records (3 bytes per record)
+		dec		b
+		inc		b				;if was 0 originally -> Zflag is set
+		jr		z,1f
+
+		ld		a,[ix-6]				;megarom page number
+		ld		[#7700],a
+.loop:
+		push	bc
+		
+		ld		c,[ix+0]
+		ld		h,[ix+1]
+		ld		l,[ix+2]
+		call	AddEnemy
+		
+		ld		bc,3
+		add		ix,bc
+
+		pop		bc
+		djnz	.loop
+1:
+		SetASCII16Bank2 1
+
+		ld		a,[initial_room_data+1]		;holds "on enter room script id (#ff no script)"
+		inc		a
+		ret		z							;#ff script means no script , ... out!
+		dec		a
+		ld		c,a
+		jp		hook_script_thread
 
 
 
@@ -481,7 +493,8 @@ GameMain:
 		call	ChkPlayerCollisions
 
 		call	checkIfCreateNewActor		;//TEMPORARY!!
-		;call	process_triggers_list
+		
+		call	process_triggers_list
 
 
 
@@ -558,10 +571,24 @@ GameMain:
 
 
 
-GameBoss:
-		jp	nextSubStatus
 
 
 GameNextStage:
 		jp	nextStatus
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

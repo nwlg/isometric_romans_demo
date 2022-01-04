@@ -533,8 +533,9 @@ load_bitmap:
 		ldir
 		
 		ld		hl,copy_generic_struct
+		di
 		call	G9kSetupCopyRamToXY
-
+		ei
 
 		pop		ix				;recover data source structure 
 		ld		a,[ix]			;first page
@@ -546,8 +547,10 @@ load_bitmap:
 		ld		[#7000],a
 		ld		hl,#8000
 		ld		bc,#4000
+		di
 		call	G9kCopyRamToXY
-	
+		ei
+
 		pop		af
 		cp		[ix+1]
 		jr.		nz,.loop
@@ -556,8 +559,10 @@ load_bitmap:
 		ld		hl,#8000
 		ld		c,[ix+2]
 		ld		b,[ix+3]
-		jp		G9kCopyRamToXY
-
+		di
+		call	G9kCopyRamToXY
+		ei
+		ret
 
 
 

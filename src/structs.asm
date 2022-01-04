@@ -35,6 +35,7 @@ kill_logic_ptr							word
 shot_collision_ptr						word
 shape_info_ptr							word
 update_scenes_ptr						word
+usable_script_table_index				byte
 ;------		14 bytes 
 													;b6: 	no collision with player shots if NOT set
 WrittingPageWhenStartedKillingActor		byte		;used just when ControlFlags bit7 is on					
@@ -48,10 +49,10 @@ character_scene_queue			ds 2
 
 
 
-direction						byte
+advancing						byte
 enemy_direction					byte	;0right 1down 2left 3up
 
-foo								ds	64-45
+foo								ds	64-46
 
 		ENDSTRUCT
 ;64 bytes!

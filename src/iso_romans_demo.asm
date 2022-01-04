@@ -550,6 +550,10 @@ vertical_retrace:
 
 		;;;;debug_line	10
 
+        call	    UpdateSound
+
+
+
         ld	    hl,InterruptTicks
         inc	    (hl)
 
@@ -577,6 +581,9 @@ vertical_retrace:
         ld      (GameTickFlag), a       ; Ha terminado de ejecutarse la l�gica del juego
 
 .skip:
+		ret
+
+
 		ld		a,(still_playing_frame)
 		or		a
 		ret		nz
@@ -783,6 +790,9 @@ memory_initial_values_end:
 		ds	#c000-$
 ;;;PAGE5 END
 
+
+
+
 ;;;PAGE6
 	org	#8000
 rom_isoTileArrayOfLists:		;8KB
@@ -796,6 +806,11 @@ rom_floor_2Dmap:				;256Bytes
 rom_floor_2Dmap_end:
 	ds	#c000-$
 ;;;PAGE6 END
+
+
+
+
+
 
 ;;;PAGE7
 	org	#8000
@@ -986,3 +1001,113 @@ CM04_SET_ACTOR_VALUE_FARCALL:
 		ds	#c000-$
 ;;;PAGE12 END
 
+
+
+;;;PAGE13
+		org	#8000
+		ds	#c000-$
+;;;PAGE13 END
+;;;PAGE14
+		org	#8000
+		ds	#c000-$
+;;;PAGE14 END
+;;;PAGE15
+		org	#8000
+		ds	#c000-$
+;;;PAGE15 END
+
+
+
+
+
+;;;PAGE16
+	org	#8000
+rom_isoTileArrayOfLists_2:		;8KB
+	incbin		"../resources/demo_romans_map_extended_2_Ground_isometric_cube.dat"
+rom_isoTileArrayOfLists_end_2:
+rom_first_floor_2Dmap_2:			;256Bytes
+	incbin		"../resources/demo_romans_map_extended_2_Ground.bin"		
+rom_first_floor_2Dmap_end_2:
+rom_floor_2Dmap_2:				;256Bytes
+	incbin		"../resources/demo_romans_map_extended_2_Floor.bin"			;just floor representation
+rom_floor_2Dmap_end_2:
+	ds	#c000-$
+;;;PAGE16 END
+
+
+
+
+
+;;;PAGE17
+	org	#8000
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+rooms_list:
+	dw	room0
+	dw	room1
+
+
+room0:
+	db	6									;zbuffer, 2d floor and ground level page number
+	db	SCRIPT_INDEX_4_SHOW_OR_NOT_NPC		;on enter room script id (#ff no script)
+	db	(.actors_end - .actors_begin)/3
+	db	.actors_end-room0					;number of bytes
+	dw	TRIGGER_LIST_ROOM_0
+.actors_begin	
+	db	ENEMY_1_ID, 4*16 -8, 14*16 -8		;extra parameters?
+	db	ENEMY_1_ID, 6*16 -8, 12*16 -8
+.actors_end
+
+
+room1:
+	db	16
+	db	#ff
+	db	(.actors_end - .actors_begin)/3
+	db	.actors_end-room1					;
+	dw	TRIGGER_LIST_ROOM_1
+.actors_begin	
+	db	ENEMY_1_ID, 6*16 -8, 12*16 -8		;extra parameters?
+.actors_end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Trigger lists
+
+   ;1 byte: script number index at SCRIPT_TABLE to be triggered if condition is fullfilled
+    ;    #FF means trigger not in use
+    ;2 bytes: ptr trigger handler
+    ;4 byte: parameters
+TRIGGER_LIST_ROOM_0:
+    ;db  #00
+    ;dw  TRIGGER_ON_CONTROLLER_PRESSED
+    ;db  01000000b,0,0,0       ;'P'
+
+    db  SCRIPT_INDEX_3_CHANGE_ROOM
+    ;dw  TRIGGER_ON_ACTOR_2D_COORDS
+	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+    ;dw  player
+    db	 10*16,0*16+1, 3*16,8
+	;db  11*16 +8, 0*16 +1;+8     
+	
+
+	ds	TRIGGER_LIST_ROOM_0+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
+
+
+TRIGGER_LIST_ROOM_1:
+    db  SCRIPT_INDEX_3_CHANGE_ROOM
+    ;dw  TRIGGER_ON_ACTOR_2D_COORDS
+	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+    ;dw  player
+	db	 11*16,15*16+4, 3*16,8
+    ;db  12*16 +8, 16*16 -1
+	ds	TRIGGER_LIST_ROOM_1+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
+
+
+
+
+
+
+
+
+
+
+	ds	#c000-$
+;;;PAGE17 END

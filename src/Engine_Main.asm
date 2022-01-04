@@ -25,11 +25,10 @@ GameStatusLogic:
 
 		dw		LogicOpening
         dw      LogicMenu
-        dw      LogicStartLevel
+        dw      LogicStartChapter
         dw      LogicGame
 		dw		LogicBeforeGameOver
         dw      LogicGameOver
-		;dw		LogicPanel			;logic at Engine_LogicPanel.asm
 
 
 
@@ -39,30 +38,40 @@ LogicOpening:
         jp      nextStatus
 LogicMenu:
         jp      nextStatus
-LogicStartLevel:
+LogicStartChapter:
 
-		di
-		SetASCII16Bank2 6
 
-		ld		hl,rom_isoTileArrayOfLists
-		ld		de,isoTileArrayOfLists
-		ld		bc,rom_isoTileArrayOfLists_end-rom_isoTileArrayOfLists
-		ldir
-		ld		hl,rom_first_floor_2Dmap
-		ld		de,first_floor_2Dmap
-		ld		bc,rom_first_floor_2Dmap_end-rom_first_floor_2Dmap
-		ldir
-		ld		hl,rom_floor_2Dmap
-		ld		de,floor_2Dmap
-		ld		bc,rom_floor_2Dmap_end-rom_floor_2Dmap
-		ldir
+		call	setup_graphic_mode_and_blitter
 
-		SetASCII16Bank2 1
 		ei
+		;halt	
+		CALL    G9kDisplayEnable
+
+        di
+
+		;load palette
+		ld		a,16
+		ld		c,0
+		ld		hl,palette_file
+		call	carga_paleta_g9b
+		
+		G9kWriteReg G9K_SPR_PAL_CTRL,#00					;base palette offset 0
+		G9kWriteReg	G9K_CTRL,#82
+		
+		G9kWriteReg	G9K_BACK_DROP_COLOR,01					;color 1 is always black
+															;don't use color 0 as back drop color
+															;because it will be text color
+		
+		ld		a,#c9
+		ld		[HINT],a                                ;;;;TODO: remove this
+
+		ld		hl,#1f1f
+		ld		b,#1f
+		call	set_border_color_to_any_color
 
 
         jp      nextStatus
-;LogicGame:
+
 
 LogicBeforeGameOver:
 		jp		GameMain
@@ -334,6 +343,24 @@ Anim3FramesActor:                                           ; ...
 
 
 
+; Alternate N in a row frames
+;   HL - H escena min   L escena max
+;    B = Timer mask
+;
+;----------------------------------------------------------------------------
+AnimNFramesActor:                                           ; ...
+                    ld      a, (ix+ACTOR.ANIM_CNT)
+                    and     b
+                    ret     nz                              ; Do not animate in this iteration
+
+                    ld      a,(ix+ACTOR.SpriteId)
+                    cp		l
+                    jr		z,.reset
+                    inc		(ix+ACTOR.SpriteId)
+                    ret
+.reset:
+					ld      (ix+ACTOR.SpriteId),h
+					ret
 
 
 
@@ -822,8 +849,32 @@ init_player_variables:
 
 
 update_player_scene:
-		ld		b,3
-		jp		Anim2FramesActor
+		ld		a,(ix+ACTOR.advancing)
+		or		a
+		ret		z
+		
+		ld		a,(player+ACTOR.enemy_direction)
+		call	jumpIndex
+
+		dw	    .PlayerSceneRight
+		dw		.PlayerSceneDown
+		dw	    .PlayerSceneLeft
+		dw	    .PlayerSceneUp
+
+.PlayerSceneRight:
+		ld		hl,#0407
+		jr		1f
+.PlayerSceneDown:
+		ld		hl,#080B
+		jr		1f
+.PlayerSceneLeft:
+		ld		hl,#0C0F
+		jr		1f
+.PlayerSceneUp:	
+		ld		hl,#0003
+1:
+		ld		b,7
+		jp		AnimNFramesActor
 
 
 
@@ -835,6 +886,7 @@ update_player_variables:
 		ld		ix,player
 
 		inc     (ix+ACTOR.ANIM_CNT)
+		ld		(ix+ACTOR.advancing),0		;didn't advance yet
 
 /*
 		;no this is in update_player_scene
@@ -894,9 +946,13 @@ update_player_variables:
 [CHARACTER_SPEED]		inc		a
 		ld		[ix + ACTOR.X],a
 		xor		a
+		cp		[ix+ACTOR.enemy_direction]
+		jr		z,.end
+		ld		[ix+ACTOR.SpriteId],SCENE_PLAYER_RIGHT_0
 		;jp		.end
 .end:		
 		ld		[ix+ACTOR.enemy_direction],a
+		inc		[ix+ACTOR.advancing]
 		ret
 .up:
 		call	character_can_move_up
@@ -911,6 +967,9 @@ update_player_variables:
 [CHARACTER_SPEED]		dec		a
 		ld		[ix + ACTOR.Y],a		
 		ld		a,3
+		cp		[ix+ACTOR.enemy_direction]
+		jr		z,.end
+		ld		[ix+ACTOR.SpriteId],SCENE_PLAYER_UP_0
 		jp		.end
 		
 .down:
@@ -927,6 +986,9 @@ update_player_variables:
 [CHARACTER_SPEED]		inc		a
 		ld		[ix + ACTOR.Y],a
 		ld		a,1		
+		cp		[ix+ACTOR.enemy_direction]
+		jr		z,.end
+		ld		[ix+ACTOR.SpriteId],SCENE_PLAYER_DOWN_0
 		jp		.end
 		
 .left:
@@ -942,6 +1004,9 @@ update_player_variables:
 [CHARACTER_SPEED]		dec		a
 		ld		[ix + ACTOR.X],a
 		ld		a,2
+		cp		[ix+ACTOR.enemy_direction]
+		jr		z,.end
+		ld		[ix+ACTOR.SpriteId],SCENE_PLAYER_LEFT_0
 		jp		.end
 		
 
@@ -1030,7 +1095,7 @@ update_player_scroll:
 		jp		.assign_scrollViewPortY
 		
 .greater_than_105:		
-		cp		149+22
+		cp		149+22+16
 		jp		nc,.greater_than_149
 		; 105 < x < 149
 		sub		105-22
@@ -1038,7 +1103,7 @@ update_player_scroll:
 		
 .greater_than_149:		
 		; x > 149
-		ld		a,88;44;+22
+		ld		a,104   ;88;44;+22
 		
 .assign_scrollViewPortY:		
 		ld		[scrollViewPortY],a

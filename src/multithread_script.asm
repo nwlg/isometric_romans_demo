@@ -37,7 +37,7 @@ init_multithread_script_engine:
 	ld		de,list_pending_threads+1
 	ld		bc,MAX_NUMBER_THREADS - 1 + 1 ; last list item must be always #FF
     ldir	
-
+/*
 ;scripts table init
 	ld		hl,SCRIPT_TABLE
 	ld		de,SCRIPT_TABLE+1		
@@ -48,13 +48,34 @@ init_multithread_script_engine:
 	ld		hl,scripts_demo_stage
 	ld		de,SCRIPT_TABLE
 	ld		bc,scripts_demo_stage_end - scripts_demo_stage
-	ldir
+	ldir*/
     ret
 
+
+	; Cleans first 3 script slots. The 4th could survive among rooms
+clean_threads_table_on_entering_new_room:
+	ld		hl,THREADS_0
+	ld		[hl],0
+	ld		de,THREADS_0+1
+	ld		bc,THREADS_3 - THREADS_0 - 1
+	ldir
+
+	ld		hl,list_pending_threads
+	ld		[hl],#FF
+	ld		de,list_pending_threads+1
+	ld		bc,MAX_NUMBER_THREADS - 1 + 1 ; last list item must be always #FF
+	ldir
+
+	ret
+
+
+
+
 scripts_demo_stage:
-	dw	SCRIPT_0_ADD_BASIC_ENEMY
-	dw	SCRIPT_1_ADD_BASIC_ENEMY_LOOP
-	dw	SCRIPT_2_NPC_TALKS
+	dw	SCRIPT_3_CHANGE_ROOM
+	;dw	SCRIPT_0_ADD_BASIC_ENEMY
+	;dw	SCRIPT_1_ADD_BASIC_ENEMY_LOOP
+	;dw	SCRIPT_2_NPC_TALKS
 scripts_demo_stage_end:
 
 
@@ -558,6 +579,36 @@ CM05_ACTOR_SAYS:
 
 
 
+CM06_CHANGE_ROOM:
+
+		call    G9kDisplayDisable			;quite important!
+
+		ld		a,[room_number]
+		inc		a
+		and		#01
+		ld		[room_number],a
+
+		ld		hl,SubStatus
+		ld		[hl],1
+
+		push	ix
+		ld		ix,player
+		ld		a,[ix+ACTOR.Y]
+		cp		128
+		jr		c,.up_to_down
+;down_to_up
+		ld		a,1*16
+		jr		1f
+.up_to_down:
+		ld		a,15*16
+1:
+		ld		[ix+ACTOR.Y],a
+		pop		ix
+
+
+		ret
+
+
 /*
 
 ;a- X, [hl] - y, [hl+1] - text number
@@ -804,7 +855,7 @@ PARAMETERS:
 COMMAND_TABLE:
 
 	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT, CM04_SET_ACTOR_VALUE
-	dw	CM05_ACTOR_SAYS, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
+	dw	CM05_ACTOR_SAYS, CM06_CHANGE_ROOM, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	ds	(#E0-20)*2, #FF
 ;from #E0
@@ -813,6 +864,28 @@ COMMAND_TABLE:
     dw	CMF4_DO_LOOP, CMF5_GOTO
 
 
+
+
+
+SCRIPT_TABLE:	;MAX 255 (0-254)
+	;0
+	dw	SCRIPT_0_ADD_BASIC_ENEMY
+	dw	SCRIPT_1_ADD_BASIC_ENEMY_LOOP
+	dw	SCRIPT_2_NPC_TALKS
+	dw	SCRIPT_3_CHANGE_ROOM
+	dw	SCRIPT_4_SHOW_OR_NOT_NPC
+	;5
+	dw	SCRIPT_5_INIT_GAME_VALUES
+	;...
+
+
+
+SCRIPT_INDEX_0_ADD_BASIC_ENEMY			equ		0
+SCRIPT_INDEX_1_ADD_BASIC_ENEMY_LOOP		equ		1
+SCRIPT_INDEX_2_NPC_TALKS				equ		2
+SCRIPT_INDEX_3_CHANGE_ROOM				equ		3
+SCRIPT_INDEX_4_SHOW_OR_NOT_NPC			equ		4
+SCRIPT_INDEX_5_INIT_GAME_VALUES			equ		5
 
 
 /*
@@ -886,7 +959,26 @@ SCRIPT_1_ADD_BASIC_ENEMY_LOOP:
 
 
 SCRIPT_2_NPC_TALKS:
+	db	SETFLAG, #00, #01		;flag0 = 1 => don't spawn me anymore
 	db	ACTOR_SAYS, #00, #06
+	db	KILLTHREAD
+
+
+
+SCRIPT_3_CHANGE_ROOM:
+	db	CHANGE_ROOM
+	db	KILLTHREAD
+
+
+
+SCRIPT_4_SHOW_OR_NOT_NPC:
+	db	IF_FLAG_EQ, #00, #00
+	db		SPAWN_ACTOR, NPC_1_ID, 4*16 -8, 14*16 -8, 0
+	db	END_IF
+	db	KILLTHREAD
+
+SCRIPT_5_INIT_GAME_VALUES:
+	db	SETFLAG, #00, #00		;flag0 = 0
 	db	KILLTHREAD
 
 
@@ -1051,6 +1143,10 @@ ACTOR_SAYS			EQU	#05			;Clean and Writes a message on dashboard panel displaying
 									;2 parameters:
 									;		1 byte: index actor portrait
 									;		1 byte: index text
+
+CHANGE_ROOM			EQU	#06			;Updates [room_number] and set SubStatus to GameNewRoom
+									; no parms
+
 
 
 SETFLAG				EQU	#0A				;Sets flag value (global variable) 2 parameteres: flag number, value
