@@ -153,7 +153,7 @@ Enemy1UpdateScene:
 .Enemy1SceneUp:	
 		ld		hl,#191c
 1:
-		ld		b,7
+		ld		b,3
 		jp		AnimNFramesActor
 
 

@@ -843,7 +843,7 @@ ActorSetupInfoTable:
 	db	#ff								;not in use
 
 ;NPC_1_ID
-	db	0, #FF, 00100100b, SCENE_ENEMY_0
+	db	0, #FF, 00100100b, SCENE_NPC_RIGHT_0
 	dw	LogicNpc_1
 	dw	EnemyRegularKill
 	dw	ShotCollisionRegular
@@ -1010,6 +1010,12 @@ SCENE_GUY_LEFT_3			equ			40
 		dw	guy_scene_left_1
 
 
+		dw	#ffff						;empty!!!!
+
+SCENE_NPC_RIGHT_0			equ			42
+SCENE_NPC_RIGHT_1			equ			43
+		dw	npc_scene_right_0
+		dw	npc_scene_right_1
 
 
 
@@ -1168,3 +1174,14 @@ guy_scene_right_1:
 guy_scene_right_2:
 	dw	ISO_SPRITES_X_BASE + 32 +106, ISO_SPRITES_Y_BASE + 34
 	dw	18, 	31,		 -12,	-30
+
+
+
+
+npc_scene_right_0:
+	dw	ISO_SPRITES_X_BASE + 212, ISO_SPRITES_Y_BASE + 0
+	dw	14, 	32,		 -8,	-31
+
+npc_scene_right_1:
+	dw	ISO_SPRITES_X_BASE + 227, ISO_SPRITES_Y_BASE + 0
+	dw	16, 	32,		 -8,	-31	
