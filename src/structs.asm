@@ -49,7 +49,7 @@ character_scene_queue			ds 2
 
 
 
-previous_direction				byte
+advancing						byte
 enemy_direction					byte	;0right 1down 2left 3up
 
 foo								ds	64-46

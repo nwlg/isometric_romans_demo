@@ -849,6 +849,10 @@ init_player_variables:
 
 
 update_player_scene:
+		ld		a,(ix+ACTOR.advancing)
+		or		a
+		ret		z
+		
 		ld		a,(player+ACTOR.enemy_direction)
 		call	jumpIndex
 
@@ -882,6 +886,7 @@ update_player_variables:
 		ld		ix,player
 
 		inc     (ix+ACTOR.ANIM_CNT)
+		ld		(ix+ACTOR.advancing),0		;didn't advance yet
 
 /*
 		;no this is in update_player_scene
@@ -947,6 +952,7 @@ update_player_variables:
 		;jp		.end
 .end:		
 		ld		[ix+ACTOR.enemy_direction],a
+		inc		[ix+ACTOR.advancing]
 		ret
 .up:
 		call	character_can_move_up

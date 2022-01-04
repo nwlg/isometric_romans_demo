@@ -219,7 +219,7 @@ ACTOR.Status: equ 00000021h
 ACTOR.character_prev_Isopx_X_queue: equ 00000022h
 ACTOR.character_prev_Isopx_Y_queue: equ 00000026h
 ACTOR.character_scene_queue: equ 0000002Ah
-ACTOR.previous_direction: equ 0000002Ch
+ACTOR.advancing: equ 0000002Ch
 ACTOR.enemy_direction: equ 0000002Dh
 ACTOR.foo: equ 0000002Eh
 ACTOR: equ 00000040h
