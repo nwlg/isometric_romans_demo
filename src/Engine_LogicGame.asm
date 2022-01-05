@@ -93,7 +93,7 @@ GameInit:
 
 		ld		de,bitmap_vram_sprites
 		ld		hl,bitmap_vram_sprites_block
-		call	load_bitmap								; load data on VRAM
+		call	load_bitmap								; load sprites on VRAM
 
 		ld		de,panel0
 		ld		hl,vram_panel0_256x82_block
@@ -154,6 +154,8 @@ GameNewRoom:
 ;;;; spawn room actors & load [initial_room_data]
 		call	spawn_room_actors
 
+
+
 /*
 		ld		c,NPC_1_ID
 		ld		h,10*16 -8
@@ -176,7 +178,7 @@ GameNewRoom:
 		SetASCII16Bank2 1
 		ei
 
-
+		
 		ld		hl,vram_doublebuffer_clean_512x256_block
 		ld		de,#1111			;4 pixels !!
 		call	G9kDrawFilledBox

@@ -934,84 +934,100 @@ update_player_variables:
 
 
 .right:
+		xor		a
+		ld		[player_controller_direction],a
 		call	character_can_move_right
 		or		a
-		jp		z,.end
+		jp		z,check_previous_direction_and_set_starting_scene
 		;ix
 		call	check_another_actor_right
 		ret		c
 
-		;call	might_change_scene
 		ld		a,[ix + ACTOR.X]
 [CHARACTER_SPEED]		inc		a
 		ld		[ix + ACTOR.X],a
-		xor		a
-		cp		[ix+ACTOR.enemy_direction]
-		jr		z,.end
-		ld		[ix+ACTOR.SpriteId],SCENE_PLAYER_RIGHT_0
-		;jp		.end
 .end:		
-		ld		[ix+ACTOR.enemy_direction],a
 		inc		[ix+ACTOR.advancing]
-		ret
+		jp		check_previous_direction_and_set_starting_scene
+
 .up:
+		ld		a,3
+		ld		[player_controller_direction],a
 		call	character_can_move_up
 		or		a
-		jp		z,.end	
+		jp		z,check_previous_direction_and_set_starting_scene
 		;ix
 		call	check_another_actor_up
 		ret		c
 
-		;call	might_change_scene			
 		ld		a,[ix + ACTOR.Y]
 [CHARACTER_SPEED]		dec		a
 		ld		[ix + ACTOR.Y],a		
-		ld		a,3
-		cp		[ix+ACTOR.enemy_direction]
-		jr		z,.end
-		ld		[ix+ACTOR.SpriteId],SCENE_PLAYER_UP_0
 		jp		.end
 		
 .down:
+		ld		a,1
+		ld		[player_controller_direction],a
 		call	character_can_move_down
 		or		a
-		jp		z,.end
+		jp		z,check_previous_direction_and_set_starting_scene
 		;ix
 		call	check_another_actor_down
 		ret		c
 
 
-		;call	might_change_scene
 		ld		a,[ix + ACTOR.Y]
 [CHARACTER_SPEED]		inc		a
 		ld		[ix + ACTOR.Y],a
-		ld		a,1		
-		cp		[ix+ACTOR.enemy_direction]
-		jr		z,.end
-		ld		[ix+ACTOR.SpriteId],SCENE_PLAYER_DOWN_0
 		jp		.end
 		
 .left:
+		ld		a,2
+		ld		[player_controller_direction],a
 		call	character_can_move_left
 		or		a
-		jp		z,.end
+		jp		z,check_previous_direction_and_set_starting_scene
 		;ix
 		call	check_another_actor_left
 		ret		c
 
-		;call	might_change_scene
 		ld		a,[ix + ACTOR.X]
 [CHARACTER_SPEED]		dec		a
 		ld		[ix + ACTOR.X],a
-		ld		a,2
-		cp		[ix+ACTOR.enemy_direction]
-		jr		z,.end
-		ld		[ix+ACTOR.SpriteId],SCENE_PLAYER_LEFT_0
 		jp		.end
 		
 
+; check [player_controller_direction] and [ix+ACTOR.enemy_direction]
+;updates ACTOR.enemy_direction and ACTOR.SpriteId
+check_previous_direction_and_set_starting_scene:
+		ld		a,[player_controller_direction]
+		cp		[ix+ACTOR.enemy_direction]
+		ret		z
 
+		call	jumpIndex
 
+		dw	    .setscene_right
+		dw		.setscene_down
+		dw	    .setscene_left
+		dw	    .setscene_up
+
+.setscene_right:
+		ld		a,SCENE_PLAYER_RIGHT_0
+		jr		1f
+.setscene_down:
+		ld		a,SCENE_PLAYER_DOWN_0
+		jr		1f
+.setscene_left:
+		ld		a,SCENE_PLAYER_LEFT_0
+		jr		1f
+.setscene_up:
+		ld		a,SCENE_PLAYER_UP_0
+1:
+		ld		[ix+ACTOR.SpriteId],a
+
+		ld		a,[player_controller_direction]
+		ld		[ix+ACTOR.enemy_direction],a
+		ret
 
 
 

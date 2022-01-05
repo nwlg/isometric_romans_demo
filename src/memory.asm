@@ -98,7 +98,7 @@ parameter_3			db	0
 
 cadence				db	0
 playerDying			db	0		;0 false 1 true
-
+player_controller_direction	db	0
 
 new_actor_ptr		dw	0
 actors_script_list	ds	2*4		;up to 4 actors. It's a pointer every 2 bytes 
