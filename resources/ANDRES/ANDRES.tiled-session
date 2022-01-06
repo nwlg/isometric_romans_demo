@@ -692,7 +692,8 @@
             "scaleInEditor": 1
         },
         "WORKBENCH/IsometricObjectsExtended.tsx": {
-            "scaleInDock": 1
+            "scaleInDock": 1,
+            "scaleInEditor": 1
         },
         "WORKBENCH/VRAM_ISOTILES_212x128.tsx": {
             "scaleInDock": 3,
@@ -714,15 +715,15 @@
             "scale": 3,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 415.66666666666663,
-                "y": 65.99999999999999
+                "x": 323,
+                "y": 109.66666666666669
             }
         },
         "WORKBENCH/demo_romans_map_extended_2.tmx": {
             "scale": 3,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 233.99999999999997,
+                "x": 233.66666666666669,
                 "y": 101.99999999999999
             }
         },
@@ -775,6 +776,7 @@
     "project": "ANDRES.tiled-project",
     "property.type": "int",
     "recentFiles": [
+        "WORKBENCH/IsometricObjectsExtended.tsx",
         "WORKBENCH/demo_romans_map_extended.tmx",
         "WORKBENCH/demo_romans_map_extended_2.tmx",
         "WORKBENCH/demo_romans_iso_map.tmx",
@@ -785,8 +787,7 @@
         "WORKBENCH/VRAM_ISOTILES_212x128.tsx",
         "7Dic2021/test_iso_01.tmx",
         "WORKBENCH/iso_romans_demo.tmx",
-        "WORKBENCH/Bitvision_sample_iso_tileset_01.tsx",
-        "WORKBENCH/test_iso_01.tmx"
+        "WORKBENCH/Bitvision_sample_iso_tileset_01.tsx"
     ],
     "resizeMap.removeObjects": false,
     "tileset.embedInMap": false,
