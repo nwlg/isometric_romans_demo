@@ -533,6 +533,26 @@ isr:
         ret
 
 
+isr_light:
+		push	af
+		push	hl
+		push	de
+		push	bc
+
+		in		a,[#66]
+		and		7
+		out		[#66],a
+
+		call	UpdateSound
+
+		pop		bc
+		pop		de
+		pop		hl
+		pop		af
+		ret
+
+
+
 
 
 vertical_retrace:

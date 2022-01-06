@@ -53,6 +53,7 @@ LogicGame:
 ; #####  #    # #    # ###### ### #    # #   #   
 
 GameInit:
+		call    G9kDisplayDisable
 		di
 
 		call	init_multithread_script_engine
@@ -87,9 +88,9 @@ GameInit:
 
 
 		;;;; init VRAM stuff: tileset & sprites, panel and font
-		ld		de,bitmap_vram_isometric_tiles
-		ld		hl,bitmap_vram_isometric_tiles_block
-		call	load_bitmap								; load tiles on VRAM
+	;	ld		de,bitmap_vram_isometric_tiles
+	;	ld		hl,bitmap_vram_isometric_tiles_block
+	;	call	load_bitmap								; load tiles on VRAM
 
 		ld		de,bitmap_vram_sprites
 		ld		hl,bitmap_vram_sprites_block
@@ -110,7 +111,7 @@ GameInit:
 		call	round_robin_threads		;just one round should be enough
 
 		call	InitSound
-
+		;;;G9kWriteReg	G9K_INT_ENABLE,00000011b
         ei
 
         jp	nextSubStatus
@@ -140,6 +141,20 @@ loop_wait_commands:
 GameNewRoom:
 		;CM06_CHANGE_ROOM is disabling screen (previous to this routine)
 		;call    G9kDisplayDisable
+
+
+		G9kWriteReg	G9K_INT_ENABLE,00000001b	;disable line ints
+		di
+		ld		hl,isr_light
+		ei
+		ld		[#f0f1],hl
+
+
+		ld		de,bitmap_vram_isometric_tiles
+		ld		hl,bitmap_vram_isometric_tiles_block
+		call	load_bitmap	
+
+
 
 ;;;; clean actors list
 		ld		hl,laser
@@ -232,10 +247,21 @@ GameNewRoom:
 		ld		ix,player
 		call	update_player_scroll
 
+;		ei
+
+
+;		di
+		ld		hl,isr
 		ei
+		ld		[#f0f1],hl
+
+
+		G9kWriteReg	G9K_INT_ENABLE,00000011b	;enable line ints
+
 [3]		halt		;helps engine to get ready
 
 		call    G9kDisplayEnable
+
 
         jp	nextSubStatus
 

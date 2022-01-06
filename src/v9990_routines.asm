@@ -525,6 +525,9 @@ set_border_color_to_any_color:
 ;hl - rectangle (vram_isotilesvram_512x96_block for example)
 ;de - data source structure (bitmap0 for example)
 load_bitmap:
+		ld		a,(previous_megarom_page2)
+		push	af
+
 		push	de				;save data source structure for later
 
 		;hl ready
@@ -543,13 +546,31 @@ load_bitmap:
 .loop:
 		inc		a
 
-		push	af
+		di
+		push	af		
+		ld		(previous_megarom_page2),a
+		ei
 		ld		[#7000],a
 		ld		hl,#8000
 		ld		bc,#4000
-		di
-		call	G9kCopyRamToXY
-		ei
+		;di
+		;call	G9kCopyRamToXY
+;----
+		LD      A,B
+		LD      B,C
+		INC     B
+		DEC     B
+		JR      Z,$+3
+                      INC    A
+					  di
+		        LD      C,G9K_CMD_DATA
+                      OTIR
+					  ei
+                      DEC     A
+					  di
+                      JP   NZ,$-5
+;----
+		;ei
 
 		pop		af
 		cp		[ix+1]
@@ -559,9 +580,28 @@ load_bitmap:
 		ld		hl,#8000
 		ld		c,[ix+2]
 		ld		b,[ix+3]
-		di
-		call	G9kCopyRamToXY
-		ei
+		;di
+		;call	G9kCopyRamToXY
+		;ei
+;----
+		LD      A,B
+		LD      B,C
+		INC     B
+		DEC     B
+		JR      Z,$+3
+                      INC    A
+					  di
+		        LD      C,G9K_CMD_DATA
+                      OTIR
+					  ei
+                      DEC     A
+					  di
+                      JP   NZ,$-5
+;----		
+
+
+		pop		af
+		ld		(previous_megarom_page2),a
 		ret
 
 

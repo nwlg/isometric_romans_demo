@@ -43,11 +43,11 @@ LogicStartChapter:
 
 		call	setup_graphic_mode_and_blitter
 
-		ei
-		;halt	
-		CALL    G9kDisplayEnable
+		;ei
 
-        di
+		;CALL    G9kDisplayEnable
+
+        ;di
 
 		;load palette
 		ld		a,16
