@@ -83,23 +83,26 @@ LogicEnemy_1:
 
 		pop		af
 
-
+.assign_new_speed:
 [2]		rlca	;Ax4			;4 bytes per index
 		
 		ld		d,0
 		ld		e,a
 		ld		hl,Enemy1_Speed_Table
 		add		hl,de
-		ld		e,[hl]
-		inc		hl
-		ld		d,[hl]
-		inc		hl
-		call	SetActorSpeedX
-		ld		e,[hl]
-		inc		hl
-		ld		d,[hl]
-		jp		SetActorSpeedY
 
+		ex		de,hl
+
+		push	ix
+		pop		hl
+
+
+		ld		bc,ACTOR.SpeedYdec
+		add		hl,bc
+		ex		de,hl		;hl is the right source, de is the right dest
+		ld		bc,4
+		ldir
+		ret
 
 
 
@@ -162,8 +165,8 @@ Enemy1UpdateScene:
 
 Enemy1_Speed_Table:
 ;enemy_direction					byte	;0right 1down 2left 3up
-		;dw		speedX , speedY
-		dw		ENEMY1_SPEED_X, #0000
-		dw		#0000, ENEMY1_SPEED_Y
-		dw		-ENEMY1_SPEED_X, #0000
-		dw		#0000, -ENEMY1_SPEED_Y
+		;dw		speedY , speedX
+		dw		#0000, ENEMY1_SPEED_X
+		dw		ENEMY1_SPEED_Y, #0000
+		dw		#0000, -ENEMY1_SPEED_X
+		dw		-ENEMY1_SPEED_Y, #0000

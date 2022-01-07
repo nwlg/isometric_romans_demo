@@ -10,7 +10,7 @@ ENEMY_1_ID                  equ     2
 WEAPONLASER_ID              equ     3
 REGULAREXPLOSION_ID			equ		4
 NPC_1_ID					equ		5
-
+ROMAN_QUEUER_ID				equ		6
 
 
 
@@ -785,6 +785,7 @@ init_enemy_by_id_table:
 		dw      Init_WeaponLaser     	;WEAPONLASER_ID
 		dw		Init_RegularExplosion	;REGULAREXPLOSION_ID
 		dw		InitNpc_1				;NPC_1_ID
+		dw		InitRomanQueuer			;ROMAN_QUEUER_ID
 
 
 
@@ -852,6 +853,16 @@ ActorSetupInfoTable:
 	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
 	db	#ff								;not in use
 
+
+;ROMAN_QUEUER_ID
+	db	1, #FF, 00100100b, SCENE_GUY_UP_0
+	dw	LogicRomanQueuer
+	dw	EmptyKill
+	dw	ShotCollisionRegular
+	dw	IMPACT_SHAPE_COMMON
+	dw	RomanQueuerUpdateScene
+	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
+	db	#ff								;not in use
 
 
 

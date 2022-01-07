@@ -915,10 +915,11 @@ CM01_SPAWN_ACTOR_FARCALL:
 		ld		[hl],e
 		inc		hl
 		ld		[hl],d
+		;TODO: beware of this... it could become really usefull!!!
 		;set this actor as ScriptControlled
-		ld		hl,ACTOR.ControlFlags
-		add		hl,de
-		set		4,[hl]
+		;ld		hl,ACTOR.ControlFlags
+		;add		hl,de
+		;set		4,[hl]
 		ret
 
 
@@ -1068,13 +1069,14 @@ rooms_list:
 
 room0:
 	db	6									;zbuffer, 2d floor and ground level page number
-	db	SCRIPT_INDEX_4_SHOW_OR_NOT_NPC		;on enter room script id (#ff no script)
+	db	SCRIPT_INDEX_7_ROOM_0				;on enter room script id (#ff no script)
 	db	(.actors_end - .actors_begin)/3
 	db	.actors_end-room0					;number of bytes
 	dw	TRIGGER_LIST_ROOM_0
 .actors_begin	
 	db	ENEMY_1_ID, 4*16 -8, 14*16 -8		;extra parameters?
-	db	ENEMY_1_ID, 6*16 -8, 12*16 -8
+	;db	ENEMY_1_ID, 6*16 -8, 12*16 -8
+	;db	ROMAN_QUEUER_ID, 6*16, 15*16
 .actors_end
 
 

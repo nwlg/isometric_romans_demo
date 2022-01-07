@@ -84,6 +84,14 @@ MAX_NUMBER_THREADS		equ		4
 ;MAX_NUMBER_SCRIPTS		equ		4
 
 
+
+;;;;;;;;;; DIRECTIONS
+ENEMY_DIRECTION_RIGHT   equ     0
+ENEMY_DIRECTION_DOWN    equ     1
+ENEMY_DIRECTION_LEFT    equ     2
+ENEMY_DIRECTION_UP      equ     3
+
+
 ;;;;;;;;;;;;;;;;;;; G9K CONSTANTS BEGIN
 
 ; Port defines

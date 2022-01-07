@@ -4,3 +4,4 @@
         include     "logic/weaponLaser.asm"
         include     "logic/regularExplosion.asm"
         include     "logic/npc.asm"
+        include     "logic/roman_queuer.asm"
