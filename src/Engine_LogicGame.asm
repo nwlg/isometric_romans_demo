@@ -305,11 +305,12 @@ spawn_room_actors:
 		push	bc
 		
 		ld		c,[ix+0]
+		ld		b,[ix+3]	;param
 		ld		h,[ix+1]
 		ld		l,[ix+2]
 		call	AddEnemy
 		
-		ld		bc,3
+		ld		bc,ROOM_ACTOR_STRUCT_SIZE
 		add		ix,bc
 
 		pop		bc

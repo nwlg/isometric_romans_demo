@@ -17,7 +17,7 @@ ROMAN_QUEUER_STATUS_WALKING_OUT            equ     11
 ROMAN_QUEUER_STATUS_END                    equ     12
 
 
-ROMAN_QUEUER_STATUS_TOWARDS_TABLE_COUNTER          equ     68
+ROMAN_QUEUER_STATUS_TOWARDS_TABLE_COUNTER          equ     73
 ROMAN_QUEUER_STATUS_WAIT_AT_TABLE_COUNTER          equ     60
 ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE_COUNTER        equ     18
 ROMAN_QUEUER_STATUS_GOING_DOWN_COUNTER             equ     65
@@ -36,6 +36,12 @@ ROMAN_QUEUER_STATUS_WALKING_OUT_COUNTER            equ     30
 
 ; ix - ACTOR ptr
 InitRomanQueuer:
+        ld      a,(ix+ACTOR.Parameter)
+        or      a
+        jr      z,1f
+        ld      (ix+ACTOR.Status),a        
+        jr      LogicRomanQueuer.param
+1:        
         ld      (ix+ACTOR.enemy_direction), ENEMY_DIRECTION_UP
         ld      (ix+ACTOR.Status), ROMAN_QUEUER_STATUS_TOWARDS_TABLE ;TODO: check if can be removed
         ld      (ix+ACTOR.Counter), ROMAN_QUEUER_STATUS_TOWARDS_TABLE_COUNTER
@@ -50,7 +56,7 @@ LogicRomanQueuer:
         ret     nz
 
         inc     [ix+ACTOR.Status]
-
+.param
         ld      a,[ix+ACTOR.Status]
         dec     a                       ;we don't map .STATUS_TOWARDS_TABLE
 		call	jumpIndex
@@ -78,7 +84,7 @@ LogicRomanQueuer:
 
 .STATUS_EXIT_FROM_TABLE:
         ld      [ix+ACTOR.enemy_direction],ENEMY_DIRECTION_RIGHT
-        inc     [ix+ACTOR.Moving]
+        ld      [ix+ACTOR.Moving],1
         ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE_COUNTER
         jr.     RomanQueuerSetupChangeDirection
 
@@ -98,9 +104,10 @@ LogicRomanQueuer:
         jr.     RomanQueuerSetupChangeDirection
 
 .STATUS_WAIT_QUEUE_0:
-        dec     [ix+ACTOR.Moving]
+        ld      [ix+ACTOR.enemy_direction],ENEMY_DIRECTION_UP
+        ld      [ix+ACTOR.Moving],0
         ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WAIT_QUEUE_0_COUNTER
-        ret
+        jr.     RomanQueuerSetupChangeDirection
 
 .STATUS_WALKING_TOWADS_QUEUE_1:
         inc     [ix+ACTOR.Moving]

@@ -440,7 +440,7 @@ SEARCH_LOCAL_BYTE: ; pone en A el valor de ese flag. (HL apunta al siguiente val
 
 
 
-;;a - ACTOR_ID  , [hl] - x, [hl+1] - y, [hl+2] - actors_script_list index
+;;a - ACTOR_ID  , [hl] - x, [hl+1] - y, [hl+2] , parameter - [hl+3] - actors_script_list index
 CM01_SPAWN_ACTOR:
 		push	af
 		SetASCII16Bank2 9
@@ -841,7 +841,7 @@ NO_IMPLEMENTED	equ	#FFFF
 
 
 PARAMETERS:
-	db 	1, 5, 6, 3, 4, 3, 1, 1, 1, 1
+	db 	1, 6, 6, 3, 4, 3, 1, 1, 1, 1
 	db 	3, 3, 1, 1, 1, 1, 1, 1, 1, 1
 	ds	(#E0-20), 1
 	db	1, 1, 2, 1, 1, 1, 1, 1, 1, 1
@@ -906,7 +906,7 @@ SCRIPT_0_ADD_BASIC_ENEMY:
 
 /*
 SCRIPT_0_ADD_BASIC_ENEMY:	 
-	db	SPAWN_ACTOR, ENEMY_1_ID, 4*16 -8, 14*16 -8, 0
+	db	SPAWN_ACTOR, ENEMY_1_ID, 4*16 -8, 14*16 -8, 0, 0
 SCRIPT_1_ADD_BASIC_ENEMY_LOOP:	
 	db	SET_ACTOR_SPEED, 0
 	dw						#0000, -#0180	;x,y
@@ -977,7 +977,7 @@ SCRIPT_3_CHANGE_ROOM:
 
 SCRIPT_4_SHOW_OR_NOT_NPC:
 	db	IF_FLAG_EQ, #00, #00
-	db		SPAWN_ACTOR, NPC_1_ID, 4*16 -8, 14*16 -8, 0
+	db		SPAWN_ACTOR, NPC_1_ID, 4*16 -8, 14*16 -8, 0, 0
 	db	END_IF
 	db	KILLTHREAD
 
@@ -987,7 +987,7 @@ SCRIPT_5_INIT_GAME_VALUES:
 
 
 SCRIPT_6_ROMAN_QUEUER_SPAWNER:
-	db	SPAWN_ACTOR, ROMAN_QUEUER_ID, 6*16, 15*16, 1
+	db	SPAWN_ACTOR, ROMAN_QUEUER_ID, 6*16, 16*16-1, 0, 1 
 	db	DO_LOOP, 120
 	db		YIELD
 	db	END_LOOP
@@ -1134,11 +1134,13 @@ HALT_				EQU	#06		;0 parm
 */
 
 SPAWN_ACTOR			EQU	#01			;Spawns new actor
-									;4 parameters: 
-									;		ACTOR_ID, 
-									;		2d x, 2d y,
-									;		actors_script_list index where is going to be kept
-									;example 	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0
+									;5 parameters: 
+									;		byte - ACTOR_ID, 
+									;		byte - 2d x, 
+									;		byte - 2d y,
+									;       byte - parameter
+									;		byte - actors_script_list index where is going to be kept
+									;example 	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0, 0
 
 SET_ACTOR_SPEED		EQU	#02			;Assigns new speed values
 									;5 parameters:

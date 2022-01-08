@@ -92,6 +92,9 @@ ENEMY_DIRECTION_LEFT    equ     2
 ENEMY_DIRECTION_UP      equ     3
 
 
+;;;;;;;;;;; ROOM STRUCTURE CONSTANTS
+ROOM_ACTOR_STRUCT_SIZE  equ     4
+
 ;;;;;;;;;;;;;;;;;;; G9K CONSTANTS BEGIN
 
 ; Port defines

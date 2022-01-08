@@ -49,6 +49,7 @@ ENEMY_DIRECTION_RIGHT: equ 00000000h
 ENEMY_DIRECTION_DOWN: equ 00000001h
 ENEMY_DIRECTION_LEFT: equ 00000002h
 ENEMY_DIRECTION_UP: equ 00000003h
+ROOM_ACTOR_STRUCT_SIZE: equ 00000004h
 G9K_VRAM: equ 00000060h
 G9K_PALETTE: equ 00000061h
 G9K_CMD_DATA: equ 00000062h
@@ -220,12 +221,13 @@ ACTOR.WrittingPageWhenStartedKillingActor: equ 0000001Eh
 ACTOR.ANIM_CNT: equ 0000001Fh
 ACTOR.Counter: equ 00000020h
 ACTOR.Status: equ 00000021h
-ACTOR.character_prev_Isopx_X_queue: equ 00000022h
-ACTOR.character_prev_Isopx_Y_queue: equ 00000026h
-ACTOR.character_scene_queue: equ 0000002Ah
-ACTOR.advancing: equ 0000002Ch
-ACTOR.enemy_direction: equ 0000002Dh
-ACTOR.foo: equ 0000002Eh
+ACTOR.Parameter: equ 00000022h
+ACTOR.character_prev_Isopx_X_queue: equ 00000023h
+ACTOR.character_prev_Isopx_Y_queue: equ 00000027h
+ACTOR.character_scene_queue: equ 0000002Bh
+ACTOR.advancing: equ 0000002Dh
+ACTOR.enemy_direction: equ 0000002Eh
+ACTOR.foo: equ 0000002Fh
 ACTOR: equ 00000040h
 THREAD_RECORD.current_STP_address: equ 00000000h
 THREAD_RECORD.local_sp_address: equ 00000002h

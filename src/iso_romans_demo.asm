@@ -894,14 +894,17 @@ font_end:
 ;;;PAGE9
 		org	#8000
 
+;a - ACTOR_ID  , [hl] - x, [hl+1] - y, [hl+2] , parameter - [hl+3] - actors_script_list index
 CM01_SPAWN_ACTOR_FARCALL:		
-
 		ld		c,a;ENEMY_1_ID
-		ld		a,[hl]
-		inc		hl
+		ld		d,[hl]
+		inc		hl			;hl+1
+		ld		e,[hl]
+		inc		hl			;hl+2
+		ld		b,[hl]
 		push	hl
-		ld		l,[hl]
-		ld		h,a
+		ex		de,hl
+		
 		;ld		h,;4*16 -8
 		;ld		l,;14*16 -8
 		
@@ -1070,24 +1073,26 @@ rooms_list:
 room0:
 	db	6									;zbuffer, 2d floor and ground level page number
 	db	SCRIPT_INDEX_7_ROOM_0				;on enter room script id (#ff no script)
-	db	(.actors_end - .actors_begin)/3
+	db	(.actors_end - .actors_begin)/ROOM_ACTOR_STRUCT_SIZE
 	db	.actors_end-room0					;number of bytes
 	dw	TRIGGER_LIST_ROOM_0
 .actors_begin	
-	db	ENEMY_1_ID, 4*16 -8, 14*16 -8		;extra parameters?
+	db	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0;		;id, x, y , ACTOR.Parameter
 	;db	ENEMY_1_ID, 6*16 -8, 12*16 -8
-	;db	ROMAN_QUEUER_ID, 6*16, 15*16
+	db	ROMAN_QUEUER_ID, 6*16, 4*16, ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE
+	db	ROMAN_QUEUER_ID, 12*16-8, 12*16, ROMAN_QUEUER_STATUS_WAIT_QUEUE_0
+	;5,4
 .actors_end
 
 
 room1:
 	db	16
 	db	#ff
-	db	(.actors_end - .actors_begin)/3
+	db	(.actors_end - .actors_begin)/ROOM_ACTOR_STRUCT_SIZE
 	db	.actors_end-room1					;
 	dw	TRIGGER_LIST_ROOM_1
 .actors_begin	
-	db	ENEMY_1_ID, 6*16 -8, 12*16 -8		;extra parameters?
+	db	ENEMY_1_ID, 6*16 -8, 12*16 -8, 0		;extra parameters?
 .actors_end
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

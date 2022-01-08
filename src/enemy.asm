@@ -25,6 +25,7 @@ ROMAN_QUEUER_ID				equ		6
 
 
 ;C -  Actor ID
+;B -  Parameter
 ;HL - H=X,L=Y 2D location
 ; return
 ;   [new_actor_ptr] - ptr actor str
@@ -56,6 +57,7 @@ AddEnemy:
 ; Adds Actor in a fixed struc position
 ; *************************************
 ;C -  Actor ID
+;B -  Parameter
 ;HL - H=X,L=Y 2D location
 ;iy - ptr struct
 ; return
@@ -66,6 +68,7 @@ AddFixedActor:
 		push    ix      ;(****)
 
 		ld		[iy + ACTOR.id],c
+		ld		[iy + ACTOR.Parameter],b
 		ld		[iy + ACTOR.X],h
 		ld		[iy + ACTOR.Y],l
 

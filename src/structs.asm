@@ -42,6 +42,7 @@ WrittingPageWhenStartedKillingActor		byte		;used just when ControlFlags bit7 is 
 ANIM_CNT								byte
 Counter									byte
 Status									byte
+Parameter								byte
 
 character_prev_Isopx_X_queue	ds 4
 character_prev_Isopx_Y_queue	ds 4		
@@ -52,7 +53,7 @@ character_scene_queue			ds 2
 advancing						byte
 enemy_direction					byte	;0right 1down 2left 3up
 
-foo								ds	64-46
+foo								ds	64-47
 
 		ENDSTRUCT
 ;64 bytes!
