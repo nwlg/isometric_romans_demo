@@ -545,12 +545,6 @@ set_border_color_to_pitch_black: equ 00005101h
 set_border_color_to_any_color: equ 00005111h
 load_bitmap: equ 00005121h
 load_bitmap.loop: equ 0000513Ch
-PROTA_ID: equ 00000001h
-ENEMY_1_ID: equ 00000002h
-WEAPONLASER_ID: equ 00000003h
-REGULAREXPLOSION_ID: equ 00000004h
-NPC_1_ID: equ 00000005h
-ROMAN_QUEUER_ID: equ 00000006h
 AddEnemy: equ 00005187h
 AddEnemy.loop: equ 0000518Eh
 AddEnemy.next_slot: equ 00005198h
@@ -594,6 +588,12 @@ KillEnemyByEngine: equ 000053A1h
 EmptyKill: equ 000053B7h
 EnemyRegularKill: equ 000053B8h
 ShotCollisionRegular: equ 000053C3h
+PROTA_ID: equ 00000001h
+ENEMY_1_ID: equ 00000002h
+WEAPONLASER_ID: equ 00000003h
+REGULAREXPLOSION_ID: equ 00000004h
+NPC_1_ID: equ 00000005h
+ROMAN_QUEUER_ID: equ 00000006h
 init_enemy_by_id_table: equ 000053CDh
 ActorSetupInfoTable: equ 000053DBh
 NoAnim: equ 0000543Bh

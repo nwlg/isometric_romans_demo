@@ -1,4 +1,9 @@
 ; This is basically a NPC following several states (Status)
+; Parameter 
+;       0 -> no parameter (default behaviour)
+;       X -> init on Status X
+;
+
 
 
 

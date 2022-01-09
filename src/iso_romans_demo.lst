@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.01.08 - 11:54:25]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.01.09 - 13:27:22]
 
 iso_romans_demo.asm
 Errors: 0
@@ -5041,426 +5041,426 @@ Errors: 0
        5.  00:5187                      ;figlet -w 160 -f banner text
        6.  00:5187                      
        7.  00:5187                      
-       8.  00:5187  (00:0001)           PROTA_ID	                equ     1
-       9.  00:5187  (00:0002)           ENEMY_1_ID                  equ     2
-      10.  00:5187  (00:0003)           WEAPONLASER_ID              equ     3
-      11.  00:5187  (00:0004)           REGULAREXPLOSION_ID			equ		4
-      12.  00:5187  (00:0005)           NPC_1_ID					equ		5
-      13.  00:5187  (00:0006)           ROMAN_QUEUER_ID				equ		6
-      14.  00:5187                      
-      15.  00:5187                      
-      16.  00:5187                      
-      17.  00:5187                      
-      18.  00:5187                      ;   #                  #######                            
-      19.  00:5187                      ;  # #   #####  #####  #       #    # ###### #    # #   # 
-      20.  00:5187                      ; #   #  #    # #    # #       ##   # #      ##  ##  # #  
-      21.  00:5187                      ;#     # #    # #    # #####   # #  # #####  # ## #   #   
-      22.  00:5187                      ;####### #    # #    # #       #  # # #      #    #   #   
-      23.  00:5187                      ;#     # #    # #    # #       #   ## #      #    #   #   
-      24.  00:5187                      ;#     # #####  #####  ####### #    # ###### #    #   #   
-      25.  00:5187                      
-      26.  00:5187                      
-      27.  00:5187                      ;C -  Actor ID
-      28.  00:5187                      ;B -  Parameter
-      29.  00:5187                      ;HL - H=X,L=Y 2D location
-      30.  00:5187                      ; return
-      31.  00:5187                      ;   [new_actor_ptr] - ptr actor str
-      32.  00:5187                      AddEnemy:	
-      33.  00:5187                      		;search iy on actors for space
-      34.  00:5187                      		;free slot is that one which:
-      35.  00:5187                      		; ACTOR.id==0 && ACTOR.ControlFlags bit7 is 0
-      36.  00:5187                      
-      37.  00:5187  FD 21 85 C3         		ld		iy,actors
-      38.  00:518B  11 40 00            		ld		de,ACTOR
-      39.  00:518E                      .loop:
-      40.  00:518E  FD 7E 00            		ld		a,(iy)
-      41.  00:5191  3C                          inc     a           ;#FF?
-      42.  00:5192  B7                  		or      a
-      43.  00:5193  C8                          ret     z
-      44.  00:5194  3D                          dec     a           ;0? free?
-      45.  00:5195  CA 9D 51            		jp		z,.check_bit7_ControlFlags   
-      46.  00:5198                      .next_slot:
-      47.  00:5198  FD 19                       add		iy,de
-      48.  00:519A  C3 8E 51                    jp      .loop
-      49.  00:519D                      
-      50.  00:519D                      .check_bit7_ControlFlags:
-      51.  00:519D                      		;check if ControlFlagsb bit7 is 0		
-      52.  00:519D  FD CB 11 7E         		bit		7,(iy+ACTOR.ControlFlags)
-      53.  00:51A1  20 F5               		jr		nz,.next_slot		;got back, search another slot
-      54.  00:51A3                      		;free slot found!
-      55.  00:51A3                      
-      56.  00:51A3                      ; *************************************
-      57.  00:51A3                      ; Adds Actor in a fixed struc position
-      58.  00:51A3                      ; *************************************
-      59.  00:51A3                      ;C -  Actor ID
-      60.  00:51A3                      ;B -  Parameter
-      61.  00:51A3                      ;HL - H=X,L=Y 2D location
-      62.  00:51A3                      ;iy - ptr struct
-      63.  00:51A3                      ; return
-      64.  00:51A3                      ;   [new_actor_ptr] - ptr actor str
-      65.  00:51A3                      AddFixedActor:
-      66.  00:51A3                      
-      67.  00:51A3                      .add_enemy1:		;leave this label, it's a way to create a new actor give already a free slot
-      68.  00:51A3  DD E5               		push    ix      ;(****)
-      69.  00:51A5                      
-      70.  00:51A5  FD 71 00            		ld		[iy + ACTOR.id],c
-      71.  00:51A8  FD 70 22            		ld		[iy + ACTOR.Parameter],b
-      72.  00:51AB  FD 74 04            		ld		[iy + ACTOR.X],h
-      73.  00:51AE  FD 75 02            		ld		[iy + ACTOR.Y],l
-      74.  00:51B1                      
-      75.  00:51B1  FD 22 0D C6         		ld		[new_actor_ptr],iy			;save return value
-      76.  00:51B5                      		;xor		a
-      77.  00:51B5                      		;ld		[iy + ACTOR.Moving],a								;default is not moving
-      78.  00:51B5                      
-      79.  00:51B5  79                  		ld		a,c
-      80.  00:51B6  3D                  		dec		a							;table start on index 1
-      81.  00:51B7                      
-      82.  00:51B7                      		;12*Val = 8*Val + 4*Val
-      83.  00:51B7                      /*		ld		h,0
-      84.  00:51B7                    ~ 		ld		l,a
-      85.  00:51B7                    ~ [2]		add		hl,hl		;4*Val
-      86.  00:51B7                    ~ 		ld		d,h
-      87.  00:51B7                    ~ 		ld		e,l			;de=4*Val
-      88.  00:51B7                    ~ 		add		hl,hl		;hl=8*Val		
-      89.  00:51B7                    ~ 		add		hl,de
-      90.  00:51B7                    ~ */		
-      91.  00:51B7  26 00               		ld		h,0
-      92.  00:51B9  6F                  		ld		l,a
-      93.  00:51BA  29 29 29 29         [4]		add		hl,hl		;x16
-      94.  00:51BE  11 DB 53            		ld		de,ActorSetupInfoTable
-      95.  00:51C1  19                  		add		hl,de		;hl source
-      96.  00:51C2                      		
-      97.  00:51C2  11 0F 00            		ld		de,ACTOR.Moving				;offset
-      98.  00:51C5  FD E5               		push	iy							;((*))
-      99.  00:51C7                      
-     100.  00:51C7  FD 19               		add		iy,de
-     101.  00:51C9  FD E5               		push	iy
-     102.  00:51CB  D1                  		pop		de			;de ready
-     103.  00:51CC                      
-     104.  00:51CC  01 0F 00            		ld		bc,15;14;12
-     105.  00:51CF  ED B0               		ldir				;copies al initial values from ACTOR.Moving to ACTOR.shape_info_ptr
-     106.  00:51D1                      
-     107.  00:51D1                      		;pop		iy
-     108.  00:51D1                      
-     109.  00:51D1                      
-     110.  00:51D1                              ;init actor
-     111.  00:51D1  21 CD 53                    ld      hl,init_enemy_by_id_table
-     112.  00:51D4                              ;ld      a,c
-     113.  00:51D4                      		;A had ActorId - 1
-     114.  00:51D4  3C                  		inc		a
-     115.  00:51D5  CD 60 43            		call	getPointerHL2A        
-     116.  00:51D8                              
-     117.  00:51D8                              
-     118.  00:51D8                              ;push    iy
-     119.  00:51D8  DD E1                       pop     ix						;((*))
-     120.  00:51DA                      
-     121.  00:51DA  11 DF 51                    ld      de,.return_address
-     122.  00:51DD  D5                          push    de
-     123.  00:51DE  E9                          jp      (hl)
-     124.  00:51DF                      
-     125.  00:51DF                      .return_address:
-     126.  00:51DF                      
-     127.  00:51DF                      
-     128.  00:51DF                          	;
-     129.  00:51DF                      		;------------------------------
-     130.  00:51DF                      		;save backgrounds (both pages) which enemy is going to be drawn & write enemy on both pages
-     131.  00:51DF  DD 7E 04            		ld		a,[ix+ACTOR.X]
-     132.  00:51E2  32 1D C0            		ld		[pxCartX],a
-     133.  00:51E5  DD 7E 02            		ld		a,[ix+ACTOR.Y]
-     134.  00:51E8  32 1E C0            		ld		[pxCartY],a
-     135.  00:51EB                      		;;;ld		ix,enemy1
-     136.  00:51EB  DD E5                       push    ix
-     137.  00:51ED  CD 24 48            		call	getObjectIsoFrom2dPx
-     138.  00:51F0                      		;[isoX][isoY] ready ... beware of the current page!!!
-     139.  00:51F0  DD E1               		pop     ix
-     140.  00:51F2                              
-     141.  00:51F2                      
-     142.  00:51F2                      /*
-     143.  00:51F2                    ~ 		ld		a,(current_page_writting)
-     144.  00:51F2                    ~ 		and		#01
-     145.  00:51F2                    ~ 		ld		b,a
-     146.  00:51F2                    ~ 		ld		[isoY+1],a	;higher byte top or low page
-     147.  00:51F2                    ~ 
-     148.  00:51F2                    ~ 		call	addObjectQueueIsoCoord
+       8.  00:5187                      
+       9.  00:5187                      
+      10.  00:5187                      
+      11.  00:5187                      
+      12.  00:5187                      
+      13.  00:5187                      ;   #                  #######                            
+      14.  00:5187                      ;  # #   #####  #####  #       #    # ###### #    # #   # 
+      15.  00:5187                      ; #   #  #    # #    # #       ##   # #      ##  ##  # #  
+      16.  00:5187                      ;#     # #    # #    # #####   # #  # #####  # ## #   #   
+      17.  00:5187                      ;####### #    # #    # #       #  # # #      #    #   #   
+      18.  00:5187                      ;#     # #    # #    # #       #   ## #      #    #   #   
+      19.  00:5187                      ;#     # #####  #####  ####### #    # ###### #    #   #   
+      20.  00:5187                      
+      21.  00:5187                      
+      22.  00:5187                      ;C -  Actor ID
+      23.  00:5187                      ;B -  Parameter
+      24.  00:5187                      ;HL - H=X,L=Y 2D location
+      25.  00:5187                      ; return
+      26.  00:5187                      ;   [new_actor_ptr] - ptr actor str
+      27.  00:5187                      AddEnemy:	
+      28.  00:5187                      		;search iy on actors for space
+      29.  00:5187                      		;free slot is that one which:
+      30.  00:5187                      		; ACTOR.id==0 && ACTOR.ControlFlags bit7 is 0
+      31.  00:5187                      
+      32.  00:5187  FD 21 85 C3         		ld		iy,actors
+      33.  00:518B  11 40 00            		ld		de,ACTOR
+      34.  00:518E                      .loop:
+      35.  00:518E  FD 7E 00            		ld		a,(iy)
+      36.  00:5191  3C                          inc     a           ;#FF?
+      37.  00:5192  B7                  		or      a
+      38.  00:5193  C8                          ret     z
+      39.  00:5194  3D                          dec     a           ;0? free?
+      40.  00:5195  CA 9D 51            		jp		z,.check_bit7_ControlFlags   
+      41.  00:5198                      .next_slot:
+      42.  00:5198  FD 19                       add		iy,de
+      43.  00:519A  C3 8E 51                    jp      .loop
+      44.  00:519D                      
+      45.  00:519D                      .check_bit7_ControlFlags:
+      46.  00:519D                      		;check if ControlFlagsb bit7 is 0		
+      47.  00:519D  FD CB 11 7E         		bit		7,(iy+ACTOR.ControlFlags)
+      48.  00:51A1  20 F5               		jr		nz,.next_slot		;got back, search another slot
+      49.  00:51A3                      		;free slot found!
+      50.  00:51A3                      
+      51.  00:51A3                      ; *************************************
+      52.  00:51A3                      ; Adds Actor in a fixed struc position
+      53.  00:51A3                      ; *************************************
+      54.  00:51A3                      ;C -  Actor ID
+      55.  00:51A3                      ;B -  Parameter
+      56.  00:51A3                      ;HL - H=X,L=Y 2D location
+      57.  00:51A3                      ;iy - ptr struct
+      58.  00:51A3                      ; return
+      59.  00:51A3                      ;   [new_actor_ptr] - ptr actor str
+      60.  00:51A3                      AddFixedActor:
+      61.  00:51A3                      
+      62.  00:51A3                      .add_enemy1:		;leave this label, it's a way to create a new actor give already a free slot
+      63.  00:51A3  DD E5               		push    ix      ;(****)
+      64.  00:51A5                      
+      65.  00:51A5  FD 71 00            		ld		[iy + ACTOR.id],c
+      66.  00:51A8  FD 70 22            		ld		[iy + ACTOR.Parameter],b
+      67.  00:51AB  FD 74 04            		ld		[iy + ACTOR.X],h
+      68.  00:51AE  FD 75 02            		ld		[iy + ACTOR.Y],l
+      69.  00:51B1                      
+      70.  00:51B1  FD 22 0D C6         		ld		[new_actor_ptr],iy			;save return value
+      71.  00:51B5                      		;xor		a
+      72.  00:51B5                      		;ld		[iy + ACTOR.Moving],a								;default is not moving
+      73.  00:51B5                      
+      74.  00:51B5  79                  		ld		a,c
+      75.  00:51B6  3D                  		dec		a							;table start on index 1
+      76.  00:51B7                      
+      77.  00:51B7                      		;12*Val = 8*Val + 4*Val
+      78.  00:51B7                      /*		ld		h,0
+      79.  00:51B7                    ~ 		ld		l,a
+      80.  00:51B7                    ~ [2]		add		hl,hl		;4*Val
+      81.  00:51B7                    ~ 		ld		d,h
+      82.  00:51B7                    ~ 		ld		e,l			;de=4*Val
+      83.  00:51B7                    ~ 		add		hl,hl		;hl=8*Val		
+      84.  00:51B7                    ~ 		add		hl,de
+      85.  00:51B7                    ~ */		
+      86.  00:51B7  26 00               		ld		h,0
+      87.  00:51B9  6F                  		ld		l,a
+      88.  00:51BA  29 29 29 29         [4]		add		hl,hl		;x16
+      89.  00:51BE  11 DB 53            		ld		de,ActorSetupInfoTable
+      90.  00:51C1  19                  		add		hl,de		;hl source
+      91.  00:51C2                      		
+      92.  00:51C2  11 0F 00            		ld		de,ACTOR.Moving				;offset
+      93.  00:51C5  FD E5               		push	iy							;((*))
+      94.  00:51C7                      
+      95.  00:51C7  FD 19               		add		iy,de
+      96.  00:51C9  FD E5               		push	iy
+      97.  00:51CB  D1                  		pop		de			;de ready
+      98.  00:51CC                      
+      99.  00:51CC  01 0F 00            		ld		bc,15;14;12
+     100.  00:51CF  ED B0               		ldir				;copies al initial values from ACTOR.Moving to ACTOR.shape_info_ptr
+     101.  00:51D1                      
+     102.  00:51D1                      		;pop		iy
+     103.  00:51D1                      
+     104.  00:51D1                      
+     105.  00:51D1                              ;init actor
+     106.  00:51D1  21 CD 53                    ld      hl,init_enemy_by_id_table
+     107.  00:51D4                              ;ld      a,c
+     108.  00:51D4                      		;A had ActorId - 1
+     109.  00:51D4  3C                  		inc		a
+     110.  00:51D5  CD 60 43            		call	getPointerHL2A        
+     111.  00:51D8                              
+     112.  00:51D8                              
+     113.  00:51D8                              ;push    iy
+     114.  00:51D8  DD E1                       pop     ix						;((*))
+     115.  00:51DA                      
+     116.  00:51DA  11 DF 51                    ld      de,.return_address
+     117.  00:51DD  D5                          push    de
+     118.  00:51DE  E9                          jp      (hl)
+     119.  00:51DF                      
+     120.  00:51DF                      .return_address:
+     121.  00:51DF                      
+     122.  00:51DF                      
+     123.  00:51DF                          	;
+     124.  00:51DF                      		;------------------------------
+     125.  00:51DF                      		;save backgrounds (both pages) which enemy is going to be drawn & write enemy on both pages
+     126.  00:51DF  DD 7E 04            		ld		a,[ix+ACTOR.X]
+     127.  00:51E2  32 1D C0            		ld		[pxCartX],a
+     128.  00:51E5  DD 7E 02            		ld		a,[ix+ACTOR.Y]
+     129.  00:51E8  32 1E C0            		ld		[pxCartY],a
+     130.  00:51EB                      		;;;ld		ix,enemy1
+     131.  00:51EB  DD E5                       push    ix
+     132.  00:51ED  CD 24 48            		call	getObjectIsoFrom2dPx
+     133.  00:51F0                      		;[isoX][isoY] ready ... beware of the current page!!!
+     134.  00:51F0  DD E1               		pop     ix
+     135.  00:51F2                              
+     136.  00:51F2                      
+     137.  00:51F2                      /*
+     138.  00:51F2                    ~ 		ld		a,(current_page_writting)
+     139.  00:51F2                    ~ 		and		#01
+     140.  00:51F2                    ~ 		ld		b,a
+     141.  00:51F2                    ~ 		ld		[isoY+1],a	;higher byte top or low page
+     142.  00:51F2                    ~ 
+     143.  00:51F2                    ~ 		call	addObjectQueueIsoCoord
+     144.  00:51F2                    ~ 
+     145.  00:51F2                    ~ 		ld		a,b
+     146.  00:51F2                    ~ 		cpl
+     147.  00:51F2                    ~ 		and		#01
+     148.  00:51F2                    ~ 		ld		[isoY+1],a	;higher byte top or low page, the other page		
      149.  00:51F2                    ~ 
-     150.  00:51F2                    ~ 		ld		a,b
-     151.  00:51F2                    ~ 		cpl
-     152.  00:51F2                    ~ 		and		#01
-     153.  00:51F2                    ~ 		ld		[isoY+1],a	;higher byte top or low page, the other page		
-     154.  00:51F2                    ~ 
-     155.  00:51F2                    ~ 		call	addObjectQueueIsoCoord
-     156.  00:51F2                    ~ */
-     157.  00:51F2                      
-     158.  00:51F2  3A 04 C3            		ld		a,(current_page_writting)
-     159.  00:51F5  B7                  		or		a
-     160.  00:51F6  3A 20 C0            		ld		a,[isoX+1]
-     161.  00:51F9  47                  		ld		b,a
-     162.  00:51FA  28 06               		jr		z,.resetbit
-     163.  00:51FC                      ;.setbit			
-     164.  00:51FC  CB CF               		set		1,a
-     165.  00:51FE  CB 88               		res		1,b
-     166.  00:5200  18 04               		jr		1f
-     167.  00:5202                      .resetbit:
-     168.  00:5202  CB 8F               		res		1,a
-     169.  00:5204  CB C8               		set		1,b
-     170.  00:5206                      1:
-     171.  00:5206  32 20 C0            		ld		[isoX+1],a
-     172.  00:5209  CD 7C 45            		call	addObjectQueueIsoCoord
-     173.  00:520C                      
-     174.  00:520C  78                  		ld		a,b
-     175.  00:520D  32 20 C0            		ld		[isoX+1],a
-     176.  00:5210  CD 7C 45            		call	addObjectQueueIsoCoord
-     177.  00:5213                      
-     178.  00:5213                      
-     179.  00:5213  DD E1                       pop     ix      ;(****)
-     180.  00:5215  C9                  		ret
+     150.  00:51F2                    ~ 		call	addObjectQueueIsoCoord
+     151.  00:51F2                    ~ */
+     152.  00:51F2                      
+     153.  00:51F2  3A 04 C3            		ld		a,(current_page_writting)
+     154.  00:51F5  B7                  		or		a
+     155.  00:51F6  3A 20 C0            		ld		a,[isoX+1]
+     156.  00:51F9  47                  		ld		b,a
+     157.  00:51FA  28 06               		jr		z,.resetbit
+     158.  00:51FC                      ;.setbit			
+     159.  00:51FC  CB CF               		set		1,a
+     160.  00:51FE  CB 88               		res		1,b
+     161.  00:5200  18 04               		jr		1f
+     162.  00:5202                      .resetbit:
+     163.  00:5202  CB 8F               		res		1,a
+     164.  00:5204  CB C8               		set		1,b
+     165.  00:5206                      1:
+     166.  00:5206  32 20 C0            		ld		[isoX+1],a
+     167.  00:5209  CD 7C 45            		call	addObjectQueueIsoCoord
+     168.  00:520C                      
+     169.  00:520C  78                  		ld		a,b
+     170.  00:520D  32 20 C0            		ld		[isoX+1],a
+     171.  00:5210  CD 7C 45            		call	addObjectQueueIsoCoord
+     172.  00:5213                      
+     173.  00:5213                      
+     174.  00:5213  DD E1                       pop     ix      ;(****)
+     175.  00:5215  C9                  		ret
+     176.  00:5216                      
+     177.  00:5216                      
+     178.  00:5216                      
+     179.  00:5216                      
+     180.  00:5216                      
      181.  00:5216                      
      182.  00:5216                      
      183.  00:5216                      
      184.  00:5216                      
-     185.  00:5216                      
-     186.  00:5216                      
-     187.  00:5216                      
-     188.  00:5216                      
-     189.  00:5216                      
-     190.  00:5216                      ;######                   #                  #######                                      #                              
-     191.  00:5216                      ;#     # #    # #    #   # #   #      #      #       #    # ###### #    # # ######  ####  #        ####   ####  #  ####  
-     192.  00:5216                      ;#     # #    # ##   #  #   #  #      #      #       ##   # #      ##  ## # #      #      #       #    # #    # # #    # 
-     193.  00:5216                      ;######  #    # # #  # #     # #      #      #####   # #  # #####  # ## # # #####   ####  #       #    # #      # #      
-     194.  00:5216                      ;#   #   #    # #  # # ####### #      #      #       #  # # #      #    # # #           # #       #    # #  ### # #      
-     195.  00:5216                      ;#    #  #    # #   ## #     # #      #      #       #   ## #      #    # # #      #    # #       #    # #    # # #    # 
-     196.  00:5216                      ;#     #  ####  #    # #     # ###### ###### ####### #    # ###### #    # # ######  ####  #######  ####   ####  #  ####
-     197.  00:5216                      
-     198.  00:5216                      RunAllEnemiesLogic:
-     199.  00:5216  DD 21 05 C3         		ld		ix,player;laser;actors
-     200.  00:521A                      .loop:
-     201.  00:521A  DD 7E 00            		ld		a,(ix)
-     202.  00:521D  3C                  		inc		a					;#ff? end of the list?
-     203.  00:521E  C8                  		ret		z
-     204.  00:521F  DD CB 11 7E         		bit		7,(ix+ACTOR.ControlFlags)	;it's being killed?
-     205.  00:5223  20 1D               		jr		nz,1f
-     206.  00:5225  3D                  		dec		a					; if originally was 0, Z flag is set 
-     207.  00:5226  CA 3A 52            		jp		z,.next				; empty slot means , check next
-     208.  00:5229                      		
-     209.  00:5229  DD 7E 10            		ld		a,(ix+ACTOR.Life)
-     210.  00:522C  B7                  		or		a
-     211.  00:522D  C2 37 52            		jp		nz,.dontKill
-     212.  00:5230                      		;Kill
-     213.  00:5230  21 3A 52            		ld		hl,.next
-     214.  00:5233  E5                  		push	hl					;return after this jump
-     215.  00:5234  C3 92 53            		jp		KillEnemy			;first step of actor killing
-     216.  00:5237                      
-     217.  00:5237                      .dontKill:
-     218.  00:5237  CD 47 52            		call	RunEnemyLogic		;regular operation
-     219.  00:523A                      
-     220.  00:523A                      .next:
-     221.  00:523A                      
-     222.  00:523A  11 40 00            		ld		de,ACTOR	;so we don't need to keep DE value
-     223.  00:523D  DD 19               		add		ix,de
-     224.  00:523F  C3 1A 52            		jp		.loop
-     225.  00:5242                      
-     226.  00:5242                      1:
-     227.  00:5242  CD A1 53            		call	KillEnemyByEngine
-     228.  00:5245  18 F3               		jr		.next
+     185.  00:5216                      ;######                   #                  #######                                      #                              
+     186.  00:5216                      ;#     # #    # #    #   # #   #      #      #       #    # ###### #    # # ######  ####  #        ####   ####  #  ####  
+     187.  00:5216                      ;#     # #    # ##   #  #   #  #      #      #       ##   # #      ##  ## # #      #      #       #    # #    # # #    # 
+     188.  00:5216                      ;######  #    # # #  # #     # #      #      #####   # #  # #####  # ## # # #####   ####  #       #    # #      # #      
+     189.  00:5216                      ;#   #   #    # #  # # ####### #      #      #       #  # # #      #    # # #           # #       #    # #  ### # #      
+     190.  00:5216                      ;#    #  #    # #   ## #     # #      #      #       #   ## #      #    # # #      #    # #       #    # #    # # #    # 
+     191.  00:5216                      ;#     #  ####  #    # #     # ###### ###### ####### #    # ###### #    # # ######  ####  #######  ####   ####  #  ####
+     192.  00:5216                      
+     193.  00:5216                      RunAllEnemiesLogic:
+     194.  00:5216  DD 21 05 C3         		ld		ix,player;laser;actors
+     195.  00:521A                      .loop:
+     196.  00:521A  DD 7E 00            		ld		a,(ix)
+     197.  00:521D  3C                  		inc		a					;#ff? end of the list?
+     198.  00:521E  C8                  		ret		z
+     199.  00:521F  DD CB 11 7E         		bit		7,(ix+ACTOR.ControlFlags)	;it's being killed?
+     200.  00:5223  20 1D               		jr		nz,1f
+     201.  00:5225  3D                  		dec		a					; if originally was 0, Z flag is set 
+     202.  00:5226  CA 3A 52            		jp		z,.next				; empty slot means , check next
+     203.  00:5229                      		
+     204.  00:5229  DD 7E 10            		ld		a,(ix+ACTOR.Life)
+     205.  00:522C  B7                  		or		a
+     206.  00:522D  C2 37 52            		jp		nz,.dontKill
+     207.  00:5230                      		;Kill
+     208.  00:5230  21 3A 52            		ld		hl,.next
+     209.  00:5233  E5                  		push	hl					;return after this jump
+     210.  00:5234  C3 92 53            		jp		KillEnemy			;first step of actor killing
+     211.  00:5237                      
+     212.  00:5237                      .dontKill:
+     213.  00:5237  CD 47 52            		call	RunEnemyLogic		;regular operation
+     214.  00:523A                      
+     215.  00:523A                      .next:
+     216.  00:523A                      
+     217.  00:523A  11 40 00            		ld		de,ACTOR	;so we don't need to keep DE value
+     218.  00:523D  DD 19               		add		ix,de
+     219.  00:523F  C3 1A 52            		jp		.loop
+     220.  00:5242                      
+     221.  00:5242                      1:
+     222.  00:5242  CD A1 53            		call	KillEnemyByEngine
+     223.  00:5245  18 F3               		jr		.next
+     224.  00:5247                      
+     225.  00:5247                      
+     226.  00:5247                      
+     227.  00:5247                      
+     228.  00:5247                      
      229.  00:5247                      
      230.  00:5247                      
      231.  00:5247                      
-     232.  00:5247                      
-     233.  00:5247                      
-     234.  00:5247                      
-     235.  00:5247                      
-     236.  00:5247                      
-     237.  00:5247                      ;######                #######                            #                              
-     238.  00:5247                      ;#     # #    # #    # #       #    # ###### #    # #   # #        ####   ####  #  ####  
-     239.  00:5247                      ;#     # #    # ##   # #       ##   # #      ##  ##  # #  #       #    # #    # # #    # 
-     240.  00:5247                      ;######  #    # # #  # #####   # #  # #####  # ## #   #   #       #    # #      # #      
-     241.  00:5247                      ;#   #   #    # #  # # #       #  # # #      #    #   #   #       #    # #  ### # #      
-     242.  00:5247                      ;#    #  #    # #   ## #       #   ## #      #    #   #   #       #    # #    # # #    # 
-     243.  00:5247                      ;#     #  ####  #    # ####### #    # ###### #    #   #   #######  ####   ####  #  ####  
-     244.  00:5247                      RunEnemyLogic:
-     245.  00:5247                      		;common tasks
-     246.  00:5247  DD 34 1F            		inc     (ix+ACTOR.ANIM_CNT)
-     247.  00:524A                      
-     248.  00:524A                      		;if ScriptControlled, don't run its logic
-     249.  00:524A  DD CB 11 66         		bit		4,(ix+ACTOR.ControlFlags)			;what a nice instruction!
-     250.  00:524E  C2 5C 52            		jp		nz,.after_update_enemy_particular_logic		;do script engine stuff straight away if ScriptControlled
-     251.  00:5251                      		;
-     252.  00:5251  11 5C 52            		ld		de,.after_update_enemy_particular_logic
-     253.  00:5254  D5                  		push	de
-     254.  00:5255                      
-     255.  00:5255  DD 6E 13            		ld		l,(ix+ACTOR.update_logic_ptr+0)
-     256.  00:5258  DD 66 14            		ld		h,(ix+ACTOR.update_logic_ptr+1)		
-     257.  00:525B  E9                  		jp		(hl)
-     258.  00:525C                      
-     259.  00:525C                      .after_update_enemy_particular_logic:
-     260.  00:525C  DD CB 11 5E         		bit		3,[ix + ACTOR.ControlFlags]	; Human controlled? NZ-> yes
-     261.  00:5260  CC 6A 52            		call	z,MoveActor					; TODO: next code is MoveActor. Remove this jp
-     262.  00:5263                      
-     263.  00:5263  DD 6E 1B            		ld		l,(ix+ACTOR.update_scenes_ptr+0)
-     264.  00:5266  DD 66 1C            		ld		h,(ix+ACTOR.update_scenes_ptr+1)		
-     265.  00:5269                      
-     266.  00:5269  E9                  		jp		(hl)
-     267.  00:526A                      		
+     232.  00:5247                      ;######                #######                            #                              
+     233.  00:5247                      ;#     # #    # #    # #       #    # ###### #    # #   # #        ####   ####  #  ####  
+     234.  00:5247                      ;#     # #    # ##   # #       ##   # #      ##  ##  # #  #       #    # #    # # #    # 
+     235.  00:5247                      ;######  #    # # #  # #####   # #  # #####  # ## #   #   #       #    # #      # #      
+     236.  00:5247                      ;#   #   #    # #  # # #       #  # # #      #    #   #   #       #    # #  ### # #      
+     237.  00:5247                      ;#    #  #    # #   ## #       #   ## #      #    #   #   #       #    # #    # # #    # 
+     238.  00:5247                      ;#     #  ####  #    # ####### #    # ###### #    #   #   #######  ####   ####  #  ####  
+     239.  00:5247                      RunEnemyLogic:
+     240.  00:5247                      		;common tasks
+     241.  00:5247  DD 34 1F            		inc     (ix+ACTOR.ANIM_CNT)
+     242.  00:524A                      
+     243.  00:524A                      		;if ScriptControlled, don't run its logic
+     244.  00:524A  DD CB 11 66         		bit		4,(ix+ACTOR.ControlFlags)			;what a nice instruction!
+     245.  00:524E  C2 5C 52            		jp		nz,.after_update_enemy_particular_logic		;do script engine stuff straight away if ScriptControlled
+     246.  00:5251                      		;
+     247.  00:5251  11 5C 52            		ld		de,.after_update_enemy_particular_logic
+     248.  00:5254  D5                  		push	de
+     249.  00:5255                      
+     250.  00:5255  DD 6E 13            		ld		l,(ix+ACTOR.update_logic_ptr+0)
+     251.  00:5258  DD 66 14            		ld		h,(ix+ACTOR.update_logic_ptr+1)		
+     252.  00:525B  E9                  		jp		(hl)
+     253.  00:525C                      
+     254.  00:525C                      .after_update_enemy_particular_logic:
+     255.  00:525C  DD CB 11 5E         		bit		3,[ix + ACTOR.ControlFlags]	; Human controlled? NZ-> yes
+     256.  00:5260  CC 6A 52            		call	z,MoveActor					; TODO: next code is MoveActor. Remove this jp
+     257.  00:5263                      
+     258.  00:5263  DD 6E 1B            		ld		l,(ix+ACTOR.update_scenes_ptr+0)
+     259.  00:5266  DD 66 1C            		ld		h,(ix+ACTOR.update_scenes_ptr+1)		
+     260.  00:5269                      
+     261.  00:5269  E9                  		jp		(hl)
+     262.  00:526A                      		
+     263.  00:526A                      
+     264.  00:526A                      
+     265.  00:526A                      
+     266.  00:526A                      
+     267.  00:526A                      
      268.  00:526A                      
      269.  00:526A                      
      270.  00:526A                      
-     271.  00:526A                      
-     272.  00:526A                      
-     273.  00:526A                      
-     274.  00:526A                      
-     275.  00:526A                      
-     276.  00:526A                      ;#     #                            #
-     277.  00:526A                      ;##   ##   ####   #    #  ######   # #     ####    #####   ####   #####
-     278.  00:526A                      ;# # # #  #    #  #    #  #       #   #   #    #     #    #    #  #    #
-     279.  00:526A                      ;#  #  #  #    #  #    #  #####  #     #  #          #    #    #  #    #
-     280.  00:526A                      ;#     #  #    #  #    #  #      #######  #          #    #    #  #####
-     281.  00:526A                      ;#     #  #    #   #  #   #      #     #  #    #     #    #    #  #   #
-     282.  00:526A                      ;#     #   ####     ##    ###### #     #   ####      #     ####   #    #
-     283.  00:526A                      
-     284.  00:526A                      ;---------------------------------------------------------------------------
-     285.  00:526A                      ;
-     286.  00:526A                      ; Update the actor position adding its current speed values
-     287.  00:526A                      ;
-     288.  00:526A                      ; In:
-     289.  00:526A                      ;    IX = Pointer to actor
-     290.  00:526A                      ;---------------------------------------------------------------------------
-     291.  00:526A                      MoveActor:
-     292.  00:526A                                          ;bit     7, (ix+ACTOR.id)                   ; Bit 7 = Killed
-     293.  00:526A  DD 7E 00            					ld		a,(ix+ACTOR.id)
-     294.  00:526D  B7                  					or		a
-     295.  00:526E  C8                                      ret     z                              ; Is dying
-     296.  00:526F                      
-     297.  00:526F  DD 7E 0F                                ld      a, (ix+ACTOR.Moving)            ; 0=Does not move
-     298.  00:5272  A7                                      and     a
-     299.  00:5273  C8                                      ret     z                               ; Can't move
-     300.  00:5274                      .common:
-     301.  00:5274  06 02                                   ld      b, 2                            ; 2 iterations: Y and X
-     302.  00:5276  DD E5                                   push    ix                              ; Save pointer to actor
-     303.  00:5278                      
-     304.  00:5278                      MoveActor2:
-     305.  00:5278  DD 5E 05                                ld      e, (ix+ACTOR.SpeedYdec)
-     306.  00:527B  DD 56 06                                ld      d, (ix+ACTOR.SpeedY)            ; DE = Speed X or Y
-     307.  00:527E  DD 6E 01                                ld      l, (ix+ACTOR.Ydec)
-     308.  00:5281  DD 66 02                                ld      h, (ix+ACTOR.Y)                 ; HL = X or Y
-     309.  00:5284  19                                      add     hl, de
-     310.  00:5285  DD 75 01                                ld      (ix+ACTOR.Ydec), l
-     311.  00:5288  DD 74 02                                ld      (ix+ACTOR.Y), h                 ; Update X or Y
-     312.  00:528B                      
-     313.  00:528B  DD 23                                   inc     ix
-     314.  00:528D  DD 23                                   inc     ix                              ; Offset to X related variables
-     315.  00:528F  10 E7                                   djnz    MoveActor2
-     316.  00:5291                      
-     317.  00:5291  DD E1                                   pop     ix                              ; Restore pointer to actor
-     318.  00:5293  C9                                      ret	
+     271.  00:526A                      ;#     #                            #
+     272.  00:526A                      ;##   ##   ####   #    #  ######   # #     ####    #####   ####   #####
+     273.  00:526A                      ;# # # #  #    #  #    #  #       #   #   #    #     #    #    #  #    #
+     274.  00:526A                      ;#  #  #  #    #  #    #  #####  #     #  #          #    #    #  #    #
+     275.  00:526A                      ;#     #  #    #  #    #  #      #######  #          #    #    #  #####
+     276.  00:526A                      ;#     #  #    #   #  #   #      #     #  #    #     #    #    #  #   #
+     277.  00:526A                      ;#     #   ####     ##    ###### #     #   ####      #     ####   #    #
+     278.  00:526A                      
+     279.  00:526A                      ;---------------------------------------------------------------------------
+     280.  00:526A                      ;
+     281.  00:526A                      ; Update the actor position adding its current speed values
+     282.  00:526A                      ;
+     283.  00:526A                      ; In:
+     284.  00:526A                      ;    IX = Pointer to actor
+     285.  00:526A                      ;---------------------------------------------------------------------------
+     286.  00:526A                      MoveActor:
+     287.  00:526A                                          ;bit     7, (ix+ACTOR.id)                   ; Bit 7 = Killed
+     288.  00:526A  DD 7E 00            					ld		a,(ix+ACTOR.id)
+     289.  00:526D  B7                  					or		a
+     290.  00:526E  C8                                      ret     z                              ; Is dying
+     291.  00:526F                      
+     292.  00:526F  DD 7E 0F                                ld      a, (ix+ACTOR.Moving)            ; 0=Does not move
+     293.  00:5272  A7                                      and     a
+     294.  00:5273  C8                                      ret     z                               ; Can't move
+     295.  00:5274                      .common:
+     296.  00:5274  06 02                                   ld      b, 2                            ; 2 iterations: Y and X
+     297.  00:5276  DD E5                                   push    ix                              ; Save pointer to actor
+     298.  00:5278                      
+     299.  00:5278                      MoveActor2:
+     300.  00:5278  DD 5E 05                                ld      e, (ix+ACTOR.SpeedYdec)
+     301.  00:527B  DD 56 06                                ld      d, (ix+ACTOR.SpeedY)            ; DE = Speed X or Y
+     302.  00:527E  DD 6E 01                                ld      l, (ix+ACTOR.Ydec)
+     303.  00:5281  DD 66 02                                ld      h, (ix+ACTOR.Y)                 ; HL = X or Y
+     304.  00:5284  19                                      add     hl, de
+     305.  00:5285  DD 75 01                                ld      (ix+ACTOR.Ydec), l
+     306.  00:5288  DD 74 02                                ld      (ix+ACTOR.Y), h                 ; Update X or Y
+     307.  00:528B                      
+     308.  00:528B  DD 23                                   inc     ix
+     309.  00:528D  DD 23                                   inc     ix                              ; Offset to X related variables
+     310.  00:528F  10 E7                                   djnz    MoveActor2
+     311.  00:5291                      
+     312.  00:5291  DD E1                                   pop     ix                              ; Restore pointer to actor
+     313.  00:5293  C9                                      ret	
+     314.  00:5294                      
+     315.  00:5294                      
+     316.  00:5294                      
+     317.  00:5294                      
+     318.  00:5294                      
      319.  00:5294                      
      320.  00:5294                      
      321.  00:5294                      
      322.  00:5294                      
      323.  00:5294                      
      324.  00:5294                      
-     325.  00:5294                      
-     326.  00:5294                      
-     327.  00:5294                      
-     328.  00:5294                      
-     329.  00:5294                      
-     330.  00:5294                      ; #####                ######                                     #####                                                       
-     331.  00:5294                      ;#     # #    # #    # #     # #        ##   #   # ###### #####  #     #  ####  #      #      #  ####  #  ####  #    #  ####  
-     332.  00:5294                      ;#       #    # #   #  #     # #       #  #   # #  #      #    # #       #    # #      #      # #      # #    # ##   # #      
-     333.  00:5294                      ;#       ###### ####   ######  #      #    #   #   #####  #    # #       #    # #      #      #  ####  # #    # # #  #  ####  
-     334.  00:5294                      ;#       #    # #  #   #       #      ######   #   #      #####  #       #    # #      #      #      # # #    # #  # #      # 
-     335.  00:5294                      ;#     # #    # #   #  #       #      #    #   #   #      #   #  #     # #    # #      #      # #    # # #    # #   ## #    # 
-     336.  00:5294                      ; #####  #    # #    # #       ###### #    #   #   ###### #    #  #####   ####  ###### ###### #  ####  #  ####  #    #  ####
-     337.  00:5294                      ChkPlayerCollisions:
-     338.  00:5294  3A 0B C6            					ld		a,(playerDying)
-     339.  00:5297  B7                  					or		a
-     340.  00:5298  C0                  					ret		nz
-     341.  00:5299                      
-     342.  00:5299  FD 21 85 C3         					ld		iy,actors					
-     343.  00:529D  DD 21 05 C3         					ld		ix,player
-     344.  00:52A1                      					
-     345.  00:52A1                      .loop:
-     346.  00:52A1  FD 7E 00            					ld		a,(iy+ACTOR.id)
-     347.  00:52A4  3C                  					inc		a							;#ff?
-     348.  00:52A5  C8                  					ret		z
-     349.  00:52A6  3D                  					dec		a							;0?
-     350.  00:52A7  28 29               					jr		z,.next
-     351.  00:52A9  FD CB 11 6E         					bit     5, (iy+ACTOR.ControlFlags) 	;bit5, check player collision with this actor
-     352.  00:52AD  28 23               					jr		z,.next
-     353.  00:52AF                      					; In:
-     354.  00:52AF                      					;   IX = Pointer to prota structure
-     355.  00:52AF                      					;   IY = Pointer to enemy structure
-     356.  00:52AF  CD 4C 53            					call	ChkProtaHitByEnemy
-     357.  00:52B2                      					; Out:
-     358.  00:52B2                      					;	NC = no collision , C = collision
-     359.  00:52B2                      					;;;;;;ahora si se mata al prota y al enemigo o no etc
-     360.  00:52B2  30 1E               					jr		nc,.next
-     361.  00:52B4                      					;so there is contact player/actor
-     362.  00:52B4                      					;two options: usable or kill it
-     363.  00:52B4                      					;
-     364.  00:52B4                      					;check usable: bit2 and usable button , if not, kill
-     365.  00:52B4  FD CB 11 56         					bit     2, (iy+ACTOR.ControlFlags)
-     366.  00:52B8  28 0D               					jr		z,.kill
-     367.  00:52BA  3A 0B C0            					ld		a,(control_status)			;1s2TRLDU
-     368.  00:52BD  CB 6F               					bit		5,a							;second trigger
-     369.  00:52BF  28 11               					jr		z,.next						;if not pressed, player is not killed, just check next actor
-     370.  00:52C1  FD 4E 1D            					ld		c,(iy+ACTOR.usable_script_table_index) ; script to be Run when this actor is going to be 'used'
-     371.  00:52C4  C3 43 5A            					jp		hook_script_thread
-     372.  00:52C7                      					
-     373.  00:52C7                      					;jr		$ ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-     374.  00:52C7                      
-     375.  00:52C7                      .kill:
-     376.  00:52C7                      					;;; prota is killed				
-     377.  00:52C7  3E 01               					ld		a,1
-     378.  00:52C9  32 0B C6            					ld		(playerDying),a
-     379.  00:52CC  CD 8F 43            					call	nextStatus
-     380.  00:52CF  C3 92 53            					jp		KillEnemy		;removes player	and calls its been killed handler				
-     381.  00:52D2                      
-     382.  00:52D2                      					;jp		EnemyRegularKill	;shows explosion
-     383.  00:52D2                      
-     384.  00:52D2                      .next:
-     385.  00:52D2  11 40 00            					ld		de,ACTOR
-     386.  00:52D5  FD 19               					add		iy,de
-     387.  00:52D7  18 C8               					jr		.loop
+     325.  00:5294                      ; #####                ######                                     #####                                                       
+     326.  00:5294                      ;#     # #    # #    # #     # #        ##   #   # ###### #####  #     #  ####  #      #      #  ####  #  ####  #    #  ####  
+     327.  00:5294                      ;#       #    # #   #  #     # #       #  #   # #  #      #    # #       #    # #      #      # #      # #    # ##   # #      
+     328.  00:5294                      ;#       ###### ####   ######  #      #    #   #   #####  #    # #       #    # #      #      #  ####  # #    # # #  #  ####  
+     329.  00:5294                      ;#       #    # #  #   #       #      ######   #   #      #####  #       #    # #      #      #      # # #    # #  # #      # 
+     330.  00:5294                      ;#     # #    # #   #  #       #      #    #   #   #      #   #  #     # #    # #      #      # #    # # #    # #   ## #    # 
+     331.  00:5294                      ; #####  #    # #    # #       ###### #    #   #   ###### #    #  #####   ####  ###### ###### #  ####  #  ####  #    #  ####
+     332.  00:5294                      ChkPlayerCollisions:
+     333.  00:5294  3A 0B C6            					ld		a,(playerDying)
+     334.  00:5297  B7                  					or		a
+     335.  00:5298  C0                  					ret		nz
+     336.  00:5299                      
+     337.  00:5299  FD 21 85 C3         					ld		iy,actors					
+     338.  00:529D  DD 21 05 C3         					ld		ix,player
+     339.  00:52A1                      					
+     340.  00:52A1                      .loop:
+     341.  00:52A1  FD 7E 00            					ld		a,(iy+ACTOR.id)
+     342.  00:52A4  3C                  					inc		a							;#ff?
+     343.  00:52A5  C8                  					ret		z
+     344.  00:52A6  3D                  					dec		a							;0?
+     345.  00:52A7  28 29               					jr		z,.next
+     346.  00:52A9  FD CB 11 6E         					bit     5, (iy+ACTOR.ControlFlags) 	;bit5, check player collision with this actor
+     347.  00:52AD  28 23               					jr		z,.next
+     348.  00:52AF                      					; In:
+     349.  00:52AF                      					;   IX = Pointer to prota structure
+     350.  00:52AF                      					;   IY = Pointer to enemy structure
+     351.  00:52AF  CD 4C 53            					call	ChkProtaHitByEnemy
+     352.  00:52B2                      					; Out:
+     353.  00:52B2                      					;	NC = no collision , C = collision
+     354.  00:52B2                      					;;;;;;ahora si se mata al prota y al enemigo o no etc
+     355.  00:52B2  30 1E               					jr		nc,.next
+     356.  00:52B4                      					;so there is contact player/actor
+     357.  00:52B4                      					;two options: usable or kill it
+     358.  00:52B4                      					;
+     359.  00:52B4                      					;check usable: bit2 and usable button , if not, kill
+     360.  00:52B4  FD CB 11 56         					bit     2, (iy+ACTOR.ControlFlags)
+     361.  00:52B8  28 0D               					jr		z,.kill
+     362.  00:52BA  3A 0B C0            					ld		a,(control_status)			;1s2TRLDU
+     363.  00:52BD  CB 6F               					bit		5,a							;second trigger
+     364.  00:52BF  28 11               					jr		z,.next						;if not pressed, player is not killed, just check next actor
+     365.  00:52C1  FD 4E 1D            					ld		c,(iy+ACTOR.usable_script_table_index) ; script to be Run when this actor is going to be 'used'
+     366.  00:52C4  C3 43 5A            					jp		hook_script_thread
+     367.  00:52C7                      					
+     368.  00:52C7                      					;jr		$ ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+     369.  00:52C7                      
+     370.  00:52C7                      .kill:
+     371.  00:52C7                      					;;; prota is killed				
+     372.  00:52C7  3E 01               					ld		a,1
+     373.  00:52C9  32 0B C6            					ld		(playerDying),a
+     374.  00:52CC  CD 8F 43            					call	nextStatus
+     375.  00:52CF  C3 92 53            					jp		KillEnemy		;removes player	and calls its been killed handler				
+     376.  00:52D2                      
+     377.  00:52D2                      					;jp		EnemyRegularKill	;shows explosion
+     378.  00:52D2                      
+     379.  00:52D2                      .next:
+     380.  00:52D2  11 40 00            					ld		de,ACTOR
+     381.  00:52D5  FD 19               					add		iy,de
+     382.  00:52D7  18 C8               					jr		.loop
+     383.  00:52D9                      
+     384.  00:52D9                      
+     385.  00:52D9                      
+     386.  00:52D9                      
+     387.  00:52D9                      
      388.  00:52D9                      
      389.  00:52D9                      
      390.  00:52D9                      
      391.  00:52D9                      
      392.  00:52D9                      
-     393.  00:52D9                      
-     394.  00:52D9                      
-     395.  00:52D9                      
-     396.  00:52D9                      
-     397.  00:52D9                      
-     398.  00:52D9                      ; Thinner version of ChkPlayerCollisions
-     399.  00:52D9                      ; point to analize BC
-     400.  00:52D9                      ; B = X
-     401.  00:52D9                      ; C = Y
-     402.  00:52D9                      ; ret
-     403.  00:52D9                      ;		NC - there is NO contact, C - there is contact
-     404.  00:52D9                      ChkPlayerCollisionsToDontStepOnOtherActors:
-     405.  00:52D9  FD 21 85 C3         					ld		iy,actors								
-     406.  00:52DD                      .loop:
-     407.  00:52DD  FD 7E 00            					ld		a,(iy+ACTOR.id)
-     408.  00:52E0  3C                  					inc		a							;#ff?
-     409.  00:52E1  C8                  					ret		z							;NC is set if a was #FF before inc a
-     410.  00:52E2                      ;					dec		a							;0? skip itself TODO: remove this!!!
-     411.  00:52E2                      ;					jr		z,.next
-     412.  00:52E2  FD CB 11 6E         					bit     5, (iy+ACTOR.ControlFlags) 	;bit5, check player collision with this actor
-     413.  00:52E6  28 04               					jr		z,.next
-     414.  00:52E8                      					; In:
-     415.  00:52E8                      					;   IX = Pointer to prota structure
-     416.  00:52E8                      					;   IY = Pointer to enemy structure
-     417.  00:52E8  CD 72 53            					call	ChkPointXYHitByEnemy
-     418.  00:52EB                      					
-     419.  00:52EB                      					; Out:
-     420.  00:52EB                      					;	NC = no collision , C = collision
-     421.  00:52EB                      					
-     422.  00:52EB  D8                  					ret		c				;exit if collision, returning C
-     423.  00:52EC                      
-     424.  00:52EC                      .next:
-     425.  00:52EC  11 40 00            					ld		de,ACTOR
-     426.  00:52EF  FD 19               					add		iy,de
-     427.  00:52F1  18 EA               					jr		.loop
+     393.  00:52D9                      ; Thinner version of ChkPlayerCollisions
+     394.  00:52D9                      ; point to analize BC
+     395.  00:52D9                      ; B = X
+     396.  00:52D9                      ; C = Y
+     397.  00:52D9                      ; ret
+     398.  00:52D9                      ;		NC - there is NO contact, C - there is contact
+     399.  00:52D9                      ChkPlayerCollisionsToDontStepOnOtherActors:
+     400.  00:52D9  FD 21 85 C3         					ld		iy,actors								
+     401.  00:52DD                      .loop:
+     402.  00:52DD  FD 7E 00            					ld		a,(iy+ACTOR.id)
+     403.  00:52E0  3C                  					inc		a							;#ff?
+     404.  00:52E1  C8                  					ret		z							;NC is set if a was #FF before inc a
+     405.  00:52E2                      ;					dec		a							;0? skip itself TODO: remove this!!!
+     406.  00:52E2                      ;					jr		z,.next
+     407.  00:52E2  FD CB 11 6E         					bit     5, (iy+ACTOR.ControlFlags) 	;bit5, check player collision with this actor
+     408.  00:52E6  28 04               					jr		z,.next
+     409.  00:52E8                      					; In:
+     410.  00:52E8                      					;   IX = Pointer to prota structure
+     411.  00:52E8                      					;   IY = Pointer to enemy structure
+     412.  00:52E8  CD 72 53            					call	ChkPointXYHitByEnemy
+     413.  00:52EB                      					
+     414.  00:52EB                      					; Out:
+     415.  00:52EB                      					;	NC = no collision , C = collision
+     416.  00:52EB                      					
+     417.  00:52EB  D8                  					ret		c				;exit if collision, returning C
+     418.  00:52EC                      
+     419.  00:52EC                      .next:
+     420.  00:52EC  11 40 00            					ld		de,ACTOR
+     421.  00:52EF  FD 19               					add		iy,de
+     422.  00:52F1  18 EA               					jr		.loop
+     423.  00:52F3                      
+     424.  00:52F3                      
+     425.  00:52F3                      
+     426.  00:52F3                      
+     427.  00:52F3                      
      428.  00:52F3                      
      429.  00:52F3                      
      430.  00:52F3                      
@@ -5476,244 +5476,244 @@ Errors: 0
      440.  00:52F3                      
      441.  00:52F3                      
      442.  00:52F3                      
-     443.  00:52F3                      
-     444.  00:52F3                      
-     445.  00:52F3                      
-     446.  00:52F3                      
-     447.  00:52F3                      
-     448.  00:52F3                      ; #####                ######                                     #####                             
-     449.  00:52F3                      ;#     # #    # #    # #     # #        ##   #   # ###### #####  #     # #    #  ####  #####  ####  
-     450.  00:52F3                      ;#       #    # #   #  #     # #       #  #   # #  #      #    # #       #    # #    #   #   #      
-     451.  00:52F3                      ;#       ###### ####   ######  #      #    #   #   #####  #    #  #####  ###### #    #   #    ####  
-     452.  00:52F3                      ;#       #    # #  #   #       #      ######   #   #      #####        # #    # #    #   #        # 
-     453.  00:52F3                      ;#     # #    # #   #  #       #      #    #   #   #      #   #  #     # #    # #    #   #   #    # 
-     454.  00:52F3                      ; #####  #    # #    # #       ###### #    #   #   ###### #    #  #####  #    #  ####    #    ####  
-     455.  00:52F3                      
-     456.  00:52F3                      ChkPlayerShots:
-     457.  00:52F3  DD 21 45 C3         					ld		ix,laser					;just one at the moment!
-     458.  00:52F7                      					;take info about damage etc
-     459.  00:52F7  DD 7E 00            					ld		a,(ix+ACTOR.id)
-     460.  00:52FA  B7                  					or		a
-     461.  00:52FB  C8                  					ret		z							;ret if not in use. Eventually we could have more shots!
-     462.  00:52FC                      
-     463.  00:52FC                      					;check on all active enemy actors
-     464.  00:52FC  FD 21 85 C3         					ld		iy,actors
-     465.  00:5300                      .loop:
-     466.  00:5300  FD 7E 00            					ld		a,(iy+ACTOR.id)
-     467.  00:5303  3C                  					inc		a							;#ff?
-     468.  00:5304  C8                  					ret		z
-     469.  00:5305  3D                  					dec		a							;0?
-     470.  00:5306  28 0F               					jr		z,.next
-     471.  00:5308  FD CB 11 76                             bit     6, (iy+ACTOR.ControlFlags)     ; b6 = Check player shots
-     472.  00:530C  28 09                                   jr    	z,.next                        ; This actor is not affected by player's shots
-     473.  00:530E                      
-     474.  00:530E                      
-     475.  00:530E  CD 1F 53            					call	ChkEneHitByShot
-     476.  00:5311                      					; C means collision, NC no collision
-     477.  00:5311  DC 45 53            					call	c,ManageShotCollision
-     478.  00:5314                      					;	NC - shot still alive, C - kill shot
-     479.  00:5314                      					; ix - shot structure
-     480.  00:5314  DA 92 53            					jp		c,KillEnemy					;Kill shot and exits this ChkPlayerShots
-     481.  00:5317                      														;Be careful if we've got more than one player shot!
-     482.  00:5317                      
-     483.  00:5317                      .next:
-     484.  00:5317  11 40 00            					ld		de,ACTOR
-     485.  00:531A  FD 19               					add		iy,de
-     486.  00:531C  18 E2               					jr		.loop
-     487.  00:531E                      
-     488.  00:531E  C9                  					ret
+     443.  00:52F3                      ; #####                ######                                     #####                             
+     444.  00:52F3                      ;#     # #    # #    # #     # #        ##   #   # ###### #####  #     # #    #  ####  #####  ####  
+     445.  00:52F3                      ;#       #    # #   #  #     # #       #  #   # #  #      #    # #       #    # #    #   #   #      
+     446.  00:52F3                      ;#       ###### ####   ######  #      #    #   #   #####  #    #  #####  ###### #    #   #    ####  
+     447.  00:52F3                      ;#       #    # #  #   #       #      ######   #   #      #####        # #    # #    #   #        # 
+     448.  00:52F3                      ;#     # #    # #   #  #       #      #    #   #   #      #   #  #     # #    # #    #   #   #    # 
+     449.  00:52F3                      ; #####  #    # #    # #       ###### #    #   #   ###### #    #  #####  #    #  ####    #    ####  
+     450.  00:52F3                      
+     451.  00:52F3                      ChkPlayerShots:
+     452.  00:52F3  DD 21 45 C3         					ld		ix,laser					;just one at the moment!
+     453.  00:52F7                      					;take info about damage etc
+     454.  00:52F7  DD 7E 00            					ld		a,(ix+ACTOR.id)
+     455.  00:52FA  B7                  					or		a
+     456.  00:52FB  C8                  					ret		z							;ret if not in use. Eventually we could have more shots!
+     457.  00:52FC                      
+     458.  00:52FC                      					;check on all active enemy actors
+     459.  00:52FC  FD 21 85 C3         					ld		iy,actors
+     460.  00:5300                      .loop:
+     461.  00:5300  FD 7E 00            					ld		a,(iy+ACTOR.id)
+     462.  00:5303  3C                  					inc		a							;#ff?
+     463.  00:5304  C8                  					ret		z
+     464.  00:5305  3D                  					dec		a							;0?
+     465.  00:5306  28 0F               					jr		z,.next
+     466.  00:5308  FD CB 11 76                             bit     6, (iy+ACTOR.ControlFlags)     ; b6 = Check player shots
+     467.  00:530C  28 09                                   jr    	z,.next                        ; This actor is not affected by player's shots
+     468.  00:530E                      
+     469.  00:530E                      
+     470.  00:530E  CD 1F 53            					call	ChkEneHitByShot
+     471.  00:5311                      					; C means collision, NC no collision
+     472.  00:5311  DC 45 53            					call	c,ManageShotCollision
+     473.  00:5314                      					;	NC - shot still alive, C - kill shot
+     474.  00:5314                      					; ix - shot structure
+     475.  00:5314  DA 92 53            					jp		c,KillEnemy					;Kill shot and exits this ChkPlayerShots
+     476.  00:5317                      														;Be careful if we've got more than one player shot!
+     477.  00:5317                      
+     478.  00:5317                      .next:
+     479.  00:5317  11 40 00            					ld		de,ACTOR
+     480.  00:531A  FD 19               					add		iy,de
+     481.  00:531C  18 E2               					jr		.loop
+     482.  00:531E                      
+     483.  00:531E  C9                  					ret
+     484.  00:531F                      
+     485.  00:531F                      
+     486.  00:531F                      
+     487.  00:531F                      
+     488.  00:531F                      
      489.  00:531F                      
      490.  00:531F                      
      491.  00:531F                      
      492.  00:531F                      
-     493.  00:531F                      
-     494.  00:531F                      
-     495.  00:531F                      
-     496.  00:531F                      
-     497.  00:531F                      
-     498.  00:531F                      ; #####                #######               #     #         ######         #####                      
-     499.  00:531F                      ;#     # #    # #    # #       #    # ###### #     # # ##### #     # #   # #     # #    #  ####  ##### 
-     500.  00:531F                      ;#       #    # #   #  #       ##   # #      #     # #   #   #     #  # #  #       #    # #    #   #   
-     501.  00:531F                      ;#       ###### ####   #####   # #  # #####  ####### #   #   ######    #    #####  ###### #    #   #   
-     502.  00:531F                      ;#       #    # #  #   #       #  # # #      #     # #   #   #     #   #         # #    # #    #   #   
-     503.  00:531F                      ;#     # #    # #   #  #       #   ## #      #     # #   #   #     #   #   #     # #    # #    #   #   
-     504.  00:531F                      ; #####  #    # #    # ####### #    # ###### #     # #   #   ######    #    #####  #    #  ####    #
-     505.  00:531F                      
-     506.  00:531F                      ;----------------------------------------------------------------------------
-     507.  00:531F                      ;
-     508.  00:531F                      ; Check if a enemy is hit by a weapon
-     509.  00:531F                      ;
-     510.  00:531F                      ; In:
-     511.  00:531F                      ;   IX = Pointer to player shot structure
-     512.  00:531F                      ;   IY = Pointer to enemy structure
-     513.  00:531F                      ; Out:
-     514.  00:531F                      ;	NC = no collision , C = collision
-     515.  00:531F                      ;----------------------------------------------------------------------------
-     516.  00:531F                      
-     517.  00:531F                      ChkEneHitByShot:    
-     518.  00:531F  FD 6E 19            					ld		l,(iy+ACTOR.shape_info_ptr+0)
-     519.  00:5322  FD 66 1A            					ld		h,(iy+ACTOR.shape_info_ptr+1)
-     520.  00:5325                      					;out if #ffff, actually if just h==#ff
-     521.  00:5325  24                  					inc		h
-     522.  00:5326  C8                  					ret		z			;out if h==#ff	and NC no collision
-     523.  00:5327  25                  					dec		h
-     524.  00:5328                      
-     525.  00:5328  FD 7E 02                                ld      a, (iy+ACTOR.Y)                 ; Enemy Y
-     526.  00:532B  86                                      add     a, (hl)                         ; Actor shape offsetY
-     527.  00:532C  23                                      inc     hl
-     528.  00:532D  DD 96 02                                sub     (ix+ACTOR.Y)              		; Shot Y
-     529.  00:5330  30 02                                   jr      nc, ChkEnemyHitByShot2
-     530.  00:5332                      
-     531.  00:5332  ED 44                                   neg
-     532.  00:5334                      
-     533.  00:5334                      ChkEnemyHitByShot2: 
-     534.  00:5334  BE                                      cp      (hl)                            ; Detection area radious Y (NY / 2)
-     535.  00:5335  D0                                      ret     nc                              ; Different Y range
-     536.  00:5336                      															; C means collision, NC no collision
-     537.  00:5336                      
-     538.  00:5336  23                                      inc     hl
-     539.  00:5337  FD 7E 04                                ld      a, (iy+ACTOR.X)                 ; Enemy X
-     540.  00:533A  86                                      add     a, (hl)                         ; Add shape/size offset X
-     541.  00:533B  23                                      inc     hl
-     542.  00:533C  DD 96 04                                sub     (ix+ACTOR.X)
-     543.  00:533F  30 02                                   jr      nc, ChkEnemyHitByShot3
-     544.  00:5341                      
-     545.  00:5341  ED 44                                   neg
-     546.  00:5343                      
-     547.  00:5343                      ChkEnemyHitByShot3: 
-     548.  00:5343  BE                                      cp      (hl)                            ; Shape radious X
-     549.  00:5344  C9                                      ret										; C means collision, NC no collision
-     550.  00:5345                      					;ret     nc                             ; Different X range
-     551.  00:5345                      
-     552.  00:5345                      
-     553.  00:5345                      
-     554.  00:5345                      
-     555.  00:5345                      ;callee must use RET to return to ManageShotCollision caller
-     556.  00:5345                      ; iy - actor enemy structure
-     557.  00:5345                      ; ix - player bullet
-     558.  00:5345                      ;ret 
-     559.  00:5345                      ;	NC - shot still alive, C - kill shot
-     560.  00:5345                      ManageShotCollision:
-     561.  00:5345  FD 6E 17            				ld		l,(iy+ACTOR.shot_collision_ptr+0)
-     562.  00:5348  FD 66 18            				ld		h,(iy+ACTOR.shot_collision_ptr+1)
-     563.  00:534B  E9                  				jp		(hl)
+     493.  00:531F                      ; #####                #######               #     #         ######         #####                      
+     494.  00:531F                      ;#     # #    # #    # #       #    # ###### #     # # ##### #     # #   # #     # #    #  ####  ##### 
+     495.  00:531F                      ;#       #    # #   #  #       ##   # #      #     # #   #   #     #  # #  #       #    # #    #   #   
+     496.  00:531F                      ;#       ###### ####   #####   # #  # #####  ####### #   #   ######    #    #####  ###### #    #   #   
+     497.  00:531F                      ;#       #    # #  #   #       #  # # #      #     # #   #   #     #   #         # #    # #    #   #   
+     498.  00:531F                      ;#     # #    # #   #  #       #   ## #      #     # #   #   #     #   #   #     # #    # #    #   #   
+     499.  00:531F                      ; #####  #    # #    # ####### #    # ###### #     # #   #   ######    #    #####  #    #  ####    #
+     500.  00:531F                      
+     501.  00:531F                      ;----------------------------------------------------------------------------
+     502.  00:531F                      ;
+     503.  00:531F                      ; Check if a enemy is hit by a weapon
+     504.  00:531F                      ;
+     505.  00:531F                      ; In:
+     506.  00:531F                      ;   IX = Pointer to player shot structure
+     507.  00:531F                      ;   IY = Pointer to enemy structure
+     508.  00:531F                      ; Out:
+     509.  00:531F                      ;	NC = no collision , C = collision
+     510.  00:531F                      ;----------------------------------------------------------------------------
+     511.  00:531F                      
+     512.  00:531F                      ChkEneHitByShot:    
+     513.  00:531F  FD 6E 19            					ld		l,(iy+ACTOR.shape_info_ptr+0)
+     514.  00:5322  FD 66 1A            					ld		h,(iy+ACTOR.shape_info_ptr+1)
+     515.  00:5325                      					;out if #ffff, actually if just h==#ff
+     516.  00:5325  24                  					inc		h
+     517.  00:5326  C8                  					ret		z			;out if h==#ff	and NC no collision
+     518.  00:5327  25                  					dec		h
+     519.  00:5328                      
+     520.  00:5328  FD 7E 02                                ld      a, (iy+ACTOR.Y)                 ; Enemy Y
+     521.  00:532B  86                                      add     a, (hl)                         ; Actor shape offsetY
+     522.  00:532C  23                                      inc     hl
+     523.  00:532D  DD 96 02                                sub     (ix+ACTOR.Y)              		; Shot Y
+     524.  00:5330  30 02                                   jr      nc, ChkEnemyHitByShot2
+     525.  00:5332                      
+     526.  00:5332  ED 44                                   neg
+     527.  00:5334                      
+     528.  00:5334                      ChkEnemyHitByShot2: 
+     529.  00:5334  BE                                      cp      (hl)                            ; Detection area radious Y (NY / 2)
+     530.  00:5335  D0                                      ret     nc                              ; Different Y range
+     531.  00:5336                      															; C means collision, NC no collision
+     532.  00:5336                      
+     533.  00:5336  23                                      inc     hl
+     534.  00:5337  FD 7E 04                                ld      a, (iy+ACTOR.X)                 ; Enemy X
+     535.  00:533A  86                                      add     a, (hl)                         ; Add shape/size offset X
+     536.  00:533B  23                                      inc     hl
+     537.  00:533C  DD 96 04                                sub     (ix+ACTOR.X)
+     538.  00:533F  30 02                                   jr      nc, ChkEnemyHitByShot3
+     539.  00:5341                      
+     540.  00:5341  ED 44                                   neg
+     541.  00:5343                      
+     542.  00:5343                      ChkEnemyHitByShot3: 
+     543.  00:5343  BE                                      cp      (hl)                            ; Shape radious X
+     544.  00:5344  C9                                      ret										; C means collision, NC no collision
+     545.  00:5345                      					;ret     nc                             ; Different X range
+     546.  00:5345                      
+     547.  00:5345                      
+     548.  00:5345                      
+     549.  00:5345                      
+     550.  00:5345                      ;callee must use RET to return to ManageShotCollision caller
+     551.  00:5345                      ; iy - actor enemy structure
+     552.  00:5345                      ; ix - player bullet
+     553.  00:5345                      ;ret 
+     554.  00:5345                      ;	NC - shot still alive, C - kill shot
+     555.  00:5345                      ManageShotCollision:
+     556.  00:5345  FD 6E 17            				ld		l,(iy+ACTOR.shot_collision_ptr+0)
+     557.  00:5348  FD 66 18            				ld		h,(iy+ACTOR.shot_collision_ptr+1)
+     558.  00:534B  E9                  				jp		(hl)
+     559.  00:534C                      
+     560.  00:534C                      				
+     561.  00:534C                      
+     562.  00:534C                      
+     563.  00:534C                      
      564.  00:534C                      
-     565.  00:534C                      				
-     566.  00:534C                      
-     567.  00:534C                      
-     568.  00:534C                      
-     569.  00:534C                      
-     570.  00:534C                      
-     571.  00:534C                      ;----------------------------------------------------------------------------
-     572.  00:534C                      ;
-     573.  00:534C                      ; Check if a prota is hit by enemy
-     574.  00:534C                      ;
-     575.  00:534C                      ; In:
-     576.  00:534C                      ;   IX = Pointer to prota structure
-     577.  00:534C                      ;   IY = Pointer to enemy structure
-     578.  00:534C                      ; Out:
-     579.  00:534C                      ;	NC = no collision , C = collision
-     580.  00:534C                      ;----------------------------------------------------------------------------
-     581.  00:534C                      ChkProtaHitByEnemy:
-     582.  00:534C  FD 6E 19            					ld		l,(iy+ACTOR.shape_info_ptr+0)
-     583.  00:534F  FD 66 1A            					ld		h,(iy+ACTOR.shape_info_ptr+1)
-     584.  00:5352                      					;out if #ffff, actually if just h==#ff
-     585.  00:5352  24                  					inc		h
-     586.  00:5353  C8                  					ret		z			;out if h==#ff	and NC no collision
-     587.  00:5354  25                  					dec		h
-     588.  00:5355                      
-     589.  00:5355  FD 7E 02                                ld      a, (iy+ACTOR.Y)                 ; Enemy Y
-     590.  00:5358  86                                      add     a, (hl)                         ; Actor shape offsetY
-     591.  00:5359  23                                      inc     hl
-     592.  00:535A  DD 96 02                                sub     (ix+ACTOR.Y)              		; Prota Y
-     593.  00:535D  30 02                                   jr      nc, ChkProtaHitByEnemy2
-     594.  00:535F                      
-     595.  00:535F  ED 44                                   neg
-     596.  00:5361                      
-     597.  00:5361                      ChkProtaHitByEnemy2: 
-     598.  00:5361  BE                                      cp      (hl)                            ; Detection area radious Y (NY / 2)
-     599.  00:5362  D0                                      ret     nc                              ; Different Y range
-     600.  00:5363                      															; C means collision, NC no collision
-     601.  00:5363                      
-     602.  00:5363  23                                      inc     hl
-     603.  00:5364  FD 7E 04                                ld      a, (iy+ACTOR.X)                 ; Enemy X
-     604.  00:5367  86                                      add     a, (hl)                         ; Add shape/size offset X
-     605.  00:5368  23                                      inc     hl
-     606.  00:5369  DD 96 04                                sub     (ix+ACTOR.X)					; Prota X
-     607.  00:536C  30 02                                   jr      nc, ChkProtaHitByEnemy3
-     608.  00:536E                      
-     609.  00:536E  ED 44                                   neg
-     610.  00:5370                      
-     611.  00:5370                      ChkProtaHitByEnemy3: 
-     612.  00:5370  BE                                      cp      (hl)                            ; Shape radious X
-     613.  00:5371  C9                                      ret										; C means collision, NC no collision
-     614.  00:5372                      					;ret     nc                             ; Different X range
+     565.  00:534C                      
+     566.  00:534C                      ;----------------------------------------------------------------------------
+     567.  00:534C                      ;
+     568.  00:534C                      ; Check if a prota is hit by enemy
+     569.  00:534C                      ;
+     570.  00:534C                      ; In:
+     571.  00:534C                      ;   IX = Pointer to prota structure
+     572.  00:534C                      ;   IY = Pointer to enemy structure
+     573.  00:534C                      ; Out:
+     574.  00:534C                      ;	NC = no collision , C = collision
+     575.  00:534C                      ;----------------------------------------------------------------------------
+     576.  00:534C                      ChkProtaHitByEnemy:
+     577.  00:534C  FD 6E 19            					ld		l,(iy+ACTOR.shape_info_ptr+0)
+     578.  00:534F  FD 66 1A            					ld		h,(iy+ACTOR.shape_info_ptr+1)
+     579.  00:5352                      					;out if #ffff, actually if just h==#ff
+     580.  00:5352  24                  					inc		h
+     581.  00:5353  C8                  					ret		z			;out if h==#ff	and NC no collision
+     582.  00:5354  25                  					dec		h
+     583.  00:5355                      
+     584.  00:5355  FD 7E 02                                ld      a, (iy+ACTOR.Y)                 ; Enemy Y
+     585.  00:5358  86                                      add     a, (hl)                         ; Actor shape offsetY
+     586.  00:5359  23                                      inc     hl
+     587.  00:535A  DD 96 02                                sub     (ix+ACTOR.Y)              		; Prota Y
+     588.  00:535D  30 02                                   jr      nc, ChkProtaHitByEnemy2
+     589.  00:535F                      
+     590.  00:535F  ED 44                                   neg
+     591.  00:5361                      
+     592.  00:5361                      ChkProtaHitByEnemy2: 
+     593.  00:5361  BE                                      cp      (hl)                            ; Detection area radious Y (NY / 2)
+     594.  00:5362  D0                                      ret     nc                              ; Different Y range
+     595.  00:5363                      															; C means collision, NC no collision
+     596.  00:5363                      
+     597.  00:5363  23                                      inc     hl
+     598.  00:5364  FD 7E 04                                ld      a, (iy+ACTOR.X)                 ; Enemy X
+     599.  00:5367  86                                      add     a, (hl)                         ; Add shape/size offset X
+     600.  00:5368  23                                      inc     hl
+     601.  00:5369  DD 96 04                                sub     (ix+ACTOR.X)					; Prota X
+     602.  00:536C  30 02                                   jr      nc, ChkProtaHitByEnemy3
+     603.  00:536E                      
+     604.  00:536E  ED 44                                   neg
+     605.  00:5370                      
+     606.  00:5370                      ChkProtaHitByEnemy3: 
+     607.  00:5370  BE                                      cp      (hl)                            ; Shape radious X
+     608.  00:5371  C9                                      ret										; C means collision, NC no collision
+     609.  00:5372                      					;ret     nc                             ; Different X range
+     610.  00:5372                      
+     611.  00:5372                      
+     612.  00:5372                      
+     613.  00:5372                      
+     614.  00:5372                      
      615.  00:5372                      
-     616.  00:5372                      
-     617.  00:5372                      
-     618.  00:5372                      
-     619.  00:5372                      
-     620.  00:5372                      
-     621.  00:5372                      ;TODO: check if we cannot duplicate much code
-     622.  00:5372                      ;similar to ChkProtaHitByEnemy
-     623.  00:5372                      ; In:
-     624.  00:5372                      ;   BC = B=X,C=Y
-     625.  00:5372                      ;   IY = Pointer to enemy structure
-     626.  00:5372                      ; Out:
-     627.  00:5372                      ;	NC = no collision , C = collision
-     628.  00:5372                      ChkPointXYHitByEnemy:
-     629.  00:5372                      					;ld		l,(iy+ACTOR.shape_info_ptr+0)
-     630.  00:5372                      					;ld		h,(iy+ACTOR.shape_info_ptr+1)
-     631.  00:5372  21 44 54            					ld		hl,IMPACT_SHAPE_NPC_USE
-     632.  00:5375                      					;out if #ffff, actually if just h==#ff
-     633.  00:5375  24                  					inc		h
-     634.  00:5376  C8                  					ret		z			;out if h==#ff	and NC no collision
-     635.  00:5377  25                  					dec		h
-     636.  00:5378                      
-     637.  00:5378  FD 7E 02                                ld      a, (iy+ACTOR.Y)                 ; Enemy Y
-     638.  00:537B  86                                      add     a, (hl)                         ; Actor shape offsetY
-     639.  00:537C  23                                      inc     hl
-     640.  00:537D  91                                      sub     c			              		; Point Y
-     641.  00:537E  30 02                                   jr      nc, ChkPointXYHitByEnemy2
-     642.  00:5380                      
-     643.  00:5380  ED 44                                   neg
-     644.  00:5382                      
-     645.  00:5382                      ChkPointXYHitByEnemy2: 
-     646.  00:5382  BE                                      cp      (hl)                            ; Detection area radious Y (NY / 2)
-     647.  00:5383  D0                                      ret     nc                              ; Different Y range
-     648.  00:5384                      															; C means collision, NC no collision
-     649.  00:5384                      
-     650.  00:5384  23                                      inc     hl
-     651.  00:5385  FD 7E 04                                ld      a, (iy+ACTOR.X)                 ; Enemy X
-     652.  00:5388  86                                      add     a, (hl)                         ; Add shape/size offset X
-     653.  00:5389  23                                      inc     hl
-     654.  00:538A  90                                      sub     b								; Point X
-     655.  00:538B  30 02                                   jr      nc, ChkPointXYHitByEnemy3
-     656.  00:538D                      
-     657.  00:538D  ED 44                                   neg
-     658.  00:538F                      
-     659.  00:538F                      ChkPointXYHitByEnemy3: 
-     660.  00:538F  BE                                      cp      (hl)                            ; Shape radious X
-     661.  00:5390  C9                                      ret										; C means collision, NC no collision
+     616.  00:5372                      ;TODO: check if we cannot duplicate much code
+     617.  00:5372                      ;similar to ChkProtaHitByEnemy
+     618.  00:5372                      ; In:
+     619.  00:5372                      ;   BC = B=X,C=Y
+     620.  00:5372                      ;   IY = Pointer to enemy structure
+     621.  00:5372                      ; Out:
+     622.  00:5372                      ;	NC = no collision , C = collision
+     623.  00:5372                      ChkPointXYHitByEnemy:
+     624.  00:5372                      					;ld		l,(iy+ACTOR.shape_info_ptr+0)
+     625.  00:5372                      					;ld		h,(iy+ACTOR.shape_info_ptr+1)
+     626.  00:5372  21 44 54            					ld		hl,IMPACT_SHAPE_NPC_USE
+     627.  00:5375                      					;out if #ffff, actually if just h==#ff
+     628.  00:5375  24                  					inc		h
+     629.  00:5376  C8                  					ret		z			;out if h==#ff	and NC no collision
+     630.  00:5377  25                  					dec		h
+     631.  00:5378                      
+     632.  00:5378  FD 7E 02                                ld      a, (iy+ACTOR.Y)                 ; Enemy Y
+     633.  00:537B  86                                      add     a, (hl)                         ; Actor shape offsetY
+     634.  00:537C  23                                      inc     hl
+     635.  00:537D  91                                      sub     c			              		; Point Y
+     636.  00:537E  30 02                                   jr      nc, ChkPointXYHitByEnemy2
+     637.  00:5380                      
+     638.  00:5380  ED 44                                   neg
+     639.  00:5382                      
+     640.  00:5382                      ChkPointXYHitByEnemy2: 
+     641.  00:5382  BE                                      cp      (hl)                            ; Detection area radious Y (NY / 2)
+     642.  00:5383  D0                                      ret     nc                              ; Different Y range
+     643.  00:5384                      															; C means collision, NC no collision
+     644.  00:5384                      
+     645.  00:5384  23                                      inc     hl
+     646.  00:5385  FD 7E 04                                ld      a, (iy+ACTOR.X)                 ; Enemy X
+     647.  00:5388  86                                      add     a, (hl)                         ; Add shape/size offset X
+     648.  00:5389  23                                      inc     hl
+     649.  00:538A  90                                      sub     b								; Point X
+     650.  00:538B  30 02                                   jr      nc, ChkPointXYHitByEnemy3
+     651.  00:538D                      
+     652.  00:538D  ED 44                                   neg
+     653.  00:538F                      
+     654.  00:538F                      ChkPointXYHitByEnemy3: 
+     655.  00:538F  BE                                      cp      (hl)                            ; Shape radious X
+     656.  00:5390  C9                                      ret										; C means collision, NC no collision
+     657.  00:5391                      
+     658.  00:5391                      
+     659.  00:5391                      
+     660.  00:5391                      
+     661.  00:5391                      
      662.  00:5391                      
      663.  00:5391                      
-     664.  00:5391                      
-     665.  00:5391                      
-     666.  00:5391                      
-     667.  00:5391                      
+     664.  00:5391                      ;Usually player calls this routine to use a close object/actor
+     665.  00:5391                      ; navigates through other actors looking for 'usable flag'
+     666.  00:5391                      ; if that flag is found , checks distance.
+     667.  00:5391                      ; if distance is so close, runs script on found actor
      668.  00:5391                      
-     669.  00:5391                      ;Usually player calls this routine to use a close object/actor
-     670.  00:5391                      ; navigates through other actors looking for 'usable flag'
-     671.  00:5391                      ; if that flag is found , checks distance.
-     672.  00:5391                      ; if distance is so close, runs script on found actor
+     669.  00:5391                      ; ix - actor who will use whatever object/actor around
+     670.  00:5391                      UseAnyActorAround:
+     671.  00:5391                      
+     672.  00:5391                      
      673.  00:5391                      
-     674.  00:5391                      ; ix - actor who will use whatever object/actor around
-     675.  00:5391                      UseAnyActorAround:
-     676.  00:5391                      
-     677.  00:5391                      
-     678.  00:5391                      
-     679.  00:5391                      
-     680.  00:5391  C9                  				ret
+     674.  00:5391                      
+     675.  00:5391  C9                  				ret
+     676.  00:5392                      
+     677.  00:5392                      
+     678.  00:5392                      
+     679.  00:5392                      
+     680.  00:5392                      
      681.  00:5392                      
      682.  00:5392                      
      683.  00:5392                      
@@ -5722,554 +5722,538 @@ Errors: 0
      686.  00:5392                      
      687.  00:5392                      
      688.  00:5392                      
-     689.  00:5392                      
-     690.  00:5392                      
-     691.  00:5392                      
-     692.  00:5392                      
-     693.  00:5392                      
-     694.  00:5392                      ;#    #                 #######                            
-     695.  00:5392                      ;#   #  # #      #      #       #    # ###### #    # #   # 
-     696.  00:5392                      ;#  #   # #      #      #       ##   # #      ##  ##  # #  
-     697.  00:5392                      ;###    # #      #      #####   # #  # #####  # ## #   #   
-     698.  00:5392                      ;#  #   # #      #      #       #  # # #      #    #   #   
-     699.  00:5392                      ;#   #  # #      #      #       #   ## #      #    #   #   
-     700.  00:5392                      ;#    # # ###### ###### ####### #    # ###### #    #   # 
-     701.  00:5392                      
-     702.  00:5392                      
-     703.  00:5392                      ;ix - enemy structure
-     704.  00:5392                      ;We need to do this in two main loops. 
-     705.  00:5392                      ; This is called in the logic bit, so current writing page is cleaned of this actor
-     706.  00:5392                      ; We leave a flag on ControlFlags (Bit 7) to set this actor is being killed
-     707.  00:5392                      ; And we write down current writing page on WrittingPageWhenStartedKillingActor
-     708.  00:5392                      ; the be sure it's going to be killed when 
-     709.  00:5392                      ; ControlFlags bit7 is on and WrittingPageWhenStartedKillingActor is != the the current writing one
-     710.  00:5392                      KillEnemy:
-     711.  00:5392  DD CB 11 FE         		set		7,(ix+ACTOR.ControlFlags)		;marked as being killed
-     712.  00:5396  DD 36 00 00         		ld		(ix+ACTOR.id), 0			;don't take into account at many loops
-     713.  00:539A                      		
-     714.  00:539A                      		;run Kill hook for this actor
-     715.  00:539A  DD 6E 15                    ld		l,[ix + ACTOR.kill_logic_ptr+0]
-     716.  00:539D  DD 66 16                    ld		h,[ix + ACTOR.kill_logic_ptr+1]
-     717.  00:53A0  E9                  		jp		(hl)
-     718.  00:53A1                      
-     719.  00:53A1                      
-     720.  00:53A1                      
-     721.  00:53A1                      
-     722.  00:53A1                      ;second killing stage
-     723.  00:53A1                      ;if id==0 and ControlFlags bit7 set 
-     724.  00:53A1                      ;		check if WrittingPageWhenStartedKillingActor!=current_page_writting
-     725.  00:53A1                      ;				 true => set ControlFlags bit7
-     726.  00:53A1                      KillEnemyByEngine:
-     727.  00:53A1  DD 7E 00            		ld		a,(ix+ACTOR.id)
-     728.  00:53A4  B7                  		or		a
-     729.  00:53A5  C0                  		ret		nz
-     730.  00:53A6  DD CB 11 7E         		bit		7,(ix+ACTOR.ControlFlags)
-     731.  00:53AA  C8                  		ret		z
-     732.  00:53AB  3A 04 C3            		ld		a,(current_page_writting)
-     733.  00:53AE  DD BE 1E            		cp		(ix+ACTOR.WrittingPageWhenStartedKillingActor)
-     734.  00:53B1  C8                  		ret		z		;not yet if they are equal
-     735.  00:53B2  DD CB 11 BE         		res		7,(ix+ACTOR.ControlFlags)		;now it's totally dead!
-     736.  00:53B6  C9                  		ret
+     689.  00:5392                      ;#    #                 #######                            
+     690.  00:5392                      ;#   #  # #      #      #       #    # ###### #    # #   # 
+     691.  00:5392                      ;#  #   # #      #      #       ##   # #      ##  ##  # #  
+     692.  00:5392                      ;###    # #      #      #####   # #  # #####  # ## #   #   
+     693.  00:5392                      ;#  #   # #      #      #       #  # # #      #    #   #   
+     694.  00:5392                      ;#   #  # #      #      #       #   ## #      #    #   #   
+     695.  00:5392                      ;#    # # ###### ###### ####### #    # ###### #    #   # 
+     696.  00:5392                      
+     697.  00:5392                      
+     698.  00:5392                      ;ix - enemy structure
+     699.  00:5392                      ;We need to do this in two main loops. 
+     700.  00:5392                      ; This is called in the logic bit, so current writing page is cleaned of this actor
+     701.  00:5392                      ; We leave a flag on ControlFlags (Bit 7) to set this actor is being killed
+     702.  00:5392                      ; And we write down current writing page on WrittingPageWhenStartedKillingActor
+     703.  00:5392                      ; the be sure it's going to be killed when 
+     704.  00:5392                      ; ControlFlags bit7 is on and WrittingPageWhenStartedKillingActor is != the the current writing one
+     705.  00:5392                      KillEnemy:
+     706.  00:5392  DD CB 11 FE         		set		7,(ix+ACTOR.ControlFlags)		;marked as being killed
+     707.  00:5396  DD 36 00 00         		ld		(ix+ACTOR.id), 0			;don't take into account at many loops
+     708.  00:539A                      		
+     709.  00:539A                      		;run Kill hook for this actor
+     710.  00:539A  DD 6E 15                    ld		l,[ix + ACTOR.kill_logic_ptr+0]
+     711.  00:539D  DD 66 16                    ld		h,[ix + ACTOR.kill_logic_ptr+1]
+     712.  00:53A0  E9                  		jp		(hl)
+     713.  00:53A1                      
+     714.  00:53A1                      
+     715.  00:53A1                      
+     716.  00:53A1                      
+     717.  00:53A1                      ;second killing stage
+     718.  00:53A1                      ;if id==0 and ControlFlags bit7 set 
+     719.  00:53A1                      ;		check if WrittingPageWhenStartedKillingActor!=current_page_writting
+     720.  00:53A1                      ;				 true => set ControlFlags bit7
+     721.  00:53A1                      KillEnemyByEngine:
+     722.  00:53A1  DD 7E 00            		ld		a,(ix+ACTOR.id)
+     723.  00:53A4  B7                  		or		a
+     724.  00:53A5  C0                  		ret		nz
+     725.  00:53A6  DD CB 11 7E         		bit		7,(ix+ACTOR.ControlFlags)
+     726.  00:53AA  C8                  		ret		z
+     727.  00:53AB  3A 04 C3            		ld		a,(current_page_writting)
+     728.  00:53AE  DD BE 1E            		cp		(ix+ACTOR.WrittingPageWhenStartedKillingActor)
+     729.  00:53B1  C8                  		ret		z		;not yet if they are equal
+     730.  00:53B2  DD CB 11 BE         		res		7,(ix+ACTOR.ControlFlags)		;now it's totally dead!
+     731.  00:53B6  C9                  		ret
+     732.  00:53B7                      
+     733.  00:53B7                      
+     734.  00:53B7                      
+     735.  00:53B7                      
+     736.  00:53B7                      
      737.  00:53B7                      
      738.  00:53B7                      
-     739.  00:53B7                      
-     740.  00:53B7                      
-     741.  00:53B7                      
-     742.  00:53B7                      
+     739.  00:53B7                      ;;;;;;;;;;;;;;;;;;;
+     740.  00:53B7                      ; Killing logics
+     741.  00:53B7                      ;;;;;;;;;;;;;;;;;;;
+     742.  00:53B7                      EmptyKill:
      743.  00:53B7                      
-     744.  00:53B7                      ;;;;;;;;;;;;;;;;;;;
-     745.  00:53B7                      ; Killing logics
-     746.  00:53B7                      ;;;;;;;;;;;;;;;;;;;
-     747.  00:53B7                      EmptyKill:
-     748.  00:53B7                      
-     749.  00:53B7  C9                  		ret
-     750.  00:53B8                      
-     751.  00:53B8                      
-     752.  00:53B8                      EnemyRegularKill:
-     753.  00:53B8                      
-     754.  00:53B8                      		;spawn explosion
-     755.  00:53B8  0E 04               		ld		c,REGULAREXPLOSION_ID
-     756.  00:53BA  DD 66 04            		ld		h,[ix+ACTOR.X]
-     757.  00:53BD  DD 6E 02            		ld		l,[ix+ACTOR.Y]
-     758.  00:53C0  C3 87 51            		jp		AddEnemy
-     759.  00:53C3                      
-     760.  00:53C3                      
-     761.  00:53C3                      
-     762.  00:53C3                      
-     763.  00:53C3                      ;;;;;;;;;;;;;;;;;;;;;;;
-     764.  00:53C3                      ; Collision behaviours
-     765.  00:53C3                      ;;;;;;;;;;;;;;;;;;;;;;;
-     766.  00:53C3                      ; iy - actor enemy structure
-     767.  00:53C3                      ; ix - player bullet
-     768.  00:53C3                      ;ret 
-     769.  00:53C3                      ;	NC - shot still alive, C - kill shot
-     770.  00:53C3                      ShotCollisionRegular:		
-     771.  00:53C3  FD 36 10 00         		ld		(iy+ACTOR.Life),0		; die enemy
-     772.  00:53C7                      		;sfx?		
-     773.  00:53C7  DD 36 10 00         		ld		(ix+ACTOR.Life),0		; die player bullet
-     774.  00:53CB  37                  		scf								; kill player bullet (it doesn't carry on checking on more enemies)
-     775.  00:53CC  C9                  		ret
+     744.  00:53B7  C9                  		ret
+     745.  00:53B8                      
+     746.  00:53B8                      
+     747.  00:53B8                      EnemyRegularKill:
+     748.  00:53B8                      
+     749.  00:53B8                      		;spawn explosion
+     750.  00:53B8  0E 04               		ld		c,REGULAREXPLOSION_ID
+     751.  00:53BA  DD 66 04            		ld		h,[ix+ACTOR.X]
+     752.  00:53BD  DD 6E 02            		ld		l,[ix+ACTOR.Y]
+     753.  00:53C0  C3 87 51            		jp		AddEnemy
+     754.  00:53C3                      
+     755.  00:53C3                      
+     756.  00:53C3                      
+     757.  00:53C3                      
+     758.  00:53C3                      ;;;;;;;;;;;;;;;;;;;;;;;
+     759.  00:53C3                      ; Collision behaviours
+     760.  00:53C3                      ;;;;;;;;;;;;;;;;;;;;;;;
+     761.  00:53C3                      ; iy - actor enemy structure
+     762.  00:53C3                      ; ix - player bullet
+     763.  00:53C3                      ;ret 
+     764.  00:53C3                      ;	NC - shot still alive, C - kill shot
+     765.  00:53C3                      ShotCollisionRegular:		
+     766.  00:53C3  FD 36 10 00         		ld		(iy+ACTOR.Life),0		; die enemy
+     767.  00:53C7                      		;sfx?		
+     768.  00:53C7  DD 36 10 00         		ld		(ix+ACTOR.Life),0		; die player bullet
+     769.  00:53CB  37                  		scf								; kill player bullet (it doesn't carry on checking on more enemies)
+     770.  00:53CC  C9                  		ret
+     771.  00:53CD                      
+     772.  00:53CD                      
+     773.  00:53CD                      
+     774.  00:53CD                      
+     775.  00:53CD                      
      776.  00:53CD                      
-     777.  00:53CD                      
-     778.  00:53CD                      
-     779.  00:53CD                      
-     780.  00:53CD                      
-     781.  00:53CD                      
-     782.  00:53CD                      
-     783.  00:53CD                      
-     784.  00:53CD                      init_enemy_by_id_table:
-     785.  00:53CD  FF FF                       dw      #ffff           	 	;empty  0
-     786.  00:53CF  C5 45               		dw		init_player_variables	;PROTA_ID
-     787.  00:53D1  44 56                       dw      InitEnemy_1     	 	;ENEMY_1_ID
-     788.  00:53D3  EC 56               		dw      Init_WeaponLaser     	;WEAPONLASER_ID
-     789.  00:53D5  3B 57               		dw		Init_RegularExplosion	;REGULAREXPLOSION_ID
-     790.  00:53D7  64 57               		dw		InitNpc_1				;NPC_1_ID
-     791.  00:53D9  6B 57               		dw		InitRomanQueuer			;ROMAN_QUEUER_ID
-     792.  00:53DB                      
-     793.  00:53DB                      
-     794.  00:53DB                      
-     795.  00:53DB                      ;Moving									byte	; 0 not moving
-     796.  00:53DB                      ;Life									byte
-     797.  00:53DB                      ;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
-     798.  00:53DB                      ;SpriteId								byte	;from 0 to N
-     799.  00:53DB                      ;update_logic_ptr						word
-     800.  00:53DB                      ;kill_logic_ptr							word
-     801.  00:53DB                      ;shot_collision_ptr						word
-     802.  00:53DB                      ;shape_info_ptr							word
-     803.  00:53DB                      ;update_scenes_ptr						word
-     804.  00:53DB                      ;usable_script_table_index				byte
-     805.  00:53DB                      ;NOTINUSEYET							byte
-     806.  00:53DB                      
-     807.  00:53DB                      ActorSetupInfoTable:
-     808.  00:53DB                      ;PROTA_ID
-     809.  00:53DB  00 0A 08 04         	db	0, 10, 00001000b, SCENE_PLAYER_RIGHT_0	;player controlled
-     810.  00:53DF  F4 45               	dw	update_player_variables
-     811.  00:53E1  B8 53               	dw	EnemyRegularKill
-     812.  00:53E3  FF FF               	dw	#ffff							;main loop controls that
-     813.  00:53E5  FF FF               	dw	#ffff							;main loop controls that
-     814.  00:53E7  CA 45               	dw	update_player_scene
-     815.  00:53E9  FF                  	db	#ff								;usable_script_table_index
-     816.  00:53EA  FF                  	db	#ff								;not in use
-     817.  00:53EB                      
-     818.  00:53EB                      ;ENEMY_1_ID
-     819.  00:53EB  01 0A 60 1D         	db	1, 10, 01100000b, SCENE_GUY_RIGHT_0;SCENE_ENEMY_0
-     820.  00:53EF  56 56               	dw	LogicEnemy_1
-     821.  00:53F1  B8 53               	dw	EnemyRegularKill
-     822.  00:53F3  C3 53               	dw	ShotCollisionRegular
-     823.  00:53F5  3C 54               	dw	IMPACT_SHAPE_COMMON
-     824.  00:53F7  B7 56               	dw	Enemy1UpdateScene
-     825.  00:53F9  FF                  	db	#ff								;usable_script_table_index
-     826.  00:53FA  FF                  	db	#ff								;not in use
-     827.  00:53FB                      
-     828.  00:53FB                      
-     829.  00:53FB                      ;WEAPONLASER_ID
-     830.  00:53FB  01 FF 00 14         	db	1, #FF, 00000000b, SCENE_WEAPONLASER_0
-     831.  00:53FF  0B 57               	dw	Logic_WeaponLaser
-     832.  00:5401  B7 53               	dw	EmptyKill
-     833.  00:5403  FF FF               	dw	#ffff				;N/A
-     834.  00:5405  FF FF               	dw	#ffff				;N/A
-     835.  00:5407  3B 54               	dw	NoAnim				;N/A
-     836.  00:5409  FF                  	db	#ff								;usable_script_table_index
-     837.  00:540A  FF                  	db	#ff								;not in use
-     838.  00:540B                      
-     839.  00:540B                      ;REGULAREXPLOSION_ID
-     840.  00:540B  00 FF 00 16         	db	0, #FF, 00000000b, SCENE_REGULAREXPLOSION_0
-     841.  00:540F  48 57               	dw	Logic_RegularExplosion
-     842.  00:5411  B7 53               	dw	EmptyKill
-     843.  00:5413  FF FF               	dw	#ffff				;N/A	
-     844.  00:5415  FF FF               	dw	#ffff				;N/A
-     845.  00:5417  3B 54               	dw	NoAnim				;N/A
-     846.  00:5419  FF                  	db	#ff								;usable_script_table_index
-     847.  00:541A  FF                  	db	#ff								;not in use
-     848.  00:541B                      
-     849.  00:541B                      ;NPC_1_ID
-     850.  00:541B  00 FF 24 2A         	db	0, #FF, 00100100b, SCENE_NPC_RIGHT_0
-     851.  00:541F  65 57               	dw	LogicNpc_1
-     852.  00:5421  B8 53               	dw	EnemyRegularKill
-     853.  00:5423  C3 53               	dw	ShotCollisionRegular
-     854.  00:5425  3C 54               	dw	IMPACT_SHAPE_COMMON
-     855.  00:5427  66 57               	dw	Npc1UpdateScene
-     856.  00:5429  02                  	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
-     857.  00:542A  FF                  	db	#ff								;not in use
-     858.  00:542B                      
-     859.  00:542B                      
-     860.  00:542B                      ;ROMAN_QUEUER_ID
-     861.  00:542B  01 FF 24 19         	db	1, #FF, 00100100b, SCENE_GUY_UP_0
-     862.  00:542F  85 57               	dw	LogicRomanQueuer
-     863.  00:5431  B7 53               	dw	EmptyKill
-     864.  00:5433  C3 53               	dw	ShotCollisionRegular
-     865.  00:5435  3C 54               	dw	IMPACT_SHAPE_COMMON
-     866.  00:5437  18 58               	dw	RomanQueuerUpdateScene
-     867.  00:5439  02                  	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
-     868.  00:543A  FF                  	db	#ff								;not in use
-     869.  00:543B                      
-     870.  00:543B                      
-     871.  00:543B                      
-     872.  00:543B                      
-     873.  00:543B                      
-     874.  00:543B                      
-     875.  00:543B                      
-     876.  00:543B                      
-     877.  00:543B                      
-     878.  00:543B                      NoAnim:
-     879.  00:543B  C9                  	ret
-     880.  00:543C                      
-     881.  00:543C                      /*
-     882.  00:543C                    ~ 
-     883.  00:543C                    ~ logic_enemy_by_id_table:
-     884.  00:543C                    ~         dw      #ffff           			;empty  0
-     885.  00:543C                    ~         dw      LogicEnemy_1    			;ENEMY_1_ID
-     886.  00:543C                    ~ 		dw      Logic_WeaponLaser   		;WEAPONLASER_ID
-     887.  00:543C                    ~ 		dw		Logic_RegularExplosion		;REGULAREXPLOSION_ID
-     888.  00:543C                    ~ 
-     889.  00:543C                    ~ 
-     890.  00:543C                    ~ 
-     891.  00:543C                    ~ kill_enemy_by_id_table:
-     892.  00:543C                    ~         dw      #ffff           			;empty  0
-     893.  00:543C                    ~         dw      EnemyRegularKill			;ENEMY_1_ID
-     894.  00:543C                    ~ 		dw      EnemyRegularKill		   			;WEAPONLASER_ID
-     895.  00:543C                    ~ 		dw		EmptyKill					;REGULAREXPLOSION_ID
-     896.  00:543C                    ~ 
-     897.  00:543C                    ~ 
-     898.  00:543C                    ~ life_enemy_by_id_table:
-     899.  00:543C                    ~ 		db		#ff
-     900.  00:543C                    ~ 		db		10							;ENEMY_1_ID
-     901.  00:543C                    ~ 		db		#ff							;WEAPONLASER_ID
-     902.  00:543C                    ~ 		db		#ff							;REGULAREXPLOSION_ID
-     903.  00:543C                    ~ 
-     904.  00:543C                    ~ 
-     905.  00:543C                    ~ */
-     906.  00:543C                      
-     907.  00:543C                      
-     908.  00:543C                      
-     909.  00:543C                      
-     910.  00:543C                      
-     911.  00:543C                      
-     912.  00:543C  (00:543C)           IMPACT_SHAPE_COMMON			equ				ImpactAreasInfo+0
-     913.  00:543C  (00:5440)           IMPACT_SHAPE_LARGE			equ				ImpactAreasInfo+4
-     914.  00:543C  (00:5444)           IMPACT_SHAPE_NPC_USE		equ				ImpactAreasInfo+8
-     915.  00:543C                      ;----------------------------------------------------------------------------
-     916.  00:543C                      ; Shapes/sizes of actors used to check "touch" events
-     917.  00:543C                      ;
-     918.  00:543C                      ; Offset Y, radius Y, offset X, radius X
-     919.  00:543C                      ;----------------------------------------------------------------------------
-     920.  00:543C                      ImpactAreasInfo:    
-     921.  00:543C  00 09 00 09         					db 	0,  9,  0,  9			;Común 											;IMPACT_SHAPE_COMMON
-     922.  00:5440  08 07 10 0F         					db  8,  7,  16,15			;Large											;IMPACT_SHAPE_LARGE
-     923.  00:5444  00 06 00 06         					db	0,  6, 0, 6				;Npc use										;IMPACT_SHAPE_NPC_USE
-     924.  00:5448                      					;db  24,16,  24,16			;Boss Cangrejo 									;
-     925.  00:5448                      					;db	4,  6,  4,  6			;Boss Kraken ojo								;
-     926.  00:5448                      
-     927.  00:5448                      
-     928.  00:5448                      
-     929.  00:5448                      
-     930.  00:5448                      
-     931.  00:5448                      
-     932.  00:5448                      
-     933.  00:5448                      
-     934.  00:5448                      scenes_table:
-     935.  00:5448  (00:0000)           SCENE_PLAYER_UP_0			equ			0
-     936.  00:5448  (00:0001)           SCENE_PLAYER_UP_1			equ			1
-     937.  00:5448  (00:0002)           SCENE_PLAYER_UP_2			equ			2
-     938.  00:5448  (00:0003)           SCENE_PLAYER_UP_3			equ			3
-     939.  00:5448  (00:0004)           SCENE_PLAYER_RIGHT_0		equ			4
-     940.  00:5448  (00:0005)           SCENE_PLAYER_RIGHT_1		equ			5
-     941.  00:5448  (00:0006)           SCENE_PLAYER_RIGHT_2		equ			6
-     942.  00:5448  (00:0007)           SCENE_PLAYER_RIGHT_3		equ			7
-     943.  00:5448  (00:0008)           SCENE_PLAYER_DOWN_0			equ			8
-     944.  00:5448  (00:0009)           SCENE_PLAYER_DOWN_1			equ			9
-     945.  00:5448  (00:000A)           SCENE_PLAYER_DOWN_2			equ			10
-     946.  00:5448  (00:000B)           SCENE_PLAYER_DOWN_3			equ			11
-     947.  00:5448  (00:000C)           SCENE_PLAYER_LEFT_0			equ			12
-     948.  00:5448  (00:000D)           SCENE_PLAYER_LEFT_1			equ			13
-     949.  00:5448  (00:000E)           SCENE_PLAYER_LEFT_2			equ			14
-     950.  00:5448  (00:000F)           SCENE_PLAYER_LEFT_3			equ			15
-     951.  00:5448  0C 55               		dw	player_scene_up_0
-     952.  00:544A  18 55               		dw	player_scene_up_1
-     953.  00:544C  24 55               		dw	player_scene_up_2	
-     954.  00:544E  18 55               		dw	player_scene_up_1
-     955.  00:5450  78 55               		dw	player_scene_right_0
-     956.  00:5452  84 55               		dw	player_scene_right_1
-     957.  00:5454  90 55               		dw	player_scene_right_2
-     958.  00:5456  84 55               		dw	player_scene_right_1
-     959.  00:5458  30 55               		dw	player_scene_down_0
-     960.  00:545A  3C 55               		dw	player_scene_down_1
-     961.  00:545C  48 55               		dw	player_scene_down_2
-     962.  00:545E  3C 55               		dw	player_scene_down_1
-     963.  00:5460  54 55               		dw	player_scene_left_0
-     964.  00:5462  60 55               		dw	player_scene_left_1
-     965.  00:5464  6C 55               		dw	player_scene_left_2
-     966.  00:5466  60 55               		dw	player_scene_left_1				
-     967.  00:5468                      
-     968.  00:5468                      
-     969.  00:5468  (00:0010)           SCENE_ENEMY_0				equ			16
-     970.  00:5468  (00:0011)           SCENE_ENEMY_1				equ			17
-     971.  00:5468  (00:0012)           SCENE_ENEMY_2				equ			18
-     972.  00:5468  (00:0013)           SCENE_ENEMY_3				equ			19
-     973.  00:5468  A0 54               		dw	enemy_scene_0
-     974.  00:546A  AC 54               		dw	enemy_scene_1
-     975.  00:546C  B8 54               		dw	enemy_scene_2
-     976.  00:546E  C4 54               		dw	enemy_scene_3
-     977.  00:5470                      
-     978.  00:5470                      
-     979.  00:5470  (00:0014)           SCENE_WEAPONLASER_0			equ			20		;up down  3 , 1
-     980.  00:5470  (00:0015)           SCENE_WEAPONLASER_1			equ			21		;left right 2, 0
-     981.  00:5470  D0 54               		dw	weaponlaser_0
-     982.  00:5472  DC 54               		dw	weaponlaser_1
-     983.  00:5474                      
-     984.  00:5474                      
-     985.  00:5474  (00:0016)           SCENE_REGULAREXPLOSION_0	equ			22
-     986.  00:5474  (00:0017)           SCENE_REGULAREXPLOSION_1	equ			23
-     987.  00:5474  (00:0018)           SCENE_REGULAREXPLOSION_2	equ			24
-     988.  00:5474  E8 54               		dw	regularExplosion_0
-     989.  00:5476  F4 54               		dw	regularExplosion_1
-     990.  00:5478  00 55               		dw	regularExplosion_2
-     991.  00:547A                      
-     992.  00:547A                      
-     993.  00:547A  (00:0019)           SCENE_GUY_UP_0			equ			25
-     994.  00:547A  (00:001A)           SCENE_GUY_UP_1			equ			26
-     995.  00:547A  (00:001B)           SCENE_GUY_UP_2			equ			27
-     996.  00:547A  (00:001C)           SCENE_GUY_UP_3			equ			28
-     997.  00:547A  (00:001D)           SCENE_GUY_RIGHT_0		equ			29
-     998.  00:547A  (00:001E)           SCENE_GUY_RIGHT_1		equ			30
-     999.  00:547A  (00:001F)           SCENE_GUY_RIGHT_2		equ			31
-    1000.  00:547A  (00:0020)           SCENE_GUY_RIGHT_3		equ			32
-    1001.  00:547A  (00:0021)           SCENE_GUY_DOWN_0			equ			33
-    1002.  00:547A  (00:0022)           SCENE_GUY_DOWN_1			equ			34
-    1003.  00:547A  (00:0023)           SCENE_GUY_DOWN_2			equ			35
-    1004.  00:547A  (00:0024)           SCENE_GUY_DOWN_3			equ			36
-    1005.  00:547A  (00:0025)           SCENE_GUY_LEFT_0			equ			37
-    1006.  00:547A  (00:0026)           SCENE_GUY_LEFT_1			equ			38
-    1007.  00:547A  (00:0027)           SCENE_GUY_LEFT_2			equ			39
-    1008.  00:547A  (00:0028)           SCENE_GUY_LEFT_3			equ			40
-    1009.  00:547A  9C 55               		dw	guy_scene_up_0
-    1010.  00:547C  A8 55               		dw	guy_scene_up_1
-    1011.  00:547E  B4 55               		dw	guy_scene_up_2	
-    1012.  00:5480  A8 55               		dw	guy_scene_up_1
-    1013.  00:5482  08 56               		dw	guy_scene_right_0
-    1014.  00:5484  14 56               		dw	guy_scene_right_1
-    1015.  00:5486  20 56               		dw	guy_scene_right_2
-    1016.  00:5488  14 56               		dw	guy_scene_right_1
-    1017.  00:548A  C0 55               		dw	guy_scene_down_0
-    1018.  00:548C  CC 55               		dw	guy_scene_down_1
-    1019.  00:548E  D8 55               		dw	guy_scene_down_2
-    1020.  00:5490  CC 55               		dw	guy_scene_down_1
-    1021.  00:5492  E4 55               		dw	guy_scene_left_0
-    1022.  00:5494  F0 55               		dw	guy_scene_left_1
-    1023.  00:5496  FC 55               		dw	guy_scene_left_2
-    1024.  00:5498  F0 55               		dw	guy_scene_left_1
-    1025.  00:549A                      
-    1026.  00:549A                      
-    1027.  00:549A  FF FF               		dw	#ffff						;empty!!!!
-    1028.  00:549C                      
-    1029.  00:549C  (00:002A)           SCENE_NPC_RIGHT_0			equ			42
-    1030.  00:549C  (00:002B)           SCENE_NPC_RIGHT_1			equ			43
-    1031.  00:549C  2C 56               		dw	npc_scene_right_0
-    1032.  00:549E  38 56               		dw	npc_scene_right_1
-    1033.  00:54A0                      
-    1034.  00:54A0                      
-    1035.  00:54A0                      
-    1036.  00:54A0                      enemy_scene_0:
-    1037.  00:54A0  20 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*2, ISO_SPRITES_Y_BASE + 65
-    1038.  00:54A4                      	dw	 16,	20,		-8, -16 
-    1038.  00:54A4  10 00 14 00 F8 FF F0 FF 
-    1039.  00:54AC                      enemy_scene_1:
-    1040.  00:54AC  30 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*3, ISO_SPRITES_Y_BASE + 65
-    1041.  00:54B0                      	dw	 16,	24,		-8, -21 
-    1041.  00:54B0  10 00 18 00 F8 FF EB FF 
-    1042.  00:54B8                      enemy_scene_2:
-    1043.  00:54B8  40 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*4, ISO_SPRITES_Y_BASE + 65
-    1044.  00:54BC                      	dw	 16,	29,		-8, -26 
-    1044.  00:54BC  10 00 1D 00 F8 FF E6 FF 
-    1045.  00:54C4                      enemy_scene_3:
-    1046.  00:54C4  50 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*5, ISO_SPRITES_Y_BASE + 65
-    1047.  00:54C8                      	dw	 16,	24,		-8, -21 
-    1047.  00:54C8  10 00 18 00 F8 FF EB FF 
-    1048.  00:54D0                      
-    1049.  00:54D0                      
-    1050.  00:54D0                      weaponlaser_0:
-    1051.  00:54D0  60 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*6, ISO_SPRITES_Y_BASE + 65
-    1052.  00:54D4                      	dw	 16,	18,		-8, -14 
-    1052.  00:54D4  10 00 12 00 F8 FF F2 FF 
-    1053.  00:54DC                      weaponlaser_1:
-    1054.  00:54DC  70 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*7, ISO_SPRITES_Y_BASE + 65
-    1055.  00:54E0                      	dw	 16,	18,		-8, -14 	
-    1055.  00:54E0  10 00 12 00 F8 FF F2 FF 
-    1056.  00:54E8                      
-    1057.  00:54E8                      
-    1058.  00:54E8                      regularExplosion_0:
-    1059.  00:54E8  80 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*8, ISO_SPRITES_Y_BASE + 65
-    1060.  00:54EC                      	dw	 16,	18,		-8, -14 	
-    1060.  00:54EC  10 00 12 00 F8 FF F2 FF 
-    1061.  00:54F4                      regularExplosion_1:
-    1062.  00:54F4  90 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*9, ISO_SPRITES_Y_BASE + 65
-    1063.  00:54F8                      	dw	 16,	13,		-8, -10 	
-    1063.  00:54F8  10 00 0D 00 F8 FF F6 FF 
-    1064.  00:5500                      regularExplosion_2:
-    1065.  00:5500  A0 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*10, ISO_SPRITES_Y_BASE + 65
-    1066.  00:5504                      	dw	 16,	8,		-8, -6 	
-    1066.  00:5504  10 00 08 00 F8 FF FA FF 
-    1067.  00:550C                      
-    1068.  00:550C                      
-    1069.  00:550C                      
-    1070.  00:550C                      
-    1071.  00:550C                      
-    1072.  00:550C                      player_scene_up_0:
-    1073.  00:550C                      ;		x		y		
-    1074.  00:550C                      ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
-    1075.  00:550C  36 01 22 01         	dw	ISO_SPRITES_X_BASE + 54, ISO_SPRITES_Y_BASE + 34
-    1076.  00:5510                      	dw	17, 	30,		-10,	-30
-    1076.  00:5510  11 00 1E 00 F6 FF E2 FF 
-    1077.  00:5518                      
-    1078.  00:5518                      player_scene_up_1:
-    1079.  00:5518  48 01 21 01         	dw	ISO_SPRITES_X_BASE + 72, ISO_SPRITES_Y_BASE + 33
-    1080.  00:551C                      	dw	14, 	32,		 -8,	-31
-    1080.  00:551C  0E 00 20 00 F8 FF E1 FF 
-    1081.  00:5524                      
-    1082.  00:5524                      player_scene_up_2:
-    1083.  00:5524  57 01 22 01         	dw	ISO_SPRITES_X_BASE + 87, ISO_SPRITES_Y_BASE + 34
-    1084.  00:5528                      	dw	18, 	31,		 -10,	-30
-    1084.  00:5528  12 00 1F 00 F6 FF E2 FF 
-    1085.  00:5530                      
-    1086.  00:5530                      
-    1087.  00:5530                      
-    1088.  00:5530                      player_scene_down_0:
-    1089.  00:5530  00 01 01 01         	dw	ISO_SPRITES_X_BASE + 0, ISO_SPRITES_Y_BASE + 1
-    1090.  00:5534                      	dw	16, 	31,		-10,	-31
-    1090.  00:5534  10 00 1F 00 F6 FF E1 FF 
-    1091.  00:553C                      
-    1092.  00:553C                      player_scene_down_1:
-    1093.  00:553C  11 01 00 01         	dw	ISO_SPRITES_X_BASE + 17, ISO_SPRITES_Y_BASE + 0
-    1094.  00:5540                      	dw	14, 	32,		 -8,	-31
-    1094.  00:5540  0E 00 20 00 F8 FF E1 FF 
-    1095.  00:5548                      
-    1096.  00:5548                      player_scene_down_2:
-    1097.  00:5548  20 01 01 01         	dw	ISO_SPRITES_X_BASE + 32, ISO_SPRITES_Y_BASE + 1
-    1098.  00:554C                      	dw	21, 	31,		 -11,	-30
-    1098.  00:554C  15 00 1F 00 F5 FF E2 FF 
-    1099.  00:5554                      
-    1100.  00:5554                      
-    1101.  00:5554                      
-    1102.  00:5554                      player_scene_left_0:
-    1103.  00:5554  36 01 01 01         	dw	ISO_SPRITES_X_BASE + 54, ISO_SPRITES_Y_BASE + 1
-    1104.  00:5558                      	dw	17, 	30,		  -9,	-30
-    1104.  00:5558  11 00 1E 00 F7 FF E2 FF 
-    1105.  00:5560                      
-    1106.  00:5560                      player_scene_left_1:
-    1107.  00:5560  48 01 00 01         	dw	ISO_SPRITES_X_BASE + 72, ISO_SPRITES_Y_BASE + 0
-    1108.  00:5564                      	dw	14, 	32,		 -8,	-31
-    1108.  00:5564  0E 00 20 00 F8 FF E1 FF 
-    1109.  00:556C                      
-    1110.  00:556C                      player_scene_left_2:
-    1111.  00:556C  57 01 01 01         	dw	ISO_SPRITES_X_BASE + 87, ISO_SPRITES_Y_BASE + 1
-    1112.  00:5570                      	dw	18, 	31,		 -10,	-30
-    1112.  00:5570  12 00 1F 00 F6 FF E2 FF 
-    1113.  00:5578                      
-    1114.  00:5578                      
-    1115.  00:5578                      
-    1116.  00:5578                      player_scene_right_0:
-    1117.  00:5578  00 01 22 01         	dw	ISO_SPRITES_X_BASE + 0, ISO_SPRITES_Y_BASE + 34
-    1118.  00:557C                      	dw	16, 	31,		  -9,	-30
-    1118.  00:557C  10 00 1F 00 F7 FF E2 FF 
-    1119.  00:5584                      
-    1120.  00:5584                      player_scene_right_1:
-    1121.  00:5584  11 01 21 01         	dw	ISO_SPRITES_X_BASE + 17, ISO_SPRITES_Y_BASE + 33
-    1122.  00:5588                      	dw	14, 	32,		 -8,	-31
-    1122.  00:5588  0E 00 20 00 F8 FF E1 FF 
-    1123.  00:5590                      
-    1124.  00:5590                      player_scene_right_2:
-    1125.  00:5590  20 01 22 01         	dw	ISO_SPRITES_X_BASE + 32, ISO_SPRITES_Y_BASE + 34
-    1126.  00:5594                      	dw	18, 	31,		 -12,	-30
-    1126.  00:5594  12 00 1F 00 F4 FF E2 FF 
-    1127.  00:559C                      
-    1128.  00:559C                      
-    1129.  00:559C                      
-    1130.  00:559C                      
-    1131.  00:559C                      
-    1132.  00:559C                      
-    1133.  00:559C                      
-    1134.  00:559C                      
-    1135.  00:559C                      
-    1136.  00:559C                      guy_scene_up_0:
-    1137.  00:559C                      ;		x		y		
-    1138.  00:559C                      ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
-    1139.  00:559C  A0 01 22 01         	dw	ISO_SPRITES_X_BASE + 54 +106, ISO_SPRITES_Y_BASE + 34
-    1140.  00:55A0                      	dw	17, 	30,		-10,	-30
-    1140.  00:55A0  11 00 1E 00 F6 FF E2 FF 
-    1141.  00:55A8                      
-    1142.  00:55A8                      guy_scene_up_1:
-    1143.  00:55A8  B2 01 21 01         	dw	ISO_SPRITES_X_BASE + 72 +106, ISO_SPRITES_Y_BASE + 33
-    1144.  00:55AC                      	dw	14, 	32,		 -8,	-31
-    1144.  00:55AC  0E 00 20 00 F8 FF E1 FF 
-    1145.  00:55B4                      
-    1146.  00:55B4                      guy_scene_up_2:
-    1147.  00:55B4  C1 01 22 01         	dw	ISO_SPRITES_X_BASE + 87 +106, ISO_SPRITES_Y_BASE + 34
-    1148.  00:55B8                      	dw	18, 	31,		 -10,	-30
-    1148.  00:55B8  12 00 1F 00 F6 FF E2 FF 
-    1149.  00:55C0                      
-    1150.  00:55C0                      
-    1151.  00:55C0                      
-    1152.  00:55C0                      guy_scene_down_0:
-    1153.  00:55C0  6A 01 01 01         	dw	ISO_SPRITES_X_BASE + 0 +106, ISO_SPRITES_Y_BASE + 1
-    1154.  00:55C4                      	dw	16, 	31,		-10,	-31
-    1154.  00:55C4  10 00 1F 00 F6 FF E1 FF 
-    1155.  00:55CC                      
-    1156.  00:55CC                      guy_scene_down_1:
-    1157.  00:55CC  7B 01 00 01         	dw	ISO_SPRITES_X_BASE + 17 +106, ISO_SPRITES_Y_BASE + 0
-    1158.  00:55D0                      	dw	14, 	32,		 -8,	-31
-    1158.  00:55D0  0E 00 20 00 F8 FF E1 FF 
-    1159.  00:55D8                      
-    1160.  00:55D8                      guy_scene_down_2:
-    1161.  00:55D8  8A 01 01 01         	dw	ISO_SPRITES_X_BASE + 32 +106, ISO_SPRITES_Y_BASE + 1
-    1162.  00:55DC                      	dw	21, 	31,		 -11,	-30
-    1162.  00:55DC  15 00 1F 00 F5 FF E2 FF 
-    1163.  00:55E4                      
-    1164.  00:55E4                      
-    1165.  00:55E4                      
-    1166.  00:55E4                      guy_scene_left_0:
-    1167.  00:55E4  A0 01 01 01         	dw	ISO_SPRITES_X_BASE + 54 +106, ISO_SPRITES_Y_BASE + 1
-    1168.  00:55E8                      	dw	17, 	30,		  -9,	-30
-    1168.  00:55E8  11 00 1E 00 F7 FF E2 FF 
-    1169.  00:55F0                      
-    1170.  00:55F0                      guy_scene_left_1:
-    1171.  00:55F0  B2 01 00 01         	dw	ISO_SPRITES_X_BASE + 72 +106, ISO_SPRITES_Y_BASE + 0
-    1172.  00:55F4                      	dw	14, 	32,		 -8,	-31
-    1172.  00:55F4  0E 00 20 00 F8 FF E1 FF 
-    1173.  00:55FC                      
-    1174.  00:55FC                      guy_scene_left_2:
-    1175.  00:55FC  C1 01 01 01         	dw	ISO_SPRITES_X_BASE + 87 +106, ISO_SPRITES_Y_BASE + 1
-    1176.  00:5600                      	dw	18, 	31,		 -10,	-30
-    1176.  00:5600  12 00 1F 00 F6 FF E2 FF 
-    1177.  00:5608                      
-    1178.  00:5608                      
-    1179.  00:5608                      
-    1180.  00:5608                      guy_scene_right_0:
-    1181.  00:5608  6A 01 22 01         	dw	ISO_SPRITES_X_BASE + 0 +106, ISO_SPRITES_Y_BASE + 34
-    1182.  00:560C                      	dw	16, 	31,		  -9,	-30
-    1182.  00:560C  10 00 1F 00 F7 FF E2 FF 
-    1183.  00:5614                      
-    1184.  00:5614                      guy_scene_right_1:
-    1185.  00:5614  7B 01 21 01         	dw	ISO_SPRITES_X_BASE + 17 +106, ISO_SPRITES_Y_BASE + 33
-    1186.  00:5618                      	dw	14, 	32,		 -8,	-31
-    1186.  00:5618  0E 00 20 00 F8 FF E1 FF 
-    1187.  00:5620                      
-    1188.  00:5620                      guy_scene_right_2:
-    1189.  00:5620  8A 01 22 01         	dw	ISO_SPRITES_X_BASE + 32 +106, ISO_SPRITES_Y_BASE + 34
-    1190.  00:5624                      	dw	18, 	31,		 -12,	-30
-    1190.  00:5624  12 00 1F 00 F4 FF E2 FF 
-    1191.  00:562C                      
-    1192.  00:562C                      
-    1193.  00:562C                      
-    1194.  00:562C                      
-    1195.  00:562C                      npc_scene_right_0:
-    1196.  00:562C  D4 01 00 01         	dw	ISO_SPRITES_X_BASE + 212, ISO_SPRITES_Y_BASE + 0
-    1197.  00:5630                      	dw	14, 	32,		 -8,	-31
-    1197.  00:5630  0E 00 20 00 F8 FF E1 FF 
-    1198.  00:5638                      
-    1199.  00:5638                      npc_scene_right_1:
-    1200.  00:5638  E3 01 00 01         	dw	ISO_SPRITES_X_BASE + 227, ISO_SPRITES_Y_BASE + 0
-    1201.  00:563C                      	dw	16, 	32,		 -8,	-31	
-    1201.  00:563C  10 00 20 00 F8 FF E1 FF 
+     777.  00:53CD                      	include	"tables/actor_tables.asm"
+       1:  00:53CD                      
+       2:  00:53CD                      
+       3:  00:53CD  (00:0001)           PROTA_ID	                equ     1
+       4:  00:53CD  (00:0002)           ENEMY_1_ID                  equ     2
+       5:  00:53CD  (00:0003)           WEAPONLASER_ID              equ     3
+       6:  00:53CD  (00:0004)           REGULAREXPLOSION_ID			equ		4
+       7:  00:53CD  (00:0005)           NPC_1_ID					equ		5
+       8:  00:53CD  (00:0006)           ROMAN_QUEUER_ID				equ		6
+       9:  00:53CD                      
+      10:  00:53CD                      
+      11:  00:53CD                      
+      12:  00:53CD                      
+      13:  00:53CD                      
+      14:  00:53CD                      
+      15:  00:53CD                      
+      16:  00:53CD                      init_enemy_by_id_table:
+      17:  00:53CD  FF FF                       dw      #ffff           	 	;empty  0
+      18:  00:53CF  C5 45               		dw		init_player_variables	;PROTA_ID
+      19:  00:53D1  44 56                       dw      InitEnemy_1     	 	;ENEMY_1_ID
+      20:  00:53D3  EC 56               		dw      Init_WeaponLaser     	;WEAPONLASER_ID
+      21:  00:53D5  3B 57               		dw		Init_RegularExplosion	;REGULAREXPLOSION_ID
+      22:  00:53D7  64 57               		dw		InitNpc_1				;NPC_1_ID
+      23:  00:53D9  6B 57               		dw		InitRomanQueuer			;ROMAN_QUEUER_ID
+      24:  00:53DB                      
+      25:  00:53DB                      
+      26:  00:53DB                      
+      27:  00:53DB                      ;Moving									byte	; 0 not moving
+      28:  00:53DB                      ;Life									byte
+      29:  00:53DB                      ;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
+      30:  00:53DB                      ;SpriteId								byte	;from 0 to N
+      31:  00:53DB                      ;update_logic_ptr						word
+      32:  00:53DB                      ;kill_logic_ptr							word
+      33:  00:53DB                      ;shot_collision_ptr						word
+      34:  00:53DB                      ;shape_info_ptr							word
+      35:  00:53DB                      ;update_scenes_ptr						word
+      36:  00:53DB                      ;usable_script_table_index				byte
+      37:  00:53DB                      ;NOTINUSEYET							byte
+      38:  00:53DB                      
+      39:  00:53DB                      ActorSetupInfoTable:
+      40:  00:53DB                      ;PROTA_ID
+      41:  00:53DB  00 0A 08 04         	db	0, 10, 00001000b, SCENE_PLAYER_RIGHT_0	;player controlled
+      42:  00:53DF  F4 45               	dw	update_player_variables
+      43:  00:53E1  B8 53               	dw	EnemyRegularKill
+      44:  00:53E3  FF FF               	dw	#ffff							;main loop controls that
+      45:  00:53E5  FF FF               	dw	#ffff							;main loop controls that
+      46:  00:53E7  CA 45               	dw	update_player_scene
+      47:  00:53E9  FF                  	db	#ff								;usable_script_table_index
+      48:  00:53EA  FF                  	db	#ff								;not in use
+      49:  00:53EB                      
+      50:  00:53EB                      ;ENEMY_1_ID
+      51:  00:53EB  01 0A 60 1D         	db	1, 10, 01100000b, SCENE_GUY_RIGHT_0;SCENE_ENEMY_0
+      52:  00:53EF  56 56               	dw	LogicEnemy_1
+      53:  00:53F1  B8 53               	dw	EnemyRegularKill
+      54:  00:53F3  C3 53               	dw	ShotCollisionRegular
+      55:  00:53F5  3C 54               	dw	IMPACT_SHAPE_COMMON
+      56:  00:53F7  B7 56               	dw	Enemy1UpdateScene
+      57:  00:53F9  FF                  	db	#ff								;usable_script_table_index
+      58:  00:53FA  FF                  	db	#ff								;not in use
+      59:  00:53FB                      
+      60:  00:53FB                      
+      61:  00:53FB                      ;WEAPONLASER_ID
+      62:  00:53FB  01 FF 00 14         	db	1, #FF, 00000000b, SCENE_WEAPONLASER_0
+      63:  00:53FF  0B 57               	dw	Logic_WeaponLaser
+      64:  00:5401  B7 53               	dw	EmptyKill
+      65:  00:5403  FF FF               	dw	#ffff				;N/A
+      66:  00:5405  FF FF               	dw	#ffff				;N/A
+      67:  00:5407  3B 54               	dw	NoAnim				;N/A
+      68:  00:5409  FF                  	db	#ff								;usable_script_table_index
+      69:  00:540A  FF                  	db	#ff								;not in use
+      70:  00:540B                      
+      71:  00:540B                      ;REGULAREXPLOSION_ID
+      72:  00:540B  00 FF 00 16         	db	0, #FF, 00000000b, SCENE_REGULAREXPLOSION_0
+      73:  00:540F  48 57               	dw	Logic_RegularExplosion
+      74:  00:5411  B7 53               	dw	EmptyKill
+      75:  00:5413  FF FF               	dw	#ffff				;N/A	
+      76:  00:5415  FF FF               	dw	#ffff				;N/A
+      77:  00:5417  3B 54               	dw	NoAnim				;N/A
+      78:  00:5419  FF                  	db	#ff								;usable_script_table_index
+      79:  00:541A  FF                  	db	#ff								;not in use
+      80:  00:541B                      
+      81:  00:541B                      ;NPC_1_ID
+      82:  00:541B  00 FF 24 2A         	db	0, #FF, 00100100b, SCENE_NPC_RIGHT_0
+      83:  00:541F  65 57               	dw	LogicNpc_1
+      84:  00:5421  B8 53               	dw	EnemyRegularKill
+      85:  00:5423  C3 53               	dw	ShotCollisionRegular
+      86:  00:5425  3C 54               	dw	IMPACT_SHAPE_COMMON
+      87:  00:5427  66 57               	dw	Npc1UpdateScene
+      88:  00:5429  02                  	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
+      89:  00:542A  FF                  	db	#ff								;not in use
+      90:  00:542B                      
+      91:  00:542B                      
+      92:  00:542B                      ;ROMAN_QUEUER_ID
+      93:  00:542B  01 FF 24 19         	db	1, #FF, 00100100b, SCENE_GUY_UP_0
+      94:  00:542F  85 57               	dw	LogicRomanQueuer
+      95:  00:5431  B7 53               	dw	EmptyKill
+      96:  00:5433  C3 53               	dw	ShotCollisionRegular
+      97:  00:5435  3C 54               	dw	IMPACT_SHAPE_COMMON
+      98:  00:5437  18 58               	dw	RomanQueuerUpdateScene
+      99:  00:5439  02                  	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
+     100:  00:543A  FF                  	db	#ff								;not in use
+     101:  00:543B                      
+     102:  00:543B                      
+     103:  00:543B                      
+     104:  00:543B                      
+     105:  00:543B                      
+     106:  00:543B                      
+     107:  00:543B                      
+     108:  00:543B                      
+     109:  00:543B                      
+     110:  00:543B                      NoAnim:
+     111:  00:543B  C9                  	ret
+     112:  00:543C                      
+     113:  00:543C                      
+     114:  00:543C                      
+     115:  00:543C                      
+     116:  00:543C                      
+     117:  00:543C  (00:543C)           IMPACT_SHAPE_COMMON			equ				ImpactAreasInfo+0
+     118:  00:543C  (00:5440)           IMPACT_SHAPE_LARGE			equ				ImpactAreasInfo+4
+     119:  00:543C  (00:5444)           IMPACT_SHAPE_NPC_USE		equ				ImpactAreasInfo+8
+     120:  00:543C                      ;----------------------------------------------------------------------------
+     121:  00:543C                      ; Shapes/sizes of actors used to check "touch" events
+     122:  00:543C                      ;
+     123:  00:543C                      ; Offset Y, radius Y, offset X, radius X
+     124:  00:543C                      ;----------------------------------------------------------------------------
+     125:  00:543C                      ImpactAreasInfo:    
+     126:  00:543C  00 09 00 09         					db 	0,  9,  0,  9			;Común 											;IMPACT_SHAPE_COMMON
+     127:  00:5440  08 07 10 0F         					db  8,  7,  16,15			;Large											;IMPACT_SHAPE_LARGE
+     128:  00:5444  00 06 00 06         					db	0,  6, 0, 6				;Npc use										;IMPACT_SHAPE_NPC_USE
+     129:  00:5448                      					;db  24,16,  24,16			;Boss Cangrejo 									;
+     130:  00:5448                      					;db	4,  6,  4,  6			;Boss Kraken ojo								;
+     131:  00:5448                      
+     132:  00:5448                      
+     133:  00:5448                      
+     134:  00:5448                      
+     135:  00:5448                      
+     136:  00:5448                      
+     137:  00:5448                      
+     138:  00:5448                      
+     139:  00:5448                      scenes_table:
+     140:  00:5448  (00:0000)           SCENE_PLAYER_UP_0			equ			0
+     141:  00:5448  (00:0001)           SCENE_PLAYER_UP_1			equ			1
+     142:  00:5448  (00:0002)           SCENE_PLAYER_UP_2			equ			2
+     143:  00:5448  (00:0003)           SCENE_PLAYER_UP_3			equ			3
+     144:  00:5448  (00:0004)           SCENE_PLAYER_RIGHT_0		equ			4
+     145:  00:5448  (00:0005)           SCENE_PLAYER_RIGHT_1		equ			5
+     146:  00:5448  (00:0006)           SCENE_PLAYER_RIGHT_2		equ			6
+     147:  00:5448  (00:0007)           SCENE_PLAYER_RIGHT_3		equ			7
+     148:  00:5448  (00:0008)           SCENE_PLAYER_DOWN_0			equ			8
+     149:  00:5448  (00:0009)           SCENE_PLAYER_DOWN_1			equ			9
+     150:  00:5448  (00:000A)           SCENE_PLAYER_DOWN_2			equ			10
+     151:  00:5448  (00:000B)           SCENE_PLAYER_DOWN_3			equ			11
+     152:  00:5448  (00:000C)           SCENE_PLAYER_LEFT_0			equ			12
+     153:  00:5448  (00:000D)           SCENE_PLAYER_LEFT_1			equ			13
+     154:  00:5448  (00:000E)           SCENE_PLAYER_LEFT_2			equ			14
+     155:  00:5448  (00:000F)           SCENE_PLAYER_LEFT_3			equ			15
+     156:  00:5448  0C 55               		dw	player_scene_up_0
+     157:  00:544A  18 55               		dw	player_scene_up_1
+     158:  00:544C  24 55               		dw	player_scene_up_2	
+     159:  00:544E  18 55               		dw	player_scene_up_1
+     160:  00:5450  78 55               		dw	player_scene_right_0
+     161:  00:5452  84 55               		dw	player_scene_right_1
+     162:  00:5454  90 55               		dw	player_scene_right_2
+     163:  00:5456  84 55               		dw	player_scene_right_1
+     164:  00:5458  30 55               		dw	player_scene_down_0
+     165:  00:545A  3C 55               		dw	player_scene_down_1
+     166:  00:545C  48 55               		dw	player_scene_down_2
+     167:  00:545E  3C 55               		dw	player_scene_down_1
+     168:  00:5460  54 55               		dw	player_scene_left_0
+     169:  00:5462  60 55               		dw	player_scene_left_1
+     170:  00:5464  6C 55               		dw	player_scene_left_2
+     171:  00:5466  60 55               		dw	player_scene_left_1				
+     172:  00:5468                      
+     173:  00:5468                      
+     174:  00:5468  (00:0010)           SCENE_ENEMY_0				equ			16
+     175:  00:5468  (00:0011)           SCENE_ENEMY_1				equ			17
+     176:  00:5468  (00:0012)           SCENE_ENEMY_2				equ			18
+     177:  00:5468  (00:0013)           SCENE_ENEMY_3				equ			19
+     178:  00:5468  A0 54               		dw	enemy_scene_0
+     179:  00:546A  AC 54               		dw	enemy_scene_1
+     180:  00:546C  B8 54               		dw	enemy_scene_2
+     181:  00:546E  C4 54               		dw	enemy_scene_3
+     182:  00:5470                      
+     183:  00:5470                      
+     184:  00:5470  (00:0014)           SCENE_WEAPONLASER_0			equ			20		;up down  3 , 1
+     185:  00:5470  (00:0015)           SCENE_WEAPONLASER_1			equ			21		;left right 2, 0
+     186:  00:5470  D0 54               		dw	weaponlaser_0
+     187:  00:5472  DC 54               		dw	weaponlaser_1
+     188:  00:5474                      
+     189:  00:5474                      
+     190:  00:5474  (00:0016)           SCENE_REGULAREXPLOSION_0	equ			22
+     191:  00:5474  (00:0017)           SCENE_REGULAREXPLOSION_1	equ			23
+     192:  00:5474  (00:0018)           SCENE_REGULAREXPLOSION_2	equ			24
+     193:  00:5474  E8 54               		dw	regularExplosion_0
+     194:  00:5476  F4 54               		dw	regularExplosion_1
+     195:  00:5478  00 55               		dw	regularExplosion_2
+     196:  00:547A                      
+     197:  00:547A                      
+     198:  00:547A  (00:0019)           SCENE_GUY_UP_0			equ			25
+     199:  00:547A  (00:001A)           SCENE_GUY_UP_1			equ			26
+     200:  00:547A  (00:001B)           SCENE_GUY_UP_2			equ			27
+     201:  00:547A  (00:001C)           SCENE_GUY_UP_3			equ			28
+     202:  00:547A  (00:001D)           SCENE_GUY_RIGHT_0		equ			29
+     203:  00:547A  (00:001E)           SCENE_GUY_RIGHT_1		equ			30
+     204:  00:547A  (00:001F)           SCENE_GUY_RIGHT_2		equ			31
+     205:  00:547A  (00:0020)           SCENE_GUY_RIGHT_3		equ			32
+     206:  00:547A  (00:0021)           SCENE_GUY_DOWN_0			equ			33
+     207:  00:547A  (00:0022)           SCENE_GUY_DOWN_1			equ			34
+     208:  00:547A  (00:0023)           SCENE_GUY_DOWN_2			equ			35
+     209:  00:547A  (00:0024)           SCENE_GUY_DOWN_3			equ			36
+     210:  00:547A  (00:0025)           SCENE_GUY_LEFT_0			equ			37
+     211:  00:547A  (00:0026)           SCENE_GUY_LEFT_1			equ			38
+     212:  00:547A  (00:0027)           SCENE_GUY_LEFT_2			equ			39
+     213:  00:547A  (00:0028)           SCENE_GUY_LEFT_3			equ			40
+     214:  00:547A  9C 55               		dw	guy_scene_up_0
+     215:  00:547C  A8 55               		dw	guy_scene_up_1
+     216:  00:547E  B4 55               		dw	guy_scene_up_2	
+     217:  00:5480  A8 55               		dw	guy_scene_up_1
+     218:  00:5482  08 56               		dw	guy_scene_right_0
+     219:  00:5484  14 56               		dw	guy_scene_right_1
+     220:  00:5486  20 56               		dw	guy_scene_right_2
+     221:  00:5488  14 56               		dw	guy_scene_right_1
+     222:  00:548A  C0 55               		dw	guy_scene_down_0
+     223:  00:548C  CC 55               		dw	guy_scene_down_1
+     224:  00:548E  D8 55               		dw	guy_scene_down_2
+     225:  00:5490  CC 55               		dw	guy_scene_down_1
+     226:  00:5492  E4 55               		dw	guy_scene_left_0
+     227:  00:5494  F0 55               		dw	guy_scene_left_1
+     228:  00:5496  FC 55               		dw	guy_scene_left_2
+     229:  00:5498  F0 55               		dw	guy_scene_left_1
+     230:  00:549A                      
+     231:  00:549A                      
+     232:  00:549A  FF FF               		dw	#ffff						;empty!!!!
+     233:  00:549C                      
+     234:  00:549C  (00:002A)           SCENE_NPC_RIGHT_0			equ			42
+     235:  00:549C  (00:002B)           SCENE_NPC_RIGHT_1			equ			43
+     236:  00:549C  2C 56               		dw	npc_scene_right_0
+     237:  00:549E  38 56               		dw	npc_scene_right_1
+     238:  00:54A0                      
+     239:  00:54A0                      
+     240:  00:54A0                      
+     241:  00:54A0                      enemy_scene_0:
+     242:  00:54A0  20 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*2, ISO_SPRITES_Y_BASE + 65
+     243:  00:54A4                      	dw	 16,	20,		-8, -16 
+     243:  00:54A4  10 00 14 00 F8 FF F0 FF 
+     244:  00:54AC                      enemy_scene_1:
+     245:  00:54AC  30 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*3, ISO_SPRITES_Y_BASE + 65
+     246:  00:54B0                      	dw	 16,	24,		-8, -21 
+     246:  00:54B0  10 00 18 00 F8 FF EB FF 
+     247:  00:54B8                      enemy_scene_2:
+     248:  00:54B8  40 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*4, ISO_SPRITES_Y_BASE + 65
+     249:  00:54BC                      	dw	 16,	29,		-8, -26 
+     249:  00:54BC  10 00 1D 00 F8 FF E6 FF 
+     250:  00:54C4                      enemy_scene_3:
+     251:  00:54C4  50 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*5, ISO_SPRITES_Y_BASE + 65
+     252:  00:54C8                      	dw	 16,	24,		-8, -21 
+     252:  00:54C8  10 00 18 00 F8 FF EB FF 
+     253:  00:54D0                      
+     254:  00:54D0                      
+     255:  00:54D0                      weaponlaser_0:
+     256:  00:54D0  60 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*6, ISO_SPRITES_Y_BASE + 65
+     257:  00:54D4                      	dw	 16,	18,		-8, -14 
+     257:  00:54D4  10 00 12 00 F8 FF F2 FF 
+     258:  00:54DC                      weaponlaser_1:
+     259:  00:54DC  70 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*7, ISO_SPRITES_Y_BASE + 65
+     260:  00:54E0                      	dw	 16,	18,		-8, -14 	
+     260:  00:54E0  10 00 12 00 F8 FF F2 FF 
+     261:  00:54E8                      
+     262:  00:54E8                      
+     263:  00:54E8                      regularExplosion_0:
+     264:  00:54E8  80 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*8, ISO_SPRITES_Y_BASE + 65
+     265:  00:54EC                      	dw	 16,	18,		-8, -14 	
+     265:  00:54EC  10 00 12 00 F8 FF F2 FF 
+     266:  00:54F4                      regularExplosion_1:
+     267:  00:54F4  90 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*9, ISO_SPRITES_Y_BASE + 65
+     268:  00:54F8                      	dw	 16,	13,		-8, -10 	
+     268:  00:54F8  10 00 0D 00 F8 FF F6 FF 
+     269:  00:5500                      regularExplosion_2:
+     270:  00:5500  A0 01 41 01         	dw	ISO_SPRITES_X_BASE + 16*10, ISO_SPRITES_Y_BASE + 65
+     271:  00:5504                      	dw	 16,	8,		-8, -6 	
+     271:  00:5504  10 00 08 00 F8 FF FA FF 
+     272:  00:550C                      
+     273:  00:550C                      
+     274:  00:550C                      
+     275:  00:550C                      
+     276:  00:550C                      
+     277:  00:550C                      player_scene_up_0:
+     278:  00:550C                      ;		x		y		
+     279:  00:550C                      ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
+     280:  00:550C  36 01 22 01         	dw	ISO_SPRITES_X_BASE + 54, ISO_SPRITES_Y_BASE + 34
+     281:  00:5510                      	dw	17, 	30,		-10,	-30
+     281:  00:5510  11 00 1E 00 F6 FF E2 FF 
+     282:  00:5518                      
+     283:  00:5518                      player_scene_up_1:
+     284:  00:5518  48 01 21 01         	dw	ISO_SPRITES_X_BASE + 72, ISO_SPRITES_Y_BASE + 33
+     285:  00:551C                      	dw	14, 	32,		 -8,	-31
+     285:  00:551C  0E 00 20 00 F8 FF E1 FF 
+     286:  00:5524                      
+     287:  00:5524                      player_scene_up_2:
+     288:  00:5524  57 01 22 01         	dw	ISO_SPRITES_X_BASE + 87, ISO_SPRITES_Y_BASE + 34
+     289:  00:5528                      	dw	18, 	31,		 -10,	-30
+     289:  00:5528  12 00 1F 00 F6 FF E2 FF 
+     290:  00:5530                      
+     291:  00:5530                      
+     292:  00:5530                      
+     293:  00:5530                      player_scene_down_0:
+     294:  00:5530  00 01 01 01         	dw	ISO_SPRITES_X_BASE + 0, ISO_SPRITES_Y_BASE + 1
+     295:  00:5534                      	dw	16, 	31,		-10,	-31
+     295:  00:5534  10 00 1F 00 F6 FF E1 FF 
+     296:  00:553C                      
+     297:  00:553C                      player_scene_down_1:
+     298:  00:553C  11 01 00 01         	dw	ISO_SPRITES_X_BASE + 17, ISO_SPRITES_Y_BASE + 0
+     299:  00:5540                      	dw	14, 	32,		 -8,	-31
+     299:  00:5540  0E 00 20 00 F8 FF E1 FF 
+     300:  00:5548                      
+     301:  00:5548                      player_scene_down_2:
+     302:  00:5548  20 01 01 01         	dw	ISO_SPRITES_X_BASE + 32, ISO_SPRITES_Y_BASE + 1
+     303:  00:554C                      	dw	21, 	31,		 -11,	-30
+     303:  00:554C  15 00 1F 00 F5 FF E2 FF 
+     304:  00:5554                      
+     305:  00:5554                      
+     306:  00:5554                      
+     307:  00:5554                      player_scene_left_0:
+     308:  00:5554  36 01 01 01         	dw	ISO_SPRITES_X_BASE + 54, ISO_SPRITES_Y_BASE + 1
+     309:  00:5558                      	dw	17, 	30,		  -9,	-30
+     309:  00:5558  11 00 1E 00 F7 FF E2 FF 
+     310:  00:5560                      
+     311:  00:5560                      player_scene_left_1:
+     312:  00:5560  48 01 00 01         	dw	ISO_SPRITES_X_BASE + 72, ISO_SPRITES_Y_BASE + 0
+     313:  00:5564                      	dw	14, 	32,		 -8,	-31
+     313:  00:5564  0E 00 20 00 F8 FF E1 FF 
+     314:  00:556C                      
+     315:  00:556C                      player_scene_left_2:
+     316:  00:556C  57 01 01 01         	dw	ISO_SPRITES_X_BASE + 87, ISO_SPRITES_Y_BASE + 1
+     317:  00:5570                      	dw	18, 	31,		 -10,	-30
+     317:  00:5570  12 00 1F 00 F6 FF E2 FF 
+     318:  00:5578                      
+     319:  00:5578                      
+     320:  00:5578                      
+     321:  00:5578                      player_scene_right_0:
+     322:  00:5578  00 01 22 01         	dw	ISO_SPRITES_X_BASE + 0, ISO_SPRITES_Y_BASE + 34
+     323:  00:557C                      	dw	16, 	31,		  -9,	-30
+     323:  00:557C  10 00 1F 00 F7 FF E2 FF 
+     324:  00:5584                      
+     325:  00:5584                      player_scene_right_1:
+     326:  00:5584  11 01 21 01         	dw	ISO_SPRITES_X_BASE + 17, ISO_SPRITES_Y_BASE + 33
+     327:  00:5588                      	dw	14, 	32,		 -8,	-31
+     327:  00:5588  0E 00 20 00 F8 FF E1 FF 
+     328:  00:5590                      
+     329:  00:5590                      player_scene_right_2:
+     330:  00:5590  20 01 22 01         	dw	ISO_SPRITES_X_BASE + 32, ISO_SPRITES_Y_BASE + 34
+     331:  00:5594                      	dw	18, 	31,		 -12,	-30
+     331:  00:5594  12 00 1F 00 F4 FF E2 FF 
+     332:  00:559C                      
+     333:  00:559C                      
+     334:  00:559C                      
+     335:  00:559C                      
+     336:  00:559C                      
+     337:  00:559C                      
+     338:  00:559C                      
+     339:  00:559C                      
+     340:  00:559C                      
+     341:  00:559C                      guy_scene_up_0:
+     342:  00:559C                      ;		x		y		
+     343:  00:559C                      ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
+     344:  00:559C  A0 01 22 01         	dw	ISO_SPRITES_X_BASE + 54 +106, ISO_SPRITES_Y_BASE + 34
+     345:  00:55A0                      	dw	17, 	30,		-10,	-30
+     345:  00:55A0  11 00 1E 00 F6 FF E2 FF 
+     346:  00:55A8                      
+     347:  00:55A8                      guy_scene_up_1:
+     348:  00:55A8  B2 01 21 01         	dw	ISO_SPRITES_X_BASE + 72 +106, ISO_SPRITES_Y_BASE + 33
+     349:  00:55AC                      	dw	14, 	32,		 -8,	-31
+     349:  00:55AC  0E 00 20 00 F8 FF E1 FF 
+     350:  00:55B4                      
+     351:  00:55B4                      guy_scene_up_2:
+     352:  00:55B4  C1 01 22 01         	dw	ISO_SPRITES_X_BASE + 87 +106, ISO_SPRITES_Y_BASE + 34
+     353:  00:55B8                      	dw	18, 	31,		 -10,	-30
+     353:  00:55B8  12 00 1F 00 F6 FF E2 FF 
+     354:  00:55C0                      
+     355:  00:55C0                      
+     356:  00:55C0                      
+     357:  00:55C0                      guy_scene_down_0:
+     358:  00:55C0  6A 01 01 01         	dw	ISO_SPRITES_X_BASE + 0 +106, ISO_SPRITES_Y_BASE + 1
+     359:  00:55C4                      	dw	16, 	31,		-10,	-31
+     359:  00:55C4  10 00 1F 00 F6 FF E1 FF 
+     360:  00:55CC                      
+     361:  00:55CC                      guy_scene_down_1:
+     362:  00:55CC  7B 01 00 01         	dw	ISO_SPRITES_X_BASE + 17 +106, ISO_SPRITES_Y_BASE + 0
+     363:  00:55D0                      	dw	14, 	32,		 -8,	-31
+     363:  00:55D0  0E 00 20 00 F8 FF E1 FF 
+     364:  00:55D8                      
+     365:  00:55D8                      guy_scene_down_2:
+     366:  00:55D8  8A 01 01 01         	dw	ISO_SPRITES_X_BASE + 32 +106, ISO_SPRITES_Y_BASE + 1
+     367:  00:55DC                      	dw	21, 	31,		 -11,	-30
+     367:  00:55DC  15 00 1F 00 F5 FF E2 FF 
+     368:  00:55E4                      
+     369:  00:55E4                      
+     370:  00:55E4                      
+     371:  00:55E4                      guy_scene_left_0:
+     372:  00:55E4  A0 01 01 01         	dw	ISO_SPRITES_X_BASE + 54 +106, ISO_SPRITES_Y_BASE + 1
+     373:  00:55E8                      	dw	17, 	30,		  -9,	-30
+     373:  00:55E8  11 00 1E 00 F7 FF E2 FF 
+     374:  00:55F0                      
+     375:  00:55F0                      guy_scene_left_1:
+     376:  00:55F0  B2 01 00 01         	dw	ISO_SPRITES_X_BASE + 72 +106, ISO_SPRITES_Y_BASE + 0
+     377:  00:55F4                      	dw	14, 	32,		 -8,	-31
+     377:  00:55F4  0E 00 20 00 F8 FF E1 FF 
+     378:  00:55FC                      
+     379:  00:55FC                      guy_scene_left_2:
+     380:  00:55FC  C1 01 01 01         	dw	ISO_SPRITES_X_BASE + 87 +106, ISO_SPRITES_Y_BASE + 1
+     381:  00:5600                      	dw	18, 	31,		 -10,	-30
+     381:  00:5600  12 00 1F 00 F6 FF E2 FF 
+     382:  00:5608                      
+     383:  00:5608                      
+     384:  00:5608                      
+     385:  00:5608                      guy_scene_right_0:
+     386:  00:5608  6A 01 22 01         	dw	ISO_SPRITES_X_BASE + 0 +106, ISO_SPRITES_Y_BASE + 34
+     387:  00:560C                      	dw	16, 	31,		  -9,	-30
+     387:  00:560C  10 00 1F 00 F7 FF E2 FF 
+     388:  00:5614                      
+     389:  00:5614                      guy_scene_right_1:
+     390:  00:5614  7B 01 21 01         	dw	ISO_SPRITES_X_BASE + 17 +106, ISO_SPRITES_Y_BASE + 33
+     391:  00:5618                      	dw	14, 	32,		 -8,	-31
+     391:  00:5618  0E 00 20 00 F8 FF E1 FF 
+     392:  00:5620                      
+     393:  00:5620                      guy_scene_right_2:
+     394:  00:5620  8A 01 22 01         	dw	ISO_SPRITES_X_BASE + 32 +106, ISO_SPRITES_Y_BASE + 34
+     395:  00:5624                      	dw	18, 	31,		 -12,	-30
+     395:  00:5624  12 00 1F 00 F4 FF E2 FF 
+     396:  00:562C                      
+     397:  00:562C                      
+     398:  00:562C                      
+     399:  00:562C                      
+     400:  00:562C                      npc_scene_right_0:
+     401:  00:562C  D4 01 00 01         	dw	ISO_SPRITES_X_BASE + 212, ISO_SPRITES_Y_BASE + 0
+     402:  00:5630                      	dw	14, 	32,		 -8,	-31
+     402:  00:5630  0E 00 20 00 F8 FF E1 FF 
+     403:  00:5638                      
+     404:  00:5638                      npc_scene_right_1:
+     405:  00:5638  E3 01 00 01         	dw	ISO_SPRITES_X_BASE + 227, ISO_SPRITES_Y_BASE + 0
+     406:  00:563C                      	dw	16, 	32,		 -8,	-31	
+     406:  00:563C  10 00 20 00 F8 FF E1 FF 
+     778.  00:5644                      
+     779.  00:5644                      
      766   00:5644                      	include		"enemyLogicIncludes.asm"
        1.  00:5644                      
        2.  00:5644                      
@@ -6584,187 +6568,192 @@ Errors: 0
       20:  00:576B                              ;jr.     Enemy1UpdateScene
        7.  00:576B                              include     "logic/roman_queuer.asm"
        1:  00:576B                      ; This is basically a NPC following several states (Status)
-       2:  00:576B                      
-       3:  00:576B                      
-       4:  00:576B                      
-       5:  00:576B  (00:0000)           ROMAN_QUEUER_STATUS_TOWARDS_TABLE          equ     0
-       6:  00:576B  (00:0001)           ROMAN_QUEUER_STATUS_WAIT_AT_TABLE          equ     1
-       7:  00:576B  (00:0002)           ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE        equ     2
-       8:  00:576B  (00:0003)           ROMAN_QUEUER_STATUS_GOING_DOWN             equ     3
-       9:  00:576B  (00:0004)           ROMAN_QUEUER_STATUS_TURNING_TO_QUEUE       equ     4
-      10:  00:576B  (00:0005)           ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_0 equ     5
-      11:  00:576B  (00:0006)           ROMAN_QUEUER_STATUS_WAIT_QUEUE_0           equ     6
-      12:  00:576B  (00:0007)           ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_1 equ     7
-      13:  00:576B  (00:0008)           ROMAN_QUEUER_STATUS_WAIT_QUEUE_1           equ     8
-      14:  00:576B  (00:0009)           ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_3 equ     9
-      15:  00:576B  (00:000A)           ROMAN_QUEUER_STATUS_WAIT_QUEUE_3           equ     10
-      16:  00:576B  (00:000B)           ROMAN_QUEUER_STATUS_WALKING_OUT            equ     11
-      17:  00:576B  (00:000C)           ROMAN_QUEUER_STATUS_END                    equ     12
-      18:  00:576B                      
-      19:  00:576B                      
-      20:  00:576B  (00:0049)           ROMAN_QUEUER_STATUS_TOWARDS_TABLE_COUNTER          equ     73
-      21:  00:576B  (00:003C)           ROMAN_QUEUER_STATUS_WAIT_AT_TABLE_COUNTER          equ     60
-      22:  00:576B  (00:0012)           ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE_COUNTER        equ     18
-      23:  00:576B  (00:0041)           ROMAN_QUEUER_STATUS_GOING_DOWN_COUNTER             equ     65
-      24:  00:576B  (00:0013)           ROMAN_QUEUER_STATUS_TURNING_TO_QUEUE_COUNTER       equ     19
-      25:  00:576B  (00:0014)           ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_0_COUNTER equ     20
-      26:  00:576B  (00:003C)           ROMAN_QUEUER_STATUS_WAIT_QUEUE_0_COUNTER           equ     60
-      27:  00:576B  (00:0014)           ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_1_COUNTER equ     20
-      28:  00:576B  (00:003C)           ROMAN_QUEUER_STATUS_WAIT_QUEUE_1_COUNTER           equ     60
-      29:  00:576B  (00:0014)           ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_3_COUNTER equ     20
-      30:  00:576B  (00:003C)           ROMAN_QUEUER_STATUS_WAIT_QUEUE_3_COUNTER           equ     60
-      31:  00:576B  (00:001E)           ROMAN_QUEUER_STATUS_WALKING_OUT_COUNTER            equ     30
-      32:  00:576B                      
-      33:  00:576B                      
-      34:  00:576B                      
-      35:  00:576B                      
-      36:  00:576B                      
-      37:  00:576B                      ; ix - ACTOR ptr
-      38:  00:576B                      InitRomanQueuer:
-      39:  00:576B  DD 7E 22                    ld      a,(ix+ACTOR.Parameter)
-      40:  00:576E  B7                          or      a
-      41:  00:576F  28 05                       jr      z,1f
-      42:  00:5771  DD 77 21                    ld      (ix+ACTOR.Status),a        
-      43:  00:5774  18 16                       jr      LogicRomanQueuer.param
-      44:  00:5776                      1:        
-      45:  00:5776  DD 36 2E 03                 ld      (ix+ACTOR.enemy_direction), ENEMY_DIRECTION_UP
-      46:  00:577A  DD 36 21 00                 ld      (ix+ACTOR.Status), ROMAN_QUEUER_STATUS_TOWARDS_TABLE ;TODO: check if can be removed
-      47:  00:577E  DD 36 20 49                 ld      (ix+ACTOR.Counter), ROMAN_QUEUER_STATUS_TOWARDS_TABLE_COUNTER
-      48:  00:5782  C3 20 58                    jp      RomanQueuerSetupChangeDirection
-      49:  00:5785                              
-      50:  00:5785                      
-      51:  00:5785                      
-      52:  00:5785                      
-      53:  00:5785                      ; ix - ACTOR ptr
-      54:  00:5785                      LogicRomanQueuer:
-      55:  00:5785  DD 35 20                    dec     [ix+ACTOR.Counter]
-      56:  00:5788  C0                          ret     nz
-      57:  00:5789                      
-      58:  00:5789  DD 34 21                    inc     [ix+ACTOR.Status]
-      59:  00:578C                      .param
-      60:  00:578C  DD 7E 21                    ld      a,[ix+ACTOR.Status]
-      61:  00:578F  3D                          dec     a                       ;we don't map .STATUS_TOWARDS_TABLE
-      62:  00:5790  CD 5A 43            		call	jumpIndex
-      63:  00:5793                      
-      64:  00:5793                              ;dw  .STATUS_TOWARDS_TABLE
-      65:  00:5793  AB 57                       dw  .STATUS_WAIT_AT_TABLE
-      66:  00:5795  B3 57                       dw  .STATUS_EXIT_FROM_TABLE
-      67:  00:5797  C1 57                       dw  .STATUS_GOING_DOWN
-      68:  00:5799  CB 57                       dw  .STATUS_TURNING_TO_QUEUE
-      69:  00:579B  D5 57                       dw  .STATUS_WALKING_TOWADS_QUEUE_0
-      70:  00:579D  DF 57                       dw  .STATUS_WAIT_QUEUE_0
-      71:  00:579F  ED 57                       dw  .STATUS_WALKING_TOWADS_QUEUE_1
-      72:  00:57A1  F5 57                       dw  .STATUS_WAIT_QUEUE_1
-      73:  00:57A3  FD 57                       dw  .STATUS_WALKING_TOWADS_QUEUE_3
-      74:  00:57A5  05 58                       dw  .STATUS_WAIT_QUEUE_3
-      75:  00:57A7  0D 58                       dw  .STATUS_WALKING_OUT
-      76:  00:57A9  15 58                       dw  .STATUS_END
-      77:  00:57AB                      
-      78:  00:57AB                      
-      79:  00:57AB                      ;.STATUS_TOWARDS_TABLE:        
-      80:  00:57AB                      .STATUS_WAIT_AT_TABLE:
-      81:  00:57AB  DD 35 0F                    dec     [ix+ACTOR.Moving]
-      82:  00:57AE  DD 36 20 3C                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WAIT_AT_TABLE_COUNTER
-      83:  00:57B2  C9                          ret
-      84:  00:57B3                      
-      85:  00:57B3                      .STATUS_EXIT_FROM_TABLE:
-      86:  00:57B3  DD 36 2E 00                 ld      [ix+ACTOR.enemy_direction],ENEMY_DIRECTION_RIGHT
-      87:  00:57B7  DD 36 0F 01                 ld      [ix+ACTOR.Moving],1
-      88:  00:57BB  DD 36 20 12                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE_COUNTER
-      89:  00:57BF  18 5F                       jr.     RomanQueuerSetupChangeDirection
-      90:  00:57C1                      
-      91:  00:57C1                      .STATUS_GOING_DOWN:
-      92:  00:57C1  DD 36 2E 01                 ld      [ix+ACTOR.enemy_direction],ENEMY_DIRECTION_DOWN
-      93:  00:57C5  DD 36 20 41                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_GOING_DOWN_COUNTER
-      94:  00:57C9  18 55                       jr.     RomanQueuerSetupChangeDirection
-      95:  00:57CB                      
-      96:  00:57CB                      .STATUS_TURNING_TO_QUEUE:
-      97:  00:57CB  DD 36 2E 00                 ld      [ix+ACTOR.enemy_direction],ENEMY_DIRECTION_RIGHT
-      98:  00:57CF  DD 36 20 13                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_TURNING_TO_QUEUE_COUNTER
-      99:  00:57D3  18 4B                       jr.     RomanQueuerSetupChangeDirection
-     100:  00:57D5                              
-     101:  00:57D5                      .STATUS_WALKING_TOWADS_QUEUE_0:
-     102:  00:57D5  DD 36 2E 03                 ld      [ix+ACTOR.enemy_direction],ENEMY_DIRECTION_UP
-     103:  00:57D9  DD 36 20 14                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_0_COUNTER
-     104:  00:57DD  18 41                       jr.     RomanQueuerSetupChangeDirection
-     105:  00:57DF                      
-     106:  00:57DF                      .STATUS_WAIT_QUEUE_0:
-     107:  00:57DF  DD 36 2E 03                 ld      [ix+ACTOR.enemy_direction],ENEMY_DIRECTION_UP
-     108:  00:57E3  DD 36 0F 00                 ld      [ix+ACTOR.Moving],0
-     109:  00:57E7  DD 36 20 3C                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WAIT_QUEUE_0_COUNTER
-     110:  00:57EB  18 33                       jr.     RomanQueuerSetupChangeDirection
-     111:  00:57ED                      
-     112:  00:57ED                      .STATUS_WALKING_TOWADS_QUEUE_1:
-     113:  00:57ED  DD 34 0F                    inc     [ix+ACTOR.Moving]
-     114:  00:57F0  DD 36 20 14                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_1_COUNTER
-     115:  00:57F4  C9                          ret
-     116:  00:57F5                      
-     117:  00:57F5                      .STATUS_WAIT_QUEUE_1:
-     118:  00:57F5  DD 35 0F                    dec     [ix+ACTOR.Moving]
-     119:  00:57F8  DD 36 20 3C                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WAIT_QUEUE_1_COUNTER
-     120:  00:57FC  C9                          ret
-     121:  00:57FD                      
-     122:  00:57FD                      .STATUS_WALKING_TOWADS_QUEUE_3:
-     123:  00:57FD  DD 34 0F                    inc     [ix+ACTOR.Moving]
-     124:  00:5800  DD 36 20 14                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_3_COUNTER
-     125:  00:5804  C9                          ret
-     126:  00:5805                      
-     127:  00:5805                      .STATUS_WAIT_QUEUE_3:
-     128:  00:5805  DD 35 0F                    dec     [ix+ACTOR.Moving]
-     129:  00:5808  DD 36 20 3C                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WAIT_QUEUE_3_COUNTER
-     130:  00:580C  C9                          ret
-     131:  00:580D                      
-     132:  00:580D                      .STATUS_WALKING_OUT:
-     133:  00:580D  DD 34 0F                    inc     [ix+ACTOR.Moving]
-     134:  00:5810  DD 36 20 1E                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WALKING_OUT_COUNTER
-     135:  00:5814  C9                          ret
-     136:  00:5815                      
-     137:  00:5815                      .STATUS_END:
-     138:  00:5815  C3 92 53                    jp      KillEnemy
-     139:  00:5818                      
-     140:  00:5818                      
-     141:  00:5818                      RomanQueuerUpdateScene:
-     142:  00:5818  DD 7E 0F                    ld      a,[ix+ACTOR.Moving]
-     143:  00:581B  B7                          or      a
-     144:  00:581C  C8                          ret     z
-     145:  00:581D  C3 B7 56                    jp      Enemy1UpdateScene
-     146:  00:5820                      
-     147:  00:5820                      
-     148:  00:5820                      
-     149:  00:5820                      
-     150:  00:5820                      ;enemy_direction					byte	;0right 1down 2left 3up
-     151:  00:5820                      ;Enemy1_Speed_Table
-     152:  00:5820                      ;ENEMY_DIRECTION_RIGHT
+       2:  00:576B                      ; Parameter 
+       3:  00:576B                      ;       0 -> no parameter (default behaviour)
+       4:  00:576B                      ;       X -> init on Status X
+       5:  00:576B                      ;
+       6:  00:576B                      
+       7:  00:576B                      
+       8:  00:576B                      
+       9:  00:576B                      
+      10:  00:576B  (00:0000)           ROMAN_QUEUER_STATUS_TOWARDS_TABLE          equ     0
+      11:  00:576B  (00:0001)           ROMAN_QUEUER_STATUS_WAIT_AT_TABLE          equ     1
+      12:  00:576B  (00:0002)           ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE        equ     2
+      13:  00:576B  (00:0003)           ROMAN_QUEUER_STATUS_GOING_DOWN             equ     3
+      14:  00:576B  (00:0004)           ROMAN_QUEUER_STATUS_TURNING_TO_QUEUE       equ     4
+      15:  00:576B  (00:0005)           ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_0 equ     5
+      16:  00:576B  (00:0006)           ROMAN_QUEUER_STATUS_WAIT_QUEUE_0           equ     6
+      17:  00:576B  (00:0007)           ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_1 equ     7
+      18:  00:576B  (00:0008)           ROMAN_QUEUER_STATUS_WAIT_QUEUE_1           equ     8
+      19:  00:576B  (00:0009)           ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_3 equ     9
+      20:  00:576B  (00:000A)           ROMAN_QUEUER_STATUS_WAIT_QUEUE_3           equ     10
+      21:  00:576B  (00:000B)           ROMAN_QUEUER_STATUS_WALKING_OUT            equ     11
+      22:  00:576B  (00:000C)           ROMAN_QUEUER_STATUS_END                    equ     12
+      23:  00:576B                      
+      24:  00:576B                      
+      25:  00:576B  (00:0049)           ROMAN_QUEUER_STATUS_TOWARDS_TABLE_COUNTER          equ     73
+      26:  00:576B  (00:003C)           ROMAN_QUEUER_STATUS_WAIT_AT_TABLE_COUNTER          equ     60
+      27:  00:576B  (00:0012)           ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE_COUNTER        equ     18
+      28:  00:576B  (00:0041)           ROMAN_QUEUER_STATUS_GOING_DOWN_COUNTER             equ     65
+      29:  00:576B  (00:0013)           ROMAN_QUEUER_STATUS_TURNING_TO_QUEUE_COUNTER       equ     19
+      30:  00:576B  (00:0014)           ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_0_COUNTER equ     20
+      31:  00:576B  (00:003C)           ROMAN_QUEUER_STATUS_WAIT_QUEUE_0_COUNTER           equ     60
+      32:  00:576B  (00:0014)           ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_1_COUNTER equ     20
+      33:  00:576B  (00:003C)           ROMAN_QUEUER_STATUS_WAIT_QUEUE_1_COUNTER           equ     60
+      34:  00:576B  (00:0014)           ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_3_COUNTER equ     20
+      35:  00:576B  (00:003C)           ROMAN_QUEUER_STATUS_WAIT_QUEUE_3_COUNTER           equ     60
+      36:  00:576B  (00:001E)           ROMAN_QUEUER_STATUS_WALKING_OUT_COUNTER            equ     30
+      37:  00:576B                      
+      38:  00:576B                      
+      39:  00:576B                      
+      40:  00:576B                      
+      41:  00:576B                      
+      42:  00:576B                      ; ix - ACTOR ptr
+      43:  00:576B                      InitRomanQueuer:
+      44:  00:576B  DD 7E 22                    ld      a,(ix+ACTOR.Parameter)
+      45:  00:576E  B7                          or      a
+      46:  00:576F  28 05                       jr      z,1f
+      47:  00:5771  DD 77 21                    ld      (ix+ACTOR.Status),a        
+      48:  00:5774  18 16                       jr      LogicRomanQueuer.param
+      49:  00:5776                      1:        
+      50:  00:5776  DD 36 2E 03                 ld      (ix+ACTOR.enemy_direction), ENEMY_DIRECTION_UP
+      51:  00:577A  DD 36 21 00                 ld      (ix+ACTOR.Status), ROMAN_QUEUER_STATUS_TOWARDS_TABLE ;TODO: check if can be removed
+      52:  00:577E  DD 36 20 49                 ld      (ix+ACTOR.Counter), ROMAN_QUEUER_STATUS_TOWARDS_TABLE_COUNTER
+      53:  00:5782  C3 20 58                    jp      RomanQueuerSetupChangeDirection
+      54:  00:5785                              
+      55:  00:5785                      
+      56:  00:5785                      
+      57:  00:5785                      
+      58:  00:5785                      ; ix - ACTOR ptr
+      59:  00:5785                      LogicRomanQueuer:
+      60:  00:5785  DD 35 20                    dec     [ix+ACTOR.Counter]
+      61:  00:5788  C0                          ret     nz
+      62:  00:5789                      
+      63:  00:5789  DD 34 21                    inc     [ix+ACTOR.Status]
+      64:  00:578C                      .param
+      65:  00:578C  DD 7E 21                    ld      a,[ix+ACTOR.Status]
+      66:  00:578F  3D                          dec     a                       ;we don't map .STATUS_TOWARDS_TABLE
+      67:  00:5790  CD 5A 43            		call	jumpIndex
+      68:  00:5793                      
+      69:  00:5793                              ;dw  .STATUS_TOWARDS_TABLE
+      70:  00:5793  AB 57                       dw  .STATUS_WAIT_AT_TABLE
+      71:  00:5795  B3 57                       dw  .STATUS_EXIT_FROM_TABLE
+      72:  00:5797  C1 57                       dw  .STATUS_GOING_DOWN
+      73:  00:5799  CB 57                       dw  .STATUS_TURNING_TO_QUEUE
+      74:  00:579B  D5 57                       dw  .STATUS_WALKING_TOWADS_QUEUE_0
+      75:  00:579D  DF 57                       dw  .STATUS_WAIT_QUEUE_0
+      76:  00:579F  ED 57                       dw  .STATUS_WALKING_TOWADS_QUEUE_1
+      77:  00:57A1  F5 57                       dw  .STATUS_WAIT_QUEUE_1
+      78:  00:57A3  FD 57                       dw  .STATUS_WALKING_TOWADS_QUEUE_3
+      79:  00:57A5  05 58                       dw  .STATUS_WAIT_QUEUE_3
+      80:  00:57A7  0D 58                       dw  .STATUS_WALKING_OUT
+      81:  00:57A9  15 58                       dw  .STATUS_END
+      82:  00:57AB                      
+      83:  00:57AB                      
+      84:  00:57AB                      ;.STATUS_TOWARDS_TABLE:        
+      85:  00:57AB                      .STATUS_WAIT_AT_TABLE:
+      86:  00:57AB  DD 35 0F                    dec     [ix+ACTOR.Moving]
+      87:  00:57AE  DD 36 20 3C                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WAIT_AT_TABLE_COUNTER
+      88:  00:57B2  C9                          ret
+      89:  00:57B3                      
+      90:  00:57B3                      .STATUS_EXIT_FROM_TABLE:
+      91:  00:57B3  DD 36 2E 00                 ld      [ix+ACTOR.enemy_direction],ENEMY_DIRECTION_RIGHT
+      92:  00:57B7  DD 36 0F 01                 ld      [ix+ACTOR.Moving],1
+      93:  00:57BB  DD 36 20 12                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE_COUNTER
+      94:  00:57BF  18 5F                       jr.     RomanQueuerSetupChangeDirection
+      95:  00:57C1                      
+      96:  00:57C1                      .STATUS_GOING_DOWN:
+      97:  00:57C1  DD 36 2E 01                 ld      [ix+ACTOR.enemy_direction],ENEMY_DIRECTION_DOWN
+      98:  00:57C5  DD 36 20 41                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_GOING_DOWN_COUNTER
+      99:  00:57C9  18 55                       jr.     RomanQueuerSetupChangeDirection
+     100:  00:57CB                      
+     101:  00:57CB                      .STATUS_TURNING_TO_QUEUE:
+     102:  00:57CB  DD 36 2E 00                 ld      [ix+ACTOR.enemy_direction],ENEMY_DIRECTION_RIGHT
+     103:  00:57CF  DD 36 20 13                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_TURNING_TO_QUEUE_COUNTER
+     104:  00:57D3  18 4B                       jr.     RomanQueuerSetupChangeDirection
+     105:  00:57D5                              
+     106:  00:57D5                      .STATUS_WALKING_TOWADS_QUEUE_0:
+     107:  00:57D5  DD 36 2E 03                 ld      [ix+ACTOR.enemy_direction],ENEMY_DIRECTION_UP
+     108:  00:57D9  DD 36 20 14                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_0_COUNTER
+     109:  00:57DD  18 41                       jr.     RomanQueuerSetupChangeDirection
+     110:  00:57DF                      
+     111:  00:57DF                      .STATUS_WAIT_QUEUE_0:
+     112:  00:57DF  DD 36 2E 03                 ld      [ix+ACTOR.enemy_direction],ENEMY_DIRECTION_UP
+     113:  00:57E3  DD 36 0F 00                 ld      [ix+ACTOR.Moving],0
+     114:  00:57E7  DD 36 20 3C                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WAIT_QUEUE_0_COUNTER
+     115:  00:57EB  18 33                       jr.     RomanQueuerSetupChangeDirection
+     116:  00:57ED                      
+     117:  00:57ED                      .STATUS_WALKING_TOWADS_QUEUE_1:
+     118:  00:57ED  DD 34 0F                    inc     [ix+ACTOR.Moving]
+     119:  00:57F0  DD 36 20 14                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_1_COUNTER
+     120:  00:57F4  C9                          ret
+     121:  00:57F5                      
+     122:  00:57F5                      .STATUS_WAIT_QUEUE_1:
+     123:  00:57F5  DD 35 0F                    dec     [ix+ACTOR.Moving]
+     124:  00:57F8  DD 36 20 3C                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WAIT_QUEUE_1_COUNTER
+     125:  00:57FC  C9                          ret
+     126:  00:57FD                      
+     127:  00:57FD                      .STATUS_WALKING_TOWADS_QUEUE_3:
+     128:  00:57FD  DD 34 0F                    inc     [ix+ACTOR.Moving]
+     129:  00:5800  DD 36 20 14                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WALKING_TOWADS_QUEUE_3_COUNTER
+     130:  00:5804  C9                          ret
+     131:  00:5805                      
+     132:  00:5805                      .STATUS_WAIT_QUEUE_3:
+     133:  00:5805  DD 35 0F                    dec     [ix+ACTOR.Moving]
+     134:  00:5808  DD 36 20 3C                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WAIT_QUEUE_3_COUNTER
+     135:  00:580C  C9                          ret
+     136:  00:580D                      
+     137:  00:580D                      .STATUS_WALKING_OUT:
+     138:  00:580D  DD 34 0F                    inc     [ix+ACTOR.Moving]
+     139:  00:5810  DD 36 20 1E                 ld      [ix+ACTOR.Counter],ROMAN_QUEUER_STATUS_WALKING_OUT_COUNTER
+     140:  00:5814  C9                          ret
+     141:  00:5815                      
+     142:  00:5815                      .STATUS_END:
+     143:  00:5815  C3 92 53                    jp      KillEnemy
+     144:  00:5818                      
+     145:  00:5818                      
+     146:  00:5818                      RomanQueuerUpdateScene:
+     147:  00:5818  DD 7E 0F                    ld      a,[ix+ACTOR.Moving]
+     148:  00:581B  B7                          or      a
+     149:  00:581C  C8                          ret     z
+     150:  00:581D  C3 B7 56                    jp      Enemy1UpdateScene
+     151:  00:5820                      
+     152:  00:5820                      
      153:  00:5820                      
-     154:  00:5820                      ; checks (ix+ACTOR.enemy_direction)
-     155:  00:5820                      RomanQueuerSetupChangeDirection:
-     156:  00:5820                              ;new speed
-     157:  00:5820  DD 7E 2E                    ld      a,[ix+ACTOR.enemy_direction]
-     158:  00:5823  CD 91 56                    call    LogicEnemy_1.assign_new_speed
-     159:  00:5826                      
-     160:  00:5826                              ;new direction first scene
-     161:  00:5826  DD 7E 2E                    ld      a,[ix+ACTOR.enemy_direction]
-     162:  00:5829  CD 5A 43            		call	jumpIndex
-     163:  00:582C                      
-     164:  00:582C  34 58               		dw	    .right
-     165:  00:582E  38 58               		dw	    .down
-     166:  00:5830  3C 58               		dw	    .left
-     167:  00:5832  40 58               		dw	    .up
-     168:  00:5834                      
-     169:  00:5834                      .right:
-     170:  00:5834  3E 1D               		ld		a,SCENE_GUY_RIGHT_0
-     171:  00:5836  18 0A               		jr		1f
-     172:  00:5838                      .down:
-     173:  00:5838  3E 21               		ld		a,SCENE_GUY_DOWN_0
-     174:  00:583A  18 06               		jr		1f
-     175:  00:583C                      .left:
-     176:  00:583C  3E 25               		ld		a,SCENE_GUY_LEFT_0
-     177:  00:583E  18 02               		jr		1f
-     178:  00:5840                      .up:
-     179:  00:5840  3E 19               		ld		a,SCENE_GUY_UP_0
-     180:  00:5842                      1:
-     181:  00:5842  DD 77 12                    ld      [ix+ACTOR.SpriteId],a
-     182:  00:5845  C9                          ret
+     154:  00:5820                      
+     155:  00:5820                      ;enemy_direction					byte	;0right 1down 2left 3up
+     156:  00:5820                      ;Enemy1_Speed_Table
+     157:  00:5820                      ;ENEMY_DIRECTION_RIGHT
+     158:  00:5820                      
+     159:  00:5820                      ; checks (ix+ACTOR.enemy_direction)
+     160:  00:5820                      RomanQueuerSetupChangeDirection:
+     161:  00:5820                              ;new speed
+     162:  00:5820  DD 7E 2E                    ld      a,[ix+ACTOR.enemy_direction]
+     163:  00:5823  CD 91 56                    call    LogicEnemy_1.assign_new_speed
+     164:  00:5826                      
+     165:  00:5826                              ;new direction first scene
+     166:  00:5826  DD 7E 2E                    ld      a,[ix+ACTOR.enemy_direction]
+     167:  00:5829  CD 5A 43            		call	jumpIndex
+     168:  00:582C                      
+     169:  00:582C  34 58               		dw	    .right
+     170:  00:582E  38 58               		dw	    .down
+     171:  00:5830  3C 58               		dw	    .left
+     172:  00:5832  40 58               		dw	    .up
+     173:  00:5834                      
+     174:  00:5834                      .right:
+     175:  00:5834  3E 1D               		ld		a,SCENE_GUY_RIGHT_0
+     176:  00:5836  18 0A               		jr		1f
+     177:  00:5838                      .down:
+     178:  00:5838  3E 21               		ld		a,SCENE_GUY_DOWN_0
+     179:  00:583A  18 06               		jr		1f
+     180:  00:583C                      .left:
+     181:  00:583C  3E 25               		ld		a,SCENE_GUY_LEFT_0
+     182:  00:583E  18 02               		jr		1f
+     183:  00:5840                      .up:
+     184:  00:5840  3E 19               		ld		a,SCENE_GUY_UP_0
+     185:  00:5842                      1:
+     186:  00:5842  DD 77 12                    ld      [ix+ACTOR.SpriteId],a
+     187:  00:5845  C9                          ret
      767   00:5846                      	;include		"copy_queue.asm"
      768   00:5846                      	include		"sound.asm"
        1.  00:5846                      
@@ -9101,80 +9090,73 @@ Errors: 0
     1064   00:C000                      
     1065   00:C000                      ;;;PAGE17
     1066   00:C000                      	org	#8000
-    1067   00:8000                      ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-    1068   00:8000                      rooms_list:
-    1069   00:8000  04 80               	dw	room0
-    1070   00:8002  16 80               	dw	room1
-    1071   00:8004                      
-    1072   00:8004                      
-    1073   00:8004                      room0:
-    1074   00:8004  06                  	db	6									;zbuffer, 2d floor and ground level page number
-    1075   00:8005  07                  	db	SCRIPT_INDEX_7_ROOM_0				;on enter room script id (#ff no script)
-    1076   00:8006  03                  	db	(.actors_end - .actors_begin)/ROOM_ACTOR_STRUCT_SIZE
-    1077   00:8007  12                  	db	.actors_end-room0					;number of bytes
-    1078   00:8008  20 80               	dw	TRIGGER_LIST_ROOM_0
-    1079   00:800A                      .actors_begin	
-    1080   00:800A  02 38 D8 00         	db	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0;		;id, x, y , ACTOR.Parameter
-    1081   00:800E                      	;db	ENEMY_1_ID, 6*16 -8, 12*16 -8
-    1082   00:800E  06 60 40 02         	db	ROMAN_QUEUER_ID, 6*16, 4*16, ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE
-    1083   00:8012  06 B8 C0 06         	db	ROMAN_QUEUER_ID, 12*16-8, 12*16, ROMAN_QUEUER_STATUS_WAIT_QUEUE_0
-    1084   00:8016                      	;5,4
-    1085   00:8016                      .actors_end
-    1086   00:8016                      
-    1087   00:8016                      
-    1088   00:8016                      room1:
-    1089   00:8016  10                  	db	16
-    1090   00:8017  FF                  	db	#ff
-    1091   00:8018  01                  	db	(.actors_end - .actors_begin)/ROOM_ACTOR_STRUCT_SIZE
-    1092   00:8019  0A                  	db	.actors_end-room1					;
-    1093   00:801A  3C 80               	dw	TRIGGER_LIST_ROOM_1
-    1094   00:801C                      .actors_begin	
-    1095   00:801C  02 58 B8 00         	db	ENEMY_1_ID, 6*16 -8, 12*16 -8, 0		;extra parameters?
-    1096   00:8020                      .actors_end
-    1097   00:8020                      
-    1098   00:8020                      ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-    1099   00:8020                      ; Trigger lists
-    1100   00:8020                      
-    1101   00:8020                         ;1 byte: script number index at SCRIPT_TABLE to be triggered if condition is fullfilled
-    1102   00:8020                          ;    #FF means trigger not in use
-    1103   00:8020                          ;2 bytes: ptr trigger handler
-    1104   00:8020                          ;4 byte: parameters
-    1105   00:8020                      TRIGGER_LIST_ROOM_0:
-    1106   00:8020                          ;db  #00
-    1107   00:8020                          ;dw  TRIGGER_ON_CONTROLLER_PRESSED
-    1108   00:8020                          ;db  01000000b,0,0,0       ;'P'
-    1109   00:8020                      
-    1110   00:8020  03                      db  SCRIPT_INDEX_3_CHANGE_ROOM
-    1111   00:8021                          ;dw  TRIGGER_ON_ACTOR_2D_COORDS
-    1112   00:8021  7C 5F               	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
-    1113   00:8023                          ;dw  player
-    1114   00:8023  A0 01 30 08             db	 10*16,0*16+1, 3*16,8
-    1115   00:8027                      	;db  11*16 +8, 0*16 +1;+8     
-    1116   00:8027                      	
-    1117   00:8027                      
-    1118   00:8027  FF (21)             	ds	TRIGGER_LIST_ROOM_0+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
-    1119   00:803C                      
-    1120   00:803C                      
-    1121   00:803C                      TRIGGER_LIST_ROOM_1:
-    1122   00:803C  03                      db  SCRIPT_INDEX_3_CHANGE_ROOM
-    1123   00:803D                          ;dw  TRIGGER_ON_ACTOR_2D_COORDS
-    1124   00:803D  7C 5F               	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
-    1125   00:803F                          ;dw  player
-    1126   00:803F  B0 F4 30 08         	db	 11*16,15*16+4, 3*16,8
-    1127   00:8043                          ;db  12*16 +8, 16*16 -1
-    1128   00:8043  FF (21)             	ds	TRIGGER_LIST_ROOM_1+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
-    1129   00:8058                      
-    1130   00:8058                      
-    1131   00:8058                      
-    1132   00:8058                      
-    1133   00:8058                      
-    1134   00:8058                      
-    1135   00:8058                      
-    1136   00:8058                      
-    1137   00:8058                      
-    1138   00:8058                      
-    1139   00:8058  00 (16296)          	ds	#c000-$
-    1140   00:C000                      ;;;PAGE17 END
+    1067   00:8000                      
+    1068   00:8000                      	include	"tables/room_tables.asm"
+       1.  00:8000                      ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+       2.  00:8000                      rooms_list:
+       3.  00:8000  04 80               	dw	room0
+       4.  00:8002  16 80               	dw	room1
+       5.  00:8004                      
+       6.  00:8004                      
+       7.  00:8004                      room0:
+       8.  00:8004  06                  	db	6									;zbuffer, 2d floor and ground level page number
+       9.  00:8005  07                  	db	SCRIPT_INDEX_7_ROOM_0				;on enter room script id (#ff no script)
+      10.  00:8006  03                  	db	(.actors_end - .actors_begin)/ROOM_ACTOR_STRUCT_SIZE
+      11.  00:8007  12                  	db	.actors_end-room0					;number of bytes
+      12.  00:8008  20 80               	dw	TRIGGER_LIST_ROOM_0
+      13.  00:800A                      .actors_begin	
+      14.  00:800A  02 38 D8 00         	db	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0;		;id, x, y , ACTOR.Parameter
+      15.  00:800E                      	;db	ENEMY_1_ID, 6*16 -8, 12*16 -8
+      16.  00:800E  06 60 40 02         	db	ROMAN_QUEUER_ID, 6*16, 4*16, ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE
+      17.  00:8012  06 B8 C0 06         	db	ROMAN_QUEUER_ID, 12*16-8, 12*16, ROMAN_QUEUER_STATUS_WAIT_QUEUE_0
+      18.  00:8016                      	;5,4
+      19.  00:8016                      .actors_end
+      20.  00:8016                      
+      21.  00:8016                      
+      22.  00:8016                      room1:
+      23.  00:8016  10                  	db	16
+      24.  00:8017  FF                  	db	#ff
+      25.  00:8018  01                  	db	(.actors_end - .actors_begin)/ROOM_ACTOR_STRUCT_SIZE
+      26.  00:8019  0A                  	db	.actors_end-room1					;
+      27.  00:801A  3C 80               	dw	TRIGGER_LIST_ROOM_1
+      28.  00:801C                      .actors_begin	
+      29.  00:801C  02 58 B8 00         	db	ENEMY_1_ID, 6*16 -8, 12*16 -8, 0		;extra parameters?
+      30.  00:8020                      .actors_end
+      31.  00:8020                      
+      32.  00:8020                      ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+      33.  00:8020                      ; Trigger lists
+      34.  00:8020                      
+      35.  00:8020                         ;1 byte: script number index at SCRIPT_TABLE to be triggered if condition is fullfilled
+      36.  00:8020                          ;    #FF means trigger not in use
+      37.  00:8020                          ;2 bytes: ptr trigger handler
+      38.  00:8020                          ;4 byte: parameters
+      39.  00:8020                      TRIGGER_LIST_ROOM_0:
+      40.  00:8020                          ;db  #00
+      41.  00:8020                          ;dw  TRIGGER_ON_CONTROLLER_PRESSED
+      42.  00:8020                          ;db  01000000b,0,0,0       ;'P'
+      43.  00:8020                      
+      44.  00:8020  03                      db  SCRIPT_INDEX_3_CHANGE_ROOM
+      45.  00:8021                          ;dw  TRIGGER_ON_ACTOR_2D_COORDS
+      46.  00:8021  7C 5F               	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+      47.  00:8023                          ;dw  player
+      48.  00:8023  A0 01 30 08             db	 10*16,0*16+1, 3*16,8
+      49.  00:8027                      	;db  11*16 +8, 0*16 +1;+8     
+      50.  00:8027                      	
+      51.  00:8027                      
+      52.  00:8027  FF (21)             	ds	TRIGGER_LIST_ROOM_0+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
+      53.  00:803C                      
+      54.  00:803C                      
+      55.  00:803C                      TRIGGER_LIST_ROOM_1:
+      56.  00:803C  03                      db  SCRIPT_INDEX_3_CHANGE_ROOM
+      57.  00:803D                          ;dw  TRIGGER_ON_ACTOR_2D_COORDS
+      58.  00:803D  7C 5F               	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+      59.  00:803F                          ;dw  player
+      60.  00:803F  B0 F4 30 08         	db	 11*16,15*16+4, 3*16,8
+      61.  00:8043                          ;db  12*16 +8, 16*16 -1
+      62.  00:8043  FF (21)             	ds	TRIGGER_LIST_ROOM_1+(MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE)-$,#FF
+    1069   00:8058                      
+    1070   00:8058  00 (16296)          	ds	#c000-$
+    1071   00:C000                      ;;;PAGE17 END
 
     LABELS
 -------------------------------------------------
@@ -9725,12 +9707,6 @@ Errors: 0
 00:00005111   set_border_color_to_any_color
 00:00005121   load_bitmap
 00:0000513C   load_bitmap.loop
-00:00000001   PROTA_ID
-00:00000002   ENEMY_1_ID
-00:00000003   WEAPONLASER_ID
-00:00000004   REGULAREXPLOSION_ID
-00:00000005   NPC_1_ID
-00:00000006   ROMAN_QUEUER_ID
 00:00005187   AddEnemy
 00:0000518E   AddEnemy.loop
 00:00005198   AddEnemy.next_slot
@@ -9774,6 +9750,12 @@ Errors: 0
 00:000053B7   EmptyKill
 00:000053B8   EnemyRegularKill
 00:000053C3   ShotCollisionRegular
+00:00000001   PROTA_ID
+00:00000002   ENEMY_1_ID
+00:00000003   WEAPONLASER_ID
+00:00000004   REGULAREXPLOSION_ID
+00:00000005   NPC_1_ID
+00:00000006   ROMAN_QUEUER_ID
 00:000053CD   init_enemy_by_id_table
 00:000053DB   ActorSetupInfoTable
 00:0000543B   NoAnim
