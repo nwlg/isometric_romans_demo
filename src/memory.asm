@@ -95,7 +95,6 @@ parameter_1			db	0
 parameter_2			db	0
 parameter_3			db	0
 
-
 cadence				db	0
 playerDying			db	0		;0 false 1 true
 player_controller_direction	db	0

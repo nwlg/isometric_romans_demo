@@ -11,8 +11,10 @@ room0:
 	db	.actors_end-room0					;number of bytes
 	dw	TRIGGER_LIST_ROOM_0
 .actors_begin	
-	db	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0;		;id, x, y , ACTOR.Parameter
+	;db	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0;		;id, x, y , ACTOR.Parameter
 	;db	ENEMY_1_ID, 6*16 -8, 12*16 -8
+	db	NPC_1_ID, 5*16, 2*16+8, 0
+	db	ROMAN_SOLDIER_ID, 9*16, 1*16, 0
 	db	ROMAN_QUEUER_ID, 6*16, 4*16, ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE
 	db	ROMAN_QUEUER_ID, 12*16-8, 12*16, ROMAN_QUEUER_STATUS_WAIT_QUEUE_0
 	;5,4
@@ -26,7 +28,9 @@ room1:
 	db	.actors_end-room1					;
 	dw	TRIGGER_LIST_ROOM_1
 .actors_begin	
-	db	ENEMY_1_ID, 6*16 -8, 12*16 -8, 0		;extra parameters?
+	db	ROMAN_SOLDIER_ID, 12*16, 9*16, 0
+	db	NPC_1_ID, 3*16, 12*16+8, 0
+	;db	ENEMY_1_ID, 6*16 -8, 12*16 -8, 0		;extra parameters?
 .actors_end
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

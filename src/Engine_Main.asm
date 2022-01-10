@@ -308,7 +308,7 @@ SetActorSpeed:                                              ; ...
 ; Alternates two frames
 ;
 ; In:
-;    B = Timer mask
+;    B = Timer mask  
 ;
 ;----------------------------------------------------------------------------
 Anim2FramesActor:                                           ; ...

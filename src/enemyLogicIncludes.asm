@@ -5,3 +5,4 @@
         include     "logic/regularExplosion.asm"
         include     "logic/npc.asm"
         include     "logic/roman_queuer.asm"
+        include     "logic/roman_soldier.asm"        

@@ -49,7 +49,6 @@ character_prev_Isopx_Y_queue	ds 4
 character_scene_queue			ds 2
 
 
-
 advancing						byte
 enemy_direction					byte	;0right 1down 2left 3up
 
