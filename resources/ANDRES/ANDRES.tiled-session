@@ -715,16 +715,16 @@
             "scale": 3,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 351,
-                "y": 109.33333333333331
+                "x": 234.5,
+                "y": 108.33333333333331
             }
         },
         "WORKBENCH/demo_romans_map_extended_2.tmx": {
             "scale": 3,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 208.66666666666669,
-                "y": 101.99999999999999
+                "x": 255.5,
+                "y": 100.99999999999999
             }
         },
         "WORKBENCH/iso_demo_romans_map.tmx": {

@@ -682,6 +682,19 @@ horizontal_retrace:
 
 
 UpdateVRAMVDPStuff:
+
+		ld		a,[flippageandsethrdwscroll]
+		or		a
+		jr		z,1f
+		call	flip_page		
+		xor		a
+		ld		[flippageandsethrdwscroll],a		
+		ld		hl,[tmpscrollX]
+		ld		[scrollViewPortX],hl
+		ld		a,[tmpscrollX+2]
+		ld		[scrollViewPortY],a
+1:
+
 ;TODO: 	optimize ... unroll macros
 ;		precalculate X bit to don't do it here
 ;Y		

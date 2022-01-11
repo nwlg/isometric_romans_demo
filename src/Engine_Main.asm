@@ -1096,7 +1096,8 @@ update_player_scroll:
 		and		00000111b
 		ld		l,a
 
-		ld		[scrollViewPortX],hl
+		;ld		[scrollViewPortX],hl
+		ld		[tmpscrollX],hl
 
 
 
@@ -1122,7 +1123,8 @@ update_player_scroll:
 		ld		a,104   ;88;44;+22
 		
 .assign_scrollViewPortY:		
-		ld		[scrollViewPortY],a
+		;ld		[scrollViewPortY],a
+		ld		[tmpscrollX+2],a
 		
 /*
 0-105 -> 0

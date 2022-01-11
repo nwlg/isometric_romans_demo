@@ -69,6 +69,8 @@ LISTA_ORDEN_IMPRESION_SPRITES	ds	2*(MAX_ACTORS+1),#00	; y, actor index. Actor in
 
 current_page_writting			db	0		;0 , !=0
 
+flippageandsethrdwscroll		db	0
+tmpscrollX						ds  3
 
 ;scratch_area_x_management		ds MAX_ACTORS
 

@@ -6,3 +6,4 @@
         include     "logic/npc.asm"
         include     "logic/roman_queuer.asm"
         include     "logic/roman_soldier.asm"        
+        include     "logic/item_permit.asm"        

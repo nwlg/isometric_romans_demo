@@ -7,7 +7,7 @@ REGULAREXPLOSION_ID			equ		4
 NPC_1_ID					equ		5
 ROMAN_QUEUER_ID				equ		6
 ROMAN_SOLDIER_ID			equ		7
-
+ITEM_PERMIT_ID				equ		8
 
 
 
@@ -23,7 +23,7 @@ init_enemy_by_id_table:
 		dw		InitNpc_1				;NPC_1_ID
 		dw		InitRomanQueuer			;ROMAN_QUEUER_ID
 		dw		InitRomanSoldier		;ROMAN_SOLDIER_ID
-
+		dw		InitItem				;ITEM_PERMIT_ID
 
 
 ;Moving									byte	; 0 not moving
@@ -112,6 +112,20 @@ ActorSetupInfoTable:
 	dw	RomanSoldierUpdateScene
 	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
 	db	#ff								;not in use
+
+
+
+
+;ITEM_PERMIT_ID
+	db	0, #FF, 00100100b, SCENE_PERMIT_0
+	dw	LogicItem
+	dw	EmptyKill
+	dw	ShotCollisionRegular
+	dw	IMPACT_SHAPE_COMMON
+	dw	ItemUpdateScene
+	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
+	db	#ff								;not in use
+
 
 
 
@@ -237,7 +251,8 @@ SCENE_GUY_LEFT_3			equ			40
 		dw	guy_scene_left_1
 
 
-		dw	#ffff						;empty!!!!
+SCENE_PERMIT_0				equ			41
+		dw	permit_scene_0
 
 SCENE_NPC_DOWN_0			equ			42
 SCENE_NPC_DOWN_1			equ			43
@@ -426,3 +441,8 @@ soldier_scene_down_0:
 soldier_scene_down_1:
 	dw	ISO_SPRITES_X_BASE + 229, ISO_SPRITES_Y_BASE + 33
 	dw	14, 	32,		 -8,	-31	
+
+
+permit_scene_0:
+	dw	ISO_SPRITES_X_BASE + 79, ISO_SPRITES_Y_BASE + 112
+	dw	16, 	16,		 -9,	-14

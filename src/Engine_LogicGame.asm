@@ -141,7 +141,8 @@ loop_wait_commands:
 GameNewRoom:
 		;CM06_CHANGE_ROOM is disabling screen (previous to this routine)
 		;call    G9kDisplayDisable
-
+		xor	a
+		ld	[flippageandsethrdwscroll],a
 
 		G9kWriteReg	G9K_INT_ENABLE,00000001b	;disable line ints
 		di
@@ -593,9 +594,28 @@ GameMain:
 
 		;;;;;call	init_copies_queues
 		;di poner de nuevo
-		call	flip_page
+		
+		;TO AVOID FLICKERING 1 !!!!!!!!!!!!!!!!!!!!!
+		;G9kWaitVsync		
+		;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+		;TO AVOID FLICKERING 2 !!!!!!!!!!!!!!!!!!!!!
+		;di
+		;;call	flip_page
+
+		;How fixed flickering: here we just calculate hardw. scroll values and leave them in tmp vars
+		;those var aren't ever going to be used until flippageandsethrdwscroll is set to one
+		;flip page is inside updatevramstuff .. so ints won't interrupt
+		/* La clave es que assignar el scroll hardware y cambiar de página deben hacerse a la vez
+			de forma atómica! No deberían quitar la CPU cuando se hace una y aún no la otra
+		*/
 		call	update_player_scroll		;TODO: sure isoX & isoY are the latest?
-		;ei	poner de nuevo
+		ld		a,1
+		ld		[flippageandsethrdwscroll],a
+
+		;TO AVOID FLICKERING 2 !!!!!!!!!!!!!!!!!!!!!
+		;ei
+
 		ret
 
 
