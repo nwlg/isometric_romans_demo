@@ -52,10 +52,10 @@ character_scene_queue			ds 2
 advancing						byte
 enemy_direction					byte	;0right 1down 2left 3up
 
-foo								ds	64-47
+foo								ds	128-47;64-47
 
 		ENDSTRUCT
-;64 bytes!
+;128 bytes!
 
 
 

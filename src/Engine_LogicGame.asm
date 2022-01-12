@@ -572,7 +572,10 @@ GameMain:
 
 		ld		h,0
 		ld		l,a
-[6]		add		hl,hl			;ACTOR is 64 bytes long
+;;;;;;;; WARNING! depends on ACTOR size		
+[7]		add		hl,hl			;ACTOR is 128 bytes long
+;[6]		add		hl,hl			;ACTOR is 64 bytes long
+;;;;;;;; WARNING! depends on ACTOR size END
 		ex		de,hl
 		ld		ix,player
 		add		ix,de
@@ -600,8 +603,7 @@ GameMain:
 		;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 		;TO AVOID FLICKERING 2 !!!!!!!!!!!!!!!!!!!!!
-		;di
-		;;call	flip_page
+		;di		
 
 		;How fixed flickering: here we just calculate hardw. scroll values and leave them in tmp vars
 		;those var aren't ever going to be used until flippageandsethrdwscroll is set to one
@@ -609,6 +611,7 @@ GameMain:
 		/* La clave es que assignar el scroll hardware y cambiar de página deben hacerse a la vez
 			de forma atómica! No deberían quitar la CPU cuando se hace una y aún no la otra
 		*/
+		;;call	flip_page
 		call	update_player_scroll		;TODO: sure isoX & isoY are the latest?
 		ld		a,1
 		ld		[flippageandsethrdwscroll],a

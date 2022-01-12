@@ -3,7 +3,7 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "WORKBENCH/demo_romans_map_extended_2.tmx",
+    "activeFile": "WORKBENCH/demo_romans_map_extended.tmx",
     "expandedProjectPaths": [
         "WORKBENCH"
     ],
@@ -715,8 +715,8 @@
             "scale": 3,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 234.5,
-                "y": 108.33333333333331
+                "x": 204.66666666666666,
+                "y": 107.99999999999999
             }
         },
         "WORKBENCH/demo_romans_map_extended_2.tmx": {
@@ -771,14 +771,15 @@
     "map.tileWidth": 32,
     "map.width": 16,
     "openFiles": [
-        "WORKBENCH/demo_romans_map_extended_2.tmx"
+        "WORKBENCH/demo_romans_map_extended_2.tmx",
+        "WORKBENCH/demo_romans_map_extended.tmx"
     ],
     "project": "ANDRES.tiled-project",
     "property.type": "int",
     "recentFiles": [
-        "WORKBENCH/IsometricObjectsExtended.tsx",
-        "WORKBENCH/demo_romans_map_extended.tmx",
         "WORKBENCH/demo_romans_map_extended_2.tmx",
+        "WORKBENCH/demo_romans_map_extended.tmx",
+        "WORKBENCH/IsometricObjectsExtended.tsx",
         "WORKBENCH/demo_romans_iso_map.tmx",
         "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/DEMO_ROMANS/ISO_DEMO_ROMANS/resources/scenario_after_toolsfinished.tmx",
         "WORKBENCH/untitled.tmx",

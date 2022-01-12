@@ -402,8 +402,8 @@ ChkPlayerCollisionsToDontStepOnOtherActors:
 					ld		a,(iy+ACTOR.id)
 					inc		a							;#ff?
 					ret		z							;NC is set if a was #FF before inc a
-;					dec		a							;0? skip itself TODO: remove this!!!
-;					jr		z,.next
+					dec		a							;0? skip empty slot
+					jr		z,.next
 					bit     5, (iy+ACTOR.ControlFlags) 	;bit5, check player collision with this actor
 					jr		z,.next
 					; In:
