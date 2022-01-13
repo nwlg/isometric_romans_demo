@@ -259,7 +259,10 @@ GameNewRoom:
 
 		G9kWriteReg	G9K_INT_ENABLE,00000011b	;enable line ints
 
-[3]		halt		;helps engine to get ready
+;[3]		halt		;helps engine to get ready
+
+		;Run a whole cycle to syncronize double buffer painting 
+		call	GameMain
 
 		call    G9kDisplayEnable
 

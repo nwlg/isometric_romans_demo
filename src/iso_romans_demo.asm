@@ -604,10 +604,10 @@ vertical_retrace:
 		ret
 
 
-		ld		a,(still_playing_frame)
-		or		a
-		ret		nz
-        jp	    UpdateSound
+		;ld		a,(still_playing_frame)
+		;or		a
+		;ret		nz
+        ;jp	    UpdateSound
 ;.skip
 ;		ret
 
