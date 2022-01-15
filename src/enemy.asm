@@ -740,7 +740,8 @@ KillEnemyByEngine:
 ; Killing logics
 ;;;;;;;;;;;;;;;;;;;
 EmptyKill:
-
+		ld		a,(current_page_writting)
+		ld		(ix+ACTOR.WrittingPageWhenStartedKillingActor),a
 		ret
 
 

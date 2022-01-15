@@ -1015,6 +1015,19 @@ CM04_SET_ACTOR_VALUE_FARCALL:
 
 
 
+;a - index
+CM07_KILL_ACTOR_FARCALL:
+		push	ix
+
+		ld		hl,actors_script_list
+		call	getPointerHL2A
+		push	hl
+		pop		ix
+		call	KillEnemy
+		pop		ix
+		ret
+
+
 
 		ds	#c000-$
 ;;;PAGE9 END

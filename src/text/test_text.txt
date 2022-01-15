@@ -1,12 +1,10 @@
 # MAX  5 LINES*35 CHAR PER LINE = 175 CHARS ... bit use 170
 # 0
 # Color code \01\colorhexa ... regular color \01 ... colors must be from \01 to \04
-EN UN LUGAR DE LA MANCHA DE CUYO NOMBRE NO QUIERO ACORDARME VIVIA UN TIO MAJO LLAMADO PERICO
-THIS LINE INDEXED AS NUMBER 1
-AND THIS IS ANOTHER GREAT EXAMPLE OF WHAT TEXT WOULD LOOK LIKE
-SHORT TEXT    WITH    PLENTY    OF   SPACES
-FEW WEIRD CHARS *+=-?@
+You must show me your \01\02permit A38\01\01 to provide you access to your army assesment.
+Let me see ... Great! this is right, \01\03everything in order\01\01. Please go to next room.
+As I told you before, \01\03everything in order\01\01. Please go to next room.
+You cannot pass until that scrib gives you access.
+Ask that scrib to allow you access.
 # 5
-.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 3 4 5 6 7 8 9.0 1 2 .Fin
-Esta es una prueba con \01\02texto largo\01\01. Vamos a ver que tal \01\03se muestra en la pantalla\01\01, aunque la fuente no tenga \01\04acentos\01\01 ni \01\02caracteres en castellano\01\01.
-LAST LINE
+I am so lucky! I found a lost A38 permit!!!

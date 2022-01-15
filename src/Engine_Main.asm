@@ -2309,6 +2309,11 @@ vram_doublebuffer_clean_512x256_block:
 		dw		0,0		
 		dw		512,256		;width & height
 
+vram_panel_clean_210x49_block:
+		dw		1576, 5		
+		dw		210,49		;width & height
+
+
 vram_panel0_256x82_block:
 		;dw		0,1280		
 		;dw		256,82		;width & height

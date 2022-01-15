@@ -6,7 +6,7 @@ rooms_list:
 
 room0:
 	db	6									;zbuffer, 2d floor and ground level page number
-	db	SCRIPT_INDEX_7_ROOM_0				;on enter room script id (#ff no script)
+	db	SCRIPT_INDEX_4_ROOM_0				;on enter room script id (#ff no script)
 	db	(.actors_end - .actors_begin)/ROOM_ACTOR_STRUCT_SIZE
 	db	.actors_end-room0					;number of bytes
 	dw	TRIGGER_LIST_ROOM_0
@@ -17,7 +17,6 @@ room0:
 	db	ROMAN_SOLDIER_ID, 9*16, 1*16, 0
 	db	ROMAN_QUEUER_ID, 6*16, 4*16, ROMAN_QUEUER_STATUS_EXIT_FROM_TABLE
 	db	ROMAN_QUEUER_ID, 12*16-8, 12*16, ROMAN_QUEUER_STATUS_WAIT_QUEUE_0
-	db	ITEM_PERMIT_ID, 1*16-6, 15*16+10, 0
 .actors_end
 
 

@@ -106,7 +106,7 @@ GameInit:
 
 
 
-		ld		c,SCRIPT_INDEX_5_INIT_GAME_VALUES
+		ld		c,SCRIPT_INDEX_0_INIT_GAME_GLOBAL_FLAG_VALUES
 		call	hook_script_thread
 		call	round_robin_threads		;just one round should be enough
 

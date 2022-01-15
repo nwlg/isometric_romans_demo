@@ -87,8 +87,8 @@ ActorSetupInfoTable:
 	dw	ShotCollisionRegular
 	dw	IMPACT_SHAPE_COMMON
 	dw	Npc1UpdateScene
-	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
-	db	#ff								;not in use
+	db	SCRIPT_INDEX_2_ACTOR_ACTION_SCRIB		;usable_script_table_index
+	db	#ff										;not in use
 
 
 ;ROMAN_QUEUER_ID
@@ -98,7 +98,7 @@ ActorSetupInfoTable:
 	dw	ShotCollisionRegular
 	dw	IMPACT_SHAPE_COMMON
 	dw	RomanQueuerUpdateScene
-	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
+	db	SCRIPT_INDEX_7_ACTOR_ACTION_ROMAN_QUEUER		;usable_script_table_index
 	db	#ff								;not in use
 
 
@@ -110,7 +110,7 @@ ActorSetupInfoTable:
 	dw	ShotCollisionRegular
 	dw	IMPACT_SHAPE_COMMON
 	dw	RomanSoldierUpdateScene
-	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
+	db	SCRIPT_INDEX_8_ACTOR_ACTION_ROMAN_SOLDIER		;usable_script_table_index
 	db	#ff								;not in use
 
 
@@ -123,7 +123,7 @@ ActorSetupInfoTable:
 	dw	ShotCollisionRegular
 	dw	IMPACT_SHAPE_COMMON
 	dw	ItemUpdateScene
-	db	SCRIPT_INDEX_2_NPC_TALKS		;usable_script_table_index
+	db	SCRIPT_INDEX_1_ACTOR_ACTION_PERMIT		;usable_script_table_index
 	db	#ff								;not in use
 
 
@@ -308,6 +308,7 @@ player_scene_up_0:
 	dw	ISO_SPRITES_X_BASE + 54, ISO_SPRITES_Y_BASE + 34
 	dw	17, 	30,		-10,	-30
 
+
 player_scene_up_1:
 	dw	ISO_SPRITES_X_BASE + 72, ISO_SPRITES_Y_BASE + 33
 	dw	14, 	32,		 -8,	-31
@@ -371,6 +372,7 @@ guy_scene_up_0:
 ;		w		h		isoOffsetX, isoOffsetY (desde el centro de la baldosa)
 	dw	ISO_SPRITES_X_BASE + 54 +106, ISO_SPRITES_Y_BASE + 34
 	dw	17, 	30,		-10,	-30
+
 
 guy_scene_up_1:
 	dw	ISO_SPRITES_X_BASE + 72 +106, ISO_SPRITES_Y_BASE + 33
