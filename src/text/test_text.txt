@@ -1,10 +1,11 @@
 # MAX  5 LINES*35 CHAR PER LINE = 175 CHARS ... bit use 170
 # 0
 # Color code \01\colorhexa ... regular color \01 ... colors must be from \01 to \04
-You must show me your \01\02permit A38\01\01 to provide you access to your army assesment.
-Let me see ... Great! this is right, \01\03everything in order\01\01. Please go to next room.
-As I told you before, \01\03everything in order\01\01. Please go to next room.
+You must show me your \01\02permit A38\01\01 in order to provide you access to your assesment.
+Let me see ... Great! this is right, \01\03everything in order\01\01. Please go to the next room.
+As I told you before, \01\03everything in order\01\01. Please go to the next room. Hurry up!
 You cannot pass until that scrib gives you access.
 Ask that scrib to allow you access.
 # 5
-I am so lucky! I found a lost A38 permit!!!
+I am so lucky! I found a lost \01\04A38 permit\01\01!!!
+You cannot access to the next room. Get out!!!

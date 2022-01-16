@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.01.16 - 13:25:09]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.01.16 - 19:37:59]
 
 iso_romans_demo.asm
 Errors: 0
@@ -1287,7 +1287,7 @@ Errors: 0
       52.  00:4328                      		;load palette
       53.  00:4328  3E 10               		ld		a,16
       54.  00:432A  0E 00               		ld		c,0
-      55.  00:432C  21 94 61            		ld		hl,palette_file
+      55.  00:432C  21 AD 61            		ld		hl,palette_file
       56.  00:432F  CD C8 50            		call	carga_paleta_g9b
       57.  00:4332                      		
       58.  00:4332                      		G9kWriteReg G9K_SPR_PAL_CTRL,#00					;base palette offset 0
@@ -3321,7 +3321,7 @@ Errors: 0
     2047.  00:4AF5                      
     2048.  00:4AF5                      
     2049.  00:4AF5                      ;it's going to be 4 tiles 2x2 16x8 tiles
-    2050.  00:4AF5  21 60 61            	ld		hl,floorIso2VRAMMap
+    2050.  00:4AF5  21 79 61            	ld		hl,floorIso2VRAMMap
     2051.  00:4AF8  CB 27 CB 27         [2]	sla		a					; ax4
     2052.  00:4AFC  CD 61 43            	call	ADD_HL_A
     2053.  00:4AFF                      	;next 4 bytes are 16x8 tile id on VRAM
@@ -4029,7 +4029,7 @@ Errors: 0
      297.  00:4E12                      
      298.  00:4E12  DD 6E FE            		ld		l,[ix-2]
      299.  00:4E15  DD 66 FF            		ld		h,[ix-1]
-     300.  00:4E18  CD D0 5F            		call	init_trigger_list
+     300.  00:4E18  CD E9 5F            		call	init_trigger_list
      301.  00:4E1B                      
      302.  00:4E1B                      
      303.  00:4E1B  DD 46 FC            		ld		b,[ix-4]				;number of actor records (3 bytes per record)
@@ -4182,10 +4182,10 @@ Errors: 0
      446.  00:4E70                      ; HL - PTR String to print (usually STRING_BUFFER)
      447.  00:4E70                      ; BC - yx coords (X is 6px chars)
      448.  00:4E70  3E 06               		ld		a,6
-     449.  00:4E72  CD 70 60            		call	extract_text_index
+     449.  00:4E72  CD 89 60            		call	extract_text_index
      450.  00:4E75  21 3C EB            		ld		hl,STRING_BUFFER
      451.  00:4E78  01 07 01            		ld		bc,#0107
-     452.  00:4E7B  CD 8C 60            		call	PRINTSTR_FORMAT
+     452.  00:4E7B  CD A5 60            		call	PRINTSTR_FORMAT
      453.  00:4E7E                      
      454.  00:4E7E                      
      455.  00:4E7E  C9                  		ret
@@ -4265,7 +4265,7 @@ Errors: 0
      529.  00:4EAF                      
      530.  00:4EAF  CD 4F 4E            		call	checkIfCreateNewActor		;//TEMPORARY!!
      531.  00:4EB2                      		
-     532.  00:4EB2  CD D9 5F            		call	process_triggers_list
+     532.  00:4EB2  CD F2 5F            		call	process_triggers_list
      533.  00:4EB5                      
      534.  00:4EB5                      
      535.  00:4EB5                      
@@ -7337,7 +7337,7 @@ Errors: 0
       72.  00:5A3F                      
       73.  00:5A3F                      
       74.  00:5A3F                      scripts_demo_stage:
-      75.  00:5A3F  99 5F               	dw	SCRIPT_3_CHANGE_ROOM
+      75.  00:5A3F  A9 5F               	dw	SCRIPT_3_CHANGE_ROOM
       76.  00:5A41                      	;dw	SCRIPT_0_ADD_BASIC_ENEMY
       77.  00:5A41                      	;dw	SCRIPT_1_ADD_BASIC_ENEMY_LOOP
       78.  00:5A41                      	;dw	SCRIPT_2_NPC_TALKS
@@ -7374,7 +7374,7 @@ Errors: 0
      109.  00:5A41                      
      110.  00:5A41                      ;B - script number	
      111.  00:5A41                      RUNSCRIPT:
-     112.  00:5A41  21 58 5F            	ld 		hl, SCRIPT_TABLE
+     112.  00:5A41  21 62 5F            	ld 		hl, SCRIPT_TABLE
      113.  00:5A44  78                  	ld 		a, b
      114.  00:5A45  CD 85 43            	call 	GET_WORD_TABLE
      115.  00:5A48  EB                  	ex 		de, hl					;now first script token is pointed by HL
@@ -7406,7 +7406,7 @@ Errors: 0
      141.  00:5A5C  D5                  	push 	de
      142.  00:5A5D                      
      143.  00:5A5D                      
-     144.  00:5A5D  21 6C 5D            	ld 		hl, COMMAND_TABLE
+     144.  00:5A5D  21 76 5D            	ld 		hl, COMMAND_TABLE
      145.  00:5A60  CD 85 43            	call 	GET_WORD_TABLE
      146.  00:5A63  D5                  	push 	de					;setting the command to be launched by upcoming ret
      147.  00:5A64  D9                  	exx							;recovers hl,de,bc on prima regs ... actually hl is the only important, hold script token pointer (STP)
@@ -7421,7 +7421,7 @@ Errors: 0
      156.  00:5A69  E1                  	pop 	hl
      157.  00:5A6A  7E                  	ld 		a, (hl)
      158.  00:5A6B  D9                  	exx
-     159.  00:5A6C  21 76 5C            	ld 		hl, PARAMETERS
+     159.  00:5A6C  21 80 5C            	ld 		hl, PARAMETERS
      160.  00:5A6F  CD 8E 43            	call 	GET_BYTE_TABLE
      161.  00:5A72  D9                  	exx
      162.  00:5A73  16 00               	ld 		d, 0
@@ -7453,7 +7453,7 @@ Errors: 0
      188.  00:5A87  30 12               		jr.	 	nc,.ret_inchl						;returns if END_IF or END_SCRIPT found.        TODO: should it be enough if just ret z => just when END_IF is found?
      189.  00:5A89                      
      190.  00:5A89  E5                  		push 	hl
-     191.  00:5A8A  21 76 5C            		ld 		hl, PARAMETERS
+     191.  00:5A8A  21 80 5C            		ld 		hl, PARAMETERS
      192.  00:5A8D  5F                  		ld 		e, a
      193.  00:5A8E  16 00               		ld 		d, 0
      194.  00:5A90  19                  		add 	hl, de
@@ -7517,7 +7517,7 @@ Errors: 0
      252.  00:5AD1  10 D0               		djnz	.loop
      253.  00:5AD3                      
      254.  00:5AD3                      
-     255.  00:5AD3  C3 63 5B            		jr.		start_pending_threads
+     255.  00:5AD3  C3 6A 5B            		jr.		start_pending_threads
      256.  00:5AD6                      
      257.  00:5AD6                      
      258.  00:5AD6                      
@@ -7540,7 +7540,7 @@ Errors: 0
      275.  00:5AE4                      		
      276.  00:5AE4                      		
      277.  00:5AE4                      		
-     278.  00:5AE4  21 58 5F            		ld 		hl, SCRIPT_TABLE
+     278.  00:5AE4  21 62 5F            		ld 		hl, SCRIPT_TABLE
      279.  00:5AE7  79                  		ld 		a, c
      280.  00:5AE8  CD 85 43            		call 	GET_WORD_TABLE
      281.  00:5AEB                      		;de					;now first script token is pointed by DE		
@@ -7592,1487 +7592,1278 @@ Errors: 0
      327.  00:5B20                      
      328.  00:5B20                      
      329.  00:5B20                      
-     330.  00:5B20                      ;no params (you can destroy a)
-     331.  00:5B20                      CM08_WAIT_UNTIL_USE_PRESSED:
-     332.  00:5B20  3A 0B C0            		ld		a,(control_status)
-     333.  00:5B23  CB 6F               		bit		5,a						;'use' control pressed?
-     334.  00:5B25  C0                  		ret		nz						;continue with the script if pressed
-     335.  00:5B26                      		;not pressed... peform YIELD on yoursef (must come back to same command later)	
-     336.  00:5B26                      		;hl holds STP, current STP is WAIT_UNTIL_USE_PRESSED + 2
-     337.  00:5B26  F1                  		pop		af						;remove from stack my own  ret 
-     338.  00:5B27  F1                  		pop		af						;remove from stack RUNSCRIPT_RET
-     339.  00:5B28                      
-     340.  00:5B28  2B                  		dec		hl
-     341.  00:5B29  2B                  		dec		hl						;STP go back 2 positions
-     342.  00:5B2A                      		;carry on using yield code
-     343.  00:5B2A  11 49 5A            		ld		de,RUNSCRIPT_RUN
-     344.  00:5B2D  D5                  		push	de						;run this again on next yield loop
-     345.  00:5B2E                      
-     346.  00:5B2E                      
-     347.  00:5B2E                      
-     348.  00:5B2E                      ;beware of:
-     349.  00:5B2E                      ; hl must hold current STP
-     350.  00:5B2E                      ; ix thread status
-     351.  00:5B2E                      CME0_YIELD:
-     352.  00:5B2E                      		;save status for coming back later
-     353.  00:5B2E  DD 75 00            		ld		[ix+THREAD_RECORD.current_STP_address+0],l
-     354.  00:5B31  DD 74 01            		ld		[ix+THREAD_RECORD.current_STP_address+1],h
-     355.  00:5B34                      		;pop		af		;remove ret address
-     356.  00:5B34  21 00 00            		ld		hl,0
-     357.  00:5B37  39                  		add		hl,sp	;save current sp
-     358.  00:5B38  DD 75 02            		ld		[ix+THREAD_RECORD.local_sp_address+0],l
-     359.  00:5B3B  DD 74 03            		ld		[ix+THREAD_RECORD.local_sp_address+1],h
-     360.  00:5B3E                      		
-     361.  00:5B3E  F3                  		di
-     362.  00:5B3F  2A 44 ED            		ld		hl,[save_sp_for_later]
-     363.  00:5B42  F9                  		ld		sp,hl
-     364.  00:5B43                      		
-     365.  00:5B43  21 BC 5A            		ld		hl,round_robin_threads.we_are_back
-     366.  00:5B46  FB                  		ei
-     367.  00:5B47  E9                  		jp		[hl]			;bye bye! ... come soon!
-     368.  00:5B48                      
-     369.  00:5B48                      
-     370.  00:5B48                      
-     371.  00:5B48                      
-     372.  00:5B48                      ;TAGS thread to be killed.
-     373.  00:5B48                      CME1_KILLTHREAD:
-     374.  00:5B48  3E 01               		ld		a,1
-     375.  00:5B4A  32 46 ED            		ld		[thread_finished],a
-     376.  00:5B4D  18 DF               		jr.		CME0_YIELD					;yield is called in order to finish this thread
+     330.  00:5B20                      ;**************** I don't really like this TODO: review it. It's not good modifying controller input
+     331.  00:5B20                      1:
+     332.  00:5B20  CB AF               		res		5,a						;clean action button pressed
+     333.  00:5B22  32 0B C0            		ld		(control_status),a
+     334.  00:5B25  C9                  		ret
+     335.  00:5B26                      
+     336.  00:5B26                      
+     337.  00:5B26                      ;no params (you can destroy a)
+     338.  00:5B26                      CM08_WAIT_UNTIL_USE_PRESSED:
+     339.  00:5B26  3A 0B C0            		ld		a,(control_status)
+     340.  00:5B29  CB 6F               		bit		5,a						;'use' control pressed?
+     341.  00:5B2B  20 F3               		jr		nz,1b						;continue with the script if pressed
+     342.  00:5B2D                      		;**************** I don't really like last line!!!
+     343.  00:5B2D                      		;not pressed... peform YIELD on yoursef (must come back to same command later)	
+     344.  00:5B2D                      		;hl holds STP, current STP is WAIT_UNTIL_USE_PRESSED + 2
+     345.  00:5B2D  F1                  		pop		af						;remove from stack my own  ret 
+     346.  00:5B2E  F1                  		pop		af						;remove from stack RUNSCRIPT_RET
+     347.  00:5B2F                      
+     348.  00:5B2F  2B                  		dec		hl
+     349.  00:5B30  2B                  		dec		hl						;STP go back 2 positions
+     350.  00:5B31                      		;carry on using yield code
+     351.  00:5B31  11 49 5A            		ld		de,RUNSCRIPT_RUN
+     352.  00:5B34  D5                  		push	de						;run this again on next yield loop
+     353.  00:5B35                      
+     354.  00:5B35                      
+     355.  00:5B35                      
+     356.  00:5B35                      ;beware of:
+     357.  00:5B35                      ; hl must hold current STP
+     358.  00:5B35                      ; ix thread status
+     359.  00:5B35                      CME0_YIELD:
+     360.  00:5B35                      		;save status for coming back later
+     361.  00:5B35  DD 75 00            		ld		[ix+THREAD_RECORD.current_STP_address+0],l
+     362.  00:5B38  DD 74 01            		ld		[ix+THREAD_RECORD.current_STP_address+1],h
+     363.  00:5B3B                      		;pop		af		;remove ret address
+     364.  00:5B3B  21 00 00            		ld		hl,0
+     365.  00:5B3E  39                  		add		hl,sp	;save current sp
+     366.  00:5B3F  DD 75 02            		ld		[ix+THREAD_RECORD.local_sp_address+0],l
+     367.  00:5B42  DD 74 03            		ld		[ix+THREAD_RECORD.local_sp_address+1],h
+     368.  00:5B45                      		
+     369.  00:5B45  F3                  		di
+     370.  00:5B46  2A 44 ED            		ld		hl,[save_sp_for_later]
+     371.  00:5B49  F9                  		ld		sp,hl
+     372.  00:5B4A                      		
+     373.  00:5B4A  21 BC 5A            		ld		hl,round_robin_threads.we_are_back
+     374.  00:5B4D  FB                  		ei
+     375.  00:5B4E  E9                  		jp		[hl]			;bye bye! ... come soon!
+     376.  00:5B4F                      
      377.  00:5B4F                      
      378.  00:5B4F                      
      379.  00:5B4F                      
-     380.  00:5B4F                      
-     381.  00:5B4F                      
-     382.  00:5B4F                      
-     383.  00:5B4F                      ;adds a new start thread request in list_pending_threads list
-     384.  00:5B4F                      ;it will be run in the next round robin loop
-     385.  00:5B4F                      CME2_START_THREAD:
-     386.  00:5B4F                      		;A holds script number
-     387.  00:5B4F  0E 04               		ld		c,MAX_NUMBER_THREADS		;max number of threads
-     388.  00:5B51  F5                  		push	af
-     389.  00:5B52  21 47 ED            		ld		hl,list_pending_threads
-     390.  00:5B55                      .loop:
-     391.  00:5B55  7E                  		ld		a,[hl]
-     392.  00:5B56  FE FF               		cp		#ff							; we cannot have a #FF script ever!
-     393.  00:5B58  20 03               		jr		nz,.next_entry
-     394.  00:5B5A  F1                  		pop		af
-     395.  00:5B5B  77                  		ld		[hl],a						;done
-     396.  00:5B5C  C9                  		ret
-     397.  00:5B5D                      
-     398.  00:5B5D                      .next_entry:
-     399.  00:5B5D  23                  		inc		hl							;next element in the list
-     400.  00:5B5E  0D                  		dec		c							;one item less to check
-     401.  00:5B5F  20 F4               		jr.		nz,.loop
+     380.  00:5B4F                      ;TAGS thread to be killed.
+     381.  00:5B4F                      CME1_KILLTHREAD:
+     382.  00:5B4F  3E 01               		ld		a,1
+     383.  00:5B51  32 46 ED            		ld		[thread_finished],a
+     384.  00:5B54  18 DF               		jr.		CME0_YIELD					;yield is called in order to finish this thread
+     385.  00:5B56                      
+     386.  00:5B56                      
+     387.  00:5B56                      
+     388.  00:5B56                      
+     389.  00:5B56                      
+     390.  00:5B56                      
+     391.  00:5B56                      ;adds a new start thread request in list_pending_threads list
+     392.  00:5B56                      ;it will be run in the next round robin loop
+     393.  00:5B56                      CME2_START_THREAD:
+     394.  00:5B56                      		;A holds script number
+     395.  00:5B56  0E 04               		ld		c,MAX_NUMBER_THREADS		;max number of threads
+     396.  00:5B58  F5                  		push	af
+     397.  00:5B59  21 47 ED            		ld		hl,list_pending_threads
+     398.  00:5B5C                      .loop:
+     399.  00:5B5C  7E                  		ld		a,[hl]
+     400.  00:5B5D  FE FF               		cp		#ff							; we cannot have a #FF script ever!
+     401.  00:5B5F  20 03               		jr		nz,.next_entry
      402.  00:5B61  F1                  		pop		af
-     403.  00:5B62  C9                  		ret
-     404.  00:5B63                      
-     405.  00:5B63                      
-     406.  00:5B63                      
-     407.  00:5B63                      
-     408.  00:5B63                      
-     409.  00:5B63                      
-     410.  00:5B63                      start_pending_threads:
-     411.  00:5B63  21 47 ED            		ld		hl,list_pending_threads		;list_pending_threads last item must always be #FF ... if the list holds 4 values, the 5th must alwasy be #FF
-     412.  00:5B66                      .loop:
-     413.  00:5B66  7E                  		ld		a,[hl]
-     414.  00:5B67  FE FF               		cp		#ff
-     415.  00:5B69  C8                  		ret		z
-     416.  00:5B6A                      		
-     417.  00:5B6A  E5                  		push	hl
-     418.  00:5B6B  4F                  		ld		c,a
-     419.  00:5B6C  CD D6 5A            		call	hook_script_thread				;injects new thread
-     420.  00:5B6F  E1                  		pop		hl
-     421.  00:5B70  36 FF               		ld		[hl],#FF						;remove list item 
-     422.  00:5B72  23                  		inc		hl
-     423.  00:5B73  18 F1               		jr.		.loop
-     424.  00:5B75  C9                  		ret
-     425.  00:5B76                      
-     426.  00:5B76                      
-     427.  00:5B76                      
-     428.  00:5B76                      
-     429.  00:5B76                      
-     430.  00:5B76                      
-     431.  00:5B76                      
-     432.  00:5B76                      SEARCH_FLAG: ; Pone DE apuntando al flag A, y pone en A el valor de ese flag. (HL apunta al siguiente valor después del nº flag)
-     433.  00:5B76  EB                  	ex 		de, hl
-     434.  00:5B77  06 00               	ld 		b, 0
-     435.  00:5B79  4F                  	ld 		c, a
-     436.  00:5B7A  21 40 EC            	ld 		hl, FLAGS
-     437.  00:5B7D  09                  	add 	hl, bc
-     438.  00:5B7E  7E                  	ld 		a, [hl]
-     439.  00:5B7F  EB                  	ex 		de, hl
-     440.  00:5B80  C9                  	ret
-     441.  00:5B81                      
-     442.  00:5B81                      
-     443.  00:5B81                      
-     444.  00:5B81                      SEARCH_LOCAL_BYTE: ; pone en A el valor de ese flag. (HL apunta al siguiente valor después del nº flag)
-     445.  00:5B81  DD E5               	push	ix
-     446.  00:5B83  FD E1               	pop		iy
-     447.  00:5B85  06 00               	ld 		b, 0
-     448.  00:5B87  4F                  	ld 		c, a
-     449.  00:5B88  FD 09               	add 	iy, bc
-     450.  00:5B8A  FD 7E 04            	ld 		a, [iy+THREAD_RECORD.local_memory_heap]
-     451.  00:5B8D  C9                  	ret
-     452.  00:5B8E                      
-     453.  00:5B8E                      
-     454.  00:5B8E                      
-     455.  00:5B8E                      
-     456.  00:5B8E                      ;-----------------------------------------------
-     457.  00:5B8E                      ; Custom script commands
-     458.  00:5B8E                      
-     459.  00:5B8E                      
-     460.  00:5B8E                      
-     461.  00:5B8E                      ;;a - ACTOR_ID  , [hl] - x, [hl+1] - y, [hl+2] , parameter - [hl+3] - actors_script_list index
-     462.  00:5B8E                      CM01_SPAWN_ACTOR:
-     463.  00:5B8E  F5                  		push	af
-     464.  00:5B8F                      		SetASCII16Bank2 9
-     464.  00:5B8F                    > 
-     464.  00:5B8F                    > 
-     464.  00:5B8F  3E 09             >   LD A,megaromPage
-     464.  00:5B91  32 FF 77          >   ld (#77FF), A
-     465.  00:5B94  F1                  		pop		af
-     466.  00:5B95  CD 00 80            		call	CM01_SPAWN_ACTOR_FARCALL
-     467.  00:5B98                      		SetASCII16Bank2 1
-     467.  00:5B98                    > 
-     467.  00:5B98                    > 
-     467.  00:5B98  3E 01             >   LD A,megaromPage
-     467.  00:5B9A  32 FF 77          >   ld (#77FF), A
-     468.  00:5B9D  C9                  		ret
-     469.  00:5B9E                      /*
-     470.  00:5B9E                    ~ 		ld		c,a;ENEMY_1_ID
-     471.  00:5B9E                    ~ 		ld		a,[hl]
-     472.  00:5B9E                    ~ 		inc		hl
-     473.  00:5B9E                    ~ 		push	hl
-     474.  00:5B9E                    ~ 		ld		l,[hl]
-     475.  00:5B9E                    ~ 		ld		h,a
-     476.  00:5B9E                    ~ 		;ld		h,;4*16 -8
-     477.  00:5B9E                    ~ 		;ld		l,;14*16 -8
-     478.  00:5B9E                    ~ 		
-     479.  00:5B9E                    ~ 		call	AddEnemy
-     480.  00:5B9E                    ~ 		pop		hl						;get pointer to params
-     481.  00:5B9E                    ~ 		inc		hl						;hl+2
-     482.  00:5B9E                    ~ 		ld		a,[hl]
-     483.  00:5B9E                    ~ 		ld		hl,actors_script_list
-     484.  00:5B9E                    ~ 		call	ADD_HL_2A
-     485.  00:5B9E                    ~ 		ld		de,[new_actor_ptr]		
-     486.  00:5B9E                    ~ 		ld		[hl],e
-     487.  00:5B9E                    ~ 		inc		hl
-     488.  00:5B9E                    ~ 		ld		[hl],d
-     489.  00:5B9E                    ~ 		;set this actor as ScriptControlled
-     490.  00:5B9E                    ~ 		ld		hl,ACTOR.ControlFlags
-     491.  00:5B9E                    ~ 		add		hl,de
-     492.  00:5B9E                    ~ 		set		4,[hl]
-     493.  00:5B9E                    ~ 		ret
-     494.  00:5B9E                    ~ 		*/
-     495.  00:5B9E                      
-     496.  00:5B9E                      ;5 parameters:1 byte: actors_script_list index,    2words: word SpeedX, word SpeedY 
-     497.  00:5B9E                      CM02_SET_ACTOR_SPEED:
-     498.  00:5B9E  F5                  		push	af
-     499.  00:5B9F                      		SetASCII16Bank2 9
-     499.  00:5B9F                    > 
-     499.  00:5B9F                    > 
-     499.  00:5B9F  3E 09             >   LD A,megaromPage
-     499.  00:5BA1  32 FF 77          >   ld (#77FF), A
-     500.  00:5BA4  F1                  		pop		af
-     501.  00:5BA5  CD 1C 80            		call	CM02_SET_ACTOR_SPEED_FARCALL
-     502.  00:5BA8                      		SetASCII16Bank2 1
-     502.  00:5BA8                    > 
-     502.  00:5BA8                    > 
-     502.  00:5BA8  3E 01             >   LD A,megaromPage
-     502.  00:5BAA  32 FF 77          >   ld (#77FF), A
-     503.  00:5BAD  C9                  		ret
-     504.  00:5BAE                      		/*
-     505.  00:5BAE                    ~ 		push	ix			;save?
-     506.  00:5BAE                    ~ 		push	hl
-     507.  00:5BAE                    ~ 		ld		hl,actors_script_list
-     508.  00:5BAE                    ~ 		;a already assigned
-     509.  00:5BAE                    ~ 		call	getPointerHL2A
-     510.  00:5BAE                    ~ 		;get pointer
-     511.  00:5BAE                    ~ 		push	hl
-     512.  00:5BAE                    ~ 		pop		ix
-     513.  00:5BAE                    ~ 		pop		hl
-     514.  00:5BAE                    ~ 
-     515.  00:5BAE                    ~ 		ld		e,[hl]
-     516.  00:5BAE                    ~ 		inc		hl
-     517.  00:5BAE                    ~ 		ld		d,[hl]
-     518.  00:5BAE                    ~ 		inc		hl
-     519.  00:5BAE                    ~ 		ld		a,[hl]
-     520.  00:5BAE                    ~ 		inc		hl
-     521.  00:5BAE                    ~ 		ld		h,[hl]
-     522.  00:5BAE                    ~ 		ld		l,a
-     523.  00:5BAE                    ~ ;	DE = SpeedX
-     524.  00:5BAE                    ~ ;   HL = SpeedY
-     525.  00:5BAE                    ~ 		call	SetActorSpeed
-     526.  00:5BAE                    ~ 
-     527.  00:5BAE                    ~ 		pop		ix			;restore?
-     528.  00:5BAE                    ~ 		ret
-     529.  00:5BAE                    ~ */
-     530.  00:5BAE                      
-     531.  00:5BAE                      
-     532.  00:5BAE                      ;2 parms:	1 byte:index actors list index (0 player, 1 laser, ...)
-     533.  00:5BAE                      ;			1 byte:index actors_script_list slot
-     534.  00:5BAE                      CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT:
-     535.  00:5BAE                      ; a 	- index actors list index
-     536.  00:5BAE                      ; [hl] 	- index actors_script_list slot
-     537.  00:5BAE                      
-     538.  00:5BAE  F5                  		push	af
-     539.  00:5BAF                      		SetASCII16Bank2 9
-     539.  00:5BAF                    > 
-     539.  00:5BAF                    > 
-     539.  00:5BAF  3E 09             >   LD A,megaromPage
-     539.  00:5BB1  32 FF 77          >   ld (#77FF), A
-     540.  00:5BB4  F1                  		pop		af
-     541.  00:5BB5  CD 37 80            		call	CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT_FARCALL
-     542.  00:5BB8                      		SetASCII16Bank2 1
-     542.  00:5BB8                    > 
-     542.  00:5BB8                    > 
-     542.  00:5BB8  3E 01             >   LD A,megaromPage
-     542.  00:5BBA  32 FF 77          >   ld (#77FF), A
-     543.  00:5BBD  C9                  		ret
-     544.  00:5BBE                      
-     545.  00:5BBE                      /*
-     546.  00:5BBE                    ~ 		ex		de,hl			;save hl on de
-     547.  00:5BBE                    ~ 		ld		bc,player
-     548.  00:5BBE                    ~ 		ld		h,0
-     549.  00:5BBE                    ~ 		ld		l,a
-     550.  00:5BBE                    ~ [6]		add		hl,hl		;x64
-     551.  00:5BBE                    ~ 		add		hl,bc
-     552.  00:5BBE                    ~ 		push	hl
-     553.  00:5BBE                    ~ 		
-     554.  00:5BBE                    ~ 		ex		de,hl
-     555.  00:5BBE                    ~ 		ld		a,[hl]
-     556.  00:5BBE                    ~ 		
-     557.  00:5BBE                    ~ 		ld		hl,actors_script_list
-     558.  00:5BBE                    ~ 		call	ADD_HL_2A
-     559.  00:5BBE                    ~ 
-     560.  00:5BBE                    ~ 		pop		bc
-     561.  00:5BBE                    ~ 		ld		[hl],c
-     562.  00:5BBE                    ~ 		inc		hl
-     563.  00:5BBE                    ~ 		ld		[hl],b
-     564.  00:5BBE                    ~ 		ret
-     565.  00:5BBE                    ~ */
-     566.  00:5BBE                      
-     567.  00:5BBE                      ; parms
-     568.  00:5BBE                      ; A 	- index on actors_script_list
-     569.  00:5BBE                      ; [HL]	- ACTOR struct field offset
-     570.  00:5BBE                      ; [HL+1]- value to set
-     571.  00:5BBE                      CM04_SET_ACTOR_VALUE:
-     572.  00:5BBE  F5                  		push	af
-     573.  00:5BBF                      		SetASCII16Bank2 9
-     573.  00:5BBF                    > 
-     573.  00:5BBF                    > 
-     573.  00:5BBF  3E 09             >   LD A,megaromPage
-     573.  00:5BC1  32 FF 77          >   ld (#77FF), A
-     574.  00:5BC4  F1                  		pop		af
-     575.  00:5BC5  CD 53 80            		call	CM04_SET_ACTOR_VALUE_FARCALL
-     576.  00:5BC8                      		SetASCII16Bank2 1
-     576.  00:5BC8                    > 
-     576.  00:5BC8                    > 
-     576.  00:5BC8  3E 01             >   LD A,megaromPage
-     576.  00:5BCA  32 FF 77          >   ld (#77FF), A
-     577.  00:5BCD  C9                  		ret
-     578.  00:5BCE                      
-     579.  00:5BCE                      
-     580.  00:5BCE                      
-     581.  00:5BCE                      ; parms
-     582.  00:5BCE                      ; A 	- actor portrait index
-     583.  00:5BCE                      ; [HL]	- text index
-     584.  00:5BCE                      CM05_ACTOR_SAYS:
-     585.  00:5BCE                      		;** nothing to do with A at the moment **	
-     586.  00:5BCE                      
-     587.  00:5BCE  E5                  		push	hl
-     588.  00:5BCF                      		;clean dashboard area
-     589.  00:5BCF  21 64 4C            		ld		hl,vram_panel_clean_210x49_block
-     590.  00:5BD2  11 11 11            		ld		de,#1111			;4 pixels !!
-     591.  00:5BD5  CD B8 4F            		call	G9kDrawFilledBox	
-     592.  00:5BD8                      		;draw portrait
-     593.  00:5BD8                      
-     594.  00:5BD8  E1                  		pop		hl
-     595.  00:5BD9                      		;draw text	
-     596.  00:5BD9  7E                  		ld		a,(hl)
-     597.  00:5BDA  CD 70 60            		call	extract_text_index
-     598.  00:5BDD  21 3C EB            		ld		hl,STRING_BUFFER
-     599.  00:5BE0  01 07 01            		ld		bc,#0107
-     600.  00:5BE3  C3 8C 60            		jp		PRINTSTR_FORMAT
-     601.  00:5BE6                      
-     602.  00:5BE6                      
-     603.  00:5BE6                      
-     604.  00:5BE6                      CM06_CHANGE_ROOM:
-     605.  00:5BE6                      
-     606.  00:5BE6  CD 97 4F            		call    G9kDisplayDisable			;quite important!
-     607.  00:5BE9                      
-     608.  00:5BE9  3A 1D C9            		ld		a,[room_number]
-     609.  00:5BEC  3C                  		inc		a
-     610.  00:5BED  E6 01               		and		#01
-     611.  00:5BEF  32 1D C9            		ld		[room_number],a
-     612.  00:5BF2                      
-     613.  00:5BF2  21 08 C0            		ld		hl,SubStatus
-     614.  00:5BF5  36 01               		ld		[hl],1
-     615.  00:5BF7                      
-     616.  00:5BF7  DD E5               		push	ix
-     617.  00:5BF9  DD 21 0A C3         		ld		ix,player
-     618.  00:5BFD  DD 7E 02            		ld		a,[ix+ACTOR.Y]
-     619.  00:5C00  FE 80               		cp		128
-     620.  00:5C02  38 04               		jr		c,.up_to_down
-     621.  00:5C04                      ;down_to_up
-     622.  00:5C04  3E 10               		ld		a,1*16
-     623.  00:5C06  18 02               		jr		1f
-     624.  00:5C08                      .up_to_down:
-     625.  00:5C08  3E F0               		ld		a,15*16
-     626.  00:5C0A                      1:
-     627.  00:5C0A  DD 77 02            		ld		[ix+ACTOR.Y],a
-     628.  00:5C0D  DD E1               		pop		ix
-     629.  00:5C0F                      
-     630.  00:5C0F                      
-     631.  00:5C0F  C9                  		ret
-     632.  00:5C10                      
-     633.  00:5C10                      
-     634.  00:5C10                      
-     635.  00:5C10                      
-     636.  00:5C10                      ;;a -actors_script_list index
-     637.  00:5C10                      CM07_KILL_ACTOR:
-     638.  00:5C10  F5                  		push	af
-     639.  00:5C11                      		SetASCII16Bank2 9
-     639.  00:5C11                    > 
-     639.  00:5C11                    > 
-     639.  00:5C11  3E 09             >   LD A,megaromPage
-     639.  00:5C13  32 FF 77          >   ld (#77FF), A
-     640.  00:5C16  F1                  		pop		af
-     641.  00:5C17  CD 6B 80            		call	CM07_KILL_ACTOR_FARCALL
-     642.  00:5C1A                      		SetASCII16Bank2 1
-     642.  00:5C1A                    > 
-     642.  00:5C1A                    > 
-     642.  00:5C1A  3E 01             >   LD A,megaromPage
-     642.  00:5C1C  32 FF 77          >   ld (#77FF), A
-     643.  00:5C1F  C9                  		ret
-     644.  00:5C20                      
-     645.  00:5C20                      
-     646.  00:5C20                      
-     647.  00:5C20                      /*
-     648.  00:5C20                    ~ 
-     649.  00:5C20                    ~ ;a- X, [hl] - y, [hl+1] - text number
-     650.  00:5C20                    ~ CM02_PRINT:
-     651.  00:5C20                    ~ 	ld		d,a
-     652.  00:5C20                    ~ 	ld		e,[hl]
-     653.  00:5C20                    ~ 	inc		hl
-     654.  00:5C20                    ~ 	ld		a,[hl]
-     655.  00:5C20                    ~ 	or		a
-     656.  00:5C20                    ~ 	jr		0f
-     657.  00:5C20                    ~ ;not really in use yet
-     658.  00:5C20                    ~ 0:
-     659.  00:5C20                    ~ 	ld		hl,sentence_0
-     660.  00:5C20                    ~ 	jp		locate_print
-     661.  00:5C20                    ~ 	
-     662.  00:5C20                    ~ 	
-     663.  00:5C20                    ~ 	
-     664.  00:5C20                    ~ 
-     665.  00:5C20                    ~ 	
-     666.  00:5C20                    ~ ;a - var number
-     667.  00:5C20                    ~ CM03_INC_LOCAL_BYTE:
-     668.  00:5C20                    ~ 	push	ix
-     669.  00:5C20                    ~ 	pop		iy			
-     670.  00:5C20                    ~ 	ld		d,0
-     671.  00:5C20                    ~ 	ld		e,a
-     672.  00:5C20                    ~ 	add		iy,de	
-     673.  00:5C20                    ~ 	inc		[iy+THREAD_RECORD.local_memory_heap]
-     674.  00:5C20                    ~ 	ret
-     675.  00:5C20                    ~ 
-     676.  00:5C20                    ~ 
-     677.  00:5C20                    ~ 
-     678.  00:5C20                    ~ CM04_ROTATE:
-     679.  00:5C20                    ~ 	jp		rotate_sentence
-     680.  00:5C20                    ~ 	
-     681.  00:5C20                    ~ 
-     682.  00:5C20                    ~ 
-     683.  00:5C20                    ~ 
-     684.  00:5C20                    ~ ;a- X, [hl] - y, [hl+1] - local byte number
-     685.  00:5C20                    ~ CM05_PRINT_LOCAL_BYTE:
-     686.  00:5C20                    ~ 	ld		d,a
-     687.  00:5C20                    ~ 	ld		e,[hl]
-     688.  00:5C20                    ~ 	inc		hl
-     689.  00:5C20                    ~ 	ld		a,[hl]
-     690.  00:5C20                    ~ 
-     691.  00:5C20                    ~ 	call 	SEARCH_LOCAL_BYTE
-     692.  00:5C20                    ~ 	
-     693.  00:5C20                    ~ 	;a - byte
-     694.  00:5C20                    ~ 	ld		hl,ascii_byte
-     695.  00:5C20                    ~ 	call	bin2txt_dos_cifras
-     696.  00:5C20                    ~ 	
-     697.  00:5C20                    ~ 	ld		hl,ascii_byte
-     698.  00:5C20                    ~ 	jp		locate_print
-     699.  00:5C20                    ~ 
-     700.  00:5C20                    ~ 
-     701.  00:5C20                    ~ 
-     702.  00:5C20                    ~ 
-     703.  00:5C20                    ~ CM06_HALT:
-     704.  00:5C20                    ~ 	halt
-     705.  00:5C20                    ~ 	ret
-     706.  00:5C20                    ~ 
-     707.  00:5C20                    ~ 
-     708.  00:5C20                    ~ 
-     709.  00:5C20                    ~ 
-     710.  00:5C20                    ~ 
-     711.  00:5C20                    ~ 
-     712.  00:5C20                    ~ 
-     713.  00:5C20                    ~ 
-     714.  00:5C20                    ~ 
-     715.  00:5C20                    ~ 
-     716.  00:5C20                    ~ ;A holds next token already
-     717.  00:5C20                    ~ ; 0 parameters
-     718.  00:5C20                    ~ CM00:
-     719.  00:5C20                    ~ 	nop
-     720.  00:5C20                    ~ 	
-     721.  00:5C20                    ~ 	halt
-     722.  00:5C20                    ~ 		
-     723.  00:5C20                    ~ 	ret
-     724.  00:5C20                    ~ 	
-     725.  00:5C20                    ~ 	
-     726.  00:5C20                    ~ 	
-     727.  00:5C20                    ~ 	
-     728.  00:5C20                    ~ ;A holds next token already
-     729.  00:5C20                    ~ ; 1 parameter
-     730.  00:5C20                    ~ CM01:			          
-     731.  00:5C20                    ~ 	;a first parm
-     732.  00:5C20                    ~ [2]	halt
-     733.  00:5C20                    ~ 
-     734.  00:5C20                    ~ 	ret
-     735.  00:5C20                    ~ 
-     736.  00:5C20                    ~ */
-     737.  00:5C20                      
-     738.  00:5C20                      
-     739.  00:5C20                      
-     740.  00:5C20                      
-     741.  00:5C20                      
-     742.  00:5C20                      
-     743.  00:5C20                      
-     744.  00:5C20                      ;A holds next token already
-     745.  00:5C20                      ; 2 parameters
-     746.  00:5C20                      ; A flag number
-     747.  00:5C20                      ; [hl] - value number
-     748.  00:5C20                      CM0A_SETFLAG:			          
-     749.  00:5C20                      	;a flag number
-     750.  00:5C20  46                  	ld		b,[hl]			; b new FLAG value
-     751.  00:5C21                      	
-     752.  00:5C21  16 00               	ld		d,0
-     753.  00:5C23  5F                  	ld		e,a
-     754.  00:5C24  21 40 EC            	ld		hl,FLAGS
-     755.  00:5C27  19                  	add		hl,de
-     756.  00:5C28  70                  	ld		[hl],b			;save FLAG value
-     757.  00:5C29                      	
-     758.  00:5C29  C9                  	ret
-     759.  00:5C2A                      	 
-     760.  00:5C2A                      	 
-     761.  00:5C2A                      	 
-     762.  00:5C2A                      
-     763.  00:5C2A                      ;A flag number
-     764.  00:5C2A                      ;[hl] - value number	 
-     765.  00:5C2A                      CM0B_SET_LOCAL_BYTE:
-     766.  00:5C2A                      	
-     767.  00:5C2A  DD E5               	push	ix
-     768.  00:5C2C  FD E1               	pop		iy			
-     769.  00:5C2E  16 00               	ld		d,0
-     770.  00:5C30  5F                  	ld		e,a
-     771.  00:5C31  FD 19               	add		iy,de	
-     772.  00:5C33  7E                  	ld		a,[hl]
-     773.  00:5C34  FD 77 04            	ld		[iy+THREAD_RECORD.local_memory_heap],a
-     774.  00:5C37                      
-     775.  00:5C37  C9                  	ret
-     776.  00:5C38                      	 
-     777.  00:5C38                      	 
-     778.  00:5C38                      	 
-     779.  00:5C38                      	 
-     780.  00:5C38                      	 
-     781.  00:5C38                      	 
-     782.  00:5C38                      	 
-     783.  00:5C38                      	 
-     784.  00:5C38                      	 
-     785.  00:5C38                      	 
-     786.  00:5C38                      	 
-     787.  00:5C38                      	 
-     788.  00:5C38                      	 
-     789.  00:5C38                      
-     790.  00:5C38                      CMEA_IF_FLAG_EQ:			          ; IF_FLAG_EQ
-     791.  00:5C38                      	 ;A holds first parameter ... flag number
-     792.  00:5C38  CD 76 5B            	 call 	SEARCH_FLAG
-     793.  00:5C3B  BE                  	 cp 	[hl]
-     794.  00:5C3C  C2 7D 5A                 jr. 	nz, SKIP_THIS_IF
-     795.  00:5C3F  C9                  	 ret
-     796.  00:5C40                      
-     797.  00:5C40                      
-     798.  00:5C40                      
-     799.  00:5C40                      
-     800.  00:5C40                      CMEB_IF_FLAG_NOTEQ:                            ; IF_FLAG_NOTEQ
-     801.  00:5C40                      	 ;A holds first parameter ... flag number
-     802.  00:5C40  CD 76 5B            	 call 	SEARCH_FLAG
-     803.  00:5C43  BE                  	 cp 	[hl]
-     804.  00:5C44  CA 7D 5A            	 jr. 	z, SKIP_THIS_IF
-     805.  00:5C47  C9                       ret
-     806.  00:5C48                      
-     807.  00:5C48                      
-     808.  00:5C48                      
-     809.  00:5C48                      CMEC_IF_LOCAL_BYTE_EQ:			          ; IF_LOCAL_BYTE_EQ
-     810.  00:5C48                      	 ;A holds first parameter ... flag number
-     811.  00:5C48  CD 81 5B            	 call 	SEARCH_LOCAL_BYTE
-     812.  00:5C4B  BE                  	 cp 	[hl]
-     813.  00:5C4C  C2 7D 5A                 jr. 	nz, SKIP_THIS_IF
-     814.  00:5C4F  C9                  	 ret
-     815.  00:5C50                      
-     816.  00:5C50                      
-     817.  00:5C50                      
-     818.  00:5C50                      CMED_IF_LOCAL_BYTE_NOTEQ:                            ; IF_LOCAL_BYTE_NOTEQ
-     819.  00:5C50                      	 ;A holds first parameter ... flag number
-     820.  00:5C50  CD 81 5B            	 call 	SEARCH_LOCAL_BYTE
-     821.  00:5C53  BE                  	 cp 	[hl]
-     822.  00:5C54  CA 7D 5A            	 jr. 	z, SKIP_THIS_IF
-     823.  00:5C57  C9                       ret
-     824.  00:5C58                      
-     825.  00:5C58                      
-     826.  00:5C58                      
-     827.  00:5C58                      
-     828.  00:5C58                      
-     829.  00:5C58                      
-     830.  00:5C58                      
-     831.  00:5C58                      
-     832.  00:5C58                      
-     833.  00:5C58                      
-     834.  00:5C58                      
-     835.  00:5C58                      
-     836.  00:5C58                      CMF4_DO_LOOP:	
-     837.  00:5C58  47                  	ld 		b,a						;first (and only once) parameter is loop counter
-     838.  00:5C59                      LOOP_LOOP:
-     839.  00:5C59  E5                  	push 	hl						;STP saved
-     840.  00:5C5A  C5                  	push 	bc                      ;save loop counter (B)
-     841.  00:5C5B  CD 49 5A            	call 	RUNSCRIPT_RUN
-     842.  00:5C5E  C1                  	pop 	bc
-     843.  00:5C5F  D1                  	pop 	de						;DE has the previous STP
-     844.  00:5C60                      									;HL has the current STP (END_LOOP)
-     845.  00:5C60  EB                  	ex 		de, hl                  ;now DE - endloop STP and HL-previous STP
-     846.  00:5C61  10 F6               	djnz 	LOOP_LOOP
-     847.  00:5C63                      
-     848.  00:5C63  F1                  	pop 	af						;remove from stack my own CMF4_DO_LOOP ret 
-     849.  00:5C64  F1                  	pop 	af						;remove from stack RUNSCRIPT_RET
-     850.  00:5C65  EB                  	ex 		de, hl                  ;HL - has STP pointing at endloop comand 
-     851.  00:5C66  23                  	inc		hl						;check for next command
-     852.  00:5C67  C3 49 5A            	jp 		RUNSCRIPT_RUN
-     853.  00:5C6A                      
-     854.  00:5C6A                      
-     855.  00:5C6A                      
-     856.  00:5C6A                      
-     857.  00:5C6A                      
-     858.  00:5C6A                      ; 1 parameter
-     859.  00:5C6A                      CMF5_GOTO:
-     860.  00:5C6A                      	; A holds script number
-     861.  00:5C6A  21 58 5F            	ld 		hl, SCRIPT_TABLE
-     862.  00:5C6D  CD 85 43            	call 	GET_WORD_TABLE
-     863.  00:5C70  EB                  	ex 		de, hl					;HL holds the new STP pointing at the beginning of the new script
-     864.  00:5C71  F1                  	pop 	af
-     865.  00:5C72  F1                  	pop 	af
-     866.  00:5C73  C3 49 5A            	jp 		RUNSCRIPT_RUN
-     867.  00:5C76                      
-     868.  00:5C76                      
-     869.  00:5C76                      
-     870.  00:5C76                      
-     871.  00:5C76                      
-     872.  00:5C76                      
-     873.  00:5C76                      
-     874.  00:5C76                      
-     875.  00:5C76  (00:FFFF)           NO_IMPLEMENTED	equ	#FFFF
-     876.  00:5C76                      
-     877.  00:5C76                      
-     878.  00:5C76                      PARAMETERS:
-     879.  00:5C76                      	db 	1, 6, 6, 3, 4, 3, 1, 2, 1, 1
-     879.  00:5C76  01 06 06 03 04 03 01 02 01 01 
-     880.  00:5C80                      	db 	3, 3, 1, 1, 1, 1, 1, 1, 1, 1
-     880.  00:5C80  03 03 01 01 01 01 01 01 01 01 
-     881.  00:5C8A  01 (204)            	ds	(#E0-20), 1
-     882.  00:5D56                      	db	1, 1, 2, 1, 1, 1, 1, 1, 1, 1
-     882.  00:5D56  01 01 02 01 01 01 01 01 01 01 
-     883.  00:5D60                      	db	3, 3, 3, 3, 1, 1, 1, 1, 1, 1
-     883.  00:5D60  03 03 03 03 01 01 01 01 01 01 
-     884.  00:5D6A  02 02               	db	2, 2
-     885.  00:5D6C                      	
-     886.  00:5D6C                      
-     887.  00:5D6C                      
-     888.  00:5D6C                      ;#00 - #DF	(0-223) general commands
-     889.  00:5D6C                      ;#E0 - #FF  control structures and reserved commands
-     890.  00:5D6C                      COMMAND_TABLE:
-     891.  00:5D6C                      
-     892.  00:5D6C                      	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT, CM04_SET_ACTOR_VALUE
-     892.  00:5D6C  FF FF 8E 5B 9E 5B AE 5B BE 5B 
-     893.  00:5D76                      	dw	CM05_ACTOR_SAYS, CM06_CHANGE_ROOM, CM07_KILL_ACTOR, CM08_WAIT_UNTIL_USE_PRESSED, NO_IMPLEMENTED
-     893.  00:5D76  CE 5B E6 5B 10 5C 20 5B FF FF 
-     894.  00:5D80                      	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
-     894.  00:5D80  20 5C 2A 5C FF FF FF FF FF FF FF FF FF FF FF FF 
-     894.  00:5D90  FF FF FF FF 
-     895.  00:5D94  FF (408)            	ds	(#E0-20)*2, #FF
-     896.  00:5F2C                      ;from #E0
-     897.  00:5F2C                      	dw	CME0_YIELD, CME1_KILLTHREAD, CME2_START_THREAD,  NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
-     897.  00:5F2C  2E 5B 48 5B 4F 5B FF FF FF FF FF FF FF FF FF FF 
-     897.  00:5F3C  FF FF FF FF 
-     898.  00:5F40                          dw	CMEA_IF_FLAG_EQ, CMEB_IF_FLAG_NOTEQ,  CMEC_IF_LOCAL_BYTE_EQ,  CMED_IF_LOCAL_BYTE_NOTEQ,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED
-     898.  00:5F40  38 5C 40 5C 48 5C 50 5C FF FF FF FF FF FF FF FF 
-     898.  00:5F50  FF FF FF FF 
-     899.  00:5F54  58 5C 6A 5C             dw	CMF4_DO_LOOP, CMF5_GOTO
-     900.  00:5F58                      
-     901.  00:5F58                      
-     902.  00:5F58                      
-     903.  00:5F58                      
-     904.  00:5F58                      
-     905.  00:5F58                      SCRIPT_TABLE:	;MAX 255 (0-254)
-     906.  00:5F58                      	;0
-     907.  00:5F58  6A 5F               	dw	SCRIPT_0_INIT_GAME_GLOBAL_FLAG_VALUES
-     908.  00:5F5A  71 5F               	dw	SCRIPT_1_ACTOR_ACTION_PERMIT
-     909.  00:5F5C  7E 5F               	dw	SCRIPT_2_ACTOR_ACTION_SCRIB
-     910.  00:5F5E  99 5F               	dw	SCRIPT_3_CHANGE_ROOM
-     911.  00:5F60  A4 5F               	dw	SCRIPT_4_ROOM_0
-     912.  00:5F62                      	;5
-     913.  00:5F62  A9 5F               	dw	SCRIPT_5_ENTER_ROOM_0
-     914.  00:5F64  B4 5F               	dw	SCRIPT_6_ROMAN_QUEUER_SPAWNER
-     915.  00:5F66  C0 5F               	dw	SCRIPT_7_ACTOR_ACTION_ROMAN_QUEUER
-     916.  00:5F68  C8 5F               	dw	SCRIPT_8_ACTOR_ACTION_ROMAN_SOLDIER
-     917.  00:5F6A                      
-     918.  00:5F6A                      
-     919.  00:5F6A                      
-     920.  00:5F6A                      ;SCRIPT_INDEX_0_ADD_BASIC_ENEMY			equ		0
-     921.  00:5F6A                      ;SCRIPT_INDEX_1_ADD_BASIC_ENEMY_LOOP		equ		1
-     922.  00:5F6A                      ;SCRIPT_INDEX_2_NPC_TALKS				equ		2
-     923.  00:5F6A                      ;SCRIPT_INDEX_3_CHANGE_ROOM				equ		3
-     924.  00:5F6A                      ;SCRIPT_INDEX_4_SHOW_OR_NOT_NPC			equ		4
-     925.  00:5F6A                      ;SCRIPT_INDEX_5_INIT_GAME_VALUES			equ		5
-     926.  00:5F6A                      ;SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER		equ		6
-     927.  00:5F6A                      ;SCRIPT_INDEX_7_ROOM_0					equ		7
-     928.  00:5F6A                      
-     929.  00:5F6A  (00:0000)           SCRIPT_INDEX_0_INIT_GAME_GLOBAL_FLAG_VALUES		equ		0
-     930.  00:5F6A  (00:0001)           SCRIPT_INDEX_1_ACTOR_ACTION_PERMIT				equ		1
-     931.  00:5F6A  (00:0002)           SCRIPT_INDEX_2_ACTOR_ACTION_SCRIB				equ		2
-     932.  00:5F6A  (00:0003)           SCRIPT_INDEX_3_CHANGE_ROOM						equ		3
-     933.  00:5F6A  (00:0004)           SCRIPT_INDEX_4_ROOM_0							equ		4
-     934.  00:5F6A  (00:0005)           SCRIPT_INDEX_5_ENTER_ROOM_0						equ		5
-     935.  00:5F6A  (00:0006)           SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER				equ		6
-     936.  00:5F6A  (00:0007)           SCRIPT_INDEX_7_ACTOR_ACTION_ROMAN_QUEUER		equ		7
-     937.  00:5F6A  (00:0008)           SCRIPT_INDEX_8_ACTOR_ACTION_ROMAN_SOLDIER		equ		8
-     938.  00:5F6A                      
-     939.  00:5F6A  (00:0000)           FLAG0_PERMIT_TAKEN								equ		0
-     940.  00:5F6A  (00:0001)           FLAG1_SCRIB_AGREED								equ		1
-     941.  00:5F6A                      
-     942.  00:5F6A  (00:0000)           TEXT_0_SCRIB_ASKS_PERMIT						equ		0
-     943.  00:5F6A  (00:0001)           TEXT_1_SCRIB_ALLOWS_NEXT_ROOM					equ		1
-     944.  00:5F6A  (00:0002)           TEXT_2_SCRIB_ALREADY_ALLOWS_NEXT_ROOM			equ		2
-     945.  00:5F6A  (00:0003)           TEXT_3_SOLDIER_INSTRUCTIONS						equ		3
-     946.  00:5F6A  (00:0004)           TEXT_4_SOLDIER_INSTRUCTIONS_2					equ		4
-     947.  00:5F6A  (00:0005)           TEXT_5_PERMIT_FOUND								equ		5
-     948.  00:5F6A                      
-     949.  00:5F6A                      
-     950.  00:5F6A                      
-     951.  00:5F6A                      SCRIPT_0_INIT_GAME_GLOBAL_FLAG_VALUES:
-     952.  00:5F6A                      ;flag0 -> 0  ;1 -> you've got the permit 
-     953.  00:5F6A                      ;flag1 -> 0  ;1 -> scrib allows you to come through to next room
-     954.  00:5F6A  0A 00 00            	db	SETFLAG, FLAG0_PERMIT_TAKEN, #00		;flag0 = 0
-     955.  00:5F6D  0A 01 00            	db	SETFLAG, FLAG1_SCRIB_AGREED, #00		;flag1 = 0	
-     956.  00:5F70  E1                  	db	KILLTHREAD
-     957.  00:5F71                      
-     958.  00:5F71                      
-     959.  00:5F71                      SCRIPT_1_ACTOR_ACTION_PERMIT:
-     960.  00:5F71                      ;get permit
-     961.  00:5F71  EA 00 00            	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #00
-     962.  00:5F74  0A 00 01            	db		SETFLAG, FLAG0_PERMIT_TAKEN, #01		;flag0 = 1
-     963.  00:5F77  05 00 05            	db		ACTOR_SAYS, #00, TEXT_5_PERMIT_FOUND
-     964.  00:5F7A  FE                  	db	END_IF
-     965.  00:5F7B  07 00               	db	KILL_ACTOR, 0	;make object vanishing ;actors_script_list index 0
-     966.  00:5F7D  E1                  	db	KILLTHREAD
-     967.  00:5F7E                      
-     968.  00:5F7E                      
-     969.  00:5F7E                      SCRIPT_2_ACTOR_ACTION_SCRIB:
-     970.  00:5F7E                      ;not permit yet
-     971.  00:5F7E  EA 00 00            	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #00
-     972.  00:5F81  05 00 00            	db		ACTOR_SAYS, #00, TEXT_0_SCRIB_ASKS_PERMIT
-     973.  00:5F84  E1                  	db		KILLTHREAD	
-     974.  00:5F85  FE                  	db	END_IF
-     975.  00:5F86                      ;permit taken and scrib agreed
-     976.  00:5F86  EA 01 01            	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #01
-     977.  00:5F89  05 00 02            	db		ACTOR_SAYS, #00, TEXT_2_SCRIB_ALREADY_ALLOWS_NEXT_ROOM
-     978.  00:5F8C  E1                  	db		KILLTHREAD
-     979.  00:5F8D  FE                  	db	END_IF
-     980.  00:5F8E                      ;permit taken so you may pass	
-     981.  00:5F8E  EA 00 01            	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #01
-     982.  00:5F91  05 00 01            	db		ACTOR_SAYS, #00, TEXT_1_SCRIB_ALLOWS_NEXT_ROOM
-     983.  00:5F94  0A 01 01            	db		SETFLAG, FLAG1_SCRIB_AGREED, #01		;flag1 = 1
-     984.  00:5F97  FE                  	db	END_IF
-     985.  00:5F98  E1                  	db	KILLTHREAD
-     986.  00:5F99                      
-     987.  00:5F99                      
-     988.  00:5F99                      SCRIPT_3_CHANGE_ROOM:
-     989.  00:5F99  EA 01 01            	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #01
-     990.  00:5F9C  06                  	db		CHANGE_ROOM
-     991.  00:5F9D  E1                  	db		KILLTHREAD
-     992.  00:5F9E  FE                  	db	END_IF
-     993.  00:5F9F  EA 01 00            	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #00
-     994.  00:5FA2                      	;db		;move actor away
-     995.  00:5FA2  E1                  	db		KILLTHREAD
-     996.  00:5FA3  FE                  	db	END_IF
-     997.  00:5FA4                      
-     998.  00:5FA4                      
-     999.  00:5FA4                      
-    1000.  00:5FA4                      SCRIPT_4_ROOM_0:
-    1001.  00:5FA4  E2 06               	db	START_THREAD, SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER
-    1002.  00:5FA6  E2 05               	db	START_THREAD, SCRIPT_INDEX_5_ENTER_ROOM_0
-    1003.  00:5FA8  E1                  	db	KILLTHREAD
-    1004.  00:5FA9                      
-    1005.  00:5FA9                      
-    1006.  00:5FA9                      SCRIPT_5_ENTER_ROOM_0:
-    1007.  00:5FA9                      	;db	WAIT_UNTIL_USE_PRESSED
-    1008.  00:5FA9                      	;db	ACTOR_SAYS, #00, TEXT_5_PERMIT_FOUND
-    1009.  00:5FA9                      ;show permit if not taken yet
-    1010.  00:5FA9  EA 00 00            	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #00
-    1011.  00:5FAC  01 08 0A FA 00 00   	db		SPAWN_ACTOR, ITEM_PERMIT_ID, 1*16-6, 15*16+10, 0, 0  ;actors_script_list index 0
-    1012.  00:5FB2  FE                  	db	END_IF
-    1013.  00:5FB3  E1                  	db	KILLTHREAD
-    1014.  00:5FB4                      
-    1015.  00:5FB4                      
-    1016.  00:5FB4                      SCRIPT_6_ROMAN_QUEUER_SPAWNER:
-    1017.  00:5FB4  01 06 60 FF 00 01   	db	SPAWN_ACTOR, ROMAN_QUEUER_ID, 6*16, 16*16-1, 0, 1 
-    1018.  00:5FBA  F4 78               	db	DO_LOOP, 120
-    1019.  00:5FBC  E0                  	db		YIELD
-    1020.  00:5FBD  FF                  	db	END_LOOP
-    1021.  00:5FBE  F5 06               	db	GOTO_SCRIPT, SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER
-    1022.  00:5FC0                      
-    1023.  00:5FC0                      
-    1024.  00:5FC0                      
-    1025.  00:5FC0                      SCRIPT_7_ACTOR_ACTION_ROMAN_QUEUER:
-    1026.  00:5FC0  EA 01 00            	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #00
-    1027.  00:5FC3  05 00 04            	db		ACTOR_SAYS, #00, TEXT_4_SOLDIER_INSTRUCTIONS_2
-    1028.  00:5FC6  FE                  	db	END_IF
-    1029.  00:5FC7  E1                  	db	KILLTHREAD
-    1030.  00:5FC8                      
-    1031.  00:5FC8                      
-    1032.  00:5FC8                      SCRIPT_8_ACTOR_ACTION_ROMAN_SOLDIER:
-    1033.  00:5FC8  EA 01 00            	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #00
-    1034.  00:5FCB  05 00 03            	db		ACTOR_SAYS, #00, TEXT_3_SOLDIER_INSTRUCTIONS
-    1035.  00:5FCE  FE                  	db	END_IF
-    1036.  00:5FCF  E1                  	db	KILLTHREAD
+     403.  00:5B62  77                  		ld		[hl],a						;done
+     404.  00:5B63  C9                  		ret
+     405.  00:5B64                      
+     406.  00:5B64                      .next_entry:
+     407.  00:5B64  23                  		inc		hl							;next element in the list
+     408.  00:5B65  0D                  		dec		c							;one item less to check
+     409.  00:5B66  20 F4               		jr.		nz,.loop
+     410.  00:5B68  F1                  		pop		af
+     411.  00:5B69  C9                  		ret
+     412.  00:5B6A                      
+     413.  00:5B6A                      
+     414.  00:5B6A                      
+     415.  00:5B6A                      
+     416.  00:5B6A                      
+     417.  00:5B6A                      
+     418.  00:5B6A                      start_pending_threads:
+     419.  00:5B6A  21 47 ED            		ld		hl,list_pending_threads		;list_pending_threads last item must always be #FF ... if the list holds 4 values, the 5th must alwasy be #FF
+     420.  00:5B6D                      .loop:
+     421.  00:5B6D  7E                  		ld		a,[hl]
+     422.  00:5B6E  FE FF               		cp		#ff
+     423.  00:5B70  C8                  		ret		z
+     424.  00:5B71                      		
+     425.  00:5B71  E5                  		push	hl
+     426.  00:5B72  4F                  		ld		c,a
+     427.  00:5B73  CD D6 5A            		call	hook_script_thread				;injects new thread
+     428.  00:5B76  E1                  		pop		hl
+     429.  00:5B77  36 FF               		ld		[hl],#FF						;remove list item 
+     430.  00:5B79  23                  		inc		hl
+     431.  00:5B7A  18 F1               		jr.		.loop
+     432.  00:5B7C  C9                  		ret
+     433.  00:5B7D                      
+     434.  00:5B7D                      
+     435.  00:5B7D                      
+     436.  00:5B7D                      
+     437.  00:5B7D                      
+     438.  00:5B7D                      
+     439.  00:5B7D                      
+     440.  00:5B7D                      SEARCH_FLAG: ; Pone DE apuntando al flag A, y pone en A el valor de ese flag. (HL apunta al siguiente valor después del nº flag)
+     441.  00:5B7D  EB                  	ex 		de, hl
+     442.  00:5B7E  06 00               	ld 		b, 0
+     443.  00:5B80  4F                  	ld 		c, a
+     444.  00:5B81  21 40 EC            	ld 		hl, FLAGS
+     445.  00:5B84  09                  	add 	hl, bc
+     446.  00:5B85  7E                  	ld 		a, [hl]
+     447.  00:5B86  EB                  	ex 		de, hl
+     448.  00:5B87  C9                  	ret
+     449.  00:5B88                      
+     450.  00:5B88                      
+     451.  00:5B88                      
+     452.  00:5B88                      SEARCH_LOCAL_BYTE: ; pone en A el valor de ese flag. (HL apunta al siguiente valor después del nº flag)
+     453.  00:5B88  DD E5               	push	ix
+     454.  00:5B8A  FD E1               	pop		iy
+     455.  00:5B8C  06 00               	ld 		b, 0
+     456.  00:5B8E  4F                  	ld 		c, a
+     457.  00:5B8F  FD 09               	add 	iy, bc
+     458.  00:5B91  FD 7E 04            	ld 		a, [iy+THREAD_RECORD.local_memory_heap]
+     459.  00:5B94  C9                  	ret
+     460.  00:5B95                      
+     461.  00:5B95                      
+     462.  00:5B95                      
+     463.  00:5B95                      
+     464.  00:5B95                      ;-----------------------------------------------
+     465.  00:5B95                      ; Custom script commands
+     466.  00:5B95                      
+     467.  00:5B95                      
+     468.  00:5B95                      
+     469.  00:5B95                      ;;a - ACTOR_ID  , [hl] - x, [hl+1] - y, [hl+2] , parameter - [hl+3] - actors_script_list index
+     470.  00:5B95                      CM01_SPAWN_ACTOR:
+     471.  00:5B95  F5                  		push	af
+     472.  00:5B96                      		SetASCII16Bank2 9
+     472.  00:5B96                    > 
+     472.  00:5B96                    > 
+     472.  00:5B96  3E 09             >   LD A,megaromPage
+     472.  00:5B98  32 FF 77          >   ld (#77FF), A
+     473.  00:5B9B  F1                  		pop		af
+     474.  00:5B9C  CD 00 80            		call	CM01_SPAWN_ACTOR_FARCALL
+     475.  00:5B9F                      		SetASCII16Bank2 1
+     475.  00:5B9F                    > 
+     475.  00:5B9F                    > 
+     475.  00:5B9F  3E 01             >   LD A,megaromPage
+     475.  00:5BA1  32 FF 77          >   ld (#77FF), A
+     476.  00:5BA4  C9                  		ret
+     477.  00:5BA5                      /*
+     478.  00:5BA5                    ~ 		ld		c,a;ENEMY_1_ID
+     479.  00:5BA5                    ~ 		ld		a,[hl]
+     480.  00:5BA5                    ~ 		inc		hl
+     481.  00:5BA5                    ~ 		push	hl
+     482.  00:5BA5                    ~ 		ld		l,[hl]
+     483.  00:5BA5                    ~ 		ld		h,a
+     484.  00:5BA5                    ~ 		;ld		h,;4*16 -8
+     485.  00:5BA5                    ~ 		;ld		l,;14*16 -8
+     486.  00:5BA5                    ~ 		
+     487.  00:5BA5                    ~ 		call	AddEnemy
+     488.  00:5BA5                    ~ 		pop		hl						;get pointer to params
+     489.  00:5BA5                    ~ 		inc		hl						;hl+2
+     490.  00:5BA5                    ~ 		ld		a,[hl]
+     491.  00:5BA5                    ~ 		ld		hl,actors_script_list
+     492.  00:5BA5                    ~ 		call	ADD_HL_2A
+     493.  00:5BA5                    ~ 		ld		de,[new_actor_ptr]		
+     494.  00:5BA5                    ~ 		ld		[hl],e
+     495.  00:5BA5                    ~ 		inc		hl
+     496.  00:5BA5                    ~ 		ld		[hl],d
+     497.  00:5BA5                    ~ 		;set this actor as ScriptControlled
+     498.  00:5BA5                    ~ 		ld		hl,ACTOR.ControlFlags
+     499.  00:5BA5                    ~ 		add		hl,de
+     500.  00:5BA5                    ~ 		set		4,[hl]
+     501.  00:5BA5                    ~ 		ret
+     502.  00:5BA5                    ~ 		*/
+     503.  00:5BA5                      
+     504.  00:5BA5                      ;5 parameters:1 byte: actors_script_list index,    2words: word SpeedX, word SpeedY 
+     505.  00:5BA5                      CM02_SET_ACTOR_SPEED:
+     506.  00:5BA5  F5                  		push	af
+     507.  00:5BA6                      		SetASCII16Bank2 9
+     507.  00:5BA6                    > 
+     507.  00:5BA6                    > 
+     507.  00:5BA6  3E 09             >   LD A,megaromPage
+     507.  00:5BA8  32 FF 77          >   ld (#77FF), A
+     508.  00:5BAB  F1                  		pop		af
+     509.  00:5BAC  CD 1C 80            		call	CM02_SET_ACTOR_SPEED_FARCALL
+     510.  00:5BAF                      		SetASCII16Bank2 1
+     510.  00:5BAF                    > 
+     510.  00:5BAF                    > 
+     510.  00:5BAF  3E 01             >   LD A,megaromPage
+     510.  00:5BB1  32 FF 77          >   ld (#77FF), A
+     511.  00:5BB4  C9                  		ret
+     512.  00:5BB5                      		/*
+     513.  00:5BB5                    ~ 		push	ix			;save?
+     514.  00:5BB5                    ~ 		push	hl
+     515.  00:5BB5                    ~ 		ld		hl,actors_script_list
+     516.  00:5BB5                    ~ 		;a already assigned
+     517.  00:5BB5                    ~ 		call	getPointerHL2A
+     518.  00:5BB5                    ~ 		;get pointer
+     519.  00:5BB5                    ~ 		push	hl
+     520.  00:5BB5                    ~ 		pop		ix
+     521.  00:5BB5                    ~ 		pop		hl
+     522.  00:5BB5                    ~ 
+     523.  00:5BB5                    ~ 		ld		e,[hl]
+     524.  00:5BB5                    ~ 		inc		hl
+     525.  00:5BB5                    ~ 		ld		d,[hl]
+     526.  00:5BB5                    ~ 		inc		hl
+     527.  00:5BB5                    ~ 		ld		a,[hl]
+     528.  00:5BB5                    ~ 		inc		hl
+     529.  00:5BB5                    ~ 		ld		h,[hl]
+     530.  00:5BB5                    ~ 		ld		l,a
+     531.  00:5BB5                    ~ ;	DE = SpeedX
+     532.  00:5BB5                    ~ ;   HL = SpeedY
+     533.  00:5BB5                    ~ 		call	SetActorSpeed
+     534.  00:5BB5                    ~ 
+     535.  00:5BB5                    ~ 		pop		ix			;restore?
+     536.  00:5BB5                    ~ 		ret
+     537.  00:5BB5                    ~ */
+     538.  00:5BB5                      
+     539.  00:5BB5                      
+     540.  00:5BB5                      ;2 parms:	1 byte:index actors list index (0 player, 1 laser, ...)
+     541.  00:5BB5                      ;			1 byte:index actors_script_list slot
+     542.  00:5BB5                      CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT:
+     543.  00:5BB5                      ; a 	- index actors list index
+     544.  00:5BB5                      ; [hl] 	- index actors_script_list slot
+     545.  00:5BB5                      
+     546.  00:5BB5  F5                  		push	af
+     547.  00:5BB6                      		SetASCII16Bank2 9
+     547.  00:5BB6                    > 
+     547.  00:5BB6                    > 
+     547.  00:5BB6  3E 09             >   LD A,megaromPage
+     547.  00:5BB8  32 FF 77          >   ld (#77FF), A
+     548.  00:5BBB  F1                  		pop		af
+     549.  00:5BBC  CD 37 80            		call	CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT_FARCALL
+     550.  00:5BBF                      		SetASCII16Bank2 1
+     550.  00:5BBF                    > 
+     550.  00:5BBF                    > 
+     550.  00:5BBF  3E 01             >   LD A,megaromPage
+     550.  00:5BC1  32 FF 77          >   ld (#77FF), A
+     551.  00:5BC4  C9                  		ret
+     552.  00:5BC5                      
+     553.  00:5BC5                      /*
+     554.  00:5BC5                    ~ 		ex		de,hl			;save hl on de
+     555.  00:5BC5                    ~ 		ld		bc,player
+     556.  00:5BC5                    ~ 		ld		h,0
+     557.  00:5BC5                    ~ 		ld		l,a
+     558.  00:5BC5                    ~ [6]		add		hl,hl		;x64
+     559.  00:5BC5                    ~ 		add		hl,bc
+     560.  00:5BC5                    ~ 		push	hl
+     561.  00:5BC5                    ~ 		
+     562.  00:5BC5                    ~ 		ex		de,hl
+     563.  00:5BC5                    ~ 		ld		a,[hl]
+     564.  00:5BC5                    ~ 		
+     565.  00:5BC5                    ~ 		ld		hl,actors_script_list
+     566.  00:5BC5                    ~ 		call	ADD_HL_2A
+     567.  00:5BC5                    ~ 
+     568.  00:5BC5                    ~ 		pop		bc
+     569.  00:5BC5                    ~ 		ld		[hl],c
+     570.  00:5BC5                    ~ 		inc		hl
+     571.  00:5BC5                    ~ 		ld		[hl],b
+     572.  00:5BC5                    ~ 		ret
+     573.  00:5BC5                    ~ */
+     574.  00:5BC5                      
+     575.  00:5BC5                      ; parms
+     576.  00:5BC5                      ; A 	- index on actors_script_list
+     577.  00:5BC5                      ; [HL]	- ACTOR struct field offset
+     578.  00:5BC5                      ; [HL+1]- value to set
+     579.  00:5BC5                      CM04_SET_ACTOR_VALUE:
+     580.  00:5BC5  F5                  		push	af
+     581.  00:5BC6                      		SetASCII16Bank2 9
+     581.  00:5BC6                    > 
+     581.  00:5BC6                    > 
+     581.  00:5BC6  3E 09             >   LD A,megaromPage
+     581.  00:5BC8  32 FF 77          >   ld (#77FF), A
+     582.  00:5BCB  F1                  		pop		af
+     583.  00:5BCC  CD 53 80            		call	CM04_SET_ACTOR_VALUE_FARCALL
+     584.  00:5BCF                      		SetASCII16Bank2 1
+     584.  00:5BCF                    > 
+     584.  00:5BCF                    > 
+     584.  00:5BCF  3E 01             >   LD A,megaromPage
+     584.  00:5BD1  32 FF 77          >   ld (#77FF), A
+     585.  00:5BD4  C9                  		ret
+     586.  00:5BD5                      
+     587.  00:5BD5                      
+     588.  00:5BD5                      
+     589.  00:5BD5                      ; parms
+     590.  00:5BD5                      ; A 	- actor portrait index
+     591.  00:5BD5                      ; [HL]	- text index
+     592.  00:5BD5                      CM05_ACTOR_SAYS:
+     593.  00:5BD5                      		;** nothing to do with A at the moment **	
+     594.  00:5BD5                      
+     595.  00:5BD5  E5                  		push	hl
+     596.  00:5BD6                      		;clean dashboard area
+     597.  00:5BD6  CD 21 5C            		call	CM09_CLEAN_PANEL
+     598.  00:5BD9                      		
+     599.  00:5BD9                      		;draw portrait
+     600.  00:5BD9                      
+     601.  00:5BD9  E1                  		pop		hl
+     602.  00:5BDA                      		;draw text	
+     603.  00:5BDA  7E                  		ld		a,(hl)
+     604.  00:5BDB  CD 89 60            		call	extract_text_index
+     605.  00:5BDE  21 3C EB            		ld		hl,STRING_BUFFER
+     606.  00:5BE1  01 07 01            		ld		bc,#0107
+     607.  00:5BE4  C3 A5 60            		jp		PRINTSTR_FORMAT
+     608.  00:5BE7                      
+     609.  00:5BE7                      
+     610.  00:5BE7                      
+     611.  00:5BE7                      CM06_CHANGE_ROOM:
+     612.  00:5BE7                      
+     613.  00:5BE7  CD 97 4F            		call    G9kDisplayDisable			;quite important!
+     614.  00:5BEA                      
+     615.  00:5BEA  3A 1D C9            		ld		a,[room_number]
+     616.  00:5BED  3C                  		inc		a
+     617.  00:5BEE  E6 01               		and		#01
+     618.  00:5BF0  32 1D C9            		ld		[room_number],a
+     619.  00:5BF3                      
+     620.  00:5BF3  21 08 C0            		ld		hl,SubStatus
+     621.  00:5BF6  36 01               		ld		[hl],1
+     622.  00:5BF8                      
+     623.  00:5BF8  DD E5               		push	ix
+     624.  00:5BFA  DD 21 0A C3         		ld		ix,player
+     625.  00:5BFE  DD 7E 02            		ld		a,[ix+ACTOR.Y]
+     626.  00:5C01  FE 80               		cp		128
+     627.  00:5C03  38 04               		jr		c,.up_to_down
+     628.  00:5C05                      ;down_to_up
+     629.  00:5C05  3E 10               		ld		a,1*16
+     630.  00:5C07  18 02               		jr		1f
+     631.  00:5C09                      .up_to_down:
+     632.  00:5C09  3E F0               		ld		a,15*16
+     633.  00:5C0B                      1:
+     634.  00:5C0B  DD 77 02            		ld		[ix+ACTOR.Y],a
+     635.  00:5C0E  DD E1               		pop		ix
+     636.  00:5C10                      
+     637.  00:5C10                      
+     638.  00:5C10  C9                  		ret
+     639.  00:5C11                      
+     640.  00:5C11                      
+     641.  00:5C11                      
+     642.  00:5C11                      
+     643.  00:5C11                      ;;a -actors_script_list index
+     644.  00:5C11                      CM07_KILL_ACTOR:
+     645.  00:5C11  F5                  		push	af
+     646.  00:5C12                      		SetASCII16Bank2 9
+     646.  00:5C12                    > 
+     646.  00:5C12                    > 
+     646.  00:5C12  3E 09             >   LD A,megaromPage
+     646.  00:5C14  32 FF 77          >   ld (#77FF), A
+     647.  00:5C17  F1                  		pop		af
+     648.  00:5C18  CD 6B 80            		call	CM07_KILL_ACTOR_FARCALL
+     649.  00:5C1B                      		SetASCII16Bank2 1
+     649.  00:5C1B                    > 
+     649.  00:5C1B                    > 
+     649.  00:5C1B  3E 01             >   LD A,megaromPage
+     649.  00:5C1D  32 FF 77          >   ld (#77FF), A
+     650.  00:5C20  C9                  		ret
+     651.  00:5C21                      
+     652.  00:5C21                      
+     653.  00:5C21                      
+     654.  00:5C21                      CM09_CLEAN_PANEL:
+     655.  00:5C21                      		;clean dashboard area
+     656.  00:5C21  21 64 4C            		ld		hl,vram_panel_clean_210x49_block
+     657.  00:5C24  11 11 11            		ld		de,#1111			;4 pixels !!
+     658.  00:5C27  C3 B8 4F            		jp		G9kDrawFilledBox	
+     659.  00:5C2A                      
+     660.  00:5C2A                      
+     661.  00:5C2A                      /*
+     662.  00:5C2A                    ~ 
+     663.  00:5C2A                    ~ ;a- X, [hl] - y, [hl+1] - text number
+     664.  00:5C2A                    ~ CM02_PRINT:
+     665.  00:5C2A                    ~ 	ld		d,a
+     666.  00:5C2A                    ~ 	ld		e,[hl]
+     667.  00:5C2A                    ~ 	inc		hl
+     668.  00:5C2A                    ~ 	ld		a,[hl]
+     669.  00:5C2A                    ~ 	or		a
+     670.  00:5C2A                    ~ 	jr		0f
+     671.  00:5C2A                    ~ ;not really in use yet
+     672.  00:5C2A                    ~ 0:
+     673.  00:5C2A                    ~ 	ld		hl,sentence_0
+     674.  00:5C2A                    ~ 	jp		locate_print
+     675.  00:5C2A                    ~ 	
+     676.  00:5C2A                    ~ 	
+     677.  00:5C2A                    ~ 	
+     678.  00:5C2A                    ~ 
+     679.  00:5C2A                    ~ 	
+     680.  00:5C2A                    ~ ;a - var number
+     681.  00:5C2A                    ~ CM03_INC_LOCAL_BYTE:
+     682.  00:5C2A                    ~ 	push	ix
+     683.  00:5C2A                    ~ 	pop		iy			
+     684.  00:5C2A                    ~ 	ld		d,0
+     685.  00:5C2A                    ~ 	ld		e,a
+     686.  00:5C2A                    ~ 	add		iy,de	
+     687.  00:5C2A                    ~ 	inc		[iy+THREAD_RECORD.local_memory_heap]
+     688.  00:5C2A                    ~ 	ret
+     689.  00:5C2A                    ~ 
+     690.  00:5C2A                    ~ 
+     691.  00:5C2A                    ~ 
+     692.  00:5C2A                    ~ CM04_ROTATE:
+     693.  00:5C2A                    ~ 	jp		rotate_sentence
+     694.  00:5C2A                    ~ 	
+     695.  00:5C2A                    ~ 
+     696.  00:5C2A                    ~ 
+     697.  00:5C2A                    ~ 
+     698.  00:5C2A                    ~ ;a- X, [hl] - y, [hl+1] - local byte number
+     699.  00:5C2A                    ~ CM05_PRINT_LOCAL_BYTE:
+     700.  00:5C2A                    ~ 	ld		d,a
+     701.  00:5C2A                    ~ 	ld		e,[hl]
+     702.  00:5C2A                    ~ 	inc		hl
+     703.  00:5C2A                    ~ 	ld		a,[hl]
+     704.  00:5C2A                    ~ 
+     705.  00:5C2A                    ~ 	call 	SEARCH_LOCAL_BYTE
+     706.  00:5C2A                    ~ 	
+     707.  00:5C2A                    ~ 	;a - byte
+     708.  00:5C2A                    ~ 	ld		hl,ascii_byte
+     709.  00:5C2A                    ~ 	call	bin2txt_dos_cifras
+     710.  00:5C2A                    ~ 	
+     711.  00:5C2A                    ~ 	ld		hl,ascii_byte
+     712.  00:5C2A                    ~ 	jp		locate_print
+     713.  00:5C2A                    ~ 
+     714.  00:5C2A                    ~ 
+     715.  00:5C2A                    ~ 
+     716.  00:5C2A                    ~ 
+     717.  00:5C2A                    ~ CM06_HALT:
+     718.  00:5C2A                    ~ 	halt
+     719.  00:5C2A                    ~ 	ret
+     720.  00:5C2A                    ~ 
+     721.  00:5C2A                    ~ 
+     722.  00:5C2A                    ~ 
+     723.  00:5C2A                    ~ 
+     724.  00:5C2A                    ~ 
+     725.  00:5C2A                    ~ 
+     726.  00:5C2A                    ~ 
+     727.  00:5C2A                    ~ 
+     728.  00:5C2A                    ~ 
+     729.  00:5C2A                    ~ 
+     730.  00:5C2A                    ~ ;A holds next token already
+     731.  00:5C2A                    ~ ; 0 parameters
+     732.  00:5C2A                    ~ CM00:
+     733.  00:5C2A                    ~ 	nop
+     734.  00:5C2A                    ~ 	
+     735.  00:5C2A                    ~ 	halt
+     736.  00:5C2A                    ~ 		
+     737.  00:5C2A                    ~ 	ret
+     738.  00:5C2A                    ~ 	
+     739.  00:5C2A                    ~ 	
+     740.  00:5C2A                    ~ 	
+     741.  00:5C2A                    ~ 	
+     742.  00:5C2A                    ~ ;A holds next token already
+     743.  00:5C2A                    ~ ; 1 parameter
+     744.  00:5C2A                    ~ CM01:			          
+     745.  00:5C2A                    ~ 	;a first parm
+     746.  00:5C2A                    ~ [2]	halt
+     747.  00:5C2A                    ~ 
+     748.  00:5C2A                    ~ 	ret
+     749.  00:5C2A                    ~ 
+     750.  00:5C2A                    ~ */
+     751.  00:5C2A                      
+     752.  00:5C2A                      
+     753.  00:5C2A                      
+     754.  00:5C2A                      
+     755.  00:5C2A                      
+     756.  00:5C2A                      
+     757.  00:5C2A                      
+     758.  00:5C2A                      ;A holds next token already
+     759.  00:5C2A                      ; 2 parameters
+     760.  00:5C2A                      ; A flag number
+     761.  00:5C2A                      ; [hl] - value number
+     762.  00:5C2A                      CM0A_SETFLAG:			          
+     763.  00:5C2A                      	;a flag number
+     764.  00:5C2A  46                  	ld		b,[hl]			; b new FLAG value
+     765.  00:5C2B                      	
+     766.  00:5C2B  16 00               	ld		d,0
+     767.  00:5C2D  5F                  	ld		e,a
+     768.  00:5C2E  21 40 EC            	ld		hl,FLAGS
+     769.  00:5C31  19                  	add		hl,de
+     770.  00:5C32  70                  	ld		[hl],b			;save FLAG value
+     771.  00:5C33                      	
+     772.  00:5C33  C9                  	ret
+     773.  00:5C34                      	 
+     774.  00:5C34                      	 
+     775.  00:5C34                      	 
+     776.  00:5C34                      
+     777.  00:5C34                      ;A flag number
+     778.  00:5C34                      ;[hl] - value number	 
+     779.  00:5C34                      CM0B_SET_LOCAL_BYTE:
+     780.  00:5C34                      	
+     781.  00:5C34  DD E5               	push	ix
+     782.  00:5C36  FD E1               	pop		iy			
+     783.  00:5C38  16 00               	ld		d,0
+     784.  00:5C3A  5F                  	ld		e,a
+     785.  00:5C3B  FD 19               	add		iy,de	
+     786.  00:5C3D  7E                  	ld		a,[hl]
+     787.  00:5C3E  FD 77 04            	ld		[iy+THREAD_RECORD.local_memory_heap],a
+     788.  00:5C41                      
+     789.  00:5C41  C9                  	ret
+     790.  00:5C42                      	 
+     791.  00:5C42                      	 
+     792.  00:5C42                      	 
+     793.  00:5C42                      	 
+     794.  00:5C42                      	 
+     795.  00:5C42                      	 
+     796.  00:5C42                      	 
+     797.  00:5C42                      	 
+     798.  00:5C42                      	 
+     799.  00:5C42                      	 
+     800.  00:5C42                      	 
+     801.  00:5C42                      	 
+     802.  00:5C42                      	 
+     803.  00:5C42                      
+     804.  00:5C42                      CMEA_IF_FLAG_EQ:			          ; IF_FLAG_EQ
+     805.  00:5C42                      	 ;A holds first parameter ... flag number
+     806.  00:5C42  CD 7D 5B            	 call 	SEARCH_FLAG
+     807.  00:5C45  BE                  	 cp 	[hl]
+     808.  00:5C46  C2 7D 5A                 jr. 	nz, SKIP_THIS_IF
+     809.  00:5C49  C9                  	 ret
+     810.  00:5C4A                      
+     811.  00:5C4A                      
+     812.  00:5C4A                      
+     813.  00:5C4A                      
+     814.  00:5C4A                      CMEB_IF_FLAG_NOTEQ:                            ; IF_FLAG_NOTEQ
+     815.  00:5C4A                      	 ;A holds first parameter ... flag number
+     816.  00:5C4A  CD 7D 5B            	 call 	SEARCH_FLAG
+     817.  00:5C4D  BE                  	 cp 	[hl]
+     818.  00:5C4E  CA 7D 5A            	 jr. 	z, SKIP_THIS_IF
+     819.  00:5C51  C9                       ret
+     820.  00:5C52                      
+     821.  00:5C52                      
+     822.  00:5C52                      
+     823.  00:5C52                      CMEC_IF_LOCAL_BYTE_EQ:			          ; IF_LOCAL_BYTE_EQ
+     824.  00:5C52                      	 ;A holds first parameter ... flag number
+     825.  00:5C52  CD 88 5B            	 call 	SEARCH_LOCAL_BYTE
+     826.  00:5C55  BE                  	 cp 	[hl]
+     827.  00:5C56  C2 7D 5A                 jr. 	nz, SKIP_THIS_IF
+     828.  00:5C59  C9                  	 ret
+     829.  00:5C5A                      
+     830.  00:5C5A                      
+     831.  00:5C5A                      
+     832.  00:5C5A                      CMED_IF_LOCAL_BYTE_NOTEQ:                            ; IF_LOCAL_BYTE_NOTEQ
+     833.  00:5C5A                      	 ;A holds first parameter ... flag number
+     834.  00:5C5A  CD 88 5B            	 call 	SEARCH_LOCAL_BYTE
+     835.  00:5C5D  BE                  	 cp 	[hl]
+     836.  00:5C5E  CA 7D 5A            	 jr. 	z, SKIP_THIS_IF
+     837.  00:5C61  C9                       ret
+     838.  00:5C62                      
+     839.  00:5C62                      
+     840.  00:5C62                      
+     841.  00:5C62                      
+     842.  00:5C62                      
+     843.  00:5C62                      
+     844.  00:5C62                      
+     845.  00:5C62                      
+     846.  00:5C62                      
+     847.  00:5C62                      
+     848.  00:5C62                      
+     849.  00:5C62                      
+     850.  00:5C62                      CMF4_DO_LOOP:	
+     851.  00:5C62  47                  	ld 		b,a						;first (and only once) parameter is loop counter
+     852.  00:5C63                      LOOP_LOOP:
+     853.  00:5C63  E5                  	push 	hl						;STP saved
+     854.  00:5C64  C5                  	push 	bc                      ;save loop counter (B)
+     855.  00:5C65  CD 49 5A            	call 	RUNSCRIPT_RUN
+     856.  00:5C68  C1                  	pop 	bc
+     857.  00:5C69  D1                  	pop 	de						;DE has the previous STP
+     858.  00:5C6A                      									;HL has the current STP (END_LOOP)
+     859.  00:5C6A  EB                  	ex 		de, hl                  ;now DE - endloop STP and HL-previous STP
+     860.  00:5C6B  10 F6               	djnz 	LOOP_LOOP
+     861.  00:5C6D                      
+     862.  00:5C6D  F1                  	pop 	af						;remove from stack my own CMF4_DO_LOOP ret 
+     863.  00:5C6E  F1                  	pop 	af						;remove from stack RUNSCRIPT_RET
+     864.  00:5C6F  EB                  	ex 		de, hl                  ;HL - has STP pointing at endloop comand 
+     865.  00:5C70  23                  	inc		hl						;check for next command
+     866.  00:5C71  C3 49 5A            	jp 		RUNSCRIPT_RUN
+     867.  00:5C74                      
+     868.  00:5C74                      
+     869.  00:5C74                      
+     870.  00:5C74                      
+     871.  00:5C74                      
+     872.  00:5C74                      ; 1 parameter
+     873.  00:5C74                      CMF5_GOTO:
+     874.  00:5C74                      	; A holds script number
+     875.  00:5C74  21 62 5F            	ld 		hl, SCRIPT_TABLE
+     876.  00:5C77  CD 85 43            	call 	GET_WORD_TABLE
+     877.  00:5C7A  EB                  	ex 		de, hl					;HL holds the new STP pointing at the beginning of the new script
+     878.  00:5C7B  F1                  	pop 	af
+     879.  00:5C7C  F1                  	pop 	af
+     880.  00:5C7D  C3 49 5A            	jp 		RUNSCRIPT_RUN
+     881.  00:5C80                      
+     882.  00:5C80                      
+     883.  00:5C80                      
+     884.  00:5C80                      
+     885.  00:5C80                      
+     886.  00:5C80                      
+     887.  00:5C80                      
+     888.  00:5C80                      
+     889.  00:5C80  (00:FFFF)           NO_IMPLEMENTED	equ	#FFFF
+     890.  00:5C80                      
+     891.  00:5C80                      
+     892.  00:5C80                      PARAMETERS:
+     893.  00:5C80                      	db 	1, 6, 6, 3, 4, 3, 1, 2, 1, 1
+     893.  00:5C80  01 06 06 03 04 03 01 02 01 01 
+     894.  00:5C8A                      	db 	3, 3, 1, 1, 1, 1, 1, 1, 1, 1
+     894.  00:5C8A  03 03 01 01 01 01 01 01 01 01 
+     895.  00:5C94  01 (204)            	ds	(#E0-20), 1
+     896.  00:5D60                      	db	1, 1, 2, 1, 1, 1, 1, 1, 1, 1
+     896.  00:5D60  01 01 02 01 01 01 01 01 01 01 
+     897.  00:5D6A                      	db	3, 3, 3, 3, 1, 1, 1, 1, 1, 1
+     897.  00:5D6A  03 03 03 03 01 01 01 01 01 01 
+     898.  00:5D74  02 02               	db	2, 2
+     899.  00:5D76                      	
+     900.  00:5D76                      
+     901.  00:5D76                      
+     902.  00:5D76                      ;#00 - #DF	(0-223) general commands
+     903.  00:5D76                      ;#E0 - #FF  control structures and reserved commands
+     904.  00:5D76                      COMMAND_TABLE:
+     905.  00:5D76                      
+     906.  00:5D76                      	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT, CM04_SET_ACTOR_VALUE
+     906.  00:5D76  FF FF 95 5B A5 5B B5 5B C5 5B 
+     907.  00:5D80                      	dw	CM05_ACTOR_SAYS, CM06_CHANGE_ROOM, CM07_KILL_ACTOR, CM08_WAIT_UNTIL_USE_PRESSED, CM09_CLEAN_PANEL
+     907.  00:5D80  D5 5B E7 5B 11 5C 26 5B 21 5C 
+     908.  00:5D8A                      	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
+     908.  00:5D8A  2A 5C 34 5C FF FF FF FF FF FF FF FF FF FF FF FF 
+     908.  00:5D9A  FF FF FF FF 
+     909.  00:5D9E  FF (408)            	ds	(#E0-20)*2, #FF
+     910.  00:5F36                      ;from #E0
+     911.  00:5F36                      	dw	CME0_YIELD, CME1_KILLTHREAD, CME2_START_THREAD,  NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
+     911.  00:5F36  35 5B 4F 5B 56 5B FF FF FF FF FF FF FF FF FF FF 
+     911.  00:5F46  FF FF FF FF 
+     912.  00:5F4A                          dw	CMEA_IF_FLAG_EQ, CMEB_IF_FLAG_NOTEQ,  CMEC_IF_LOCAL_BYTE_EQ,  CMED_IF_LOCAL_BYTE_NOTEQ,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED
+     912.  00:5F4A  42 5C 4A 5C 52 5C 5A 5C FF FF FF FF FF FF FF FF 
+     912.  00:5F5A  FF FF FF FF 
+     913.  00:5F5E  62 5C 74 5C             dw	CMF4_DO_LOOP, CMF5_GOTO
+     914.  00:5F62                      
+     915.  00:5F62                      
+     916.  00:5F62                      
+     917.  00:5F62                      
+     918.  00:5F62                      
+     919.  00:5F62                      SCRIPT_TABLE:	;MAX 255 (0-254)
+     920.  00:5F62                      	;0
+     921.  00:5F62  74 5F               	dw	SCRIPT_0_INIT_GAME_GLOBAL_FLAG_VALUES
+     922.  00:5F64  7B 5F               	dw	SCRIPT_1_ACTOR_ACTION_PERMIT
+     923.  00:5F66  88 5F               	dw	SCRIPT_2_ACTOR_ACTION_SCRIB
+     924.  00:5F68  A9 5F               	dw	SCRIPT_3_CHANGE_ROOM
+     925.  00:5F6A  B4 5F               	dw	SCRIPT_4_ROOM_0
+     926.  00:5F6C                      	;5
+     927.  00:5F6C  B9 5F               	dw	SCRIPT_5_ENTER_ROOM_0
+     928.  00:5F6E  C4 5F               	dw	SCRIPT_6_ROMAN_QUEUER_SPAWNER
+     929.  00:5F70  D0 5F               	dw	SCRIPT_7_ACTOR_ACTION_ROMAN_QUEUER
+     930.  00:5F72  DA 5F               	dw	SCRIPT_8_ACTOR_ACTION_ROMAN_SOLDIER
+     931.  00:5F74                      
+     932.  00:5F74                      
+     933.  00:5F74                      
+     934.  00:5F74                      ;SCRIPT_INDEX_0_ADD_BASIC_ENEMY			equ		0
+     935.  00:5F74                      ;SCRIPT_INDEX_1_ADD_BASIC_ENEMY_LOOP		equ		1
+     936.  00:5F74                      ;SCRIPT_INDEX_2_NPC_TALKS				equ		2
+     937.  00:5F74                      ;SCRIPT_INDEX_3_CHANGE_ROOM				equ		3
+     938.  00:5F74                      ;SCRIPT_INDEX_4_SHOW_OR_NOT_NPC			equ		4
+     939.  00:5F74                      ;SCRIPT_INDEX_5_INIT_GAME_VALUES			equ		5
+     940.  00:5F74                      ;SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER		equ		6
+     941.  00:5F74                      ;SCRIPT_INDEX_7_ROOM_0					equ		7
+     942.  00:5F74                      
+     943.  00:5F74  (00:0000)           SCRIPT_INDEX_0_INIT_GAME_GLOBAL_FLAG_VALUES		equ		0
+     944.  00:5F74  (00:0001)           SCRIPT_INDEX_1_ACTOR_ACTION_PERMIT				equ		1
+     945.  00:5F74  (00:0002)           SCRIPT_INDEX_2_ACTOR_ACTION_SCRIB				equ		2
+     946.  00:5F74  (00:0003)           SCRIPT_INDEX_3_CHANGE_ROOM						equ		3
+     947.  00:5F74  (00:0004)           SCRIPT_INDEX_4_ROOM_0							equ		4
+     948.  00:5F74  (00:0005)           SCRIPT_INDEX_5_ENTER_ROOM_0						equ		5
+     949.  00:5F74  (00:0006)           SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER				equ		6
+     950.  00:5F74  (00:0007)           SCRIPT_INDEX_7_ACTOR_ACTION_ROMAN_QUEUER		equ		7
+     951.  00:5F74  (00:0008)           SCRIPT_INDEX_8_ACTOR_ACTION_ROMAN_SOLDIER		equ		8
+     952.  00:5F74                      
+     953.  00:5F74  (00:0000)           FLAG0_PERMIT_TAKEN								equ		0
+     954.  00:5F74  (00:0001)           FLAG1_SCRIB_AGREED								equ		1
+     955.  00:5F74                      
+     956.  00:5F74  (00:0000)           TEXT_0_SCRIB_ASKS_PERMIT						equ		0
+     957.  00:5F74  (00:0001)           TEXT_1_SCRIB_ALLOWS_NEXT_ROOM					equ		1
+     958.  00:5F74  (00:0002)           TEXT_2_SCRIB_ALREADY_ALLOWS_NEXT_ROOM			equ		2
+     959.  00:5F74  (00:0003)           TEXT_3_SOLDIER_INSTRUCTIONS						equ		3
+     960.  00:5F74  (00:0004)           TEXT_4_SOLDIER_INSTRUCTIONS_2					equ		4
+     961.  00:5F74  (00:0005)           TEXT_5_PERMIT_FOUND								equ		5
+     962.  00:5F74  (00:0006)           TEXT_6_YOU_CANNOT_ACCESS_NEXT_ROOM				equ		6
+     963.  00:5F74                      
+     964.  00:5F74                      
+     965.  00:5F74                      SCRIPT_0_INIT_GAME_GLOBAL_FLAG_VALUES:
+     966.  00:5F74                      ;flag0 -> 0  ;1 -> you've got the permit 
+     967.  00:5F74                      ;flag1 -> 0  ;1 -> scrib allows you to come through to next room
+     968.  00:5F74  0A 00 00            	db	SETFLAG, FLAG0_PERMIT_TAKEN, #00		;flag0 = 0
+     969.  00:5F77  0A 01 00            	db	SETFLAG, FLAG1_SCRIB_AGREED, #00		;flag1 = 0	
+     970.  00:5F7A  E1                  	db	KILLTHREAD
+     971.  00:5F7B                      
+     972.  00:5F7B                      
+     973.  00:5F7B                      SCRIPT_1_ACTOR_ACTION_PERMIT:
+     974.  00:5F7B                      ;get permit
+     975.  00:5F7B  EA 00 00            	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #00
+     976.  00:5F7E  0A 00 01            	db		SETFLAG, FLAG0_PERMIT_TAKEN, #01		;flag0 = 1
+     977.  00:5F81  05 00 05            	db		ACTOR_SAYS, #00, TEXT_5_PERMIT_FOUND
+     978.  00:5F84  FE                  	db	END_IF
+     979.  00:5F85  07 00               	db	KILL_ACTOR, 0	;make object vanishing ;actors_script_list index 0
+     980.  00:5F87  E1                  	db	KILLTHREAD
+     981.  00:5F88                      
+     982.  00:5F88                      
+     983.  00:5F88                      SCRIPT_2_ACTOR_ACTION_SCRIB:
+     984.  00:5F88                      ;not permit yet
+     985.  00:5F88  EA 00 00            	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #00
+     986.  00:5F8B  05 00 00 08 09      	db		ACTOR_SAYS, #00, TEXT_0_SCRIB_ASKS_PERMIT, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
+     987.  00:5F90  E1                  	db		KILLTHREAD	
+     988.  00:5F91  FE                  	db	END_IF
+     989.  00:5F92                      ;permit taken and scrib agreed
+     990.  00:5F92  EA 01 01            	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #01
+     991.  00:5F95  05 00 02 08 09      	db		ACTOR_SAYS, #00, TEXT_2_SCRIB_ALREADY_ALLOWS_NEXT_ROOM, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
+     992.  00:5F9A  E1                  	db		KILLTHREAD
+     993.  00:5F9B  FE                  	db	END_IF
+     994.  00:5F9C                      ;permit taken so you may pass	
+     995.  00:5F9C  EA 00 01            	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #01
+     996.  00:5F9F  05 00 01 08 09      	db		ACTOR_SAYS, #00, TEXT_1_SCRIB_ALLOWS_NEXT_ROOM, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
+     997.  00:5FA4  0A 01 01            	db		SETFLAG, FLAG1_SCRIB_AGREED, #01		;flag1 = 1
+     998.  00:5FA7  FE                  	db	END_IF
+     999.  00:5FA8  E1                  	db	KILLTHREAD
+    1000.  00:5FA9                      
+    1001.  00:5FA9                      
+    1002.  00:5FA9                      SCRIPT_3_CHANGE_ROOM:
+    1003.  00:5FA9  EA 01 01            	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #01
+    1004.  00:5FAC  06                  	db		CHANGE_ROOM
+    1005.  00:5FAD  E1                  	db		KILLTHREAD
+    1006.  00:5FAE  FE                  	db	END_IF
+    1007.  00:5FAF  EA 01 00            	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #00
+    1008.  00:5FB2                      	;db		;move actor away
+    1009.  00:5FB2  E1                  	db		KILLTHREAD
+    1010.  00:5FB3  FE                  	db	END_IF
+    1011.  00:5FB4                      
+    1012.  00:5FB4                      
+    1013.  00:5FB4                      
+    1014.  00:5FB4                      SCRIPT_4_ROOM_0:
+    1015.  00:5FB4  E2 06               	db	START_THREAD, SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER
+    1016.  00:5FB6  E2 05               	db	START_THREAD, SCRIPT_INDEX_5_ENTER_ROOM_0
+    1017.  00:5FB8  E1                  	db	KILLTHREAD
+    1018.  00:5FB9                      
+    1019.  00:5FB9                      
+    1020.  00:5FB9                      SCRIPT_5_ENTER_ROOM_0:
+    1021.  00:5FB9                      	;db	WAIT_UNTIL_USE_PRESSED
+    1022.  00:5FB9                      	;db	ACTOR_SAYS, #00, TEXT_5_PERMIT_FOUND
+    1023.  00:5FB9                      ;show permit if not taken yet
+    1024.  00:5FB9  EA 00 00            	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #00
+    1025.  00:5FBC  01 08 0A FA 00 00   	db		SPAWN_ACTOR, ITEM_PERMIT_ID, 1*16-6, 15*16+10, 0, 0  ;actors_script_list index 0
+    1026.  00:5FC2  FE                  	db	END_IF
+    1027.  00:5FC3  E1                  	db	KILLTHREAD
+    1028.  00:5FC4                      
+    1029.  00:5FC4                      
+    1030.  00:5FC4                      SCRIPT_6_ROMAN_QUEUER_SPAWNER:
+    1031.  00:5FC4  01 06 60 FF 00 01   	db	SPAWN_ACTOR, ROMAN_QUEUER_ID, 6*16, 16*16-1, 0, 1 
+    1032.  00:5FCA  F4 78               	db	DO_LOOP, 120
+    1033.  00:5FCC  E0                  	db		YIELD
+    1034.  00:5FCD  FF                  	db	END_LOOP
+    1035.  00:5FCE  F5 06               	db	GOTO_SCRIPT, SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER
+    1036.  00:5FD0                      
     1037.  00:5FD0                      
     1038.  00:5FD0                      
-    1039.  00:5FD0                      
-    1040.  00:5FD0                      /*
-    1041.  00:5FD0                    ~ SCRIPT_0_ADD_BASIC_ENEMY:	 
-    1042.  00:5FD0                    ~ 	db	SET_LOCAL_BYTE,#00, #01
-    1043.  00:5FD0                    ~ 	db	DO_LOOP, 100
-    1044.  00:5FD0                    ~ 	db		IF_LOCAL_BYTE_EQ, #00, #01
-    1045.  00:5FD0                    ~ 	db			SET_LOCAL_BYTE,#01, #02
-    1046.  00:5FD0                    ~ 	db			YIELD
-    1047.  00:5FD0                    ~ 	db		END_IF
-    1048.  00:5FD0                    ~ 	db	END_LOOP
-    1049.  00:5FD0                    ~ 	db	KILLTHREAD
-    1050.  00:5FD0                    ~ 
-    1051.  00:5FD0                    ~ SCRIPT_0_ADD_BASIC_ENEMY:	 
-    1052.  00:5FD0                    ~ 	db	SPAWN_ACTOR, ENEMY_1_ID, 4*16 -8, 14*16 -8, 0, 0
-    1053.  00:5FD0                    ~ SCRIPT_1_ADD_BASIC_ENEMY_LOOP:	
-    1054.  00:5FD0                    ~ 	db	SET_ACTOR_SPEED, 0
-    1055.  00:5FD0                    ~ 	dw						#0000, -#0180	;x,y
-    1056.  00:5FD0                    ~ 	db	DO_LOOP, 30
-    1057.  00:5FD0                    ~ 	db		YIELD
-    1058.  00:5FD0                    ~ 	db	END_LOOP
-    1059.  00:5FD0                    ~ 	db	SET_ACTOR_SPEED,*/
-    1060.  00:5FD0                      
-    1061.  00:5FD0                      
-    1062.  00:5FD0                      /*
-    1063.  00:5FD0                    ~ 	db		YIELD
-    1064.  00:5FD0                    ~ 	db	END_LOOP
-    1065.  00:5FD0                    ~ 	db	SET_ACTOR_SPEED, 0
-    1066.  00:5FD0                    ~ 	dw						#0000, #0180	;x,y
-    1067.  00:5FD0                    ~ 	db	DO_LOOP, 30
-    1068.  00:5FD0                    ~ 	db		YIELD
-    1069.  00:5FD0                    ~ 	db	END_LOOP
-    1070.  00:5FD0                    ~ 	db	SET_ACTOR_SPEED, 0
-    1071.  00:5FD0                    ~ 	dw						-#0180, #0000	;x,y
-    1072.  00:5FD0                    ~ 	db	DO_LOOP, 30
-    1073.  00:5FD0                    ~ 	db		YIELD
-    1074.  00:5FD0                    ~ 	db	END_LOOP
-    1075.  00:5FD0                    ~ 	db	GOTO_SCRIPT, #01 ;SCRIPT_1_ADD_BASIC_ENEMY_LOOP
-    1076.  00:5FD0                    ~ 
-    1077.  00:5FD0                    ~ 
-    1078.  00:5FD0                    ~ SCRIPT_0_ADD_BASIC_ENEMY:	 
-    1079.  00:5FD0                    ~ 	db	ASSIGN_EXISTING_ACTOR_TO_SLOT, #0, #0
-    1080.  00:5FD0                    ~ 	db	SET_ACTOR_VALUE, #0, ACTOR.ControlFlags	, #10
-    1081.  00:5FD0                    ~ 	db	SET_ACTOR_VALUE, #0, ACTOR.Moving		, #01
-    1082.  00:5FD0                    ~ SCRIPT_1_ADD_BASIC_ENEMY_LOOP:	
-    1083.  00:5FD0                    ~ 	db	SET_ACTOR_SPEED, 0
-    1084.  00:5FD0                    ~ 	dw						#0000, -#0180	;x,y
-    1085.  00:5FD0                    ~ 	db	DO_LOOP, 30
-    1086.  00:5FD0                    ~ 	db		YIELD
-    1087.  00:5FD0                    ~ 	db	END_LOOP
-    1088.  00:5FD0                    ~ 	db	SET_ACTOR_SPEED, 0
-    1089.  00:5FD0                    ~ 	dw						#0180, #0000	;x,y
-    1090.  00:5FD0                    ~ 	db	DO_LOOP, 30
-    1091.  00:5FD0                    ~ 	db		YIELD
-    1092.  00:5FD0                    ~ 	db	END_LOOP
-    1093.  00:5FD0                    ~ 	db	SET_ACTOR_SPEED, 0
-    1094.  00:5FD0                    ~ 	dw						#0000, #0180	;x,y
-    1095.  00:5FD0                    ~ 	db	DO_LOOP, 30
-    1096.  00:5FD0                    ~ 	db		YIELD
-    1097.  00:5FD0                    ~ 	db	END_LOOP
-    1098.  00:5FD0                    ~ 	db	SET_ACTOR_SPEED, 0
-    1099.  00:5FD0                    ~ 	dw						-#0180, #0000	;x,y
-    1100.  00:5FD0                    ~ 	db	DO_LOOP, 30
-    1101.  00:5FD0                    ~ 	db		YIELD
-    1102.  00:5FD0                    ~ 	db	END_LOOP
-    1103.  00:5FD0                    ~ 	db	GOTO_SCRIPT, #01 ;SCRIPT_1_ADD_BASIC_ENEMY_LOOP
-    1104.  00:5FD0                    ~ 
-    1105.  00:5FD0                    ~ 
-    1106.  00:5FD0                    ~ 
-    1107.  00:5FD0                    ~ SCRIPT_2_NPC_TALKS:
-    1108.  00:5FD0                    ~ 	db	SETFLAG, #00, #01		;flag0 = 1 => don't spawn me anymore
-    1109.  00:5FD0                    ~ 	db	ACTOR_SAYS, #00, #06
-    1110.  00:5FD0                    ~ 	db	KILLTHREAD
-    1111.  00:5FD0                    ~ 
-    1112.  00:5FD0                    ~ 
-    1113.  00:5FD0                    ~ 
-    1114.  00:5FD0                    ~ SCRIPT_3_CHANGE_ROOM:
-    1115.  00:5FD0                    ~ 	db	CHANGE_ROOM
-    1116.  00:5FD0                    ~ 	db	KILLTHREAD
-    1117.  00:5FD0                    ~ 
-    1118.  00:5FD0                    ~ 
-    1119.  00:5FD0                    ~ 
-    1120.  00:5FD0                    ~ SCRIPT_4_SHOW_OR_NOT_NPC:
-    1121.  00:5FD0                    ~ 	;db	IF_FLAG_EQ, #00, #00
-    1122.  00:5FD0                    ~ 	;db		SPAWN_ACTOR, NPC_1_ID, 4*16 -8, 14*16 -8, 0, 0
-    1123.  00:5FD0                    ~ 	;db	END_IF
-    1124.  00:5FD0                    ~ 	;db	KILLTHREAD
-    1125.  00:5FD0                    ~ 
-    1126.  00:5FD0                    ~ SCRIPT_5_INIT_GAME_VALUES:
-    1127.  00:5FD0                    ~ 	db	SETFLAG, #00, #00		;flag0 = 0
-    1128.  00:5FD0                    ~ 	db	KILLTHREAD
-    1129.  00:5FD0                    ~ 
-    1130.  00:5FD0                    ~ 
-    1131.  00:5FD0                    ~ SCRIPT_6_ROMAN_QUEUER_SPAWNER:
-    1132.  00:5FD0                    ~ 	db	SPAWN_ACTOR, ROMAN_QUEUER_ID, 6*16, 16*16-1, 0, 1 
-    1133.  00:5FD0                    ~ 	db	DO_LOOP, 120
-    1134.  00:5FD0                    ~ 	db		YIELD
-    1135.  00:5FD0                    ~ 	db	END_LOOP
-    1136.  00:5FD0                    ~ 	db	GOTO_SCRIPT, SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER
-    1137.  00:5FD0                    ~ 
-    1138.  00:5FD0                    ~ 
-    1139.  00:5FD0                    ~ 
-    1140.  00:5FD0                    ~ SCRIPT_7_ROOM_0:
-    1141.  00:5FD0                    ~ 	db	START_THREAD, SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER
-    1142.  00:5FD0                    ~ 	db	START_THREAD, SCRIPT_INDEX_4_SHOW_OR_NOT_NPC
-    1143.  00:5FD0                    ~ 	db	KILLTHREAD
-    1144.  00:5FD0                    ~ 
-    1145.  00:5FD0                    ~ 
-    1146.  00:5FD0                    ~ 
-    1147.  00:5FD0                    ~ 
-    1148.  00:5FD0                    ~ SC00:
-    1149.  00:5FD0                    ~ 	db	SET_LOCAL_BYTE,#00, #01
-    1150.  00:5FD0                    ~ 	db	DO_LOOP, 3
-    1151.  00:5FD0                    ~ 	db		IF_LOCAL_BYTE_EQ, #00, #01
-    1152.  00:5FD0                    ~ 	db			SET_LOCAL_BYTE,#01, #02
-    1153.  00:5FD0                    ~ 	db			YIELD
-    1154.  00:5FD0                    ~ 	db		END_IF
-    1155.  00:5FD0                    ~ 	db	END_LOOP
-    1156.  00:5FD0                    ~ 	db	KILLTHREAD
-    1157.  00:5FD0                    ~ 
-    1158.  00:5FD0                    ~ 
-    1159.  00:5FD0                    ~ SC01:
-    1160.  00:5FD0                    ~ 	db	SETFLAG, #00, #01
-    1161.  00:5FD0                    ~ 	db	IF_FLAG_EQ, #00, #01
-    1162.  00:5FD0                    ~ 	db		IF_FLAG_EQ, #00, #01
-    1163.  00:5FD0                    ~ 	db			IF_FLAG_EQ, #00, #01
-    1164.  00:5FD0                    ~ 	db				DO_LOOP, 3
-    1165.  00:5FD0                    ~ 	db					SETFLAG, #02, #02
-    1166.  00:5FD0                    ~ 	db				END_LOOP
-    1167.  00:5FD0                    ~ 	db			END_IF	
-    1168.  00:5FD0                    ~ 	db			DO_LOOP, 3
-    1169.  00:5FD0                    ~ 	db				IF_FLAG_EQ, #00, #0FF
-    1170.  00:5FD0                    ~ 	db					SETFLAG, #02, #02
-    1171.  00:5FD0                    ~ 	db				END_IF
-    1172.  00:5FD0                    ~ 	db			END_LOOP
-    1173.  00:5FD0                    ~ 	db			SETFLAG, #02, #69
-    1174.  00:5FD0                    ~ 	db		END_IF
-    1175.  00:5FD0                    ~ 	db	END_IF	
-    1176.  00:5FD0                    ~ 	db	GOTO_SCRIPT, #02
-    1177.  00:5FD0                    ~ 	db	KILLTHREAD
-    1178.  00:5FD0                    ~ 
-    1179.  00:5FD0                    ~ 
-    1180.  00:5FD0                    ~ 
-    1181.  00:5FD0                    ~ SC02:
-    1182.  00:5FD0                    ~ 	db	SETFLAG, #00, #32
-    1183.  00:5FD0                    ~ 	db	KILLTHREAD
-    1184.  00:5FD0                    ~ 
-    1185.  00:5FD0                    ~ 
-    1186.  00:5FD0                    ~ SC03:
-    1187.  00:5FD0                    ~ 	db	SETFLAG, #01, #00
-    1188.  00:5FD0                    ~ 	db	DO_LOOP, 2
-    1189.  00:5FD0                    ~ 	db		SETFLAG, #01, #01
-    1190.  00:5FD0                    ~ 	db		YIELD
-    1191.  00:5FD0                    ~ 	db	END_LOOPGameNewRoom
-    1192.  00:5FD0                    ~ 	db		YIELD
-    1193.  00:5FD0                    ~ 	db	END_LOOP
-    1194.  00:5FD0                    ~ 	db	KILLTHREAD					
-    1195.  00:5FD0                    ~ 	;db	END_SCRIPT							;not needed if previous
-    1196.  00:5FD0                    ~ 	
-    1197.  00:5FD0                    ~ 	
-    1198.  00:5FD0                    ~ SC04:
-    1199.  00:5FD0                    ~ 	db	SETFLAG, #03, #03
-    1200.  00:5FD0                    ~ 	db	IF_FLAG_EQ, #03, #01
-    1201.  00:5FD0                    ~ 	db		DO_LOOP, 2
-    1202.  00:5FD0                    ~ 	db			SETFLAG, #03, #04
-    1203.  00:5FD0                    ~ 	db			YIELD
-    1204.  00:5FD0                    ~ 	db		END_LOOP
-    1205.  00:5FD0                    ~ 	db	END_IF
-    1206.  00:5FD0                    ~ 	db	KILLTHREAD
-    1207.  00:5FD0                    ~ 	;db	END_SCRIPT	
-    1208.  00:5FD0                    ~ 
-    1209.  00:5FD0                    ~ 
-    1210.  00:5FD0                    ~ 
-    1211.  00:5FD0                    ~ SCRIPT_TABLE:
-    1212.  00:5FD0                    ~ 	dw SC00, SC01, SC02,OBJECT
-    1213.  00:5FD0                    ~ 
-    1214.  00:5FD0                    ~ 
-    1215.  00:5FD0                    ~ 
-    1216.  00:5FD0                    ~ SC00:
-    1217.  00:5FD0                    ~ 	db	START_THREAD, #01
-    1218.  00:5FD0                    ~ 	db	START_THREAD, #03
-    1219.  00:5FD0                    ~ SC02:
-    1220.  00:5FD0                    ~ 	db	SET_LOCAL_BYTE,#00, #00
-    1221.  00:5FD0                    ~ 	db	DO_LOOP, 2
-    1222.  00:5FD0                    ~ 	db		DO_LOOP, 4
-    1223.  00:5FD0                    ~ 	db			PRINT_LOCAL_BYTE, #01, #01, #00
-    1224.  00:5FD0                    ~ ;	db		IF_LOCAL_BYTE_EQ, #00, 10	
-    1225.  00:5FD0                    ~ ;	db			SET_LOCAL_BYTE,#00, #00
-    1226.  00:5FD0                    ~ ;	db			YIELD
-    1227.  00:5FD0                    ~ ;	db		END_IF
-    1228.  00:5FD0                    ~ ;	db		IF_LOCAL_BYTE_NOTEQ, #00, 10		
-    1229.  00:5FD0                    ~ 	db			INC_LOCAL_BYTE, #00
-    1230.  00:5FD0                    ~ 	db			YIELD	
-    1231.  00:5FD0                    ~ ;	db		END_IF
-    1232.  00:5FD0                    ~ 	db		END_LOOP
-    1233.  00:5FD0                    ~ 	db	END_LOOP
-    1234.  00:5FD0                    ~ 	db	GOTO_SCRIPT, #02
-    1235.  00:5FD0                    ~ 
-    1236.  00:5FD0                    ~ 
-    1237.  00:5FD0                    ~ 
-    1238.  00:5FD0                    ~ 
-    1239.  00:5FD0                    ~ SC01:
-    1240.  00:5FD0                    ~ 	db	DO_LOOP, (mysentence_end-mysentence)
-    1241.  00:5FD0                    ~ 	db		PRINT, #05, #05, #00
-    1242.  00:5FD0                    ~ 	db		ROTATE_
-    1243.  00:5FD0                    ~ 	db		YIELD
-    1244.  00:5FD0                    ~ 	db	END_LOOP
-    1245.  00:5FD0                    ~ 	db	GOTO_SCRIPT, #01
-    1246.  00:5FD0                    ~ 
-    1247.  00:5FD0                    ~ 
-    1248.  00:5FD0                    ~ SC03:
-    1249.  00:5FD0                    ~ 	db	DO_LOOP, 5
-    1250.  00:5FD0                    ~ 	db		HALT_
-    1251.  00:5FD0                    ~ 	db	END_LOOP
-    1252.  00:5FD0                    ~ 	db	YIELD
-    1253.  00:5FD0                    ~ 	db	GOTO_SCRIPT, #03
-    1254.  00:5FD0                    ~ 
-    1255.  00:5FD0                    ~ */
-    1256.  00:5FD0                      
-    1257.  00:5FD0                      
-    1258.  00:5FD0                      
-    1259.  00:5FD0                      
-    1260.  00:5FD0                      
-    1261.  00:5FD0                      
-    1262.  00:5FD0                      /*
-    1263.  00:5FD0                    ~ PRINT				EQU	#02		;3 parms
-    1264.  00:5FD0                    ~ INC_LOCAL_BYTE		EQU #03		;1 parm
-    1265.  00:5FD0                    ~ ROTATE_				EQU	#04		;0 parms
-    1266.  00:5FD0                    ~ PRINT_LOCAL_BYTE	EQU	#05		;3 parms
-    1267.  00:5FD0                    ~ HALT_				EQU	#06		;0 parm
-    1268.  00:5FD0                    ~ */
-    1269.  00:5FD0                      
-    1270.  00:5FD0  (00:0001)           SPAWN_ACTOR			EQU	#01			;Spawns new actor
-    1271.  00:5FD0                      									;5 parameters: 
-    1272.  00:5FD0                      									;		byte - ACTOR_ID, 
-    1273.  00:5FD0                      									;		byte - 2d x, 
-    1274.  00:5FD0                      									;		byte - 2d y,
-    1275.  00:5FD0                      									;       byte - parameter
-    1276.  00:5FD0                      									;		byte - actors_script_list index where is going to be kept
-    1277.  00:5FD0                      									;example 	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0, 0
-    1278.  00:5FD0                      
-    1279.  00:5FD0  (00:0002)           SET_ACTOR_SPEED		EQU	#02			;Assigns new speed values
-    1280.  00:5FD0                      									;5 parameters:
-    1281.  00:5FD0                      									;		1 byte: actors_script_list index
-    1282.  00:5FD0                      									;		2 words: word SpeedX, word SpeedY 
-    1283.  00:5FD0                      									;example   #00, #0100, #0000
-    1284.  00:5FD0                      
-    1285.  00:5FD0  (00:0003)           ASSIGN_EXISTING_ACTOR_TO_SLOT	EQU	#03	;assigns an actor from actors list to actors_script_list slot
-    1286.  00:5FD0                      									;2 parameters: 
-    1287.  00:5FD0                      									;		1 byte:index actors list index (0 player, 1 laser, ...)
-    1288.  00:5FD0                      									;		1 byte:index actors_script_list slot
-    1289.  00:5FD0                      									;exampl		#00, #00
-    1290.  00:5FD0                      
-    1291.  00:5FD0  (00:0004)           SET_ACTOR_VALUE		EQU	#04			;Set value to an actor field on actors_script_list index
-    1292.  00:5FD0                      									;3 parameter:
-    1293.  00:5FD0                      									;		1 byte:index actors_script_list slot
-    1294.  00:5FD0                      									;		1 byte:actor field offset
-    1295.  00:5FD0                      									;		1 byte:value
-    1296.  00:5FD0                      									;example	#00, ACTOR.ControlFlags, #10
-    1297.  00:5FD0                      
-    1298.  00:5FD0  (00:0005)           ACTOR_SAYS			EQU	#05			;Clean and Writes a message on dashboard panel displaying character portrait
-    1299.  00:5FD0                      									;2 parameters:
-    1300.  00:5FD0                      									;		1 byte: index actor portrait
-    1301.  00:5FD0                      									;		1 byte: index text
-    1302.  00:5FD0                      
-    1303.  00:5FD0  (00:0006)           CHANGE_ROOM			EQU	#06			;Updates [room_number] and set SubStatus to GameNewRoom
-    1304.  00:5FD0                      									; no parms
-    1305.  00:5FD0                      
-    1306.  00:5FD0                      
-    1307.  00:5FD0  (00:0007)           KILL_ACTOR			EQU	#07			;Kills enemy setting actors_script_list index
-    1308.  00:5FD0                      									;1 parameter
-    1309.  00:5FD0                      									;		1 byte- actors_script_list index to find actor to be killed
-    1310.  00:5FD0                      
-    1311.  00:5FD0  (00:0008)           WAIT_UNTIL_USE_PRESSED	EQU	#08		;Waits until USE control is pressed
-    1312.  00:5FD0                      									;if not pressed it yields on itself, if pressed continues
-    1313.  00:5FD0                      									;no parameters
-    1314.  00:5FD0                      
-    1315.  00:5FD0  (00:000A)           SETFLAG				EQU	#0A				;Sets flag value (global variable) 2 parameteres: flag number, value
-    1316.  00:5FD0  (00:000B)           SET_LOCAL_BYTE		EQU	#0B
-    1317.  00:5FD0                      
-    1318.  00:5FD0                      
-    1319.  00:5FD0  (00:00EA)           IF_FLAG_EQ		EQU	#EA				;If flag number 	equas to value. 2 parameters: flag number, value
-    1320.  00:5FD0  (00:00EB)           IF_FLAG_NOTEQ	EQU	#EB				;If flag number not equas to value. 2 parameters: flag number, value
-    1321.  00:5FD0  (00:00EC)           IF_LOCAL_BYTE_EQ		EQU	#EC
-    1322.  00:5FD0  (00:00ED)           IF_LOCAL_BYTE_NOTEQ		EQU	#ED
-    1323.  00:5FD0                      
-    1324.  00:5FD0                      
-    1325.  00:5FD0                      
-    1326.  00:5FD0                      
-    1327.  00:5FD0  (00:00E0)           YIELD			EQU	#E0				;Yields execution for next thread
-    1328.  00:5FD0  (00:00E1)           KILLTHREAD		EQU	#E1				;Stop this thread execution
-    1329.  00:5FD0  (00:00E2)           START_THREAD	EQU	#E2				;Starts a new script on a new thread . It will start by the next round robin loop: 1 parameter: script number
-    1330.  00:5FD0                      
-    1331.  00:5FD0                      
-    1332.  00:5FD0                      
-    1333.  00:5FD0                      
-    1334.  00:5FD0  (00:00F4)           DO_LOOP         EQU #F4				;Loops code between DO_LOOP and END_LOOP, as many times as parameter. 1 parameter: number of loops
-    1335.  00:5FD0  (00:00FF)           END_LOOP        EQU #FF				;See DO_LOOP
-    1336.  00:5FD0  (00:00F5)           GOTO_SCRIPT		EQU	#F5				;Simple goto. Jumps to another script. Beware of nesting stuff and then jumping to another script! 1 parameter: script number
-    1337.  00:5FD0                      
-    1338.  00:5FD0                      
-    1339.  00:5FD0  (00:00FD)           BREAKPOINT      EQU #FD				;TODO:!!!!
-    1340.  00:5FD0                      
-    1341.  00:5FD0  (00:00FE)           END_IF          EQU #FE				;limits IF execution code
-    1342.  00:5FD0  (00:00FF)           END_SCRIPT      EQU #FF				;end of script ... TODO: remove?!! KILLTHREAD should work
-    1343.  00:5FD0                      
-    1344.  00:5FD0                      
-    1345.  00:5FD0                      
-    1346.  00:5FD0                      
-    1347.  00:5FD0                      
-    1348.  00:5FD0                      
-    1349.  00:5FD0                      
-    1350.  00:5FD0                      
-    1351.  00:5FD0                      
-    1352.  00:5FD0                      
-    1353.  00:5FD0                      
-    1354.  00:5FD0                      /*
-    1355.  00:5FD0                    ~ sentence_0:		#(mysentence_end-mysentence)
-    1356.  00:5FD0                    ~ ascii_byte:		#3
-    1357.  00:5FD0                    ~ */
-     783   00:5FD0                      	include  	"triggers_logic.asm"
-       1.  00:5FD0                      
-       2.  00:5FD0                      
-       3.  00:5FD0                      ; hl - ptr to Trigger List , for example TRIGGER_LIST_ROOM_0
-       4.  00:5FD0                      ; megarom page must be already set!!!
-       5.  00:5FD0                      init_trigger_list: 
-       6.  00:5FD0                          ;ld  hl,TRIGGER_LIST_ROOM_0
-       7.  00:5FD0  11 24 EC                ld  de,ACTUAL_ROOM_TRIGGERS_TABLE
-       8.  00:5FD3  01 1C 00                ld  bc,MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE
-       9.  00:5FD6  ED B0                   ldir
-      10.  00:5FD8  C9                      ret
-      11.  00:5FD9                      
-      12.  00:5FD9                      
-      13.  00:5FD9                      
-      14.  00:5FD9                      
-      15.  00:5FD9                      
-      16.  00:5FD9                      
-      17.  00:5FD9                      process_triggers_list:
-      18.  00:5FD9  06 04                   ld      b,MAX_TRIGGERS_PER_ROOM
-      19.  00:5FDB  11 07 00                ld      de,TRIGGER_RECORD_SIZE
-      20.  00:5FDE  FD 21 24 EC             ld      iy,ACTUAL_ROOM_TRIGGERS_TABLE
-      21.  00:5FE2                      .loop:    
-      22.  00:5FE2  FD 7E 00                ld      a,[iy+0]
-      23.  00:5FE5  3C                      inc     a           ;#FF?
-      24.  00:5FE6  28 14                   jr.     z,.next
-      25.  00:5FE8                      
-      26.  00:5FE8                          ;process trigger
-      27.  00:5FE8  CD 01 60                call    .process_trigger
-      28.  00:5FEB                          ;ret A true/false
-      29.  00:5FEB                          ;run script?
-      30.  00:5FEB  B7                      or      a
-      31.  00:5FEC  28 0E                   jr      z,.next
-      32.  00:5FEE  FD E5                   push    iy
-      33.  00:5FF0  C5                      push    bc
-      34.  00:5FF1  D5                      push    de
-      35.  00:5FF2  FD 4E 00                ld		c,(iy+0)            ;script number
-      36.  00:5FF5  CD D6 5A            	call	hook_script_thread  ;run script
-      37.  00:5FF8  D1                      pop     de
-      38.  00:5FF9  C1                      pop     bc
-      39.  00:5FFA  FD E1                   pop     iy    
-      40.  00:5FFC                      .next:
-      41.  00:5FFC  FD 19                   add     iy,de
-      42.  00:5FFE  10 E2                   djnz    .loop
-      43.  00:6000  C9                      ret
-      44.  00:6001                      
-      45.  00:6001                      
-      46.  00:6001                      .process_trigger:
-      47.  00:6001  C5                      push    bc
-      48.  00:6002  D5                      push    de
-      49.  00:6003                          
-      50.  00:6003  21 0E 60                ld      hl,.ret_address
-      51.  00:6006  E5                      push    hl
-      52.  00:6007                          ;don't touch iy
-      53.  00:6007  FD 6E 01                ld      l,(iy+1)
-      54.  00:600A  FD 66 02                ld      h,(iy+2)
-      55.  00:600D  E9                      jp      (hl)
-      56.  00:600E                      .ret_address:
-      57.  00:600E                          ;A is true/false return value
-      58.  00:600E  D1                      pop     de
-      59.  00:600F  C1                      pop     bc
-      60.  00:6010  C9                      ret    
-      61.  00:6011                      
-      62.  00:6011                      
-      63.  00:6011                      
-      64.  00:6011                      ;;;; TRIGGERS code 
-      65.  00:6011                      ; they must return 
-      66.  00:6011                      ;   a == 0 condition false
-      67.  00:6011                      ;   a != 0 condition true
-      68.  00:6011                      
-      69.  00:6011                      ;(iy+3) = Controller AND MASTRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
-      70.  00:6011                      TRIGGER_ON_CONTROLLER_PRESSED:
-      71.  00:6011  3A 0B C0                ld      a,(control_status)
-      72.  00:6014  FD A6 03                and     (iy+3)              ;0-no pressed , != pressed
-      73.  00:6017  C9                      ret
-      74.  00:6018                      
-      75.  00:6018                      
-      76.  00:6018                      ;(iy+3) = complex ... maybe index 2 actors collision table
-      77.  00:6018                      TRIGGER_ON_ACTORS_COLISION:
-      78.  00:6018  C9                      ret
-      79.  00:6019                      
-      80.  00:6019                      
-      81.  00:6019                      
-      82.  00:6019                      ;(iy+3)(iy+4) = actor str
-      83.  00:6019                      ;(iy+5)(iy+6) = center x,y
-      84.  00:6019                      ;RADIUS!!
-      85.  00:6019                      TRIGGER_ON_ACTOR_2D_COORDS:
-      86.  00:6019  FD 6E 03                ld      l,(iy+3)
-      87.  00:601C  FD 66 04                ld      h,(iy+4)   
-      88.  00:601F  11 02 00                ld      de,ACTOR.Y
-      89.  00:6022  19                      add     hl,de           ;hl pointing at actor Y
-      90.  00:6023                      ;Y
-      91.  00:6023  7E                      ld      a,(hl)
-      92.  00:6024  FD 96 06                sub     (iy+6)          ;sub Y center
-      93.  00:6027  30 02                   jr      nc, .checkDistY
-      94.  00:6029  ED 44                   neg
-      95.  00:602B                      .checkDistY
-      96.  00:602B  FE 08                   cp      8   ; radio
-      97.  00:602D  30 11                   jr.     nc,.no_collision      
-      98.  00:602F                      ;X
-      99.  00:602F  23 23               [2] inc     hl              ;hl pointing Actor.X
-     100.  00:6031  7E                      ld      a,(hl)
-     101.  00:6032  FD 96 05                sub     (iy+5)          ;sub X center
-     102.  00:6035  30 02                   jr      nc, .checkDistX
-     103.  00:6037  ED 44                   neg
-     104.  00:6039                      .checkDistX 
-     105.  00:6039  FE 08                   cp      8   ; radio
-     106.  00:603B  30 03                   jr      nc,.no_collision
-     107.  00:603D  3E 01                   ld      a,1
-     108.  00:603F  C9                      ret
-     109.  00:6040                      .no_collision
-     110.  00:6040  AF                      xor     a
-     111.  00:6041  C9                      ret
-     112.  00:6042                      
-     113.  00:6042                      
-     114.  00:6042                      ;(iy+3)(iy+4) = x, y
-     115.  00:6042                      ;(iy+5)(iy+6) = width, height
-     116.  00:6042                      TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE:
-     117.  00:6042  DD E5                   push    ix
-     118.  00:6044  DD 21 0A C3             ld      ix,player
-     119.  00:6048                          ;horizontal X
-     120.  00:6048  FD 7E 03                ld      a,[iy+3]            ;RectX
-     121.  00:604B  DD BE 04                cp      [ix+ACTOR.X]        ;Ax
-     122.  00:604E  30 1C                   jr      nc,.false           ;ret if RectX>Ax
-     123.  00:6050  FD 86 05                add     [iy+5]              ;RectX+width
-     124.  00:6053  DD BE 04                cp      [ix+ACTOR.X]        ;Ax
-     125.  00:6056  38 14                   jr      c,.false            ;ret if RectX+width<Ax    
-     126.  00:6058                          
-     127.  00:6058                          ;vertical Y
-     128.  00:6058  FD 7E 04                ld      a,[iy+4]            ;RectY
-     129.  00:605B  DD BE 02                cp      [ix+ACTOR.Y]        ;Ay
-     130.  00:605E  30 0C                   jr      nc,.false           ;ret if RectY>Ay
-     131.  00:6060  FD 86 06                add     [iy+6]              ;RectY+height
-     132.  00:6063  DD BE 02                cp      [ix+ACTOR.Y]        ;Ay
-     133.  00:6066  38 04                   jr      c,.false            ;ret if RectY+width<Ay
-     134.  00:6068                      ;.true:
-     135.  00:6068  3E 01                   ld      a,1    
-     136.  00:606A  18 01                   jr      1f
-     137.  00:606C                      .false:
-     138.  00:606C  AF                      xor     a
-     139.  00:606D                      1:
-     140.  00:606D  DD E1                   pop     ix
-     141.  00:606F  C9                      ret
-     784   00:6070                      	include		"text.asm"
-       1.  00:6070                      ;A - text index
-       2.  00:6070                      ; return
-       3.  00:6070                      ;   STRING_BUFFER contains unpacked text
-       4.  00:6070                      extract_text_index:
-       5.  00:6070  47                          ld      b,a
-       6.  00:6071  3E 07                       ld      a,7
-       7.  00:6073  32 1C C9                    ld      (previous_megarom_page2),a
-       8.  00:6076  32 FF 77                    ld      [#77FF],a
-       9.  00:6079  78                          ld      a,b
-      10.  00:607A  21 60 80                    ld      hl,test_text.txt_INDEX
-      11.  00:607D  CD 71 43                    call    getPointerHL2A
-      12.  00:6080                              ;HL points at indexed packed text
-      13.  00:6080  CD 60 81                    call    PENTEXT
-      14.  00:6083  3E 01                       ld      a,1
-      15.  00:6085  32 1C C9                    ld      (previous_megarom_page2),a
-      16.  00:6088  32 FF 77                    ld      [#77FF],a
-      17.  00:608B  C9                          ret
-      18.  00:608C                      
-      19.  00:608C                      
-      20.  00:608C                      
-      21.  00:608C                      
-      22.  00:608C                      
-      23.  00:608C                      
-      24.  00:608C                      
-      25.  00:608C                      
-      26.  00:608C                      ; HL - PTR String to print (usually STRING_BUFFER)
-      27.  00:608C                      ; BC - yx coords (X is 6px chars)
-      28.  00:608C                      PRINTSTR_FORMAT:
-      29.  00:608C                      
-      30.  00:608C                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC               ;no transpararencia
-      31.  00:608C                      
-      32.  00:608C  D9                          exx                        ; Vamos a usar los registros alternativos para no cargarnos los datos de entrada
-      33.  00:608D                      
-      34.  00:608D  21 EB EB                    ld hl, TOKEN_BUFFER
-      35.  00:6090  11 EC EB                    ld de, TOKEN_BUFFER+1
-      36.  00:6093  01 22 00                    ld bc, TOKEN_BUFFER_SIZE - 1
-      37.  00:6096  36 00                       ld (hl), 0
-      38.  00:6098  ED B0                       ldir                       ; Limpiamos el buffer de tokens
-      39.  00:609A                      
-      40.  00:609A  D9                          exx                        ; Recuperamos nuestros datos de entrada
-      41.  00:609B                      
-      42.  00:609B  11 EB EB                    ld de, TOKEN_BUFFER
-      43.  00:609E                      
-      44.  00:609E  08                          ex af, af'
-      45.  00:609F  AF                          xor a                      ; A' va a ser el contador de la longitud de la palabra
-      46.  00:60A0  08                          ex af, af'
-      47.  00:60A1                      
-      48.  00:60A1                      PSTR_FORMAT_LOOP0:
-      49.  00:60A1                      
-      50.  00:60A1  7E                          ld a, (hl)
-      51.  00:60A2                      
-      52.  00:60A2  FE 20                       cp 32                      ; El carácter actual es un espacio?
-      53.  00:60A4  28 0F                       jr z, PSTR_FORMAT_HOOK0    ; Si es que sí: se acaba la palabra
-      54.  00:60A6  A7                          and a                      ; Si es un 0, se acaba la frase, pero la última palabra también hay que escribirla
-      55.  00:60A7  28 0C                       jr z, PSTR_FORMAT_HOOK0
-      56.  00:60A9                      
-      57.  00:60A9  12                          ld (de), a                 ; Ponlo en el búffer
-      58.  00:60AA  13                          inc de                     ; Y pasamos al siguiente
-      59.  00:60AB  23                          inc hl
-      60.  00:60AC  FE 20                       cp 32
-      61.  00:60AE  38 F1                       jr c, PSTR_FORMAT_LOOP0    ; Por debajo de 32 son códigos de control, y no cuentan para el formateo
-      62.  00:60B0  08                          ex af, af'
-      63.  00:60B1  3C                          inc a                      ; Y sumamos uno a la duración de la palabra
-      64.  00:60B2  08                          ex af, af'
-      65.  00:60B3  18 EC                       jr PSTR_FORMAT_LOOP0
-      66.  00:60B5                      
-      67.  00:60B5                      PSTR_FORMAT_HOOK0:
-      68.  00:60B5                      
-      69.  00:60B5  E5                          push hl
-      70.  00:60B6                      
-      71.  00:60B6  08                          ex af, af'
-      72.  00:60B7  81                          add a, c                   ; Sumamos a A' (Longitud de la palabra) la Columna actual
-      73.  00:60B8  FE 2A                       cp TEXT_LINE_X_LIMIT                 ; Lo comparamos con el límite
-      74.  00:60BA  D4 CD 60                    call nc, NEWLINE           ; Si nos pasamos, nueva línea
-      75.  00:60BD                      
-      76.  00:60BD  21 EB EB                    ld hl, TOKEN_BUFFER
-      77.  00:60C0  CD DF 60                    call PRINTSTR
-      78.  00:60C3  E1                          pop hl
-      79.  00:60C4                      
-      80.  00:60C4  7E                          ld a, (hl)                 ; Si el primer carácter a imprimir es un 0
-      81.  00:60C5  A7                          and a                      ; es que ya has terminado, y te puedes volver
-      82.  00:60C6  28 04                       jr z,.end
-      83.  00:60C8                      
-      84.  00:60C8  23                          inc hl                     ; Ahora hay que saltarse el espacio: En la frase original...
-      85.  00:60C9  0C                          inc c                      ; next X
-      86.  00:60CA                      
-      87.  00:60CA  18 C0                       jr PRINTSTR_FORMAT
-      88.  00:60CC                      .end:
-      89.  00:60CC                      
-      90.  00:60CC                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
-      91.  00:60CC  C9                          ret
-      92.  00:60CD                      
-      93.  00:60CD                      
-      94.  00:60CD                      
-      95.  00:60CD                      NEWLINE:
-      96.  00:60CD  0E 07                       ld      c, TEXT_X_INIT
-      97.  00:60CF  78                          ld      a, b
-      98.  00:60D0  FE 05                       cp      TEXT_Y_LIMIT
-      99.  00:60D2  28 02                       jr      z, NL_LIMIT
-     100.  00:60D4  04                          inc     b
-     101.  00:60D5  C9                          ret
-     102.  00:60D6                      
-     103.  00:60D6                      NL_LIMIT:
-     104.  00:60D6                      	;call	#c003           ;WAITFORKEYR
-     105.  00:60D6                              ;we need to think about this ... it mustn't block the main loop
-     106.  00:60D6  18 FE                       jr      $
-     107.  00:60D8                      NL_HOOK:
-     108.  00:60D8  CD 06 C0                    call	#c006	        ;SHOW_PERGAMINO
-     109.  00:60DB  01 07 01                    ld      bc, #0107       ; Restauramos BC para que empiece a escribir al principio del pergamino
-     110.  00:60DE  C9                          ret
-     111.  00:60DF                      
-     112.  00:60DF                      
-     113.  00:60DF                      
-     114.  00:60DF                      
-     115.  00:60DF                      
-     116.  00:60DF                      
-     117.  00:60DF                      
-     118.  00:60DF                      
-     119.  00:60DF                      
-     120.  00:60DF                      
-     121.  00:60DF                      
-     122.  00:60DF                      
-     123.  00:60DF                      
-     124.  00:60DF                      
-     125.  00:60DF                      
-     126.  00:60DF                      
-     127.  00:60DF                      
-     128.  00:60DF                      
-     129.  00:60DF                      ; PRINTSTR: Prints string pointed by HL at BC coords. BC = y,x
-     130.  00:60DF                      ; C (Column) coordinate is counted like 6 píxels columns
-     131.  00:60DF                      PRINTSTR:
-     132.  00:60DF                      
-     133.  00:60DF  7E                          ld      a, (hl)
-     134.  00:60E0  A7                          and     a
-     135.  00:60E1  C8                          ret     z
-     136.  00:60E2                      
-     137.  00:60E2  FE 01                       cp      1               ;text is \01
-     138.  00:60E4  28 0F                       jr.     z, SET_ATTR
-     139.  00:60E6                      
-     140.  00:60E6  FE 0D                       cp      13              ;text is \13
-     141.  00:60E8  28 13                       jr.     z, CODE_NEWLINE
-     142.  00:60EA                      
-     143.  00:60EA  E5                          push    hl
-     144.  00:60EB  C5                          push    bc
-     145.  00:60EC  CD 05 61                    call    PRINTCHR
-     146.  00:60EF  C1                          pop     bc
-     147.  00:60F0  E1                          pop     hl
-     148.  00:60F1                      
-     149.  00:60F1  23                          inc     hl
-     150.  00:60F2  0C                          inc     c
-     151.  00:60F3  18 EA                       jr      PRINTSTR
-     152.  00:60F5                      
-     153.  00:60F5                      
-     154.  00:60F5                      SET_ATTR:
-     155.  00:60F5  23                          inc     hl
-     156.  00:60F6  7E                          ld      a, (hl)       
-     157.  00:60F7  23                          inc     hl     
-     158.  00:60F8  32 0E EC                    ld      (TEXT_ATTR), a
-     159.  00:60FB                              ;;;cp      #10
-     160.  00:60FB                              ;;;jr      nz,1f
-     161.  00:60FB                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC                ;no transparencia
-     162.  00:60FB                              ;;;jr      PRINTSTR
-     163.  00:60FB                      ;;;1:
-     164.  00:60FB                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
-     165.  00:60FB  18 E2                       jr      PRINTSTR
-     166.  00:60FD                      
-     167.  00:60FD                           
-     168.  00:60FD                      CODE_NEWLINE:
-     169.  00:60FD  E5                          push    hl
-     170.  00:60FE  CD CD 60                    call    NEWLINE
-     171.  00:6101  E1                          pop     hl
-     172.  00:6102  23                          inc     hl
-     173.  00:6103  18 DA                       jr      PRINTSTR
-     174.  00:6105                      
-     175.  00:6105                      
-     176.  00:6105                      
-     177.  00:6105                      
-     178.  00:6105                      ; PRINTCHR: Prints char from A at BC coordinates
-     179.  00:6105                      ; Input:  A = Input char, BC = y,x
-     180.  00:6105                      ; Output: DE = Dirección donde está el carácter
-     181.  00:6105                      ; C (Column) coordinate is counted in 6 píxels columns
-     182.  00:6105                      PRINTCHR:
-     183.  00:6105                              ;first DEST X & DEST Y
-     184.  00:6105  CB 20 CB 20 CB 20   [3]	sla		b			;dest y  x8
-     185.  00:610B  C5                  	push	        bc			;preserve b
-     186.  00:610C                      	;dest x x6
-     187.  00:610C                      ;since 6*A  = 4*A + 2*A we can do it fast
-     188.  00:610C  26 00                       ld              h,0
-     189.  00:610E  69                          ld              l,c
-     190.  00:610F  29                          add             hl,hl           ;Xx2
-     191.  00:6110  54                          ld              d,h
-     192.  00:6111  5D                          ld              e,l             
-     193.  00:6112  29                          add             hl,hl           ;Xx4
-     194.  00:6113  19                          add             hl,de           ;done 6*X
-     195.  00:6114                      
-     196.  00:6114                      	;DEST X
-     197.  00:6114                              ;hl holds pure X coord, but destX is + #0600
-     198.  00:6114  CB CC                       set             1,h
-     199.  00:6116  CB D4                       set             2,h             ; so now hl=hl+#0600
-     200.  00:6118  EB                          ex              de,hl           ; save DEST Y on DE
-     201.  00:6119                      
-     202.  00:6119                              ; DEST Y
-     203.  00:6119  C1                  	pop		bc			;restore b		;TODO: this could be optimized!!!
-     204.  00:611A  26 00               	ld		h,0			;y is above
-     205.  00:611C  68                  	ld		l,b			;y
-     206.  00:611D  2C 2C               [2]	inc		l			; a little bit of offset on Y (un poco mas abajo) ***************
-     207.  00:611F                      
-     208.  00:611F                              ;So now HL = DEST Y , DE = DEST X
-     209.  00:611F  ED 53 14 EC                 ld              (copy_letter_struct+4),de       ;dst x
-     210.  00:6123  22 16 EC                    ld              (copy_letter_struct+6),hl       ;dst y
-     211.  00:6126                      
-     212.  00:6126                      	;pop		af
-     213.  00:6126                      
-     214.  00:6126                              ;now SRC Y and SRC X
-     215.  00:6126                      ;32 characters per row
-     216.  00:6126  D6 20               	sub		' '			;first character is SPACE (ascii 32) after sub is 0
-     217.  00:6128  FE 20               	cp		32			;first row 0-31
-     218.  00:612A  30 05               	jr		nc,.second_row
-     219.  00:612C  01 00 01            	ld		bc,256				;first font row (y=256)
-     220.  00:612F  18 10               	jr		.cont
-     221.  00:6131                      .second_row:
-     222.  00:6131  FE 40               	cp		64				;third row?
-     223.  00:6133  30 07               	jr		nc,.third_row
-     224.  00:6135  01 08 01            	ld		bc,256+8	;second row
-     225.  00:6138  D6 20               	sub		32					;
-     226.  00:613A  18 05               	jr		.cont
-     227.  00:613C                      .third_row:
-     228.  00:613C  01 10 01            	ld		bc,256+8+8	;third row
-     229.  00:613F  D6 40               	sub		64
-     230.  00:6141                      		
-     231.  00:6141                      		
-     232.  00:6141                      .cont:
-     233.  00:6141                              ;SRC Y
-     234.  00:6141  2A 0E EC                    ld              hl,(TEXT_ATTR)
-     235.  00:6144  2D                          dec             l       ;attrib -1
-     236.  00:6145                              ;l*24=l*(16 + 8)
-     237.  00:6145  29 29 29            [3]     add             hl,hl        ;x8
-     238.  00:6148  54                          ld              d,h
-     239.  00:6149  5D                          ld              e,l
-     240.  00:614A  29                          add             hl,hl        ;x16
-     241.  00:614B  19                          add             hl,de
-     242.  00:614C  09                          add             hl,bc
-     243.  00:614D  22 12 EC                    ld              (copy_letter_struct+2),hl;bc
-     244.  00:6150                      	;SRC X
-     245.  00:6150  CB 27 CB 27 CB 27   [3]	sla		a				;char index x8		
-     246.  00:6156  32 10 EC                    ld              (copy_letter_struct+0),a
-     247.  00:6159                      
-     248.  00:6159  21 10 EC            	ld		hl,copy_letter_struct
-     249.  00:615C  CD EE 4F            	call	        G9kCopyXYToXY
-     250.  00:615F                      
-     251.  00:615F  C9                  	ret
-     785   00:6160                      floorIso2VRAMMap:
-     786   00:6160  (0034)              	incbin		"../resources/floorIsoObject2VRAMMap.dat"
-     787   00:6194                      palette_file:
-     788   00:6194  (0030)              	incbin		"../resources/palette.pal"
-     789   00:61C4                      
-     790   00:61C4                      
-     791   00:61C4  00 (7740)           	ds	#8000-$
+    1039.  00:5FD0                      SCRIPT_7_ACTOR_ACTION_ROMAN_QUEUER:
+    1040.  00:5FD0  EA 01 00            	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #00
+    1041.  00:5FD3  05 00 04 08 09      	db		ACTOR_SAYS, #00, TEXT_4_SOLDIER_INSTRUCTIONS_2, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
+    1042.  00:5FD8  FE                  	db	END_IF
+    1043.  00:5FD9  E1                  	db	KILLTHREAD
+    1044.  00:5FDA                      
+    1045.  00:5FDA                      
+    1046.  00:5FDA                      SCRIPT_8_ACTOR_ACTION_ROMAN_SOLDIER:
+    1047.  00:5FDA  EA 01 00            	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #00
+    1048.  00:5FDD  05 00 03 08 09      	db		ACTOR_SAYS, #00, TEXT_3_SOLDIER_INSTRUCTIONS, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
+    1049.  00:5FE2  05 00 06 08 09      	db		ACTOR_SAYS, #00, TEXT_6_YOU_CANNOT_ACCESS_NEXT_ROOM, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
+    1050.  00:5FE7  FE                  	db	END_IF
+    1051.  00:5FE8  E1                  	db	KILLTHREAD
+    1052.  00:5FE9                      
+    1053.  00:5FE9                      
+    1054.  00:5FE9                      
+    1055.  00:5FE9                      
+    1056.  00:5FE9                      
+    1057.  00:5FE9                      ; SCRIPT COMMANDS
+    1058.  00:5FE9  (00:0001)           SPAWN_ACTOR			EQU	#01			;Spawns new actor
+    1059.  00:5FE9                      									;5 parameters: 
+    1060.  00:5FE9                      									;		byte - ACTOR_ID, 
+    1061.  00:5FE9                      									;		byte - 2d x, 
+    1062.  00:5FE9                      									;		byte - 2d y,
+    1063.  00:5FE9                      									;       byte - parameter
+    1064.  00:5FE9                      									;		byte - actors_script_list index where is going to be kept
+    1065.  00:5FE9                      									;example 	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0, 0
+    1066.  00:5FE9                      
+    1067.  00:5FE9  (00:0002)           SET_ACTOR_SPEED		EQU	#02			;Assigns new speed values
+    1068.  00:5FE9                      									;5 parameters:
+    1069.  00:5FE9                      									;		1 byte: actors_script_list index
+    1070.  00:5FE9                      									;		2 words: word SpeedX, word SpeedY 
+    1071.  00:5FE9                      									;example   #00, #0100, #0000
+    1072.  00:5FE9                      
+    1073.  00:5FE9  (00:0003)           ASSIGN_EXISTING_ACTOR_TO_SLOT	EQU	#03	;assigns an actor from actors list to actors_script_list slot
+    1074.  00:5FE9                      									;2 parameters: 
+    1075.  00:5FE9                      									;		1 byte:index actors list index (0 player, 1 laser, ...)
+    1076.  00:5FE9                      									;		1 byte:index actors_script_list slot
+    1077.  00:5FE9                      									;exampl		#00, #00
+    1078.  00:5FE9                      
+    1079.  00:5FE9  (00:0004)           SET_ACTOR_VALUE		EQU	#04			;Set value to an actor field on actors_script_list index
+    1080.  00:5FE9                      									;3 parameter:
+    1081.  00:5FE9                      									;		1 byte:index actors_script_list slot
+    1082.  00:5FE9                      									;		1 byte:actor field offset
+    1083.  00:5FE9                      									;		1 byte:value
+    1084.  00:5FE9                      									;example	#00, ACTOR.ControlFlags, #10
+    1085.  00:5FE9                      
+    1086.  00:5FE9  (00:0005)           ACTOR_SAYS			EQU	#05			;Clean and Writes a message on dashboard panel displaying character portrait
+    1087.  00:5FE9                      									;2 parameters:
+    1088.  00:5FE9                      									;		1 byte: index actor portrait
+    1089.  00:5FE9                      									;		1 byte: index text
+    1090.  00:5FE9                      
+    1091.  00:5FE9  (00:0006)           CHANGE_ROOM			EQU	#06			;Updates [room_number] and set SubStatus to GameNewRoom
+    1092.  00:5FE9                      									; no parms
+    1093.  00:5FE9                      
+    1094.  00:5FE9                      
+    1095.  00:5FE9  (00:0007)           KILL_ACTOR			EQU	#07			;Kills enemy setting actors_script_list index
+    1096.  00:5FE9                      									;1 parameter
+    1097.  00:5FE9                      									;		1 byte- actors_script_list index to find actor to be killed
+    1098.  00:5FE9                      
+    1099.  00:5FE9  (00:0008)           WAIT_UNTIL_USE_PRESSED	EQU	#08		;Waits until USE control is pressed
+    1100.  00:5FE9                      									;if not pressed it yields on itself, if pressed continues
+    1101.  00:5FE9                      									;no parameters
+    1102.  00:5FE9                      
+    1103.  00:5FE9  (00:0009)           CLEAN_PANEL				EQU	#09		;Cleans bottom pannel. No params
+    1104.  00:5FE9                      
+    1105.  00:5FE9                      
+    1106.  00:5FE9  (00:000A)           SETFLAG				EQU	#0A				;Sets flag value (global variable) 2 parameteres: flag number, value
+    1107.  00:5FE9  (00:000B)           SET_LOCAL_BYTE		EQU	#0B
+    1108.  00:5FE9                      
+    1109.  00:5FE9                      
+    1110.  00:5FE9  (00:00EA)           IF_FLAG_EQ		EQU	#EA				;If flag number 	equas to value. 2 parameters: flag number, value
+    1111.  00:5FE9  (00:00EB)           IF_FLAG_NOTEQ	EQU	#EB				;If flag number not equas to value. 2 parameters: flag number, value
+    1112.  00:5FE9  (00:00EC)           IF_LOCAL_BYTE_EQ		EQU	#EC
+    1113.  00:5FE9  (00:00ED)           IF_LOCAL_BYTE_NOTEQ		EQU	#ED
+    1114.  00:5FE9                      
+    1115.  00:5FE9                      
+    1116.  00:5FE9                      
+    1117.  00:5FE9                      
+    1118.  00:5FE9  (00:00E0)           YIELD			EQU	#E0				;Yields execution for next thread
+    1119.  00:5FE9  (00:00E1)           KILLTHREAD		EQU	#E1				;Stop this thread execution
+    1120.  00:5FE9  (00:00E2)           START_THREAD	EQU	#E2				;Starts a new script on a new thread . It will start by the next round robin loop: 1 parameter: script number
+    1121.  00:5FE9                      
+    1122.  00:5FE9                      
+    1123.  00:5FE9                      
+    1124.  00:5FE9                      
+    1125.  00:5FE9  (00:00F4)           DO_LOOP         EQU #F4				;Loops code between DO_LOOP and END_LOOP, as many times as parameter. 1 parameter: number of loops
+    1126.  00:5FE9  (00:00FF)           END_LOOP        EQU #FF				;See DO_LOOP
+    1127.  00:5FE9  (00:00F5)           GOTO_SCRIPT		EQU	#F5				;Simple goto. Jumps to another script. Beware of nesting stuff and then jumping to another script! 1 parameter: script number
+    1128.  00:5FE9                      
+    1129.  00:5FE9                      
+    1130.  00:5FE9  (00:00FD)           BREAKPOINT      EQU #FD				;TODO:!!!!
+    1131.  00:5FE9                      
+    1132.  00:5FE9  (00:00FE)           END_IF          EQU #FE				;limits IF execution code
+    1133.  00:5FE9  (00:00FF)           END_SCRIPT      EQU #FF				;end of script ... TODO: remove?!! KILLTHREAD should work
+    1134.  00:5FE9                      
+    1135.  00:5FE9                      
+    1136.  00:5FE9                      
+    1137.  00:5FE9                      
+    1138.  00:5FE9                      
+    1139.  00:5FE9                      
+    1140.  00:5FE9                      
+    1141.  00:5FE9                      
+    1142.  00:5FE9                      
+    1143.  00:5FE9                      
+    1144.  00:5FE9                      
+    1145.  00:5FE9                      /*
+    1146.  00:5FE9                    ~ sentence_0:		#(mysentence_end-mysentence)
+    1147.  00:5FE9                    ~ ascii_byte:		#3
+    1148.  00:5FE9                    ~ */
+     783   00:5FE9                      	include  	"triggers_logic.asm"
+       1.  00:5FE9                      
+       2.  00:5FE9                      
+       3.  00:5FE9                      ; hl - ptr to Trigger List , for example TRIGGER_LIST_ROOM_0
+       4.  00:5FE9                      ; megarom page must be already set!!!
+       5.  00:5FE9                      init_trigger_list: 
+       6.  00:5FE9                          ;ld  hl,TRIGGER_LIST_ROOM_0
+       7.  00:5FE9  11 24 EC                ld  de,ACTUAL_ROOM_TRIGGERS_TABLE
+       8.  00:5FEC  01 1C 00                ld  bc,MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE
+       9.  00:5FEF  ED B0                   ldir
+      10.  00:5FF1  C9                      ret
+      11.  00:5FF2                      
+      12.  00:5FF2                      
+      13.  00:5FF2                      
+      14.  00:5FF2                      
+      15.  00:5FF2                      
+      16.  00:5FF2                      
+      17.  00:5FF2                      process_triggers_list:
+      18.  00:5FF2  06 04                   ld      b,MAX_TRIGGERS_PER_ROOM
+      19.  00:5FF4  11 07 00                ld      de,TRIGGER_RECORD_SIZE
+      20.  00:5FF7  FD 21 24 EC             ld      iy,ACTUAL_ROOM_TRIGGERS_TABLE
+      21.  00:5FFB                      .loop:    
+      22.  00:5FFB  FD 7E 00                ld      a,[iy+0]
+      23.  00:5FFE  3C                      inc     a           ;#FF?
+      24.  00:5FFF  28 14                   jr.     z,.next
+      25.  00:6001                      
+      26.  00:6001                          ;process trigger
+      27.  00:6001  CD 1A 60                call    .process_trigger
+      28.  00:6004                          ;ret A true/false
+      29.  00:6004                          ;run script?
+      30.  00:6004  B7                      or      a
+      31.  00:6005  28 0E                   jr      z,.next
+      32.  00:6007  FD E5                   push    iy
+      33.  00:6009  C5                      push    bc
+      34.  00:600A  D5                      push    de
+      35.  00:600B  FD 4E 00                ld		c,(iy+0)            ;script number
+      36.  00:600E  CD D6 5A            	call	hook_script_thread  ;run script
+      37.  00:6011  D1                      pop     de
+      38.  00:6012  C1                      pop     bc
+      39.  00:6013  FD E1                   pop     iy    
+      40.  00:6015                      .next:
+      41.  00:6015  FD 19                   add     iy,de
+      42.  00:6017  10 E2                   djnz    .loop
+      43.  00:6019  C9                      ret
+      44.  00:601A                      
+      45.  00:601A                      
+      46.  00:601A                      .process_trigger:
+      47.  00:601A  C5                      push    bc
+      48.  00:601B  D5                      push    de
+      49.  00:601C                          
+      50.  00:601C  21 27 60                ld      hl,.ret_address
+      51.  00:601F  E5                      push    hl
+      52.  00:6020                          ;don't touch iy
+      53.  00:6020  FD 6E 01                ld      l,(iy+1)
+      54.  00:6023  FD 66 02                ld      h,(iy+2)
+      55.  00:6026  E9                      jp      (hl)
+      56.  00:6027                      .ret_address:
+      57.  00:6027                          ;A is true/false return value
+      58.  00:6027  D1                      pop     de
+      59.  00:6028  C1                      pop     bc
+      60.  00:6029  C9                      ret    
+      61.  00:602A                      
+      62.  00:602A                      
+      63.  00:602A                      
+      64.  00:602A                      ;;;; TRIGGERS code 
+      65.  00:602A                      ; they must return 
+      66.  00:602A                      ;   a == 0 condition false
+      67.  00:602A                      ;   a != 0 condition true
+      68.  00:602A                      
+      69.  00:602A                      ;(iy+3) = Controller AND MASTRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+      70.  00:602A                      TRIGGER_ON_CONTROLLER_PRESSED:
+      71.  00:602A  3A 0B C0                ld      a,(control_status)
+      72.  00:602D  FD A6 03                and     (iy+3)              ;0-no pressed , != pressed
+      73.  00:6030  C9                      ret
+      74.  00:6031                      
+      75.  00:6031                      
+      76.  00:6031                      ;(iy+3) = complex ... maybe index 2 actors collision table
+      77.  00:6031                      TRIGGER_ON_ACTORS_COLISION:
+      78.  00:6031  C9                      ret
+      79.  00:6032                      
+      80.  00:6032                      
+      81.  00:6032                      
+      82.  00:6032                      ;(iy+3)(iy+4) = actor str
+      83.  00:6032                      ;(iy+5)(iy+6) = center x,y
+      84.  00:6032                      ;RADIUS!!
+      85.  00:6032                      TRIGGER_ON_ACTOR_2D_COORDS:
+      86.  00:6032  FD 6E 03                ld      l,(iy+3)
+      87.  00:6035  FD 66 04                ld      h,(iy+4)   
+      88.  00:6038  11 02 00                ld      de,ACTOR.Y
+      89.  00:603B  19                      add     hl,de           ;hl pointing at actor Y
+      90.  00:603C                      ;Y
+      91.  00:603C  7E                      ld      a,(hl)
+      92.  00:603D  FD 96 06                sub     (iy+6)          ;sub Y center
+      93.  00:6040  30 02                   jr      nc, .checkDistY
+      94.  00:6042  ED 44                   neg
+      95.  00:6044                      .checkDistY
+      96.  00:6044  FE 08                   cp      8   ; radio
+      97.  00:6046  30 11                   jr.     nc,.no_collision      
+      98.  00:6048                      ;X
+      99.  00:6048  23 23               [2] inc     hl              ;hl pointing Actor.X
+     100.  00:604A  7E                      ld      a,(hl)
+     101.  00:604B  FD 96 05                sub     (iy+5)          ;sub X center
+     102.  00:604E  30 02                   jr      nc, .checkDistX
+     103.  00:6050  ED 44                   neg
+     104.  00:6052                      .checkDistX 
+     105.  00:6052  FE 08                   cp      8   ; radio
+     106.  00:6054  30 03                   jr      nc,.no_collision
+     107.  00:6056  3E 01                   ld      a,1
+     108.  00:6058  C9                      ret
+     109.  00:6059                      .no_collision
+     110.  00:6059  AF                      xor     a
+     111.  00:605A  C9                      ret
+     112.  00:605B                      
+     113.  00:605B                      
+     114.  00:605B                      ;(iy+3)(iy+4) = x, y
+     115.  00:605B                      ;(iy+5)(iy+6) = width, height
+     116.  00:605B                      TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE:
+     117.  00:605B  DD E5                   push    ix
+     118.  00:605D  DD 21 0A C3             ld      ix,player
+     119.  00:6061                          ;horizontal X
+     120.  00:6061  FD 7E 03                ld      a,[iy+3]            ;RectX
+     121.  00:6064  DD BE 04                cp      [ix+ACTOR.X]        ;Ax
+     122.  00:6067  30 1C                   jr      nc,.false           ;ret if RectX>Ax
+     123.  00:6069  FD 86 05                add     [iy+5]              ;RectX+width
+     124.  00:606C  DD BE 04                cp      [ix+ACTOR.X]        ;Ax
+     125.  00:606F  38 14                   jr      c,.false            ;ret if RectX+width<Ax    
+     126.  00:6071                          
+     127.  00:6071                          ;vertical Y
+     128.  00:6071  FD 7E 04                ld      a,[iy+4]            ;RectY
+     129.  00:6074  DD BE 02                cp      [ix+ACTOR.Y]        ;Ay
+     130.  00:6077  30 0C                   jr      nc,.false           ;ret if RectY>Ay
+     131.  00:6079  FD 86 06                add     [iy+6]              ;RectY+height
+     132.  00:607C  DD BE 02                cp      [ix+ACTOR.Y]        ;Ay
+     133.  00:607F  38 04                   jr      c,.false            ;ret if RectY+width<Ay
+     134.  00:6081                      ;.true:
+     135.  00:6081  3E 01                   ld      a,1    
+     136.  00:6083  18 01                   jr      1f
+     137.  00:6085                      .false:
+     138.  00:6085  AF                      xor     a
+     139.  00:6086                      1:
+     140.  00:6086  DD E1                   pop     ix
+     141.  00:6088  C9                      ret
+     784   00:6089                      	include		"text.asm"
+       1.  00:6089                      ;A - text index
+       2.  00:6089                      ; return
+       3.  00:6089                      ;   STRING_BUFFER contains unpacked text
+       4.  00:6089                      extract_text_index:
+       5.  00:6089  47                          ld      b,a
+       6.  00:608A  3E 07                       ld      a,7
+       7.  00:608C  32 1C C9                    ld      (previous_megarom_page2),a
+       8.  00:608F  32 FF 77                    ld      [#77FF],a
+       9.  00:6092  78                          ld      a,b
+      10.  00:6093  21 60 80                    ld      hl,test_text.txt_INDEX
+      11.  00:6096  CD 71 43                    call    getPointerHL2A
+      12.  00:6099                              ;HL points at indexed packed text
+      13.  00:6099  CD 91 81                    call    PENTEXT
+      14.  00:609C  3E 01                       ld      a,1
+      15.  00:609E  32 1C C9                    ld      (previous_megarom_page2),a
+      16.  00:60A1  32 FF 77                    ld      [#77FF],a
+      17.  00:60A4  C9                          ret
+      18.  00:60A5                      
+      19.  00:60A5                      
+      20.  00:60A5                      
+      21.  00:60A5                      
+      22.  00:60A5                      
+      23.  00:60A5                      
+      24.  00:60A5                      
+      25.  00:60A5                      
+      26.  00:60A5                      ; HL - PTR String to print (usually STRING_BUFFER)
+      27.  00:60A5                      ; BC - yx coords (X is 6px chars)
+      28.  00:60A5                      PRINTSTR_FORMAT:
+      29.  00:60A5                      
+      30.  00:60A5                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC               ;no transpararencia
+      31.  00:60A5                      
+      32.  00:60A5  D9                          exx                        ; Vamos a usar los registros alternativos para no cargarnos los datos de entrada
+      33.  00:60A6                      
+      34.  00:60A6  21 EB EB                    ld hl, TOKEN_BUFFER
+      35.  00:60A9  11 EC EB                    ld de, TOKEN_BUFFER+1
+      36.  00:60AC  01 22 00                    ld bc, TOKEN_BUFFER_SIZE - 1
+      37.  00:60AF  36 00                       ld (hl), 0
+      38.  00:60B1  ED B0                       ldir                       ; Limpiamos el buffer de tokens
+      39.  00:60B3                      
+      40.  00:60B3  D9                          exx                        ; Recuperamos nuestros datos de entrada
+      41.  00:60B4                      
+      42.  00:60B4  11 EB EB                    ld de, TOKEN_BUFFER
+      43.  00:60B7                      
+      44.  00:60B7  08                          ex af, af'
+      45.  00:60B8  AF                          xor a                      ; A' va a ser el contador de la longitud de la palabra
+      46.  00:60B9  08                          ex af, af'
+      47.  00:60BA                      
+      48.  00:60BA                      PSTR_FORMAT_LOOP0:
+      49.  00:60BA                      
+      50.  00:60BA  7E                          ld a, (hl)
+      51.  00:60BB                      
+      52.  00:60BB  FE 20                       cp 32                      ; El carácter actual es un espacio?
+      53.  00:60BD  28 0F                       jr z, PSTR_FORMAT_HOOK0    ; Si es que sí: se acaba la palabra
+      54.  00:60BF  A7                          and a                      ; Si es un 0, se acaba la frase, pero la última palabra también hay que escribirla
+      55.  00:60C0  28 0C                       jr z, PSTR_FORMAT_HOOK0
+      56.  00:60C2                      
+      57.  00:60C2  12                          ld (de), a                 ; Ponlo en el búffer
+      58.  00:60C3  13                          inc de                     ; Y pasamos al siguiente
+      59.  00:60C4  23                          inc hl
+      60.  00:60C5  FE 20                       cp 32
+      61.  00:60C7  38 F1                       jr c, PSTR_FORMAT_LOOP0    ; Por debajo de 32 son códigos de control, y no cuentan para el formateo
+      62.  00:60C9  08                          ex af, af'
+      63.  00:60CA  3C                          inc a                      ; Y sumamos uno a la duración de la palabra
+      64.  00:60CB  08                          ex af, af'
+      65.  00:60CC  18 EC                       jr PSTR_FORMAT_LOOP0
+      66.  00:60CE                      
+      67.  00:60CE                      PSTR_FORMAT_HOOK0:
+      68.  00:60CE                      
+      69.  00:60CE  E5                          push hl
+      70.  00:60CF                      
+      71.  00:60CF  08                          ex af, af'
+      72.  00:60D0  81                          add a, c                   ; Sumamos a A' (Longitud de la palabra) la Columna actual
+      73.  00:60D1  FE 2A                       cp TEXT_LINE_X_LIMIT                 ; Lo comparamos con el límite
+      74.  00:60D3  D4 E6 60                    call nc, NEWLINE           ; Si nos pasamos, nueva línea
+      75.  00:60D6                      
+      76.  00:60D6  21 EB EB                    ld hl, TOKEN_BUFFER
+      77.  00:60D9  CD F8 60                    call PRINTSTR
+      78.  00:60DC  E1                          pop hl
+      79.  00:60DD                      
+      80.  00:60DD  7E                          ld a, (hl)                 ; Si el primer carácter a imprimir es un 0
+      81.  00:60DE  A7                          and a                      ; es que ya has terminado, y te puedes volver
+      82.  00:60DF  28 04                       jr z,.end
+      83.  00:60E1                      
+      84.  00:60E1  23                          inc hl                     ; Ahora hay que saltarse el espacio: En la frase original...
+      85.  00:60E2  0C                          inc c                      ; next X
+      86.  00:60E3                      
+      87.  00:60E3  18 C0                       jr PRINTSTR_FORMAT
+      88.  00:60E5                      .end:
+      89.  00:60E5                      
+      90.  00:60E5                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
+      91.  00:60E5  C9                          ret
+      92.  00:60E6                      
+      93.  00:60E6                      
+      94.  00:60E6                      
+      95.  00:60E6                      NEWLINE:
+      96.  00:60E6  0E 07                       ld      c, TEXT_X_INIT
+      97.  00:60E8  78                          ld      a, b
+      98.  00:60E9  FE 05                       cp      TEXT_Y_LIMIT
+      99.  00:60EB  28 02                       jr      z, NL_LIMIT
+     100.  00:60ED  04                          inc     b
+     101.  00:60EE  C9                          ret
+     102.  00:60EF                      
+     103.  00:60EF                      NL_LIMIT:
+     104.  00:60EF                      	;call	#c003           ;WAITFORKEYR
+     105.  00:60EF                              ;we need to think about this ... it mustn't block the main loop
+     106.  00:60EF  18 FE                       jr      $
+     107.  00:60F1                      NL_HOOK:
+     108.  00:60F1  CD 06 C0                    call	#c006	        ;SHOW_PERGAMINO
+     109.  00:60F4  01 07 01                    ld      bc, #0107       ; Restauramos BC para que empiece a escribir al principio del pergamino
+     110.  00:60F7  C9                          ret
+     111.  00:60F8                      
+     112.  00:60F8                      
+     113.  00:60F8                      
+     114.  00:60F8                      
+     115.  00:60F8                      
+     116.  00:60F8                      
+     117.  00:60F8                      
+     118.  00:60F8                      
+     119.  00:60F8                      
+     120.  00:60F8                      
+     121.  00:60F8                      
+     122.  00:60F8                      
+     123.  00:60F8                      
+     124.  00:60F8                      
+     125.  00:60F8                      
+     126.  00:60F8                      
+     127.  00:60F8                      
+     128.  00:60F8                      
+     129.  00:60F8                      ; PRINTSTR: Prints string pointed by HL at BC coords. BC = y,x
+     130.  00:60F8                      ; C (Column) coordinate is counted like 6 píxels columns
+     131.  00:60F8                      PRINTSTR:
+     132.  00:60F8                      
+     133.  00:60F8  7E                          ld      a, (hl)
+     134.  00:60F9  A7                          and     a
+     135.  00:60FA  C8                          ret     z
+     136.  00:60FB                      
+     137.  00:60FB  FE 01                       cp      1               ;text is \01
+     138.  00:60FD  28 0F                       jr.     z, SET_ATTR
+     139.  00:60FF                      
+     140.  00:60FF  FE 0D                       cp      13              ;text is \13
+     141.  00:6101  28 13                       jr.     z, CODE_NEWLINE
+     142.  00:6103                      
+     143.  00:6103  E5                          push    hl
+     144.  00:6104  C5                          push    bc
+     145.  00:6105  CD 1E 61                    call    PRINTCHR
+     146.  00:6108  C1                          pop     bc
+     147.  00:6109  E1                          pop     hl
+     148.  00:610A                      
+     149.  00:610A  23                          inc     hl
+     150.  00:610B  0C                          inc     c
+     151.  00:610C  18 EA                       jr      PRINTSTR
+     152.  00:610E                      
+     153.  00:610E                      
+     154.  00:610E                      SET_ATTR:
+     155.  00:610E  23                          inc     hl
+     156.  00:610F  7E                          ld      a, (hl)       
+     157.  00:6110  23                          inc     hl     
+     158.  00:6111  32 0E EC                    ld      (TEXT_ATTR), a
+     159.  00:6114                              ;;;cp      #10
+     160.  00:6114                              ;;;jr      nz,1f
+     161.  00:6114                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC                ;no transparencia
+     162.  00:6114                              ;;;jr      PRINTSTR
+     163.  00:6114                      ;;;1:
+     164.  00:6114                              ;;;G9kWriteReg G9K_LOP,G9K_LOP_WCSC+G9K_LOP_TP     ;transparencia
+     165.  00:6114  18 E2                       jr      PRINTSTR
+     166.  00:6116                      
+     167.  00:6116                           
+     168.  00:6116                      CODE_NEWLINE:
+     169.  00:6116  E5                          push    hl
+     170.  00:6117  CD E6 60                    call    NEWLINE
+     171.  00:611A  E1                          pop     hl
+     172.  00:611B  23                          inc     hl
+     173.  00:611C  18 DA                       jr      PRINTSTR
+     174.  00:611E                      
+     175.  00:611E                      
+     176.  00:611E                      
+     177.  00:611E                      
+     178.  00:611E                      ; PRINTCHR: Prints char from A at BC coordinates
+     179.  00:611E                      ; Input:  A = Input char, BC = y,x
+     180.  00:611E                      ; Output: DE = Dirección donde está el carácter
+     181.  00:611E                      ; C (Column) coordinate is counted in 6 píxels columns
+     182.  00:611E                      PRINTCHR:
+     183.  00:611E                              ;first DEST X & DEST Y
+     184.  00:611E  CB 20 CB 20 CB 20   [3]	sla		b			;dest y  x8
+     185.  00:6124  C5                  	push	        bc			;preserve b
+     186.  00:6125                      	;dest x x6
+     187.  00:6125                      ;since 6*A  = 4*A + 2*A we can do it fast
+     188.  00:6125  26 00                       ld              h,0
+     189.  00:6127  69                          ld              l,c
+     190.  00:6128  29                          add             hl,hl           ;Xx2
+     191.  00:6129  54                          ld              d,h
+     192.  00:612A  5D                          ld              e,l             
+     193.  00:612B  29                          add             hl,hl           ;Xx4
+     194.  00:612C  19                          add             hl,de           ;done 6*X
+     195.  00:612D                      
+     196.  00:612D                      	;DEST X
+     197.  00:612D                              ;hl holds pure X coord, but destX is + #0600
+     198.  00:612D  CB CC                       set             1,h
+     199.  00:612F  CB D4                       set             2,h             ; so now hl=hl+#0600
+     200.  00:6131  EB                          ex              de,hl           ; save DEST Y on DE
+     201.  00:6132                      
+     202.  00:6132                              ; DEST Y
+     203.  00:6132  C1                  	pop		bc			;restore b		;TODO: this could be optimized!!!
+     204.  00:6133  26 00               	ld		h,0			;y is above
+     205.  00:6135  68                  	ld		l,b			;y
+     206.  00:6136  2C 2C               [2]	inc		l			; a little bit of offset on Y (un poco mas abajo) ***************
+     207.  00:6138                      
+     208.  00:6138                              ;So now HL = DEST Y , DE = DEST X
+     209.  00:6138  ED 53 14 EC                 ld              (copy_letter_struct+4),de       ;dst x
+     210.  00:613C  22 16 EC                    ld              (copy_letter_struct+6),hl       ;dst y
+     211.  00:613F                      
+     212.  00:613F                      	;pop		af
+     213.  00:613F                      
+     214.  00:613F                              ;now SRC Y and SRC X
+     215.  00:613F                      ;32 characters per row
+     216.  00:613F  D6 20               	sub		' '			;first character is SPACE (ascii 32) after sub is 0
+     217.  00:6141  FE 20               	cp		32			;first row 0-31
+     218.  00:6143  30 05               	jr		nc,.second_row
+     219.  00:6145  01 00 01            	ld		bc,256				;first font row (y=256)
+     220.  00:6148  18 10               	jr		.cont
+     221.  00:614A                      .second_row:
+     222.  00:614A  FE 40               	cp		64				;third row?
+     223.  00:614C  30 07               	jr		nc,.third_row
+     224.  00:614E  01 08 01            	ld		bc,256+8	;second row
+     225.  00:6151  D6 20               	sub		32					;
+     226.  00:6153  18 05               	jr		.cont
+     227.  00:6155                      .third_row:
+     228.  00:6155  01 10 01            	ld		bc,256+8+8	;third row
+     229.  00:6158  D6 40               	sub		64
+     230.  00:615A                      		
+     231.  00:615A                      		
+     232.  00:615A                      .cont:
+     233.  00:615A                              ;SRC Y
+     234.  00:615A  2A 0E EC                    ld              hl,(TEXT_ATTR)
+     235.  00:615D  2D                          dec             l       ;attrib -1
+     236.  00:615E                              ;l*24=l*(16 + 8)
+     237.  00:615E  29 29 29            [3]     add             hl,hl        ;x8
+     238.  00:6161  54                          ld              d,h
+     239.  00:6162  5D                          ld              e,l
+     240.  00:6163  29                          add             hl,hl        ;x16
+     241.  00:6164  19                          add             hl,de
+     242.  00:6165  09                          add             hl,bc
+     243.  00:6166  22 12 EC                    ld              (copy_letter_struct+2),hl;bc
+     244.  00:6169                      	;SRC X
+     245.  00:6169  CB 27 CB 27 CB 27   [3]	sla		a				;char index x8		
+     246.  00:616F  32 10 EC                    ld              (copy_letter_struct+0),a
+     247.  00:6172                      
+     248.  00:6172  21 10 EC            	ld		hl,copy_letter_struct
+     249.  00:6175  CD EE 4F            	call	        G9kCopyXYToXY
+     250.  00:6178                      
+     251.  00:6178  C9                  	ret
+     785   00:6179                      floorIso2VRAMMap:
+     786   00:6179  (0034)              	incbin		"../resources/floorIsoObject2VRAMMap.dat"
+     787   00:61AD                      palette_file:
+     788   00:61AD  (0030)              	incbin		"../resources/palette.pal"
+     789   00:61DD                      
+     790   00:61DD                      
+     791   00:61DD  00 (7715)           	ds	#8000-$
      792   00:8000                      ;;;PAGE0 END
      793   00:8000                      
      794   00:8000                      
@@ -9134,79 +8925,82 @@ Errors: 0
      850   00:8000                      	include "text/test_text.txt.asm"
        1.  00:8000                      ; Header file generated by PenText
        2.  00:8000                      
-       3.  00:8000                      ;BUFFER_SIZE equ 85
+       3.  00:8000                      ;BUFFER_SIZE equ 89
        4.  00:8000                      
        5.  00:8000                      COMPRESS_TABLE:
        6.  00:8000  (0060)               incbin "test_text.txt.5tt"
        7.  00:8060                      
        8.  00:8060                      test_text.txt_INDEX:
-       9.  00:8060                       DEFW test_text.txt000, test_text.txt001, test_text.txt002, test_text.txt003, test_text.txt004, test_text.txt005
-       9.  00:8060  6C 80 A2 80 DB 80 0A 81 2B 81 43 81 
-      10.  00:806C                      
-      11.  00:806C                      test_text.txt000:
-      12.  00:806C  (0036)               incbin "test_text.txt_000.5tx"
-      13.  00:80A2                      
-      14.  00:80A2                      test_text.txt001:
-      15.  00:80A2  (0039)               incbin "test_text.txt_001.5tx"
-      16.  00:80DB                      
-      17.  00:80DB                      test_text.txt002:
-      18.  00:80DB  (002F)               incbin "test_text.txt_002.5tx"
-      19.  00:810A                      
-      20.  00:810A                      test_text.txt003:
-      21.  00:810A  (0021)               incbin "test_text.txt_003.5tx"
-      22.  00:812B                      
-      23.  00:812B                      test_text.txt004:
-      24.  00:812B  (0018)               incbin "test_text.txt_004.5tx"
-      25.  00:8143                      
-      26.  00:8143                      test_text.txt005:
-      27.  00:8143  (001D)               incbin "test_text.txt_005.5tx"
-      28.  00:8160                      
-     851   00:8160                      
-     852   00:8160                      ; ============================================================================================================================
-     853   00:8160                      ; PENTEXT: Descomprime el texto indicado en HL
-     854   00:8160                      ; ============================================================================================================================
-     855   00:8160                      
-     856   00:8160  D9                  PENTEXT:                exx                             ;Mantener HL en el set alternativo
-     857   00:8161  11 3B EB                                    ld      de, STRING_BUFFER-1     ;Buffer para escribir, empieza con -1 para contrarestar el primer incremento
-     858   00:8164  06 80                                       ld      b, 128                  ;Bitstream: solo el bit marcador. De B pasará a A
-     859   00:8166  21 00 80            PT_loop:                ld      hl, COMPRESS_TABLE      ;HL apunta a la tabla principal
-     860   00:8169  13                                          inc     de                      ;Apuntar a la siguiente posición
-     861   00:816A  78                  PT_next5bits:           ld      a, b                    ;El bitstream en A
-     862   00:816B  01 08 00                                    ld      bc, 8                   ;El bit marcador empieza estando en el bit 3 del registro C. Tras 5 rotaciones,
-     863   00:816E                                                                              ;  saldrá y activará el flag carry. B lo ponemos a 0 para sumar posteriormente a HL
-     864   00:816E  87                  PT_getnewbit:           add     a, a                    ;Extraer un bit a la izquierda
-     865   00:816F  20 05                                       jr      nz, PT_nogetnewbyte     ;Si sigue habiendo bits en el bitstream, no hace falta leer nada de la memoria
-     866   00:8171  D9                                          exx                             ;Restaurar HL para que apunte a los datos comprimidos que estamos leyendo
-     867   00:8172  7E                                          ld      a, (hl)                 ;Leer siguiente byte en el bitstream
-     868   00:8173  23                                          inc     hl                      ;Apuntar al siguiente
-     869   00:8174  D9                                          exx                             ;HL vuelve al registro alternativo
-     870   00:8175  8F                                          adc     a, a                    ;Extraer un bit a la izquierda, y al mismo tiempo meter el bit marcador en el bit 0
-     871   00:8176  CB 11               PT_nogetnewbyte:        rl      c                       ;Introducir el bit extraido (y mover el bit marcador) hacia la izquierda. Cuando
-     872   00:8178                                                                              ;  salga el bit marcador, activará el carry.
-     873   00:8178  30 F4                                       jr      nc, PT_getnewbit        ;Si no hay carry, sigue leyendo bits
-     874   00:817A                      
-     875   00:817A  09                                          add     hl, bc                  ;Añadir a HL el valor de 5 bits leido. Ahora HL apunta al siguiente caracter
-     876   00:817B  47                                          ld      b, a                    ;Guardar bitstream actual en el registro B
-     877   00:817C  7E                                          ld      a, (hl)                 ;Leer byte en A
-     878   00:817D  12                                          ld      (de),a                  ;Escribirlo. Si es un número negativo, ya lo sobreescribiremos
-     879   00:817E                                                                              ;   en la siguiente pasada con el valor correcto
-     880   00:817E  A7                                          and     a                       ;Comprobar valor
-     881   00:817F  C8                                          ret     z                       ;Si era 0, salir de la rutina
-     882   00:8180  F2 66 81                                    jp      p, PT_loop              ;Si es positivo, repetir para el siguiente valor
-     883   00:8183                                             
-     884   00:8183  1F                                          rra                             ;Comprobar bit 0 (rotando a la derecha, el valor sale en carry)
-     885   00:8184  21 20 80                                    ld      hl, COMPRESS_TABLE+32   ;En principio la segunda
-     886   00:8187  38 E1                                       jr      c, PT_next5bits         ;Si salió el bit 1, es que teníamos $FF -> ir a leer el valor de la segunda tabla
-     887   00:8189  21 40 80                                    ld      hl, COMPRESS_TABLE+64   ;Si salió el 0, pues usamos la tercera
-     888   00:818C  18 DC                                       jr      PT_next5bits            ;Ir a leer el valor de la tercera tabla
-     889   00:818E                      
-     890   00:818E                      ; ============================================================================================================================
-     891   00:818E                      
-     892   00:818E                      ; Y si el byte bajo de la COMPRESS_TABLE no está posicionado entre 192 y 223, se puede ahorrar otro byte en la penúltima línea,
-     893   00:818E                      ;     haciendo ld l, (COMPRESS_TABLE+64)%256... De hecho, se podría ahorrar otro más si dicho byte bajo está entre 0 y 160, ya
-     894   00:818E                      ;     que el valor de H no variaría.
-     895   00:818E                      
-     896   00:818E  00 (15986)          	ds	#c000-$
+       9.  00:8060                       DEFW test_text.txt000, test_text.txt001, test_text.txt002, test_text.txt003, test_text.txt004, test_text.txt005, test_text.txt006
+       9.  00:8060  6E 80 A7 80 E2 80 19 81 39 81 51 81 73 81 
+      10.  00:806E                      
+      11.  00:806E                      test_text.txt000:
+      12.  00:806E  (0039)               incbin "test_text.txt_000.5tx"
+      13.  00:80A7                      
+      14.  00:80A7                      test_text.txt001:
+      15.  00:80A7  (003B)               incbin "test_text.txt_001.5tx"
+      16.  00:80E2                      
+      17.  00:80E2                      test_text.txt002:
+      18.  00:80E2  (0037)               incbin "test_text.txt_002.5tx"
+      19.  00:8119                      
+      20.  00:8119                      test_text.txt003:
+      21.  00:8119  (0020)               incbin "test_text.txt_003.5tx"
+      22.  00:8139                      
+      23.  00:8139                      test_text.txt004:
+      24.  00:8139  (0018)               incbin "test_text.txt_004.5tx"
+      25.  00:8151                      
+      26.  00:8151                      test_text.txt005:
+      27.  00:8151  (0022)               incbin "test_text.txt_005.5tx"
+      28.  00:8173                      
+      29.  00:8173                      test_text.txt006:
+      30.  00:8173  (001E)               incbin "test_text.txt_006.5tx"
+      31.  00:8191                      
+     851   00:8191                      
+     852   00:8191                      ; ============================================================================================================================
+     853   00:8191                      ; PENTEXT: Descomprime el texto indicado en HL
+     854   00:8191                      ; ============================================================================================================================
+     855   00:8191                      
+     856   00:8191  D9                  PENTEXT:                exx                             ;Mantener HL en el set alternativo
+     857   00:8192  11 3B EB                                    ld      de, STRING_BUFFER-1     ;Buffer para escribir, empieza con -1 para contrarestar el primer incremento
+     858   00:8195  06 80                                       ld      b, 128                  ;Bitstream: solo el bit marcador. De B pasará a A
+     859   00:8197  21 00 80            PT_loop:                ld      hl, COMPRESS_TABLE      ;HL apunta a la tabla principal
+     860   00:819A  13                                          inc     de                      ;Apuntar a la siguiente posición
+     861   00:819B  78                  PT_next5bits:           ld      a, b                    ;El bitstream en A
+     862   00:819C  01 08 00                                    ld      bc, 8                   ;El bit marcador empieza estando en el bit 3 del registro C. Tras 5 rotaciones,
+     863   00:819F                                                                              ;  saldrá y activará el flag carry. B lo ponemos a 0 para sumar posteriormente a HL
+     864   00:819F  87                  PT_getnewbit:           add     a, a                    ;Extraer un bit a la izquierda
+     865   00:81A0  20 05                                       jr      nz, PT_nogetnewbyte     ;Si sigue habiendo bits en el bitstream, no hace falta leer nada de la memoria
+     866   00:81A2  D9                                          exx                             ;Restaurar HL para que apunte a los datos comprimidos que estamos leyendo
+     867   00:81A3  7E                                          ld      a, (hl)                 ;Leer siguiente byte en el bitstream
+     868   00:81A4  23                                          inc     hl                      ;Apuntar al siguiente
+     869   00:81A5  D9                                          exx                             ;HL vuelve al registro alternativo
+     870   00:81A6  8F                                          adc     a, a                    ;Extraer un bit a la izquierda, y al mismo tiempo meter el bit marcador en el bit 0
+     871   00:81A7  CB 11               PT_nogetnewbyte:        rl      c                       ;Introducir el bit extraido (y mover el bit marcador) hacia la izquierda. Cuando
+     872   00:81A9                                                                              ;  salga el bit marcador, activará el carry.
+     873   00:81A9  30 F4                                       jr      nc, PT_getnewbit        ;Si no hay carry, sigue leyendo bits
+     874   00:81AB                      
+     875   00:81AB  09                                          add     hl, bc                  ;Añadir a HL el valor de 5 bits leido. Ahora HL apunta al siguiente caracter
+     876   00:81AC  47                                          ld      b, a                    ;Guardar bitstream actual en el registro B
+     877   00:81AD  7E                                          ld      a, (hl)                 ;Leer byte en A
+     878   00:81AE  12                                          ld      (de),a                  ;Escribirlo. Si es un número negativo, ya lo sobreescribiremos
+     879   00:81AF                                                                              ;   en la siguiente pasada con el valor correcto
+     880   00:81AF  A7                                          and     a                       ;Comprobar valor
+     881   00:81B0  C8                                          ret     z                       ;Si era 0, salir de la rutina
+     882   00:81B1  F2 97 81                                    jp      p, PT_loop              ;Si es positivo, repetir para el siguiente valor
+     883   00:81B4                                             
+     884   00:81B4  1F                                          rra                             ;Comprobar bit 0 (rotando a la derecha, el valor sale en carry)
+     885   00:81B5  21 20 80                                    ld      hl, COMPRESS_TABLE+32   ;En principio la segunda
+     886   00:81B8  38 E1                                       jr      c, PT_next5bits         ;Si salió el bit 1, es que teníamos $FF -> ir a leer el valor de la segunda tabla
+     887   00:81BA  21 40 80                                    ld      hl, COMPRESS_TABLE+64   ;Si salió el 0, pues usamos la tercera
+     888   00:81BD  18 DC                                       jr      PT_next5bits            ;Ir a leer el valor de la tercera tabla
+     889   00:81BF                      
+     890   00:81BF                      ; ============================================================================================================================
+     891   00:81BF                      
+     892   00:81BF                      ; Y si el byte bajo de la COMPRESS_TABLE no está posicionado entre 192 y 223, se puede ahorrar otro byte en la penúltima línea,
+     893   00:81BF                      ;     haciendo ld l, (COMPRESS_TABLE+64)%256... De hecho, se podría ahorrar otro más si dicho byte bajo está entre 0 y 160, ya
+     894   00:81BF                      ;     que el valor de H no variaría.
+     895   00:81BF                      
+     896   00:81BF  00 (15937)          	ds	#c000-$
      897   00:C000                      ;;;PAGE7 END
      898   00:C000                      
      899   00:C000                      ;;;PAGE8
@@ -9458,7 +9252,7 @@ Errors: 0
       46.  00:8028                      
       47.  00:8028  03                      db  SCRIPT_INDEX_3_CHANGE_ROOM
       48.  00:8029                          ;dw  TRIGGER_ON_ACTOR_2D_COORDS
-      49.  00:8029  42 60               	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+      49.  00:8029  5B 60               	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
       50.  00:802B                          ;dw  player
       51.  00:802B  A0 01 30 08             db	 10*16,0*16+1, 3*16,8
       52.  00:802F                      	;db  11*16 +8, 0*16 +1;+8     
@@ -9470,7 +9264,7 @@ Errors: 0
       58.  00:8044                      TRIGGER_LIST_ROOM_1:
       59.  00:8044  03                      db  SCRIPT_INDEX_3_CHANGE_ROOM
       60.  00:8045                          ;dw  TRIGGER_ON_ACTOR_2D_COORDS
-      61.  00:8045  42 60               	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+      61.  00:8045  5B 60               	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
       62.  00:8047                          ;dw  player
       63.  00:8047  B0 F4 30 08         	db	 11*16,15*16+4, 3*16,8
       64.  00:804B                          ;db  12*16 +8, 16*16 -1
@@ -10307,37 +10101,38 @@ Errors: 0
 00:00005ADC   hook_script_thread.loop
 00:00005B08   hook_script_thread.skip
 00:00005B10   run_thread
-00:00005B20   CM08_WAIT_UNTIL_USE_PRESSED
-00:00005B2E   CME0_YIELD
-00:00005B48   CME1_KILLTHREAD
-00:00005B4F   CME2_START_THREAD
-00:00005B55   CME2_START_THREAD.loop
-00:00005B5D   CME2_START_THREAD.next_entry
-00:00005B63   start_pending_threads
-00:00005B66   start_pending_threads.loop
-00:00005B76   SEARCH_FLAG
-00:00005B81   SEARCH_LOCAL_BYTE
-00:00005B8E   CM01_SPAWN_ACTOR
-00:00005B9E   CM02_SET_ACTOR_SPEED
-00:00005BAE   CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT
-00:00005BBE   CM04_SET_ACTOR_VALUE
-00:00005BCE   CM05_ACTOR_SAYS
-00:00005BE6   CM06_CHANGE_ROOM
-00:00005C08   CM06_CHANGE_ROOM.up_to_down
-00:00005C10   CM07_KILL_ACTOR
-00:00005C20   CM0A_SETFLAG
-00:00005C2A   CM0B_SET_LOCAL_BYTE
-00:00005C38   CMEA_IF_FLAG_EQ
-00:00005C40   CMEB_IF_FLAG_NOTEQ
-00:00005C48   CMEC_IF_LOCAL_BYTE_EQ
-00:00005C50   CMED_IF_LOCAL_BYTE_NOTEQ
-00:00005C58   CMF4_DO_LOOP
-00:00005C59   LOOP_LOOP
-00:00005C6A   CMF5_GOTO
+00:00005B26   CM08_WAIT_UNTIL_USE_PRESSED
+00:00005B35   CME0_YIELD
+00:00005B4F   CME1_KILLTHREAD
+00:00005B56   CME2_START_THREAD
+00:00005B5C   CME2_START_THREAD.loop
+00:00005B64   CME2_START_THREAD.next_entry
+00:00005B6A   start_pending_threads
+00:00005B6D   start_pending_threads.loop
+00:00005B7D   SEARCH_FLAG
+00:00005B88   SEARCH_LOCAL_BYTE
+00:00005B95   CM01_SPAWN_ACTOR
+00:00005BA5   CM02_SET_ACTOR_SPEED
+00:00005BB5   CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT
+00:00005BC5   CM04_SET_ACTOR_VALUE
+00:00005BD5   CM05_ACTOR_SAYS
+00:00005BE7   CM06_CHANGE_ROOM
+00:00005C09   CM06_CHANGE_ROOM.up_to_down
+00:00005C11   CM07_KILL_ACTOR
+00:00005C21   CM09_CLEAN_PANEL
+00:00005C2A   CM0A_SETFLAG
+00:00005C34   CM0B_SET_LOCAL_BYTE
+00:00005C42   CMEA_IF_FLAG_EQ
+00:00005C4A   CMEB_IF_FLAG_NOTEQ
+00:00005C52   CMEC_IF_LOCAL_BYTE_EQ
+00:00005C5A   CMED_IF_LOCAL_BYTE_NOTEQ
+00:00005C62   CMF4_DO_LOOP
+00:00005C63   LOOP_LOOP
+00:00005C74   CMF5_GOTO
 00:0000FFFF   NO_IMPLEMENTED
-00:00005C76   PARAMETERS
-00:00005D6C   COMMAND_TABLE
-00:00005F58   SCRIPT_TABLE
+00:00005C80   PARAMETERS
+00:00005D76   COMMAND_TABLE
+00:00005F62   SCRIPT_TABLE
 00:00000000   SCRIPT_INDEX_0_INIT_GAME_GLOBAL_FLAG_VALUES
 00:00000001   SCRIPT_INDEX_1_ACTOR_ACTION_PERMIT
 00:00000002   SCRIPT_INDEX_2_ACTOR_ACTION_SCRIB
@@ -10355,15 +10150,16 @@ Errors: 0
 00:00000003   TEXT_3_SOLDIER_INSTRUCTIONS
 00:00000004   TEXT_4_SOLDIER_INSTRUCTIONS_2
 00:00000005   TEXT_5_PERMIT_FOUND
-00:00005F6A   SCRIPT_0_INIT_GAME_GLOBAL_FLAG_VALUES
-00:00005F71   SCRIPT_1_ACTOR_ACTION_PERMIT
-00:00005F7E   SCRIPT_2_ACTOR_ACTION_SCRIB
-00:00005F99   SCRIPT_3_CHANGE_ROOM
-00:00005FA4   SCRIPT_4_ROOM_0
-00:00005FA9   SCRIPT_5_ENTER_ROOM_0
-00:00005FB4   SCRIPT_6_ROMAN_QUEUER_SPAWNER
-00:00005FC0   SCRIPT_7_ACTOR_ACTION_ROMAN_QUEUER
-00:00005FC8   SCRIPT_8_ACTOR_ACTION_ROMAN_SOLDIER
+00:00000006   TEXT_6_YOU_CANNOT_ACCESS_NEXT_ROOM
+00:00005F74   SCRIPT_0_INIT_GAME_GLOBAL_FLAG_VALUES
+00:00005F7B   SCRIPT_1_ACTOR_ACTION_PERMIT
+00:00005F88   SCRIPT_2_ACTOR_ACTION_SCRIB
+00:00005FA9   SCRIPT_3_CHANGE_ROOM
+00:00005FB4   SCRIPT_4_ROOM_0
+00:00005FB9   SCRIPT_5_ENTER_ROOM_0
+00:00005FC4   SCRIPT_6_ROMAN_QUEUER_SPAWNER
+00:00005FD0   SCRIPT_7_ACTOR_ACTION_ROMAN_QUEUER
+00:00005FDA   SCRIPT_8_ACTOR_ACTION_ROMAN_SOLDIER
 00:00000001   SPAWN_ACTOR
 00:00000002 X SET_ACTOR_SPEED
 00:00000003 X ASSIGN_EXISTING_ACTOR_TO_SLOT
@@ -10371,7 +10167,8 @@ Errors: 0
 00:00000005   ACTOR_SAYS
 00:00000006   CHANGE_ROOM
 00:00000007   KILL_ACTOR
-00:00000008 X WAIT_UNTIL_USE_PRESSED
+00:00000008   WAIT_UNTIL_USE_PRESSED
+00:00000009   CLEAN_PANEL
 00:0000000A   SETFLAG
 00:0000000B X SET_LOCAL_BYTE
 00:000000EA   IF_FLAG_EQ
@@ -10387,37 +10184,37 @@ Errors: 0
 00:000000FD   BREAKPOINT
 00:000000FE   END_IF
 00:000000FF   END_SCRIPT
-00:00005FD0   init_trigger_list
-00:00005FD9   process_triggers_list
-00:00005FE2   process_triggers_list.loop
-00:00005FFC   process_triggers_list.next
-00:00006001   process_triggers_list.process_trigger
-00:0000600E   process_triggers_list.ret_address
-00:00006011 X TRIGGER_ON_CONTROLLER_PRESSED
-00:00006018 X TRIGGER_ON_ACTORS_COLISION
-00:00006019 X TRIGGER_ON_ACTOR_2D_COORDS
-00:0000602B   TRIGGER_ON_ACTOR_2D_COORDS.checkDistY
-00:00006039   TRIGGER_ON_ACTOR_2D_COORDS.checkDistX
-00:00006040   TRIGGER_ON_ACTOR_2D_COORDS.no_collision
-00:00006042   TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
-00:0000606C   TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE.false
-00:00006070   extract_text_index
-00:0000608C   PRINTSTR_FORMAT
-00:000060A1   PSTR_FORMAT_LOOP0
-00:000060B5   PSTR_FORMAT_HOOK0
-00:000060CC   PSTR_FORMAT_HOOK0.end
-00:000060CD   NEWLINE
-00:000060D6   NL_LIMIT
-00:000060D8 X NL_HOOK
-00:000060DF   PRINTSTR
-00:000060F5   SET_ATTR
-00:000060FD   CODE_NEWLINE
-00:00006105   PRINTCHR
-00:00006131   PRINTCHR.second_row
-00:0000613C   PRINTCHR.third_row
-00:00006141   PRINTCHR.cont
-00:00006160   floorIso2VRAMMap
-00:00006194   palette_file
+00:00005FE9   init_trigger_list
+00:00005FF2   process_triggers_list
+00:00005FFB   process_triggers_list.loop
+00:00006015   process_triggers_list.next
+00:0000601A   process_triggers_list.process_trigger
+00:00006027   process_triggers_list.ret_address
+00:0000602A X TRIGGER_ON_CONTROLLER_PRESSED
+00:00006031 X TRIGGER_ON_ACTORS_COLISION
+00:00006032 X TRIGGER_ON_ACTOR_2D_COORDS
+00:00006044   TRIGGER_ON_ACTOR_2D_COORDS.checkDistY
+00:00006052   TRIGGER_ON_ACTOR_2D_COORDS.checkDistX
+00:00006059   TRIGGER_ON_ACTOR_2D_COORDS.no_collision
+00:0000605B   TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
+00:00006085   TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE.false
+00:00006089   extract_text_index
+00:000060A5   PRINTSTR_FORMAT
+00:000060BA   PSTR_FORMAT_LOOP0
+00:000060CE   PSTR_FORMAT_HOOK0
+00:000060E5   PSTR_FORMAT_HOOK0.end
+00:000060E6   NEWLINE
+00:000060EF   NL_LIMIT
+00:000060F1 X NL_HOOK
+00:000060F8   PRINTSTR
+00:0000610E   SET_ATTR
+00:00006116   CODE_NEWLINE
+00:0000611E   PRINTCHR
+00:0000614A   PRINTCHR.second_row
+00:00006155   PRINTCHR.third_row
+00:0000615A   PRINTCHR.cont
+00:00006179   floorIso2VRAMMap
+00:000061AD   palette_file
 00:00009E00   panel0_end
 00:00008000   memory_initial_values
 00:0000AD4C X memory_initial_values_end
@@ -10429,17 +10226,18 @@ Errors: 0
 00:0000A200 X rom_floor_2Dmap_end
 00:00008000   COMPRESS_TABLE
 00:00008060   test_text.txt_INDEX
-00:0000806C   test_text.txt000
-00:000080A2   test_text.txt001
-00:000080DB   test_text.txt002
-00:0000810A   test_text.txt003
-00:0000812B   test_text.txt004
-00:00008143   test_text.txt005
-00:00008160   PENTEXT
-00:00008166   PT_loop
-00:0000816A   PT_next5bits
-00:0000816E   PT_getnewbit
-00:00008176   PT_nogetnewbyte
+00:0000806E   test_text.txt000
+00:000080A7   test_text.txt001
+00:000080E2   test_text.txt002
+00:00008119   test_text.txt003
+00:00008139   test_text.txt004
+00:00008151   test_text.txt005
+00:00008173   test_text.txt006
+00:00008191   PENTEXT
+00:00008197   PT_loop
+00:0000819B   PT_next5bits
+00:0000819F   PT_getnewbit
+00:000081A7   PT_nogetnewbyte
 00:00008000 X font
 00:0000B000   font_end
 00:00008000   CM01_SPAWN_ACTOR_FARCALL

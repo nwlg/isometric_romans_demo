@@ -327,11 +327,19 @@ run_thread:
 
 
 
+;**************** I don't really like this TODO: review it. It's not good modifying controller input
+1:
+		res		5,a						;clean action button pressed
+		ld		(control_status),a
+		ret
+
+
 ;no params (you can destroy a)
 CM08_WAIT_UNTIL_USE_PRESSED:
 		ld		a,(control_status)
 		bit		5,a						;'use' control pressed?
-		ret		nz						;continue with the script if pressed
+		jr		nz,1b						;continue with the script if pressed
+		;**************** I don't really like last line!!!
 		;not pressed... peform YIELD on yoursef (must come back to same command later)	
 		;hl holds STP, current STP is WAIT_UNTIL_USE_PRESSED + 2
 		pop		af						;remove from stack my own  ret 
@@ -586,9 +594,8 @@ CM05_ACTOR_SAYS:
 
 		push	hl
 		;clean dashboard area
-		ld		hl,vram_panel_clean_210x49_block
-		ld		de,#1111			;4 pixels !!
-		call	G9kDrawFilledBox	
+		call	CM09_CLEAN_PANEL
+		
 		;draw portrait
 
 		pop		hl
@@ -642,6 +649,13 @@ CM07_KILL_ACTOR:
 		SetASCII16Bank2 1
 		ret
 
+
+
+CM09_CLEAN_PANEL:
+		;clean dashboard area
+		ld		hl,vram_panel_clean_210x49_block
+		ld		de,#1111			;4 pixels !!
+		jp		G9kDrawFilledBox	
 
 
 /*
@@ -890,7 +904,7 @@ PARAMETERS:
 COMMAND_TABLE:
 
 	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT, CM04_SET_ACTOR_VALUE
-	dw	CM05_ACTOR_SAYS, CM06_CHANGE_ROOM, CM07_KILL_ACTOR, CM08_WAIT_UNTIL_USE_PRESSED, NO_IMPLEMENTED
+	dw	CM05_ACTOR_SAYS, CM06_CHANGE_ROOM, CM07_KILL_ACTOR, CM08_WAIT_UNTIL_USE_PRESSED, CM09_CLEAN_PANEL
 	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	ds	(#E0-20)*2, #FF
 ;from #E0
@@ -945,7 +959,7 @@ TEXT_2_SCRIB_ALREADY_ALLOWS_NEXT_ROOM			equ		2
 TEXT_3_SOLDIER_INSTRUCTIONS						equ		3
 TEXT_4_SOLDIER_INSTRUCTIONS_2					equ		4
 TEXT_5_PERMIT_FOUND								equ		5
-
+TEXT_6_YOU_CANNOT_ACCESS_NEXT_ROOM				equ		6
 
 
 SCRIPT_0_INIT_GAME_GLOBAL_FLAG_VALUES:
@@ -969,17 +983,17 @@ SCRIPT_1_ACTOR_ACTION_PERMIT:
 SCRIPT_2_ACTOR_ACTION_SCRIB:
 ;not permit yet
 	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #00
-	db		ACTOR_SAYS, #00, TEXT_0_SCRIB_ASKS_PERMIT
+	db		ACTOR_SAYS, #00, TEXT_0_SCRIB_ASKS_PERMIT, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
 	db		KILLTHREAD	
 	db	END_IF
 ;permit taken and scrib agreed
 	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #01
-	db		ACTOR_SAYS, #00, TEXT_2_SCRIB_ALREADY_ALLOWS_NEXT_ROOM
+	db		ACTOR_SAYS, #00, TEXT_2_SCRIB_ALREADY_ALLOWS_NEXT_ROOM, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
 	db		KILLTHREAD
 	db	END_IF
 ;permit taken so you may pass	
 	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #01
-	db		ACTOR_SAYS, #00, TEXT_1_SCRIB_ALLOWS_NEXT_ROOM
+	db		ACTOR_SAYS, #00, TEXT_1_SCRIB_ALLOWS_NEXT_ROOM, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
 	db		SETFLAG, FLAG1_SCRIB_AGREED, #01		;flag1 = 1
 	db	END_IF
 	db	KILLTHREAD
@@ -1024,249 +1038,23 @@ SCRIPT_6_ROMAN_QUEUER_SPAWNER:
 
 SCRIPT_7_ACTOR_ACTION_ROMAN_QUEUER:
 	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #00
-	db		ACTOR_SAYS, #00, TEXT_4_SOLDIER_INSTRUCTIONS_2
+	db		ACTOR_SAYS, #00, TEXT_4_SOLDIER_INSTRUCTIONS_2, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
 	db	END_IF
 	db	KILLTHREAD
 
 
 SCRIPT_8_ACTOR_ACTION_ROMAN_SOLDIER:
 	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #00
-	db		ACTOR_SAYS, #00, TEXT_3_SOLDIER_INSTRUCTIONS
+	db		ACTOR_SAYS, #00, TEXT_3_SOLDIER_INSTRUCTIONS, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
+	db		ACTOR_SAYS, #00, TEXT_6_YOU_CANNOT_ACCESS_NEXT_ROOM, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
 	db	END_IF
 	db	KILLTHREAD
 
 
 
-/*
-SCRIPT_0_ADD_BASIC_ENEMY:	 
-	db	SET_LOCAL_BYTE,#00, #01
-	db	DO_LOOP, 100
-	db		IF_LOCAL_BYTE_EQ, #00, #01
-	db			SET_LOCAL_BYTE,#01, #02
-	db			YIELD
-	db		END_IF
-	db	END_LOOP
-	db	KILLTHREAD
-
-SCRIPT_0_ADD_BASIC_ENEMY:	 
-	db	SPAWN_ACTOR, ENEMY_1_ID, 4*16 -8, 14*16 -8, 0, 0
-SCRIPT_1_ADD_BASIC_ENEMY_LOOP:	
-	db	SET_ACTOR_SPEED, 0
-	dw						#0000, -#0180	;x,y
-	db	DO_LOOP, 30
-	db		YIELD
-	db	END_LOOP
-	db	SET_ACTOR_SPEED,*/
 
 
-/*
-	db		YIELD
-	db	END_LOOP
-	db	SET_ACTOR_SPEED, 0
-	dw						#0000, #0180	;x,y
-	db	DO_LOOP, 30
-	db		YIELD
-	db	END_LOOP
-	db	SET_ACTOR_SPEED, 0
-	dw						-#0180, #0000	;x,y
-	db	DO_LOOP, 30
-	db		YIELD
-	db	END_LOOP
-	db	GOTO_SCRIPT, #01 ;SCRIPT_1_ADD_BASIC_ENEMY_LOOP
-
-
-SCRIPT_0_ADD_BASIC_ENEMY:	 
-	db	ASSIGN_EXISTING_ACTOR_TO_SLOT, #0, #0
-	db	SET_ACTOR_VALUE, #0, ACTOR.ControlFlags	, #10
-	db	SET_ACTOR_VALUE, #0, ACTOR.Moving		, #01
-SCRIPT_1_ADD_BASIC_ENEMY_LOOP:	
-	db	SET_ACTOR_SPEED, 0
-	dw						#0000, -#0180	;x,y
-	db	DO_LOOP, 30
-	db		YIELD
-	db	END_LOOP
-	db	SET_ACTOR_SPEED, 0
-	dw						#0180, #0000	;x,y
-	db	DO_LOOP, 30
-	db		YIELD
-	db	END_LOOP
-	db	SET_ACTOR_SPEED, 0
-	dw						#0000, #0180	;x,y
-	db	DO_LOOP, 30
-	db		YIELD
-	db	END_LOOP
-	db	SET_ACTOR_SPEED, 0
-	dw						-#0180, #0000	;x,y
-	db	DO_LOOP, 30
-	db		YIELD
-	db	END_LOOP
-	db	GOTO_SCRIPT, #01 ;SCRIPT_1_ADD_BASIC_ENEMY_LOOP
-
-
-
-SCRIPT_2_NPC_TALKS:
-	db	SETFLAG, #00, #01		;flag0 = 1 => don't spawn me anymore
-	db	ACTOR_SAYS, #00, #06
-	db	KILLTHREAD
-
-
-
-SCRIPT_3_CHANGE_ROOM:
-	db	CHANGE_ROOM
-	db	KILLTHREAD
-
-
-
-SCRIPT_4_SHOW_OR_NOT_NPC:
-	;db	IF_FLAG_EQ, #00, #00
-	;db		SPAWN_ACTOR, NPC_1_ID, 4*16 -8, 14*16 -8, 0, 0
-	;db	END_IF
-	;db	KILLTHREAD
-
-SCRIPT_5_INIT_GAME_VALUES:
-	db	SETFLAG, #00, #00		;flag0 = 0
-	db	KILLTHREAD
-
-
-SCRIPT_6_ROMAN_QUEUER_SPAWNER:
-	db	SPAWN_ACTOR, ROMAN_QUEUER_ID, 6*16, 16*16-1, 0, 1 
-	db	DO_LOOP, 120
-	db		YIELD
-	db	END_LOOP
-	db	GOTO_SCRIPT, SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER
-
-
-
-SCRIPT_7_ROOM_0:
-	db	START_THREAD, SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER
-	db	START_THREAD, SCRIPT_INDEX_4_SHOW_OR_NOT_NPC
-	db	KILLTHREAD
-
-
-
-
-SC00:
-	db	SET_LOCAL_BYTE,#00, #01
-	db	DO_LOOP, 3
-	db		IF_LOCAL_BYTE_EQ, #00, #01
-	db			SET_LOCAL_BYTE,#01, #02
-	db			YIELD
-	db		END_IF
-	db	END_LOOP
-	db	KILLTHREAD
-
-
-SC01:
-	db	SETFLAG, #00, #01
-	db	IF_FLAG_EQ, #00, #01
-	db		IF_FLAG_EQ, #00, #01
-	db			IF_FLAG_EQ, #00, #01
-	db				DO_LOOP, 3
-	db					SETFLAG, #02, #02
-	db				END_LOOP
-	db			END_IF	
-	db			DO_LOOP, 3
-	db				IF_FLAG_EQ, #00, #0FF
-	db					SETFLAG, #02, #02
-	db				END_IF
-	db			END_LOOP
-	db			SETFLAG, #02, #69
-	db		END_IF
-	db	END_IF	
-	db	GOTO_SCRIPT, #02
-	db	KILLTHREAD
-
-
-
-SC02:
-	db	SETFLAG, #00, #32
-	db	KILLTHREAD
-
-
-SC03:
-	db	SETFLAG, #01, #00
-	db	DO_LOOP, 2
-	db		SETFLAG, #01, #01
-	db		YIELD
-	db	END_LOOPGameNewRoom
-	db		YIELD
-	db	END_LOOP
-	db	KILLTHREAD					
-	;db	END_SCRIPT							;not needed if previous
-	
-	
-SC04:
-	db	SETFLAG, #03, #03
-	db	IF_FLAG_EQ, #03, #01
-	db		DO_LOOP, 2
-	db			SETFLAG, #03, #04
-	db			YIELD
-	db		END_LOOP
-	db	END_IF
-	db	KILLTHREAD
-	;db	END_SCRIPT	
-
-
-
-SCRIPT_TABLE:
-	dw SC00, SC01, SC02,OBJECT
-
-
-
-SC00:
-	db	START_THREAD, #01
-	db	START_THREAD, #03
-SC02:
-	db	SET_LOCAL_BYTE,#00, #00
-	db	DO_LOOP, 2
-	db		DO_LOOP, 4
-	db			PRINT_LOCAL_BYTE, #01, #01, #00
-;	db		IF_LOCAL_BYTE_EQ, #00, 10	
-;	db			SET_LOCAL_BYTE,#00, #00
-;	db			YIELD
-;	db		END_IF
-;	db		IF_LOCAL_BYTE_NOTEQ, #00, 10		
-	db			INC_LOCAL_BYTE, #00
-	db			YIELD	
-;	db		END_IF
-	db		END_LOOP
-	db	END_LOOP
-	db	GOTO_SCRIPT, #02
-
-
-
-
-SC01:
-	db	DO_LOOP, (mysentence_end-mysentence)
-	db		PRINT, #05, #05, #00
-	db		ROTATE_
-	db		YIELD
-	db	END_LOOP
-	db	GOTO_SCRIPT, #01
-
-
-SC03:
-	db	DO_LOOP, 5
-	db		HALT_
-	db	END_LOOP
-	db	YIELD
-	db	GOTO_SCRIPT, #03
-
-*/
-
-
-
-
-
-
-/*
-PRINT				EQU	#02		;3 parms
-INC_LOCAL_BYTE		EQU #03		;1 parm
-ROTATE_				EQU	#04		;0 parms
-PRINT_LOCAL_BYTE	EQU	#05		;3 parms
-HALT_				EQU	#06		;0 parm
-*/
-
+; SCRIPT COMMANDS
 SPAWN_ACTOR			EQU	#01			;Spawns new actor
 									;5 parameters: 
 									;		byte - ACTOR_ID, 
@@ -1311,6 +1099,9 @@ KILL_ACTOR			EQU	#07			;Kills enemy setting actors_script_list index
 WAIT_UNTIL_USE_PRESSED	EQU	#08		;Waits until USE control is pressed
 									;if not pressed it yields on itself, if pressed continues
 									;no parameters
+
+CLEAN_PANEL				EQU	#09		;Cleans bottom pannel. No params
+
 
 SETFLAG				EQU	#0A				;Sets flag value (global variable) 2 parameteres: flag number, value
 SET_LOCAL_BYTE		EQU	#0B

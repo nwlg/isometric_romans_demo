@@ -1,0 +1,57 @@
+Manuel de Miguel De Miguel, [16/01/2022 13:06]
+buenos dias
+
+Manuel de Miguel De Miguel, [16/01/2022 13:07]
+Esta es la nueva musica para la demo del ROMANS
+
+Manuel de Miguel De Miguel, [16/01/2022 13:07]
+[ Album ]
+
+Manuel de Miguel De Miguel, [16/01/2022 13:08]
+basicamente, esta partida en 4 chunks, como puede verse en el basename.asm
+
+Manuel de Miguel De Miguel, [16/01/2022 13:08]
+la idea seria algo asi como:
+
+Manuel de Miguel De Miguel, [16/01/2022 13:08]
+pantalla inicial:
+
+Manuel de Miguel De Miguel, [16/01/2022 13:08]
+chunk1 y chunk2, repetidos alternativamente (1,2,1,2,1,2,...)
+
+Manuel de Miguel De Miguel, [16/01/2022 13:09]
+pantalla de las lanzas:
+
+Manuel de Miguel De Miguel, [16/01/2022 13:10]
+chunk1 y chunk3, repetidos alternativamente (1,3,1,3,1,3,...)
+
+Manuel de Miguel De Miguel, [16/01/2022 13:10]
+pantalla final (por ejemplo, cuando el personaje acierte las 3 dianas con el pilum):
+
+Manuel de Miguel De Miguel, [16/01/2022 13:11]
+chunk3 y chunk 4, repetidos alternativamente (3,4,3,4,...)
+
+Manuel de Miguel De Miguel, [16/01/2022 13:11]
+importante:
+
+Manuel de Miguel De Miguel, [16/01/2022 13:13]
+al hacer el cambio de pantalla, la transicion de chunks debe ser 1->3, nunca 2->3
+
+Manuel de Miguel De Miguel, [16/01/2022 13:13]
+ejemplo:
+
+Manuel de Miguel De Miguel, [16/01/2022 13:13]
+si se cambia de pantalla mientras se esta reproduciendo el chunk2, hay que encolar chunk 1 y luego chunk3
+
+Manuel de Miguel De Miguel, [16/01/2022 13:14]
+si se cambia de pantalla mientras se esta reproduciendo el chunk1, se puede encolar directamente el chunk3
+
+Manuel de Miguel De Miguel, [16/01/2022 13:14]
+y al hacer el cambio de pantalla inverso, pues al reves
+
+Manuel de Miguel De Miguel, [16/01/2022 13:18]
+[ File : romans.mwm ]
+este es el mwm por si quereis escucharlo
+
+Manuel de Miguel De Miguel, [16/01/2022 13:20]
+Debería ser bastante ligero, …
