@@ -318,7 +318,6 @@ player_scene_up_2:
 	dw	18, 	31,		 -10,	-30
 
 
-
 player_scene_down_0:
 	dw	ISO_SPRITES_X_BASE + 0, ISO_SPRITES_Y_BASE + 1
 	dw	16, 	31,		-10,	-31

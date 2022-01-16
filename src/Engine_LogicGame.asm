@@ -143,6 +143,8 @@ GameNewRoom:
 		;call    G9kDisplayDisable
 		xor	a
 		ld	[flippageandsethrdwscroll],a
+		cpl	;all 1s
+		ld	[previous_control_status],a
 
 		G9kWriteReg	G9K_INT_ENABLE,00000001b	;disable line ints
 		di

@@ -327,6 +327,24 @@ run_thread:
 
 
 
+;no params (you can destroy a)
+CM08_WAIT_UNTIL_USE_PRESSED:
+		ld		a,(control_status)
+		bit		5,a						;'use' control pressed?
+		ret		nz						;continue with the script if pressed
+		;not pressed... peform YIELD on yoursef (must come back to same command later)	
+		;hl holds STP, current STP is WAIT_UNTIL_USE_PRESSED + 2
+		pop		af						;remove from stack my own  ret 
+		pop		af						;remove from stack RUNSCRIPT_RET
+
+		dec		hl
+		dec		hl						;STP go back 2 positions
+		;carry on using yield code
+		ld		de,RUNSCRIPT_RUN
+		push	de						;run this again on next yield loop
+
+
+
 ;beware of:
 ; hl must hold current STP
 ; ix thread status
@@ -872,7 +890,7 @@ PARAMETERS:
 COMMAND_TABLE:
 
 	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT, CM04_SET_ACTOR_VALUE
-	dw	CM05_ACTOR_SAYS, CM06_CHANGE_ROOM, CM07_KILL_ACTOR, NO_IMPLEMENTED, NO_IMPLEMENTED
+	dw	CM05_ACTOR_SAYS, CM06_CHANGE_ROOM, CM07_KILL_ACTOR, CM08_WAIT_UNTIL_USE_PRESSED, NO_IMPLEMENTED
 	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	ds	(#E0-20)*2, #FF
 ;from #E0
@@ -986,6 +1004,8 @@ SCRIPT_4_ROOM_0:
 
 
 SCRIPT_5_ENTER_ROOM_0:
+	;db	WAIT_UNTIL_USE_PRESSED
+	;db	ACTOR_SAYS, #00, TEXT_5_PERMIT_FOUND
 ;show permit if not taken yet
 	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #00
 	db		SPAWN_ACTOR, ITEM_PERMIT_ID, 1*16-6, 15*16+10, 0, 0  ;actors_script_list index 0
@@ -1288,7 +1308,9 @@ KILL_ACTOR			EQU	#07			;Kills enemy setting actors_script_list index
 									;1 parameter
 									;		1 byte- actors_script_list index to find actor to be killed
 
-
+WAIT_UNTIL_USE_PRESSED	EQU	#08		;Waits until USE control is pressed
+									;if not pressed it yields on itself, if pressed continues
+									;no parameters
 
 SETFLAG				EQU	#0A				;Sets flag value (global variable) 2 parameteres: flag number, value
 SET_LOCAL_BYTE		EQU	#0B

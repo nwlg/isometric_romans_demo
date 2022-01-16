@@ -367,11 +367,40 @@ AnimNFramesActor:                                           ; ...
 
 
 
+/*
+c current
+p previous
 
+pc
+00	0	
+01	1				not p and c
+10	0
+11	0
+
+1s2TRLDU
+00101010 and 11110000 = 00110000   c
+						01010000   p  
+						10101111   not p
+						00100000   not p and c
+*/
 
 UpdateControls:
         call    update_controllers_status
-        ld      (control_status),a
+		ld		b,a
+		and		11110000b			;we care just on triggers, no directions
+		ld		d,a					;save for previous_control_status
+        ;A current control status
+		ld		hl,previous_control_status	;already CPL applied
+		and		(hl)
+		ld		c,a					;save to mix/OR with direcctions
+		ld		a,b
+		and		00001111b			;get just directions
+		or		c
+		ld      (control_status),a
+
+		ld		a,d					;save previous_control_status CPL applied
+		cpl		
+		ld		(hl),a
         ret
 
 

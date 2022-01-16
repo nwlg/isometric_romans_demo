@@ -22,6 +22,7 @@ waitCounter                 db	0  ; generic wait counter
 NumberOfFramesPerLoop		db	0
 
 control_status				db	0
+previous_control_status		db	0
 
 writing_on_queue			db	0
 
