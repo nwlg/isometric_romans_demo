@@ -240,6 +240,16 @@ RunEnemyLogic:
 		;common tasks
 		inc     (ix+ACTOR.ANIM_CNT)
 
+		;if conversation, check if update logic/movement
+		ld		a,(conversation_on)
+		or		a
+		jr		z,1f		;no conversation -> carry on
+		;ongoing conversation
+		bit		1,[ix + ACTOR.ControlFlags]	;1 update logic if conversation?
+		jr.		z, 2f 	;Z means no active, so don't update logic
+
+
+1:
 		;if ScriptControlled, don't run its logic
 		bit		4,(ix+ACTOR.ControlFlags)			;what a nice instruction!
 		jp		nz,.after_update_enemy_particular_logic		;do script engine stuff straight away if ScriptControlled
@@ -254,7 +264,15 @@ RunEnemyLogic:
 .after_update_enemy_particular_logic:
 		bit		3,[ix + ACTOR.ControlFlags]	; Human controlled? NZ-> yes
 		call	z,MoveActor					; TODO: next code is MoveActor. Remove this jp
-
+2:
+		;check if animate on conversation
+		ld		a,(conversation_on)
+		or		a
+		jr		z,1f		;no conversation -> carry on
+		;ongoing conversation
+		bit		0,[ix + ACTOR.ControlFlags]	;0 animate if conversation?
+		ret		z
+1:
 		ld		l,(ix+ACTOR.update_scenes_ptr+0)
 		ld		h,(ix+ACTOR.update_scenes_ptr+1)		
 

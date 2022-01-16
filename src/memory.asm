@@ -23,6 +23,7 @@ NumberOfFramesPerLoop		db	0
 
 control_status				db	0
 previous_control_status		db	0
+conversation_on				db	0	;0 no conversation   1 convesation is on going
 
 writing_on_queue			db	0
 
@@ -160,6 +161,10 @@ FLAG3		db	0
 
 FLAGS_END:
 
+
+current_thread_running		db		0			;from 0 to 3
+threads_flags				db		00001111b	;indicates if bit N-> thread N is freezable on conversation
+												;bit on means is freezable
 
 THREADS_0:	ds THREAD_RECORD
 THREADS_1:	ds THREAD_RECORD

@@ -80,8 +80,8 @@ ActorSetupInfoTable:
 	db	#ff								;usable_script_table_index
 	db	#ff								;not in use
 
-;NPC_1_ID
-	db	0, #FF, 00100100b, SCENE_NPC_DOWN_0
+;NPC_1_ID ;this is actually the scrib!
+	db	0, #FF, 00100101b, SCENE_NPC_DOWN_0
 	dw	LogicNpc_1
 	dw	EnemyRegularKill
 	dw	ShotCollisionRegular
@@ -104,7 +104,7 @@ ActorSetupInfoTable:
 
 
 ;ROMAN_SOLDIER_ID
-	db	0, #FF, 00100100b, SCENE_SOLDIER_DOWN_0
+	db	0, #FF, 00100101b, SCENE_SOLDIER_DOWN_0
 	dw	LogicRomanSoldier
 	dw	EnemyRegularKill
 	dw	ShotCollisionRegular

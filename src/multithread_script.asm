@@ -217,12 +217,26 @@ SKIP_THIS_IF_:
 round_robin_threads:
 		ld		b,4						;number of threads
 		ld		ix,THREADS_0			;first thread
+		ld		a,[threads_flags]
+		ld		c,a						;C will contain freezable bit (check bit0 and rotate)
 .loop:
+		ld		a,4
+		sub		b						;from 0-3
+		ld		[current_thread_running],a	;current running thread (0-3)
+
 
 		ld		a,[ix]
 		or		[ix+1]
 		jr.		z,.skip
 
+		ld		a,[conversation_on]
+		or		a
+		jr		z,1f				;if not conversation, skip next stuff
+		;there is conversation, so check if freezable
+		bit		0,c					;check bit from threads_flags if freezable
+		jr.     nz,.skip			;if bit set to 1, it's freezable, so skip it
+
+1:
 		xor		a
 		ld		[thread_finished],a
 		
@@ -247,6 +261,7 @@ round_robin_threads:
 		ld		[ix+1],a		;clean thread
 		
 .skip:
+		rrc		c				;get ready next bit (it will be checked on bit 0)
 		ld		de,THREAD_TOTAL_SIZE		
 		add		ix,de
 		djnz	.loop
@@ -261,11 +276,13 @@ round_robin_threads:
 
 		
 
-
-
 ;c - script number
 hook_script_thread:
 		;first look for a empty thread
+		exx
+		ld		c,00000001b		;first bit . It will be rotated per thread
+		exx
+
 		ld		ix,THREADS_0	;first thread
 		ld		b,4				;number of threads
 .loop:
@@ -273,8 +290,12 @@ hook_script_thread:
 		or		[ix+1]
 		jr.		nz,.skip		;ready if first two bytes are 00
 		
-		
-		
+		exx
+		ld		a,[threads_flags]
+		or		c
+		ld		[threads_flags],a		;set bit to freezable thread by default
+		exx
+
 		ld 		hl, SCRIPT_TABLE
 		ld 		a, c
 		call 	GET_WORD_TABLE
@@ -297,6 +318,9 @@ hook_script_thread:
 		
 		
 .skip:
+		exx
+		rlc	c	;move bit <<1
+		exx
 		ld		de,THREAD_TOTAL_SIZE
 		add		ix,de
 		djnz	.loop
@@ -658,6 +682,53 @@ CM09_CLEAN_PANEL:
 		jp		G9kDrawFilledBox	
 
 
+
+
+CM14_CONVERSATION_ON:
+		ld		a,1
+		ld		[conversation_on],a
+		ld		d,11111110b		;we will remove one bit
+		call	common_thread_flags_alteration
+		and		b
+		ld		[threads_flags],a
+		ret
+
+
+CM15_CONVERSATION_OFF:
+		xor		a
+		ld		[conversation_on],a
+
+		ld		a,00000001b		;we will remove one bit
+		call	common_thread_flags_alteration
+		and		b
+		ld		[threads_flags],a
+		ret
+
+
+
+;d - mask 11111110b or 00000001b
+common_thread_flags_alteration:
+		ld		a,[current_thread_running]
+		ld		b,a
+		or		a
+		ld		a,11111110b		;we will remove one bit
+		jr		z,1f
+.loop:
+		rlca	
+		djnz	.loop
+1:
+		ld		b,a
+		ld		a,[threads_flags]
+		ret
+
+
+
+
+
+
+
+
+
 /*
 
 ;a- X, [hl] - y, [hl+1] - text number
@@ -892,7 +963,8 @@ NO_IMPLEMENTED	equ	#FFFF
 PARAMETERS:
 	db 	1, 6, 6, 3, 4, 3, 1, 2, 1, 1
 	db 	3, 3, 1, 1, 1, 1, 1, 1, 1, 1
-	ds	(#E0-20), 1
+	db	1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+	ds	(#E0-30), 1
 	db	1, 1, 2, 1, 1, 1, 1, 1, 1, 1
 	db	3, 3, 3, 3, 1, 1, 1, 1, 1, 1
 	db	2, 2
@@ -906,7 +978,8 @@ COMMAND_TABLE:
 	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT, CM04_SET_ACTOR_VALUE
 	dw	CM05_ACTOR_SAYS, CM06_CHANGE_ROOM, CM07_KILL_ACTOR, CM08_WAIT_UNTIL_USE_PRESSED, CM09_CLEAN_PANEL
 	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
-	ds	(#E0-20)*2, #FF
+	dw	CM14_CONVERSATION_ON, CM15_CONVERSATION_OFF, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED	
+	ds	(#E0-30)*2, #FF
 ;from #E0
 	dw	CME0_YIELD, CME1_KILLTHREAD, CME2_START_THREAD,  NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
     dw	CMEA_IF_FLAG_EQ, CMEB_IF_FLAG_NOTEQ,  CMEC_IF_LOCAL_BYTE_EQ,  CMED_IF_LOCAL_BYTE_NOTEQ,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED
@@ -1045,8 +1118,10 @@ SCRIPT_7_ACTOR_ACTION_ROMAN_QUEUER:
 
 SCRIPT_8_ACTOR_ACTION_ROMAN_SOLDIER:
 	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #00
+	db		CONVERSATION_ON
 	db		ACTOR_SAYS, #00, TEXT_3_SOLDIER_INSTRUCTIONS, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
 	db		ACTOR_SAYS, #00, TEXT_6_YOU_CANNOT_ACCESS_NEXT_ROOM, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
+	db		CONVERSATION_OFF
 	db	END_IF
 	db	KILLTHREAD
 
@@ -1103,8 +1178,21 @@ WAIT_UNTIL_USE_PRESSED	EQU	#08		;Waits until USE control is pressed
 CLEAN_PANEL				EQU	#09		;Cleans bottom pannel. No params
 
 
-SETFLAG				EQU	#0A				;Sets flag value (global variable) 2 parameteres: flag number, value
+SETFLAG				EQU	#0A			;Sets flag value (global variable) 2 parameteres: flag number, value
 SET_LOCAL_BYTE		EQU	#0B
+
+
+
+
+CONVERSATION_ON		EQU	#14			;Conversation mode on. No parameters
+CONVERSATION_OFF	EQU	#15			;Conversation mode off. No parameters
+
+
+
+
+
+
+
 
 
 IF_FLAG_EQ		EQU	#EA				;If flag number 	equas to value. 2 parameters: flag number, value

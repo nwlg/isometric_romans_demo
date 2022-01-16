@@ -28,6 +28,8 @@ ControlFlags							byte		;b7:killing this actor(0no,1yes), (if it's dying)
 													;b4 = Script_controlled, 0 not, 1 yes
 													;b3 = Player controlled, 0 not, 1 yes
 													;b2 = Usable, 0 not, 1 yes (must be collisionable b5=1)
+													;b1 = Update on conversation on, 0 no 1 yes
+													;b0 = Animate on conversation on, 0 no 1 yes
 										;ControlFlags
 SpriteId								byte		;from 0 to N
 update_logic_ptr						word
