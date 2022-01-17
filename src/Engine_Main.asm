@@ -902,7 +902,7 @@ update_player_scene:
 .PlayerSceneUp:	
 		ld		hl,#0003
 1:
-		ld		b,7
+		ld		b,3
 		jp		AnimNFramesActor
 
 
@@ -912,9 +912,13 @@ update_player_variables:
 		or		a
 		ret		nz
 
+		;ld		a,(conversation_on)
+		;or		a
+		;ret		nz
+
 		ld		ix,player
 
-		inc     (ix+ACTOR.ANIM_CNT)
+		;inc     (ix+ACTOR.ANIM_CNT)			;RunEnemyLogic does already this
 		ld		(ix+ACTOR.advancing),0		;didn't advance yet
 
 /*
