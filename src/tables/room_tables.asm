@@ -34,7 +34,7 @@ room1:
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Trigger lists
-
+	;1 byte: #ff in use , #00 not in use
    ;1 byte: script number index at SCRIPT_TABLE to be triggered if condition is fullfilled
     ;    #FF means trigger not in use
     ;2 bytes: ptr trigger handler
@@ -43,7 +43,7 @@ TRIGGER_LIST_ROOM_0:
     ;db  #00
     ;dw  TRIGGER_ON_CONTROLLER_PRESSED
     ;db  01000000b,0,0,0       ;'P'
-
+	db	#ff
     db  SCRIPT_INDEX_3_CHANGE_ROOM
     ;dw  TRIGGER_ON_ACTOR_2D_COORDS
 	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
@@ -56,6 +56,7 @@ TRIGGER_LIST_ROOM_0:
 
 
 TRIGGER_LIST_ROOM_1:
+	db	#ff
     db  SCRIPT_INDEX_3_CHANGE_ROOM
     ;dw  TRIGGER_ON_ACTOR_2D_COORDS
 	dw	TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE

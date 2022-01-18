@@ -228,3 +228,97 @@ ROTATE_				EQU	#04		;0 parms
 PRINT_LOCAL_BYTE	EQU	#05		;3 parms
 HALT_				EQU	#06		;0 parm
 */
+
+
+;;;;;;; OLD COMMANDS *********************************
+
+/*
+
+;a- X, [hl] - y, [hl+1] - text number
+CM02_PRINT:
+	ld		d,a
+	ld		e,[hl]
+	inc		hl
+	ld		a,[hl]
+	or		a
+	jr		0f
+;not really in use yet
+0:
+	ld		hl,sentence_0
+	jp		locate_print
+	
+	
+	
+
+	
+;a - var number
+CM03_INC_LOCAL_BYTE:
+	push	ix
+	pop		iy			
+	ld		d,0
+	ld		e,a
+	add		iy,de	
+	inc		[iy+THREAD_RECORD.local_memory_heap]
+	ret
+
+
+
+CM04_ROTATE:
+	jp		rotate_sentence
+	
+
+
+
+;a- X, [hl] - y, [hl+1] - local byte number
+CM05_PRINT_LOCAL_BYTE:
+	ld		d,a
+	ld		e,[hl]
+	inc		hl
+	ld		a,[hl]
+
+	call 	SEARCH_LOCAL_BYTE
+	
+	;a - byte
+	ld		hl,ascii_byte
+	call	bin2txt_dos_cifras
+	
+	ld		hl,ascii_byte
+	jp		locate_print
+
+
+
+
+CM06_HALT:
+	halt
+	ret
+
+
+
+
+
+
+
+
+
+
+;A holds next token already
+; 0 parameters
+CM00:
+	nop
+	
+	halt
+		
+	ret
+	
+	
+	
+	
+;A holds next token already
+; 1 parameter
+CM01:			          
+	;a first parm
+[2]	halt
+
+	ret
+
+*/

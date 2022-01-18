@@ -976,7 +976,10 @@ CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT_FARCALL:
 		ld		bc,player
 		ld		h,0
 		ld		l,a
-[6]		add		hl,hl		;x64
+;TODO: maybe there is a way to make this as a compilation parameter
+;Depends on stuct size		
+;[6]		add		hl,hl		;x64
+[7]		add		hl,hl		;x128
 		add		hl,bc
 		push	hl
 		

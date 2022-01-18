@@ -145,6 +145,7 @@ still_playing_frame		db	#0
 
 ;;;; TRIGGERS STUFF
 ACTUAL_ROOM_TRIGGERS_TABLE	ds MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE,#FF; max 4 triggers, 4 bytes each
+									;1 byte: trigger in use=#ff, not in use #00 .. useful for temporary disconnections
 									;1 byte: script number index at SCRIPT_TABLE
 									;    #FF means trigger not in use
 									;2 bytes: ptr trigger handler

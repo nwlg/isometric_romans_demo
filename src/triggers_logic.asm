@@ -20,8 +20,12 @@ process_triggers_list:
     ld      iy,ACTUAL_ROOM_TRIGGERS_TABLE
 .loop:    
     ld      a,[iy+0]
-    inc     a           ;#FF?
+    inc     a           ;#FF? skip  trigger
+    jr.     nz,.next
+    ld      a,[iy+1]
+    inc     a           ;#FF? skip trigger
     jr.     z,.next
+    dec     a
 
     ;process trigger
     call    .process_trigger
@@ -32,7 +36,7 @@ process_triggers_list:
     push    iy
     push    bc
     push    de
-    ld		c,(iy+0)            ;script number
+    ld		c,(iy+1)            ;script number
 	call	hook_script_thread  ;run script
     pop     de
     pop     bc
@@ -50,8 +54,8 @@ process_triggers_list:
     ld      hl,.ret_address
     push    hl
     ;don't touch iy
-    ld      l,(iy+1)
-    ld      h,(iy+2)
+    ld      l,(iy+2)
+    ld      h,(iy+3)
     jp      (hl)
 .ret_address:
     ;A is true/false return value
@@ -69,7 +73,7 @@ process_triggers_list:
 ;(iy+3) = Controller AND MASTRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE
 TRIGGER_ON_CONTROLLER_PRESSED:
     ld      a,(control_status)
-    and     (iy+3)              ;0-no pressed , != pressed
+    and     (iy+4)              ;0-no pressed , != pressed
     ret
 
 
@@ -83,13 +87,13 @@ TRIGGER_ON_ACTORS_COLISION:
 ;(iy+5)(iy+6) = center x,y
 ;RADIUS!!
 TRIGGER_ON_ACTOR_2D_COORDS:
-    ld      l,(iy+3)
-    ld      h,(iy+4)   
+    ld      l,(iy+4)
+    ld      h,(iy+5)   
     ld      de,ACTOR.Y
     add     hl,de           ;hl pointing at actor Y
 ;Y
     ld      a,(hl)
-    sub     (iy+6)          ;sub Y center
+    sub     (iy+7)          ;sub Y center
     jr      nc, .checkDistY
     neg
 .checkDistY
@@ -98,7 +102,7 @@ TRIGGER_ON_ACTOR_2D_COORDS:
 ;X
 [2] inc     hl              ;hl pointing Actor.X
     ld      a,(hl)
-    sub     (iy+5)          ;sub X center
+    sub     (iy+6)          ;sub X center
     jr      nc, .checkDistX
     neg
 .checkDistX 
@@ -117,18 +121,18 @@ TRIGGER_ON_PLAYER_2D_COORDS_RECTANGLE:
     push    ix
     ld      ix,player
     ;horizontal X
-    ld      a,[iy+3]            ;RectX
+    ld      a,[iy+4]            ;RectX
     cp      [ix+ACTOR.X]        ;Ax
     jr      nc,.false           ;ret if RectX>Ax
-    add     [iy+5]              ;RectX+width
+    add     [iy+6]              ;RectX+width
     cp      [ix+ACTOR.X]        ;Ax
     jr      c,.false            ;ret if RectX+width<Ax    
     
     ;vertical Y
-    ld      a,[iy+4]            ;RectY
+    ld      a,[iy+5]            ;RectY
     cp      [ix+ACTOR.Y]        ;Ay
     jr      nc,.false           ;ret if RectY>Ay
-    add     [iy+6]              ;RectY+height
+    add     [iy+7]              ;RectY+height
     cp      [ix+ACTOR.Y]        ;Ay
     jr      c,.false            ;ret if RectY+width<Ay
 ;.true:

@@ -704,6 +704,23 @@ CM15_CONVERSATION_OFF:
 		ld		[threads_flags],a
 		ret
 
+;a - trigger index number from ACTUAL_ROOM_TRIGGERS_TABLE
+CM16_TRIGGER_ON:
+		call	common_find_trigger
+		ld		(hl),#ff
+		ret
+
+;a - trigger index number from ACTUAL_ROOM_TRIGGERS_TABLE
+CM17_TRIGGER_OFF:
+		call	common_find_trigger
+		ld		(hl),#00
+		ret
+
+common_find_trigger:
+		;TODO: beware of this , depends on TRIGGER_RECORD_SIZE. Make that [2] better
+		ld		hl,ACTUAL_ROOM_TRIGGERS_TABLE
+[2]		rlca	;using this because ACTUAL_ROOM_TRIGGERS_TABLE is small 
+		jp		ADD_HL_2A		;extra a*2 => a*8
 
 
 ;d - mask 11111110b or 00000001b
@@ -720,105 +737,6 @@ common_thread_flags_alteration:
 		ld		b,a
 		ld		a,[threads_flags]
 		ret
-
-
-
-
-
-
-
-
-
-/*
-
-;a- X, [hl] - y, [hl+1] - text number
-CM02_PRINT:
-	ld		d,a
-	ld		e,[hl]
-	inc		hl
-	ld		a,[hl]
-	or		a
-	jr		0f
-;not really in use yet
-0:
-	ld		hl,sentence_0
-	jp		locate_print
-	
-	
-	
-
-	
-;a - var number
-CM03_INC_LOCAL_BYTE:
-	push	ix
-	pop		iy			
-	ld		d,0
-	ld		e,a
-	add		iy,de	
-	inc		[iy+THREAD_RECORD.local_memory_heap]
-	ret
-
-
-
-CM04_ROTATE:
-	jp		rotate_sentence
-	
-
-
-
-;a- X, [hl] - y, [hl+1] - local byte number
-CM05_PRINT_LOCAL_BYTE:
-	ld		d,a
-	ld		e,[hl]
-	inc		hl
-	ld		a,[hl]
-
-	call 	SEARCH_LOCAL_BYTE
-	
-	;a - byte
-	ld		hl,ascii_byte
-	call	bin2txt_dos_cifras
-	
-	ld		hl,ascii_byte
-	jp		locate_print
-
-
-
-
-CM06_HALT:
-	halt
-	ret
-
-
-
-
-
-
-
-
-
-
-;A holds next token already
-; 0 parameters
-CM00:
-	nop
-	
-	halt
-		
-	ret
-	
-	
-	
-	
-;A holds next token already
-; 1 parameter
-CM01:			          
-	;a first parm
-[2]	halt
-
-	ret
-
-*/
 
 
 
@@ -961,9 +879,9 @@ NO_IMPLEMENTED	equ	#FFFF
 
 
 PARAMETERS:
-	db 	1, 6, 6, 3, 4, 3, 1, 2, 1, 1
-	db 	3, 3, 1, 1, 1, 1, 1, 1, 1, 1
-	db	1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+	db 	1, 6, 6, 3, 4, 3, 1, 2, 1, 1	;0 -9
+	db 	3, 3, 1, 1, 1, 1, 1, 1, 1, 1	;A -13
+	db	1, 1, 2, 2, 1, 1, 1, 1, 1, 1	;14-1d
 	ds	(#E0-30), 1
 	db	1, 1, 2, 1, 1, 1, 1, 1, 1, 1
 	db	3, 3, 3, 3, 1, 1, 1, 1, 1, 1
@@ -978,7 +896,7 @@ COMMAND_TABLE:
 	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT, CM04_SET_ACTOR_VALUE
 	dw	CM05_ACTOR_SAYS, CM06_CHANGE_ROOM, CM07_KILL_ACTOR, CM08_WAIT_UNTIL_USE_PRESSED, CM09_CLEAN_PANEL
 	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
-	dw	CM14_CONVERSATION_ON, CM15_CONVERSATION_OFF, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED	
+	dw	CM14_CONVERSATION_ON, CM15_CONVERSATION_OFF, CM16_TRIGGER_ON, CM17_TRIGGER_OFF, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED	
 	ds	(#E0-30)*2, #FF
 ;from #E0
 	dw	CME0_YIELD, CME1_KILLTHREAD, CME2_START_THREAD,  NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
@@ -1003,15 +921,6 @@ SCRIPT_TABLE:	;MAX 255 (0-254)
 	dw	SCRIPT_8_ACTOR_ACTION_ROMAN_SOLDIER
 
 
-
-;SCRIPT_INDEX_0_ADD_BASIC_ENEMY			equ		0
-;SCRIPT_INDEX_1_ADD_BASIC_ENEMY_LOOP		equ		1
-;SCRIPT_INDEX_2_NPC_TALKS				equ		2
-;SCRIPT_INDEX_3_CHANGE_ROOM				equ		3
-;SCRIPT_INDEX_4_SHOW_OR_NOT_NPC			equ		4
-;SCRIPT_INDEX_5_INIT_GAME_VALUES			equ		5
-;SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER		equ		6
-;SCRIPT_INDEX_7_ROOM_0					equ		7
 
 SCRIPT_INDEX_0_INIT_GAME_GLOBAL_FLAG_VALUES		equ		0
 SCRIPT_INDEX_1_ACTOR_ACTION_PERMIT				equ		1
@@ -1049,7 +958,7 @@ SCRIPT_1_ACTOR_ACTION_PERMIT:
 	db		SETFLAG, FLAG0_PERMIT_TAKEN, #01		;flag0 = 1
 	db		ACTOR_SAYS, #00, TEXT_5_PERMIT_FOUND
 	db	END_IF
-	db	KILL_ACTOR, 0	;make object vanishing ;actors_script_list index 0
+	db	KILL_ACTOR, 1	;make object vanishing ;actors_script_list index 1
 	db	KILLTHREAD
 
 
@@ -1078,13 +987,29 @@ SCRIPT_3_CHANGE_ROOM:
 	db		KILLTHREAD
 	db	END_IF
 	db	IF_FLAG_EQ, FLAG1_SCRIB_AGREED, #00
-	;db		;move actor away
-	db		KILLTHREAD
+;move actor away
+	db		CONVERSATION_ON, TRIGGER_OFF, #00	
+	db		ACTOR_SAYS, #00, TEXT_6_YOU_CANNOT_ACCESS_NEXT_ROOM, WAIT_UNTIL_USE_PRESSED, CLEAN_PANEL
+	db		CONVERSATION_OFF	
+;do your Moonwalker thingy	
+	db		SET_ACTOR_VALUE, #0, ACTOR.ControlFlags	, #10
+	db		SET_ACTOR_VALUE, #0, ACTOR.Moving		, #01
+	db		SET_ACTOR_SPEED, 0
+	dw						#0000, +#0180	;x,y
+	db		DO_LOOP, 30
+	db			YIELD
+	db		END_LOOP
+;restore player to don't be controlled by the engine anymore
+	db		SET_ACTOR_VALUE, #0, ACTOR.ControlFlags	, 00001000b
+	db		SET_ACTOR_VALUE, #0, ACTOR.Moving		, #00	
+	db		TRIGGER_ON, #00
+	db		KILLTHREAD	
 	db	END_IF
 
 
-
+;actors_script_list reserved for 0->player, 1->permit, 2->empty, 3->roman_queuers
 SCRIPT_4_ROOM_0:
+	db	ASSIGN_EXISTING_ACTOR_TO_SLOT, #0, #0				;assigns player to slot 0
 	db	START_THREAD, SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER
 	db	START_THREAD, SCRIPT_INDEX_5_ENTER_ROOM_0
 	db	KILLTHREAD
@@ -1095,13 +1020,13 @@ SCRIPT_5_ENTER_ROOM_0:
 	;db	ACTOR_SAYS, #00, TEXT_5_PERMIT_FOUND
 ;show permit if not taken yet
 	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #00
-	db		SPAWN_ACTOR, ITEM_PERMIT_ID, 1*16-6, 15*16+10, 0, 0  ;actors_script_list index 0
+	db		SPAWN_ACTOR, ITEM_PERMIT_ID, 1*16-6, 15*16+10, 0, 1  ;actors_script_list index 1
 	db	END_IF
 	db	KILLTHREAD
 
 
 SCRIPT_6_ROMAN_QUEUER_SPAWNER:
-	db	SPAWN_ACTOR, ROMAN_QUEUER_ID, 6*16, 16*16-1, 0, 1 
+	db	SPAWN_ACTOR, ROMAN_QUEUER_ID, 6*16, 16*16-1, 0, 3 	;actors_script_list index 3
 	db	DO_LOOP, 120
 	db		YIELD
 	db	END_LOOP
@@ -1187,6 +1112,12 @@ SET_LOCAL_BYTE		EQU	#0B
 CONVERSATION_ON		EQU	#14			;Conversation mode on. No parameters
 CONVERSATION_OFF	EQU	#15			;Conversation mode off. No parameters
 
+TRIGGER_ON			EQU	#16			;Enables trigger number N
+									;1 paramter
+									;		1 bye - trigger number from ACTUAL_ROOM_TRIGGERS_TABLE
+TRIGGER_OFF			EQU	#17			;Disables trigger number N
+									;1 paramter
+									;		1 bye - trigger number from ACTUAL_ROOM_TRIGGERS_TABLE
 
 
 
