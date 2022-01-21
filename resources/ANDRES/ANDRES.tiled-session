@@ -683,8 +683,8 @@
             "scale": 3,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 477.49999999999994,
-                "y": 148.99999999999997
+                "x": 640,
+                "y": 719.8333333333333
             }
         },
         "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01d.tmx#Durezas": {
@@ -770,8 +770,8 @@
             "scale": 3,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 287.5,
-                "y": 106.99999999999999
+                "x": 272,
+                "y": 103.83333333333333
             }
         },
         "WORKBENCH/demo_romans_map_extended_2.tmx": {
@@ -779,7 +779,7 @@
             "selectedLayer": 1,
             "viewCenter": {
                 "x": 271.8333333333333,
-                "y": 103.83333333333333
+                "y": 103.99999999999999
             }
         },
         "WORKBENCH/iso_demo_romans_map.tmx": {

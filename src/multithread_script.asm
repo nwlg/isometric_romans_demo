@@ -1021,15 +1021,13 @@ SCRIPT_3_CHANGE_ROOM:
 
 ;actors_script_list reserved for 0->player, 1->permit, 2->empty, 3->roman_queuers
 SCRIPT_4_ROOM_0:
-	db	ASSIGN_EXISTING_ACTOR_TO_SLOT, #0, #0				;assigns player to slot 0
+	db	ASSIGN_EXISTING_ACTOR_TO_SLOT, #0, #0				;assigns player to actors_script_list 0
 	db	START_THREAD, SCRIPT_INDEX_6_ROMAN_QUEUER_SPAWNER
 	db	START_THREAD, SCRIPT_INDEX_5_ENTER_ROOM_0
 	db	KILLTHREAD
 
 
 SCRIPT_5_ENTER_ROOM_0:
-	;db	WAIT_UNTIL_USE_PRESSED
-	;db	ACTOR_SAYS, #00, TEXT_5_PERMIT_FOUND
 ;show permit if not taken yet
 	db	IF_FLAG_EQ, FLAG0_PERMIT_TAKEN, #00
 	db		SPAWN_ACTOR, ITEM_PERMIT_ID, 1*16-6, 15*16+10, 0, 1  ;actors_script_list index 1
@@ -1159,12 +1157,7 @@ IF_LOCAL_BYTE_NOTEQ		EQU	#ED
 YIELD			EQU	#E0				;Yields execution for next thread
 KILLTHREAD		EQU	#E1				;Stop this thread execution
 START_THREAD	EQU	#E2				;Starts a new script on a new thread . It will start by the next round robin loop: 1 parameter: script number
-
-
-
-
-DO_LOOP         EQU #F4				;Loops code between DO_LOOP and END_LOOP, as many times as parameter. 1 parameter: number of loops
-END_LOOP        EQU #FF				;See DO_LOOP
+SPAWN_ACTOR
 GOTO_SCRIPT		EQU	#F5				;Simple goto. Jumps to another script. Beware of nesting stuff and then jumping to another script! 1 parameter: script number
 
 
