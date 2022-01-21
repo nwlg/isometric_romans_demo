@@ -267,17 +267,17 @@ SCENE_SOLDIER_DOWN_1		equ			45
 
 
 enemy_scene_0:
-	dw	ISO_SPRITES_X_BASE + 16*2, ISO_SPRITES_Y_BASE + 65
-	dw	 16,	20,		-8, -16 
+	;dw	ISO_SPRITES_X_BASE + 16*2, ISO_SPRITES_Y_BASE + 65
+	;dw	 16,	20,		-8, -16 
 enemy_scene_1:
-	dw	ISO_SPRITES_X_BASE + 16*3, ISO_SPRITES_Y_BASE + 65
-	dw	 16,	24,		-8, -21 
+	;dw	ISO_SPRITES_X_BASE + 16*3, ISO_SPRITES_Y_BASE + 65
+	;dw	 16,	24,		-8, -21 
 enemy_scene_2:
-	dw	ISO_SPRITES_X_BASE + 16*4, ISO_SPRITES_Y_BASE + 65
-	dw	 16,	29,		-8, -26 
+	;dw	ISO_SPRITES_X_BASE + 16*4, ISO_SPRITES_Y_BASE + 65
+	;dw	 16,	29,		-8, -26 
 enemy_scene_3:
-	dw	ISO_SPRITES_X_BASE + 16*5, ISO_SPRITES_Y_BASE + 65
-	dw	 16,	24,		-8, -21 
+	;dw	ISO_SPRITES_X_BASE + 16*5, ISO_SPRITES_Y_BASE + 65
+	;dw	 16,	24,		-8, -21 
 
 
 weaponlaser_0:

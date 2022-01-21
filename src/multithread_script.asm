@@ -1157,7 +1157,12 @@ IF_LOCAL_BYTE_NOTEQ		EQU	#ED
 YIELD			EQU	#E0				;Yields execution for next thread
 KILLTHREAD		EQU	#E1				;Stop this thread execution
 START_THREAD	EQU	#E2				;Starts a new script on a new thread . It will start by the next round robin loop: 1 parameter: script number
-SPAWN_ACTOR
+
+
+
+
+DO_LOOP         EQU #F4				;Loops code between DO_LOOP and END_LOOP, as many times as parameter. 1 parameter: number of loops
+END_LOOP        EQU #FF				;See DO_LOOP
 GOTO_SCRIPT		EQU	#F5				;Simple goto. Jumps to another script. Beware of nesting stuff and then jumping to another script! 1 parameter: script number
 
 
