@@ -2,7 +2,7 @@
 
 ; ix - ACTOR ptr
 InitNpc_1:
-        ;ld		[ix+ACTOR.SpriteId], SCENE_GUY_RIGHT_1
+        ;ld		[ix+ACTOR.SpriteId], SCENE_ROMAN_QUEUER_0_RIGHT_1
         ret
 
 
@@ -15,6 +15,7 @@ LogicNpc_1:
 
 
 Npc1UpdateScene:
+        ld       hl,SCENE_SCRIB_DOWN_0*256+SCENE_SCRIB_DOWN_3
         ld       b,15
-        jp       Anim2FramesActor
+        jp       AnimNFramesActor
         ;jr.     Enemy1UpdateScene

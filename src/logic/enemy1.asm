@@ -67,16 +67,16 @@ LogicEnemy_1:
 		dw	    .Enemy1StartSceneUp
 
 .Enemy1StartSceneRight:
-		ld		a,SCENE_GUY_RIGHT_0
+		ld		a,SCENE_ROMAN_QUEUER_0_RIGHT_0
 		jr		1f
 .Enemy1StartSceneDown:
-		ld		a,SCENE_GUY_DOWN_0
+		ld		a,SCENE_ROMAN_QUEUER_0_DOWN_0
 		jr		1f
 .Enemy1StartSceneLeft:
-		ld		a,SCENE_GUY_LEFT_0
+		ld		a,SCENE_ROMAN_QUEUER_0_LEFT_0
 		jr		1f
 .Enemy1StartSceneUp:
-		ld		a,SCENE_GUY_UP_0
+		ld		a,SCENE_ROMAN_QUEUER_0_UP_0
 
 1:
 		ld		(ix+ACTOR.SpriteId),a
@@ -133,7 +133,7 @@ Enemy1UpdateScene:
 
 
 
-;		ld		hl,#191c ; SCENE_GUY_UP_3<<8 | SCENE_GUY_UP_0
+;		ld		hl,#191c ; SCENE_ROMAN_QUEUER_0_UP_3<<8 | SCENE_ROMAN_QUEUER_0_UP_0
 ;		ld		b,7
 ;		jp		AnimNFramesActor
 		ld		a,(ix+ACTOR.enemy_direction)
@@ -145,16 +145,16 @@ Enemy1UpdateScene:
 		dw	    .Enemy1SceneUp
 
 .Enemy1SceneRight:
-		ld		hl,#1d20
+		ld		hl,(SCENE_ROMAN_QUEUER_0_RIGHT_0<<8)|SCENE_ROMAN_QUEUER_0_RIGHT_3
 		jr		1f
 .Enemy1SceneDown:
-		ld		hl,#2124
+		ld		hl,(SCENE_ROMAN_QUEUER_0_DOWN_0<<8)|SCENE_ROMAN_QUEUER_0_DOWN_3
 		jr		1f
 .Enemy1SceneLeft:
-		ld		hl,#2528
+		ld		hl,(SCENE_ROMAN_QUEUER_0_LEFT_0<<8)|SCENE_ROMAN_QUEUER_0_LEFT_3
 		jr		1f
 .Enemy1SceneUp:	
-		ld		hl,#191c
+		ld		hl,(SCENE_ROMAN_QUEUER_0_UP_0<<8)|SCENE_ROMAN_QUEUER_0_UP_3
 1:
 		ld		b,3
 		jp		AnimNFramesActor

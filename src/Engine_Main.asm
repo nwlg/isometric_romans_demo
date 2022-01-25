@@ -1199,7 +1199,7 @@ draw_object:
 		pop		ix					;pointing at sprite scene str
 
 		;srcX
-		ld		l,[ix+0]
+		ld		l,[ix+0]		
 		ld		h,[ix+1]
 		ld		[iy+0],l
 		ld		[iy+1],h
@@ -1209,13 +1209,13 @@ draw_object:
 		ld		[iy+2],l
 		ld		[iy+3],h		
 		;height
-		ld		l,[ix+6]
-		ld		h,[ix+7]
+		ld		l,[ix+5];[ix+6]
+		ld		h,0;[ix+7]
 		ld		[iy+10],l
 		ld		[iy+11],h
 		;width
 		ld		l,[ix+4]
-		ld		h,[ix+5]
+		;ld		h,0;[ix+5] ;already 0
 		ld		[iy+8],l
 		ld		[iy+9],h
 
@@ -1281,14 +1281,14 @@ restore_object_background:
 
 
 		;height
-		ld		l,[ix+6]
-		ld		h,[ix+7]
+		ld		l,[ix+5];[ix+6]
+		ld		h,0;[ix+7]
 		ld		[iy+10],l
 		ld		[iy+11],h
 
 		;width
 		ld		e,[ix+4]
-		ld		d,[ix+5]
+		ld		d,h;[ix+5]
 		ld		[iy+8],e
 		ld		[iy+9],d
 
@@ -1421,14 +1421,14 @@ getObjectIsoFrom2dPx:
 
 	pop		hl;*
 	
-	ld		c,[ix+8]
-	ld		b,[ix+9]
+	ld		c,[ix+6];[ix+8]
+	ld		b,#ff;[ix+9]
 	add		hl,bc
 	ld		[isoX],hl
 	
 	ld		hl,[isoY]
-	ld		c,[ix+10]
-	ld		b,[ix+11]
+	ld		c,[ix+7];[ix+10]
+	;ld		b,[ix+11]
 	add		hl,bc
 	ld		[isoY],hl
 	
@@ -1667,7 +1667,7 @@ update_isometric_tiles_used_by_object:
 ;isoX_tile_end
 		ld		hl,[isoX]
 	ld		c,[ix+4]
-	ld		b,[ix+5]		;scene width
+	ld		b,0;[ix+5]		;scene width
 		add		hl,bc
   ;/16
   LD A, L
@@ -1683,8 +1683,8 @@ update_isometric_tiles_used_by_object:
 		ld		[isoX_tile_end],a
 ;isoY_tile_end
 		ld		hl,[isoY]
-	ld		c,[ix+6]
-	ld		b,[ix+7]		;scene height
+	ld		c,[ix+5];[ix+6]
+	;ld		b,;already 0 [ix+7]		;scene height
 		add		hl,bc
   ;/8
   LD A, L
@@ -2334,7 +2334,7 @@ bitmap_vram_isometric_tiles_block:
 		dw		256,128		;width & height
 bitmap_vram_sprites_block:
 		dw		256,256		;y below vram double buffer 0
-		dw		256,128		;width & height
+		dw		256,256		;width & height
 
 
 
@@ -2373,7 +2373,7 @@ bitmap_vram_isometric_tiles:
 		dw	#4000
 
 bitmap_vram_sprites:
-		db	3,3
+		db	18,19
 		dw	#4000
 
 

@@ -805,8 +805,7 @@ palette_file:
 		ds	#c000-$
 ;;;PAGE2 END
 ;;;PAGE3
-		org	#8000
-		incbin	"../resources/Input_SPRITES_256X128_0.raw"			;sprites on VRAM
+		org	#8000			;;;;;;;;;;;EMPTY !!!!!!!!!!!!!!!!
 		ds	#c000-$
 ;;;PAGE3 END
 ;;;PAGE4
@@ -1098,3 +1097,15 @@ rom_floor_2Dmap_end_2:
 
 	ds	#c000-$
 ;;;PAGE17 END
+
+
+;;;PAGE18
+	org	#8000
+		incbin	"../resources/Input_SPRITES_256X256_0.raw"			;sprites on VRAM
+	ds	#c000-$
+;;;PAGE18 END
+;;;PAGE19
+	org	#8000
+		incbin	"../resources/Input_SPRITES_256X256_1.raw"			;sprites on VRAM
+	ds	#c000-$
+;;;PAGE19 END
