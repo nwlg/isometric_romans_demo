@@ -54,10 +54,11 @@ character_scene_queue			ds 2
 advancing						byte
 enemy_direction					byte	;0right 1down 2left 3up
 
+firstSpriteId					byte	;this is for 4 directions, 4 frames per direction
 local_value_0					byte
 local_value_1					byte
 
-foo								ds	128-49;64-47
+foo								ds	128-50;64-47
 
 		ENDSTRUCT
 ;128 bytes!

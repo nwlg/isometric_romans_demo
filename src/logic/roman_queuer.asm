@@ -41,15 +41,15 @@ ROMAN_QUEUER_STATUS_WALKING_OUT_COUNTER            equ     30
 
 ; ix - ACTOR ptr
 InitRomanQueuer:
-        ld      a,(ix+ACTOR.SpriteId)
-        ld      (ix+ACTOR.local_value_1),a              ;save base scene
 
         ld      a,r
         and     #03                     ;val between 0-3
 [4]     rlca                            ;x16
-        ld      (ix+ACTOR.local_value_0),a                      ;character type
+        add     SCENE_ROMAN_QUEUER_0_RIGHT_0
+        
+        ld      (ix+ACTOR.firstSpriteId),a
+        ld      (ix+ACTOR.SpriteId),a
 
-        call    RomanQueuerFixSceneBasedOnType
 
 
         ld      a,(ix+ACTOR.Parameter)
@@ -158,13 +158,9 @@ RomanQueuerUpdateScene:
         ld      a,[ix+ACTOR.Moving]
         or      a
         ret     z        
-        ld      a,(ix+ACTOR.local_value_1)
-        ld      (ix+ACTOR.SpriteId),a
-        call    Enemy1UpdateScene
-        ld      a,(ix+ACTOR.SpriteId)
-        ld      (ix+ACTOR.local_value_1),a
-        jp      RomanQueuerFixSceneBasedOnType
 
+        ld      b,3
+        jp      Anim4FramesActor
 
 
 
@@ -178,35 +174,4 @@ RomanQueuerSetupChangeDirection:
         ld      a,[ix+ACTOR.enemy_direction]
         call    LogicEnemy_1.assign_new_speed
 
-        ;new direction first scene
-        ld      a,[ix+ACTOR.enemy_direction]
-		call	jumpIndex
-
-		dw	    .right
-		dw	    .down
-		dw	    .left
-		dw	    .up
-
-.right:
-		ld		a,SCENE_ROMAN_QUEUER_0_RIGHT_0
-		jr		1f
-.down:
-		ld		a,SCENE_ROMAN_QUEUER_0_DOWN_0
-		jr		1f
-.left:
-		ld		a,SCENE_ROMAN_QUEUER_0_LEFT_0
-		jr		1f
-.up:
-		ld		a,SCENE_ROMAN_QUEUER_0_UP_0
-1:
-        ld      [ix+ACTOR.SpriteId],a
-        ld      (ix+ACTOR.local_value_1),a
-
-        ;ret
-
-
-RomanQueuerFixSceneBasedOnType:
-                ld              a,(ix+ACTOR.local_value_0)
-                add             a,(ix+ACTOR.SpriteId)
-                ld              (ix+ACTOR.SpriteId),a
-                ret
+        jp      SetFirstSpriteByDirection

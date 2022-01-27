@@ -320,7 +320,7 @@ Anim2FramesActor:                                           ; ...
                     xor     (ix+ACTOR.SpriteId)
                     ld      (ix+ACTOR.SpriteId), a
                     ret
-
+/*
 ; Alternate 3 in a row frames
 ;   HL - H escena min   L escena max
 ;    B = Timer mask
@@ -339,6 +339,30 @@ Anim3FramesActor:                                           ; ...
 .reset:
 					ld      (ix+ACTOR.SpriteId),h
 					ret
+*/
+
+
+; Alternate 4 in a row frames
+;   HL - H escena min   L escena max
+;    B = Timer mask
+;
+;----------------------------------------------------------------------------
+Anim4FramesActor:                                           ; ...
+                    ld      a, (ix+ACTOR.ANIM_CNT)
+                    and     b
+                    ret     nz                              ; Do not animate in this iteration
+
+                    ld		a,(ix+ACTOR.SpriteId)
+					ld		b,a
+					inc		a
+					and		#03
+					ld		c,a
+					ld		a,b
+					and		11111100b
+					or		c
+					
+                    ld      (ix+ACTOR.SpriteId), a
+                    ret
 
 
 
@@ -364,6 +388,14 @@ AnimNFramesActor:                                           ; ...
 
 
 
+
+; This is for 4 directions, 4 frames per direction actors
+SetFirstSpriteByDirection:
+					ld		a,(ix+ACTOR.enemy_direction)
+[2]					rlca
+					add		(ix+ACTOR.firstSpriteId)
+					ld		(ix+ACTOR.SpriteId),a
+					ret
 
 
 
@@ -881,7 +913,7 @@ update_player_scene:
 		ld		a,(ix+ACTOR.advancing)
 		or		a
 		ret		z
-		
+/*		
 		ld		a,(player+ACTOR.enemy_direction)
 		call	jumpIndex
 
@@ -904,6 +936,11 @@ update_player_scene:
 1:
 		ld		b,3
 		jp		AnimNFramesActor
+*/
+
+        ld      b,3
+        jp      Anim4FramesActor
+
 
 
 
@@ -1037,30 +1074,8 @@ check_previous_direction_and_set_starting_scene:
 		cp		[ix+ACTOR.enemy_direction]
 		ret		z
 
-		call	jumpIndex
-
-		dw	    .setscene_right
-		dw		.setscene_down
-		dw	    .setscene_left
-		dw	    .setscene_up
-
-.setscene_right:
-		ld		a,SCENE_PLAYER_RIGHT_0
-		jr		1f
-.setscene_down:
-		ld		a,SCENE_PLAYER_DOWN_0
-		jr		1f
-.setscene_left:
-		ld		a,SCENE_PLAYER_LEFT_0
-		jr		1f
-.setscene_up:
-		ld		a,SCENE_PLAYER_UP_0
-1:
-		ld		[ix+ACTOR.SpriteId],a
-
-		ld		a,[player_controller_direction]
-		ld		[ix+ACTOR.enemy_direction],a
-		ret
+        ld      (ix+ACTOR.enemy_direction),a
+        jp     SetFirstSpriteByDirection
 
 
 

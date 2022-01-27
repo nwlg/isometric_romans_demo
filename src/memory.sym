@@ -227,9 +227,10 @@ ACTOR.character_prev_Isopx_Y_queue: equ 00000027h
 ACTOR.character_scene_queue: equ 0000002Bh
 ACTOR.advancing: equ 0000002Dh
 ACTOR.enemy_direction: equ 0000002Eh
-ACTOR.local_value_0: equ 0000002Fh
-ACTOR.local_value_1: equ 00000030h
-ACTOR.foo: equ 00000031h
+ACTOR.firstSpriteId: equ 0000002Fh
+ACTOR.local_value_0: equ 00000030h
+ACTOR.local_value_1: equ 00000031h
+ACTOR.foo: equ 00000032h
 ACTOR: equ 00000080h
 THREAD_RECORD.current_STP_address: equ 00000000h
 THREAD_RECORD.local_sp_address: equ 00000002h

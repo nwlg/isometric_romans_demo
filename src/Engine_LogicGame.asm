@@ -68,6 +68,7 @@ GameInit:
 		ld		h, 3*16 -8
 		ld		l, 8*16 -8
 		call	AddFixedActor
+		ld		(iy+ACTOR.firstSpriteId),SCENE_PLAYER_RIGHT_0
 
 .carryon:
 		
