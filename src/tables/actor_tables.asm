@@ -80,14 +80,14 @@ ActorSetupInfoTable:
 	db	#ff								;usable_script_table_index
 	db	#ff								;not in use
 
-;NPC_1_ID ;this is actually the scrib!
-	db	0, #FF, 00100101b, SCENE_SCRIB_DOWN_0
+;NPC_1_ID ;this is actually the scribe!
+	db	0, #FF, 00100101b, SCENE_SCRIBE_DOWN_0
 	dw	LogicNpc_1
 	dw	EnemyRegularKill
 	dw	ShotCollisionRegular
 	dw	IMPACT_SHAPE_COMMON
 	dw	Npc1UpdateScene
-	db	SCRIPT_INDEX_2_ACTOR_ACTION_SCRIB		;usable_script_table_index
+	db	SCRIPT_INDEX_2_ACTOR_ACTION_SCRIBE		;usable_script_table_index
 	db	#ff										;not in use
 
 
@@ -371,10 +371,10 @@ SCENE_SOLDIER_UP_3		equ		SPRITE_ID_BASE+95
 		dw	soldier_scene_up_1
 
 
-SCENE_SCRIB_DOWN_0		equ		SPRITE_ID_BASE+96
-SCENE_SCRIB_DOWN_1		equ		SPRITE_ID_BASE+97
-SCENE_SCRIB_DOWN_2		equ		SPRITE_ID_BASE+98
-SCENE_SCRIB_DOWN_3		equ		SPRITE_ID_BASE+99
+SCENE_SCRIBE_DOWN_0		equ		SPRITE_ID_BASE+96
+SCENE_SCRIBE_DOWN_1		equ		SPRITE_ID_BASE+97
+SCENE_SCRIBE_DOWN_2		equ		SPRITE_ID_BASE+98
+SCENE_SCRIBE_DOWN_3		equ		SPRITE_ID_BASE+99
 		dw	scribe_scene_down_0
 		dw	scribe_scene_down_1
 		dw	scribe_scene_down_2

@@ -990,9 +990,18 @@ update_player_variables:
 
 
 .fire:
+
 		ld		a,(laser+ACTOR.id)
 		or		a
 		ret		nz
+
+		ld		hl,can_shoot
+		ld		a,(hl)
+		or		a
+		ret		z
+
+		dec		(hl)
+
 
 		ld		a,(ix+ACTOR.enemy_direction)
 		ld		(parameter_0),a

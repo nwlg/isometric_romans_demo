@@ -2,22 +2,14 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="60947bec-d702-4c84-be6c-47ea969ddf1a" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/LabelGenerator.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/LabelGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/LabelGenerator.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/input.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/output.asm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-session" beforeDir="false" afterPath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-session" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../src/iso_romans_demo.lst" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/iso_romans_demo.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../src/iso_romans_demo.rom" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/iso_romans_demo.rom" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../src/iso_romans_demo.sym" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/iso_romans_demo.sym" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../src/logic/roman_soldier.asm" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/logic/roman_soldier.asm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/logic/npc.asm" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/logic/npc.asm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/multithread_script.asm" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/multithread_script.asm" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../src/tables/actor_tables.asm" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/tables/actor_tables.asm" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../src/tables/room_tables.asm" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/tables/room_tables.asm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/output.asm" beforeDir="false" afterPath="$PROJECT_DIR$/test/output.asm" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

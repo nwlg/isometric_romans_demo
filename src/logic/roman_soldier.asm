@@ -22,8 +22,12 @@ InitRomanSoldier:
         ret     z
 
         inc     (ix+ACTOR.Moving)
-1:        
-        jp      RomanSoldierSetCounterBasedOnStatus
+
+
+        ld      (ix+ACTOR.Status),ROMAN_SOLDIER_STATUS_WALKING_DOWN
+        call    RomanSoldierSetCounterBasedOnStatus
+        ld      a,(ix+ACTOR.Status)
+        call    LogicEnemy_1.assign_new_speed
 
 
 

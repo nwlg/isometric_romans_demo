@@ -15,7 +15,7 @@ LogicNpc_1:
 
 
 Npc1UpdateScene:
-        ld       hl,SCENE_SCRIB_DOWN_0*256+SCENE_SCRIB_DOWN_3
+        ld       hl,SCENE_SCRIBE_DOWN_0*256+SCENE_SCRIBE_DOWN_3
         ld       b,15
         jp       AnimNFramesActor
         ;jr.     Enemy1UpdateScene

@@ -24,6 +24,7 @@ NumberOfFramesPerLoop		db	0
 control_status				db	0
 previous_control_status		db	0
 conversation_on				db	0	;0 no conversation   1 convesation is on going
+can_shoot					db  0	; >0 means number of bullets remaining
 
 writing_on_queue			db	0
 
