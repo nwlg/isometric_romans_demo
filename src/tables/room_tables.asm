@@ -29,7 +29,7 @@ room1:
 	dw	TRIGGER_LIST_ROOM_1
 .actors_begin	
 	db	ROMAN_SOLDIER_ID, 12*16, 9*16, 0
-	db	NPC_1_ID, 3*16, 12*16+8, 0
+	db	ROMAN_PILUM_DEALER, 3*16, 12*16+8, 0
 	;db	ENEMY_1_ID, 6*16 -8, 12*16 -8, 0		;extra parameters?
 .actors_end
 
