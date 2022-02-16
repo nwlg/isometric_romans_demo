@@ -1261,6 +1261,20 @@ draw_object:
 		ld		hl,[isoX]		
 		ld		[iy+4],l
 		ld		[iy+5],h
+
+		;srcX
+		ld		l,[ix+0]		
+		ld		h,[ix+1]
+		ld		[iy+0],l
+		ld		[iy+1],h
+
+		;width
+		ld		l,[ix+4]
+		ld		h,0
+		ld		[iy+8],l
+		ld		[iy+9],h
+
+
 		;destY
 		ld		hl,[isoY]		
 		;h bit 7 determines clipping
@@ -1270,11 +1284,6 @@ draw_object:
 		ld		[iy+6],l
 		ld		[iy+7],h
 
-		;srcX
-		ld		l,[ix+0]		
-		ld		h,[ix+1]
-		ld		[iy+0],l
-		ld		[iy+1],h
 		;srcY
 		ld		l,[ix+2]
 		ld		h,[ix+3]		
@@ -1285,11 +1294,6 @@ draw_object:
 		ld		h,0
 		ld		[iy+10],l
 		ld		[iy+11],h
-		;width
-		ld		l,[ix+4]
-		;ld		h,0;already 0
-		ld		[iy+8],l
-		ld		[iy+9],h
 
 		ld		hl,copy_generic_struct
 		jp		G9kCopyXYToXY
@@ -1326,17 +1330,6 @@ draw_object:
 		ld		[iy+2],l
 		ld		[iy+3],h		
 	
-		;srcX
-		ld		l,[ix+0]		
-		ld		h,[ix+1]
-		ld		[iy+0],l
-		ld		[iy+1],h
-
-		;width
-		ld		l,[ix+4]
-		ld		h,0 ;already 0
-		ld		[iy+8],l
-		ld		[iy+9],h
 
 		ld		hl,copy_generic_struct
 		jp		G9kCopyXYToXY		
@@ -1375,6 +1368,27 @@ restore_object_background:
 		ld		h,00000010b
 		rl		h
 		ld		[iy+1],h
+
+
+		;A is an input parameter
+;a 	- scene number
+;ix	- character str
+;	ret
+;		hl - ptr
+; 	alters
+;		hl,de
+		call	getPTRcharacterScene.common
+		push	hl
+		pop		ix		;points at player_scene_1 for example
+
+
+		;width									
+		ld		e,[ix+4]
+		ld		d,0
+		ld		[iy+8],e
+		ld		[iy+9],d
+
+
 		;destY
 		ld		hl,[isoY]
 		;h bit 7 determines clipping
@@ -1388,18 +1402,6 @@ restore_object_background:
 		ld		[iy+2],l
 		ld		[iy+3],h
 
-		;A is an input parameter
-
-;a 	- scene number
-;ix	- character str
-;	ret
-;		hl - ptr
-; 	alters
-;		hl,de
-		call	getPTRcharacterScene.common
-		push	hl
-		pop		ix		;points at player_scene_1 for example
-
 
 		;height
 		ld		l,[ix+5]
@@ -1407,21 +1409,16 @@ restore_object_background:
 		ld		[iy+10],l
 		ld		[iy+11],h
 
-		;width
-		ld		e,[ix+4]
-		ld		d,h
-		ld		[iy+8],e
-		ld		[iy+9],d
 
 		ld		hl,copy_generic_struct
 		jp		G9kCopyXYToXY	
 		
 .clipping:
 		;destY
-		ld		c,a
+		;;;;ld		c,a
 		ld		a,l				; negative destY
 		neg		
-		ld		b,a				; save for later
+		ld		e,a				; save for later
 		
 		ld		[iy+6],0
 		ld		[iy+7],0
@@ -1429,38 +1426,17 @@ restore_object_background:
 		ld		[iy+2],0
 		ld		[iy+3],0
 
-		;A is an input parameter
-		ld		a,c
-
-
-								;VVVVVVVVVVVVVVVVVVVV
-;a 	- scene number
-;ix	- character str
-;	ret
-;		hl - ptr
-; 	alters
-;		hl,de
-		call	getPTRcharacterScene.common
-		push	hl
-		pop		ix		;points at player_scene_1 for example
-
-
 		;height
 		ld		l,[ix+5]
 		ld		h,0
 		
 		ld		d,0
-		ld		e,b
+		; e ready
 		xor		a				;clear carry flag
 		sbc		hl,de			;substract height		
 		ld		[iy+10],l
 		ld		[iy+11],h
 
-		;width									;VVVVVVVVVVVVVVVVVVVV
-		ld		e,[ix+4]
-		ld		d,0
-		ld		[iy+8],e
-		ld		[iy+9],d
 
 		ld		hl,copy_generic_struct
 		jp		G9kCopyXYToXY			
