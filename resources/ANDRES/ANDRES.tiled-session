@@ -684,7 +684,7 @@
             "selectedLayer": 1,
             "viewCenter": {
                 "x": 640,
-                "y": 719.8333333333333
+                "y": 719.6666666666666
             }
         },
         "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01d.tmx#Durezas": {
@@ -704,7 +704,7 @@
             "selectedLayer": 1,
             "viewCenter": {
                 "x": 896,
-                "y": 559.875
+                "y": 559.75
             }
         },
         "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level2/mapa_nivel02d.tmx#Divisiones": {
@@ -767,19 +767,19 @@
             }
         },
         "WORKBENCH/demo_romans_map_extended.tmx": {
-            "scale": 4,
-            "selectedLayer": 1,
+            "scale": 2,
+            "selectedLayer": 0,
             "viewCenter": {
-                "x": 298.625,
-                "y": 71.5
+                "x": 373.5,
+                "y": 135
             }
         },
         "WORKBENCH/demo_romans_map_extended_2.tmx": {
-            "scale": 2,
-            "selectedLayer": 1,
+            "scale": 4,
+            "selectedLayer": 0,
             "viewCenter": {
                 "x": 272,
-                "y": 103.75
+                "y": 104
             }
         },
         "WORKBENCH/iso_demo_romans_map.tmx": {
@@ -827,17 +827,15 @@
     "map.width": 16,
     "openFiles": [
         "WORKBENCH/demo_romans_map_extended_2.tmx",
-        "WORKBENCH/demo_romans_map_extended.tmx",
-        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01d.tmx",
-        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level2/mapa_nivel02d.tmx"
+        "WORKBENCH/demo_romans_map_extended.tmx"
     ],
     "project": "ANDRES.tiled-project",
     "property.type": "int",
     "recentFiles": [
         "WORKBENCH/demo_romans_map_extended_2.tmx",
-        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level2/mapa_nivel02d.tmx",
-        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01d.tmx",
         "WORKBENCH/demo_romans_map_extended.tmx",
+        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01d.tmx",
+        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level2/mapa_nivel02d.tmx",
         "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01_dalgurak.tmx",
         "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_attractmode.tmx",
         "WORKBENCH/IsometricObjectsExtended.tsx",

@@ -1196,7 +1196,7 @@ update_player_scroll:
 		ret
 		
 
-
+/***********************************
 ;[isoX][isoY]
 ;ix - character str 
 draw_object:
@@ -1210,7 +1210,7 @@ draw_object:
 		ld		[iy+6],l
 		ld		[iy+7],h
 
-
+ 
 		;;;;;;;;;;;;;;ld		a,[ix+ACTOR.character_scene_number]
 ;a 	- scene number
 ;ix	- character str
@@ -1246,9 +1246,234 @@ draw_object:
 		ld		hl,copy_generic_struct
 		jp		G9kCopyXYToXY
 		;jp		PerformCopyCheckingOnQueue
+************************************************************************/
+;[isoX][isoY]
+;ix - character str 
+draw_object:
+
+		call	getPTRcharacterScene
+		push	hl					
+		pop		ix					;pointing at sprite scene str
+
+
+		ld		iy,copy_generic_struct
+		;destX
+		ld		hl,[isoX]		
+		ld		[iy+4],l
+		ld		[iy+5],h
+		;destY
+		ld		hl,[isoY]		
+		;h bit 7 determines clipping
+		bit		7,h
+		jr.		nz,.clipping
+		
+		ld		[iy+6],l
+		ld		[iy+7],h
+
+		;srcX
+		ld		l,[ix+0]		
+		ld		h,[ix+1]
+		ld		[iy+0],l
+		ld		[iy+1],h
+		;srcY
+		ld		l,[ix+2]
+		ld		h,[ix+3]		
+		ld		[iy+2],l
+		ld		[iy+3],h		
+		;height
+		ld		l,[ix+5]
+		ld		h,0
+		ld		[iy+10],l
+		ld		[iy+11],h
+		;width
+		ld		l,[ix+4]
+		;ld		h,0;already 0
+		ld		[iy+8],l
+		ld		[iy+9],h
+
+		ld		hl,copy_generic_struct
+		jp		G9kCopyXYToXY
+		
 		
 
+.clipping:		
+		;force destY 0
+		ld		[iy+6],0
+		ld		[iy+7],0
 
+		ld		a,l				; negative destY
+		neg
+		
+		ld		b,a				; save for later
+
+		;height
+		ld		l,[ix+5]
+		ld		h,0
+		
+		ld		d,0
+		ld		e,a
+		xor		a				;clear carry flag
+		sbc		hl,de			;substract height		
+		ld		[iy+10],l
+		ld		[iy+11],h
+
+
+		;srcY
+		ld		a,b
+		ld		l,[ix+2]
+		ld		h,[ix+3]	
+		call	ADD_HL_A		; a little bit down coord (larger value)	
+		ld		[iy+2],l
+		ld		[iy+3],h		
+	
+		;srcX
+		ld		l,[ix+0]		
+		ld		h,[ix+1]
+		ld		[iy+0],l
+		ld		[iy+1],h
+
+		;width
+		ld		l,[ix+4]
+		ld		h,0 ;already 0
+		ld		[iy+8],l
+		ld		[iy+9],h
+
+		ld		hl,copy_generic_struct
+		jp		G9kCopyXYToXY		
+
+
+
+
+;[isoX][isoY]
+;a - ACTOR.character_scene_queue value (+0 or +1)
+;ix - character str  ... ix.character_scene_prev will be used
+restore_object_background:
+		ld		iy,copy_generic_struct
+		;destX
+		ld		hl,[isoX]		
+		ld		[iy+4],l
+		ld		[iy+5],h
+
+;
+;			calculations for srcX
+; 186       000 10111010 b			511		001 11111111b
+; 698       010 10111010 b		   1023		011 11111111b
+;1210		100 10111010 b         1535		101 11111111b
+;											--k kkkkkkkkb   k=keep --force	
+;										00000 001 and
+;										00000 100 or
+
+;		ld	hl,16bits value
+;		rrc h			;bit0 on Carry
+;		ld		a,0000 0010b
+;		rl		a
+;
+;
+		;srcX
+		ld		[iy+0],l
+		rrc		h			;save bit0 on Carry
+		ld		h,00000010b
+		rl		h
+		ld		[iy+1],h
+		;destY
+		ld		hl,[isoY]
+		;h bit 7 determines clipping
+		bit		7,h
+		jr.		nz,.clipping
+
+		ld		[iy+6],l
+		ld		[iy+7],h
+		;srcY
+		ld		h,#00				;pag 4 (static background from Y=768)
+		ld		[iy+2],l
+		ld		[iy+3],h
+
+		;A is an input parameter
+
+;a 	- scene number
+;ix	- character str
+;	ret
+;		hl - ptr
+; 	alters
+;		hl,de
+		call	getPTRcharacterScene.common
+		push	hl
+		pop		ix		;points at player_scene_1 for example
+
+
+		;height
+		ld		l,[ix+5]
+		ld		h,0
+		ld		[iy+10],l
+		ld		[iy+11],h
+
+		;width
+		ld		e,[ix+4]
+		ld		d,h
+		ld		[iy+8],e
+		ld		[iy+9],d
+
+		ld		hl,copy_generic_struct
+		jp		G9kCopyXYToXY	
+		
+.clipping:
+		;destY
+		ld		c,a
+		ld		a,l				; negative destY
+		neg		
+		ld		b,a				; save for later
+		
+		ld		[iy+6],0
+		ld		[iy+7],0
+		;srcY
+		ld		[iy+2],0
+		ld		[iy+3],0
+
+		;A is an input parameter
+		ld		a,c
+
+
+								;VVVVVVVVVVVVVVVVVVVV
+;a 	- scene number
+;ix	- character str
+;	ret
+;		hl - ptr
+; 	alters
+;		hl,de
+		call	getPTRcharacterScene.common
+		push	hl
+		pop		ix		;points at player_scene_1 for example
+
+
+		;height
+		ld		l,[ix+5]
+		ld		h,0
+		
+		ld		d,0
+		ld		e,b
+		xor		a				;clear carry flag
+		sbc		hl,de			;substract height		
+		ld		[iy+10],l
+		ld		[iy+11],h
+
+		;width									;VVVVVVVVVVVVVVVVVVVV
+		ld		e,[ix+4]
+		ld		d,0
+		ld		[iy+8],e
+		ld		[iy+9],d
+
+		ld		hl,copy_generic_struct
+		jp		G9kCopyXYToXY			
+
+
+
+
+
+
+
+
+
+/*
 ;[isoX][isoY]
 ;a - ACTOR.character_scene_queue value (+0 or +1)
 ;ix - character str  ... ix.character_scene_prev will be used
@@ -1319,7 +1544,7 @@ restore_object_background:
 		ld		hl,copy_generic_struct
 		jp		G9kCopyXYToXY	
 		;jp		PerformCopyCheckingOnQueue
-
+*/
 
 
 
