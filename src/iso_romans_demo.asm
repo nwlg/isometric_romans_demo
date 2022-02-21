@@ -908,7 +908,7 @@ font_end:
 
 ;a - ACTOR_ID  , [hl] - x, [hl+1] - y, [hl+2] , parameter - [hl+3] - actors_script_list index
 CM01_SPAWN_ACTOR_FARCALL:		
-		ld		c,a;ENEMY_1_ID
+		ld		c,a;MOVING_TARGET_ID
 		ld		d,[hl]
 		inc		hl			;hl+1
 		ld		e,[hl]

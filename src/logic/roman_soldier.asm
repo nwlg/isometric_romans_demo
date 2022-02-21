@@ -27,7 +27,7 @@ InitRomanSoldier:
         ld      (ix+ACTOR.Status),ROMAN_SOLDIER_STATUS_WALKING_DOWN
         call    RomanSoldierSetCounterBasedOnStatus
         ld      a,(ix+ACTOR.Status)
-        call    LogicEnemy_1.assign_new_speed
+        call    Generic_assign_new_speed
 
 
 
@@ -46,7 +46,7 @@ LogicRomanSoldier:
         inc     a
         and     #03                     ;0-3
         ld      (ix+ACTOR.Status),a
-        call    LogicEnemy_1.assign_new_speed
+        call    Generic_assign_new_speed
 
 
 RomanSoldierSetCounterBasedOnStatus:

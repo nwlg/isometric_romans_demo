@@ -172,6 +172,6 @@ RomanQueuerUpdateScene:
 RomanQueuerSetupChangeDirection:
         ;new speed
         ld      a,[ix+ACTOR.enemy_direction]
-        call    LogicEnemy_1.assign_new_speed
+        call    Generic_assign_new_speed
 
         jp      SetFirstSpriteByDirection

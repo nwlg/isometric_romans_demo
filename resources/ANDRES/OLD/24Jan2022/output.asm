@@ -408,3 +408,13 @@ weaponlaser_right_0:
 	db 16,16
 	db -8,-15
 
+target_down_0:
+	dw ISO_SPRITES_X_BASE + 91,ISO_SPRITES_Y_BASE + 194
+	db 35,39
+	db -15,-31
+
+target_down_1:
+	dw ISO_SPRITES_X_BASE + 126,ISO_SPRITES_Y_BASE + 194
+	db 39,39
+	db -15,-31
+

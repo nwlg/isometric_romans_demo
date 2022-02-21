@@ -11,8 +11,8 @@ room0:
 	db	.actors_end-room0					;number of bytes
 	dw	TRIGGER_LIST_ROOM_0
 .actors_begin	
-	;db	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0;		;id, x, y , ACTOR.Parameter
-	;db	ENEMY_1_ID, 6*16 -8, 12*16 -8
+	;db	MOVING_TARGET_ID, 4*16 -8, 14*16 -8, 0;		;id, x, y , ACTOR.Parameter
+	;db	MOVING_TARGET_ID, 6*16 -8, 12*16 -8
 	;db	NPC_1_ID, 5*16, 2*16+8, 0
 	db	NPC_1_ID, 5*16+16, 3*16, 0
 	db	ROMAN_SOLDIER_ID, 9*16, 1*16, 5
@@ -30,7 +30,8 @@ room1:
 .actors_begin	
 	db	ROMAN_SOLDIER_ID, 12*16, 9*16, 0
 	db	ROMAN_PILUM_DEALER, 3*16, 12*16+8, 0
-	;db	ENEMY_1_ID, 6*16 -8, 12*16 -8, 0		;extra parameters?
+	db	MOVING_TARGET_ID, 2*16 -8, 3*16 -8, 0		;start moving right
+	db	MOVING_TARGET_ID, 13*16 -8, 6*16 -8, #ff		;start moving left
 .actors_end
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

@@ -2,25 +2,19 @@
 ENEMY1_SPEED_Y		equ		#0280
 ENEMY1_SPEED_X		equ		#0280
 
-
+MAX_SLIDING_COUNTER		equ		50
 
 ; ix - ACTOR ptr
-InitEnemy_1:
+InitMovingTarget:
 
 			ld		a,1
 			ld		(ix+ACTOR.Moving),a
 
-			xor		a
-			ld		[ix+ACTOR.enemy_direction],a
+			ld		[ix+ACTOR.Counter],MAX_SLIDING_COUNTER
 
-
-			
-
-;   DE = SpeedX
-;   HL = SpeedY
-			ld		hl,0
-			ld		de,ENEMY1_SPEED_X
-			jp		SetActorSpeed
+			ld      a,(ix+ACTOR.Parameter)
+			ld		[ix+ACTOR.enemy_direction],a	//right
+			jp		MovingTargetUpdateSpeedBasedOnDirection
 
             
 
@@ -28,13 +22,32 @@ InitEnemy_1:
 
 
 
-
-
-
-
 ; ix - ACTOR ptr
-LogicEnemy_1:
+LogicMovingTarget:
 
+		dec		[ix+ACTOR.Counter]
+		ret		nz
+
+		ld		[ix+ACTOR.Counter],MAX_SLIDING_COUNTER
+		ld		a,[ix+ACTOR.enemy_direction]
+		cpl
+		ld		[ix+ACTOR.enemy_direction],a
+		;ret
+
+;A - direction
+MovingTargetUpdateSpeedBasedOnDirection:
+		or		a
+		ld		hl,0
+		jr		z,.right
+;left
+		ld		de,-ENEMY1_SPEED_X
+		jp		SetActorSpeed
+.right:
+		ld		de,ENEMY1_SPEED_X
+		jp		SetActorSpeed
+
+
+/*
 		//This is just a quick test...
 		call	checkIfICanMoveDependingOnDirection
 		;a=1 true, 0=false
@@ -82,8 +95,8 @@ LogicEnemy_1:
 		ld		(ix+ACTOR.SpriteId),a
 
 		pop		af
-
-.assign_new_speed:
+*/
+Generic_assign_new_speed:
 [2]		rlca	;Ax4			;4 bytes per index
 		
 		ld		d,0
@@ -123,8 +136,12 @@ checkIfICanMoveDependingOnDirection:
 
 
 
-Enemy1UpdateScene:
+MovingTargetUpdateScene:
+		ld		b,7
+		jp		Anim2FramesActor
+
 //update_enemy1_variables:
+
 		;call	might_change_scene	
 		/*ld		h,SCENE_ENEMY_0
 		ld		l,SCENE_ENEMY_3
@@ -136,6 +153,7 @@ Enemy1UpdateScene:
 ;		ld		hl,#191c ; SCENE_ROMAN_QUEUER_0_UP_3<<8 | SCENE_ROMAN_QUEUER_0_UP_0
 ;		ld		b,7
 ;		jp		AnimNFramesActor
+/*
 		ld		a,(ix+ACTOR.enemy_direction)
 		call	jumpIndex
 
@@ -158,7 +176,7 @@ Enemy1UpdateScene:
 1:
 		ld		b,3
 		jp		AnimNFramesActor
-
+*/
 
 
 
@@ -170,3 +188,4 @@ Enemy1_Speed_Table:
 		dw		ENEMY1_SPEED_Y, #0000
 		dw		#0000, -ENEMY1_SPEED_X
 		dw		-ENEMY1_SPEED_Y, #0000
+		

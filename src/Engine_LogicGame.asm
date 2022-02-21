@@ -379,7 +379,7 @@ create_new_actor:
 
 		ld		(hl), SHOOTING_CADENCE
 
-		ld		c,ENEMY_1_ID
+		ld		c,MOVING_TARGET_ID
 		ld		h,4*16 -8
 		ld		l,14*16 -8			;TODO:optimize
 		call	AddEnemy

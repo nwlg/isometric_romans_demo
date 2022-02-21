@@ -767,11 +767,11 @@
             }
         },
         "WORKBENCH/demo_romans_map_extended.tmx": {
-            "scale": 2,
-            "selectedLayer": 0,
+            "scale": 4,
+            "selectedLayer": 1,
             "viewCenter": {
-                "x": 373.5,
-                "y": 135
+                "x": 233.5,
+                "y": 115.875
             }
         },
         "WORKBENCH/demo_romans_map_extended_2.tmx": {

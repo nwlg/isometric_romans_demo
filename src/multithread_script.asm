@@ -501,7 +501,7 @@ CM01_SPAWN_ACTOR:
 		SetASCII16Bank2 1
 		ret
 /*
-		ld		c,a;ENEMY_1_ID
+		ld		c,a;MOVING_TARGET_ID
 		ld		a,[hl]
 		inc		hl
 		push	hl
@@ -1115,7 +1115,7 @@ SPAWN_ACTOR			EQU	#01			;Spawns new actor
 									;		byte - 2d y,
 									;       byte - parameter
 									;		byte - actors_script_list index where is going to be kept
-									;example 	ENEMY_1_ID, 4*16 -8, 14*16 -8, 0, 0
+									;example 	MOVING_TARGET_ID, 4*16 -8, 14*16 -8, 0, 0
 
 SET_ACTOR_SPEED		EQU	#02			;Assigns new speed values
 									;5 parameters:

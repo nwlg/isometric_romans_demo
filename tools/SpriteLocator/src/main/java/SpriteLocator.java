@@ -84,6 +84,9 @@ public class SpriteLocator {
         // Search pivots
         for (int y = 0; y<height ; y++) {
             for (int x = 0; x<width ; x++) {
+                if (x==91 && y==194) {
+                    System.out.println("found");
+                }
                 if (data[y*width+x] == PIVOT_START_INDEX) {
                     EntityRectangle entityRectangle = new EntityRectangle();
                     entityRectangle.setX(x);
@@ -99,9 +102,9 @@ public class SpriteLocator {
                 entityRectangle -> {
                     int tmpX = entityRectangle.getX() + 1; //don't deal with yourself
                     int tmpY = entityRectangle.getY();
-                    //if (tmpX==13 && tmpY==241) {
-                    //    System.out.println("found");
-                    //}
+                    if (tmpX==91 && tmpY==194) {
+                        System.out.println("found");
+                    }
                     int tmpXLimit = width - 1;
                     boolean done = false;
                     while (!done) {

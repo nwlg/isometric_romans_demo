@@ -1,6 +1,6 @@
 
 
-        include     "logic/enemy1.asm"
+        include     "logic/movingTarget.asm"
         include     "logic/weaponLaser.asm"
         include     "logic/regularExplosion.asm"
         include     "logic/npc.asm"

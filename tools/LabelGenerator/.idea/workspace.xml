@@ -3,13 +3,7 @@
   <component name="ChangeListManager">
     <list default="true" id="60947bec-d702-4c84-be6c-47ea969ddf1a" name="Default Changelist" comment="">
       <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-session" beforeDir="false" afterPath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-session" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../src/iso_romans_demo.lst" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/iso_romans_demo.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../src/iso_romans_demo.sym" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/iso_romans_demo.sym" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../src/logic/npc.asm" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/logic/npc.asm" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../src/multithread_script.asm" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/multithread_script.asm" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../src/tables/actor_tables.asm" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/tables/actor_tables.asm" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/output.asm" beforeDir="false" afterPath="$PROJECT_DIR$/test/output.asm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/Input_ISOTILES_256X256_VRAM_TOPBACKGROUND.bmp" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,10 +56,11 @@
       <screen x="0" y="0" width="1920" height="1050" />
     </state>
     <state x="656" y="179" width="599" height="670" key="#Unnamed/0.0.1920.1050@0.0.1920.1050" timestamp="1643279983515" />
-    <state x="418" y="176" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1643280001666">
-      <screen x="0" y="0" width="1920" height="1050" />
+    <state x="669" y="280" width="1535" height="722" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1645465107608">
+      <screen x="0" y="0" width="3072" height="1668" />
     </state>
     <state x="418" y="176" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.1920.1050@0.0.1920.1050" timestamp="1643280001666" />
+    <state x="669" y="280" width="1535" height="722" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645465107608" />
     <state x="692" y="305" width="527" height="419" key="#com.intellij.ide.util.TreeClassChooserDialog" timestamp="1643279999966">
       <screen x="0" y="0" width="1920" height="1050" />
     </state>
@@ -86,5 +81,9 @@
       <screen x="0" y="0" width="1920" height="1050" />
     </state>
     <state width="1876" height="190" key="GridCell.Tab.0.right/0.0.1920.1050@0.0.1920.1050" timestamp="1643304900790" />
+    <state x="568" y="307" key="com.intellij.ide.util.TipDialog" timestamp="1645119786430">
+      <screen x="0" y="0" width="3072" height="1668" />
+    </state>
+    <state x="568" y="307" key="com.intellij.ide.util.TipDialog/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645119786430" />
   </component>
 </project>

@@ -1,7 +1,7 @@
 
 
 PROTA_ID	                equ     1
-ENEMY_1_ID                  equ     2
+MOVING_TARGET_ID            equ     2
 WEAPONLASER_ID              equ     3
 REGULAREXPLOSION_ID			equ		4
 NPC_1_ID					equ		5
@@ -15,10 +15,11 @@ ROMAN_PILUM_DEALER			equ		9
 
 
 
+
 init_enemy_by_id_table:
         dw      #ffff           	 	;empty  0
 		dw		init_player_variables	;PROTA_ID
-        dw      InitEnemy_1     	 	;ENEMY_1_ID
+        dw      InitMovingTarget   	 	;MOVING_TARGET_ID
 		dw      Init_WeaponLaser     	;WEAPONLASER_ID
 		dw		Init_RegularExplosion	;REGULAREXPLOSION_ID
 		dw		InitNpc_1				;NPC_1_ID
@@ -51,13 +52,13 @@ ActorSetupInfoTable:
 	db	#ff								;usable_script_table_index
 	db	#ff								;not in use
 
-;ENEMY_1_ID
-	db	1, 10, 01100000b, SCENE_ROMAN_QUEUER_0_RIGHT_0;SCENE_ENEMY_0
-	dw	LogicEnemy_1
+;MOVING_TARGET_ID
+	db	1, 10, 01100000b, SCENE_TARGET_0
+	dw	LogicMovingTarget
 	dw	EnemyRegularKill
 	dw	ShotCollisionRegular
 	dw	IMPACT_SHAPE_COMMON
-	dw	Enemy1UpdateScene
+	dw	MovingTargetUpdateScene
 	db	#ff								;usable_script_table_index
 	db	#ff								;not in use
 
@@ -401,15 +402,23 @@ SCENE_WEAPONLASER_1		equ		SPRITE_ID_BASE+101
 		dw	weaponlaser_down_0
 		dw	weaponlaser_right_0
 
-SCENE_REGULAREXPLOSION_0		equ		SPRITE_ID_BASE+102
-SCENE_REGULAREXPLOSION_1		equ		SPRITE_ID_BASE+103
-SCENE_REGULAREXPLOSION_2		equ		SPRITE_ID_BASE+104
+SCENE_TARGET_0		equ		SPRITE_ID_BASE+102
+SCENE_TARGET_1		equ		SPRITE_ID_BASE+103
+		dw	target_down_0
+		dw	target_down_1
+
+
+SCENE_REGULAREXPLOSION_0		equ		SPRITE_ID_BASE+104
+SCENE_REGULAREXPLOSION_1		equ		SPRITE_ID_BASE+105
+SCENE_REGULAREXPLOSION_2		equ		SPRITE_ID_BASE+106
 		dw	regularExplosion_down_0
 		dw	regularExplosion_down_1
 		dw	regularExplosion_down_2
 
-SCENE_PERMIT_0		equ		SPRITE_ID_BASE+105
+SCENE_PERMIT_0		equ		SPRITE_ID_BASE+107
 		dw	permit_scene_down_0
+
+
 
 
 
@@ -828,3 +837,13 @@ weaponlaser_right_0:
 	dw ISO_SPRITES_X_BASE + 32,ISO_SPRITES_Y_BASE + 225
 	db 16,16
 	db -8,-15
+
+target_down_0:
+	dw ISO_SPRITES_X_BASE + 91,ISO_SPRITES_Y_BASE + 194
+	db 35,39
+	db -15,-31
+
+target_down_1:
+	dw ISO_SPRITES_X_BASE + 126,ISO_SPRITES_Y_BASE + 194
+	db 39,39
+	db -15,-31
