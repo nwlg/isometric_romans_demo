@@ -792,7 +792,17 @@ CM0B_SET_LOCAL_BYTE:
 
 	ret
 	 
-	 
+
+;A flag number
+;[hl] - value to add/substract
+CM0C_ADD_FLAG_VALUE:
+	;A holds first parameter ... flag number
+	call 	SEARCH_FLAG
+	;DE ptr to flag
+	ld		a,(de)	;current value
+	add		(hl)	;add parameter
+	ld		(de),a	;save new value
+	ret
 	 
 	 
 	 
@@ -874,7 +884,7 @@ LOOP_LOOP:
 
 
 ; 1 parameter
-CMF5_GOTO:
+CMF2_GOTO:
 	; A holds script number
 	ld 		hl, SCRIPT_TABLE
 	call 	GET_WORD_TABLE
@@ -895,12 +905,12 @@ NO_IMPLEMENTED	equ	#FFFF
 
 PARAMETERS:
 	db 	1, 6, 6, 3, 4, 3, 1, 2, 1, 1	;0 -9
-	db 	3, 3, 1, 1, 1, 1, 1, 1, 1, 1	;A -13
+	db 	3, 3, 3, 1, 1, 1, 1, 1, 1, 1	;A -13
 	db	1, 1, 2, 2, 2, 2, 1, 1, 1, 1	;14-1d
 	ds	(#E0-30), 1
 	db	1, 1, 2, 1, 1, 1, 1, 1, 1, 1
-	db	3, 3, 3, 3, 1, 1, 1, 1, 1, 1
-	db	2, 2
+	db	3, 3, 3, 3, 1, 1, 1, 1, 2, 1
+	db	2
 	
 
 
@@ -910,13 +920,14 @@ COMMAND_TABLE:
 
 	dw	NO_IMPLEMENTED, CM01_SPAWN_ACTOR, CM02_SET_ACTOR_SPEED, CM03_ASSIGN_EXISTING_ACTOR_TO_SLOT, CM04_SET_ACTOR_VALUE
 	dw	CM05_ACTOR_SAYS, CM06_CHANGE_ROOM, CM07_KILL_ACTOR, CM08_WAIT_UNTIL_USE_PRESSED, CM09_CLEAN_PANEL
-	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
+	dw	CM0A_SETFLAG, CM0B_SET_LOCAL_BYTE, CM0C_ADD_FLAG_VALUE, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
 	dw	CM14_CONVERSATION_ON, CM15_CONVERSATION_OFF, CM16_TRIGGER_ON, CM17_TRIGGER_OFF, CM18_SET_NUMER_SHOTS, CM19_IF_NUMBER_SHOTS_EQ, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED	
 	ds	(#E0-30)*2, #FF
 ;from #E0
 	dw	CME0_YIELD, CME1_KILLTHREAD, CME2_START_THREAD,  NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED, NO_IMPLEMENTED
-    dw	CMEA_IF_FLAG_EQ, CMEB_IF_FLAG_NOTEQ,  CMEC_IF_LOCAL_BYTE_EQ,  CMED_IF_LOCAL_BYTE_NOTEQ,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED
-    dw	CMF4_DO_LOOP, CMF5_GOTO
+    dw	CMEA_IF_FLAG_EQ, CMEB_IF_FLAG_NOTEQ,  CMEC_IF_LOCAL_BYTE_EQ,  CMED_IF_LOCAL_BYTE_NOTEQ,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  NO_IMPLEMENTED,  CMF2_GOTO,  NO_IMPLEMENTED
+    dw	CMF4_DO_LOOP
+
 
 
 
@@ -937,6 +948,7 @@ SCRIPT_TABLE:	;MAX 255 (0-254)
 	dw	SCRIPT_9_PARALLEL_MESSAGE_TIMER_VANISH
 	;10
 	dw	SCRIPT_10_ACTOR_ACTION_ROMAN_PILUM_DEALER
+	dw	SCRIPT_11_ACTOR_ACTION_MOVING_TARGET_IS_HIT
 
 
 
@@ -951,10 +963,11 @@ SCRIPT_INDEX_7_ACTOR_ACTION_ROMAN_QUEUER		equ		7
 SCRIPT_INDEX_8_ACTOR_ACTION_ROMAN_SOLDIER		equ		8
 SCRIPT_INDEX_9_PARALLEL_MESSAGE_TIMER_VANISH	equ		9
 SCRIPT_INDEX_10_ACTOR_ACTION_ROMAN_PILUM_DEALER equ		10
-
+SCRIPT_INDEX_11_ACTOR_ACTION_MOVING_TARGET_IS_HIT	equ	11
 
 FLAG0_PERMIT_TAKEN								equ		0
 FLAG1_SCRIBE_AGREED								equ		1
+FLAG2_TARGETS_KILLED							equ		2
 
 
 TEXT_0_SCRIBE_ASKS_PERMIT						equ		0
@@ -966,6 +979,8 @@ TEXT_5_PERMIT_FOUND								equ		5
 TEXT_6_YOU_CANNOT_ACCESS_NEXT_ROOM				equ		6
 TEXT_7_NO_MORE_PILUMS							equ		7
 TEXT_8_TAKE_ANOTHER_PILUM						equ		8
+TEXT_9_ONE_MORE_TO_GO							equ		9
+TEXT_10_QUEST_ACCOMPLISHED						equ		10
 
 
 SCRIPT_0_INIT_GAME_GLOBAL_FLAG_VALUES:
@@ -973,6 +988,7 @@ SCRIPT_0_INIT_GAME_GLOBAL_FLAG_VALUES:
 ;flag1 -> 0  ;1 -> scribe allows you to come through to next room
 	db	SETFLAG, FLAG0_PERMIT_TAKEN, #00		;flag0 = 0
 	db	SETFLAG, FLAG1_SCRIBE_AGREED, #00		;flag1 = 0	
+	db	SETFLAG, FLAG2_TARGETS_KILLED, #00		;flag2 = 0	
 	db	KILLTHREAD
 
 
@@ -1102,6 +1118,16 @@ SCRIPT_10_ACTOR_ACTION_ROMAN_PILUM_DEALER:
 
 		
 
+SCRIPT_11_ACTOR_ACTION_MOVING_TARGET_IS_HIT:
+	db	ADD_FLAG_VALUE, FLAG2_TARGETS_KILLED, 1
+	db	IF_FLAG_EQ, FLAG2_TARGETS_KILLED, 2
+	db		ACTOR_SAYS, #00, TEXT_10_QUEST_ACCOMPLISHED
+	db		GOTO_SCRIPT, SCRIPT_INDEX_9_PARALLEL_MESSAGE_TIMER_VANISH
+	db	END_IF
+	db	ACTOR_SAYS, #00, TEXT_9_ONE_MORE_TO_GO
+	db	GOTO_SCRIPT, SCRIPT_INDEX_9_PARALLEL_MESSAGE_TIMER_VANISH	
+	db	KILLTHREAD
+
 
 
 
@@ -1158,8 +1184,10 @@ CLEAN_PANEL				EQU	#09		;Cleans bottom pannel. No params
 
 SETFLAG				EQU	#0A			;Sets flag value (global variable) 2 parameteres: flag number, value
 SET_LOCAL_BYTE		EQU	#0B
-
-
+ADD_FLAG_VALUE		EQU	#0C			;Adds (substracts if negative) parameter value to parameter flag
+									;2 parameters
+									;		1 byte:		flag number
+									;		1 byte:		value (positive or negative)
 
 
 CONVERSATION_ON		EQU	#14			;Conversation mode on. No parameters
@@ -1197,13 +1225,15 @@ START_THREAD	EQU	#E2				;Starts a new script on a new thread . It will start by 
 
 
 
+GOTO_SCRIPT		EQU	#F2;#F5				;Simple goto. Jumps to another script. Beware of nesting stuff and then jumping to another script! 1 parameter: script number
+BREAKPOINT      EQU #F3;#FD				;TODO:!!!!
 
+;from #F4 we will skip them if inside if and it's false!!!!
 DO_LOOP         EQU #F4				;Loops code between DO_LOOP and END_LOOP, as many times as parameter. 1 parameter: number of loops
 END_LOOP        EQU #FF				;See DO_LOOP
-GOTO_SCRIPT		EQU	#F5				;Simple goto. Jumps to another script. Beware of nesting stuff and then jumping to another script! 1 parameter: script number
 
 
-BREAKPOINT      EQU #FD				;TODO:!!!!
+
 
 END_IF          EQU #FE				;limits IF execution code
 END_SCRIPT      EQU #FF				;end of script ... TODO: remove?!! KILLTHREAD should work

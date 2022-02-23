@@ -55,7 +55,7 @@ ActorSetupInfoTable:
 ;MOVING_TARGET_ID
 	db	1, 10, 01100000b, SCENE_TARGET_0
 	dw	LogicMovingTarget
-	dw	EnemyRegularKill
+	dw	ActorScriptedKill;EnemyRegularKill
 	dw	ShotCollisionRegular
 	dw	IMPACT_SHAPE_COMMON
 	dw	MovingTargetUpdateScene

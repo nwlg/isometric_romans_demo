@@ -2,7 +2,7 @@
 ENEMY1_SPEED_Y		equ		#0280
 ENEMY1_SPEED_X		equ		#0280
 
-MAX_SLIDING_COUNTER		equ		50
+MAX_SLIDING_COUNTER		equ		10
 
 ; ix - ACTOR ptr
 InitMovingTarget:
@@ -11,6 +11,7 @@ InitMovingTarget:
 			ld		(ix+ACTOR.Moving),a
 
 			ld		[ix+ACTOR.Counter],MAX_SLIDING_COUNTER
+			ld		[ix+ACTOR.ActorScriptedKillScriptNumber],SCRIPT_INDEX_11_ACTOR_ACTION_MOVING_TARGET_IS_HIT
 
 			ld      a,(ix+ACTOR.Parameter)
 			ld		[ix+ACTOR.enemy_direction],a	//right

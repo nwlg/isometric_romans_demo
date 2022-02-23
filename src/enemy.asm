@@ -763,6 +763,17 @@ EmptyKill:
 		ret
 
 
+
+
+
+ActorScriptedKill:
+		ld		a,[ix+ACTOR.ActorScriptedKillScriptNumber]
+		ld		c,a
+		push	ix
+		call	hook_script_thread
+		pop		ix
+		;then regular kill
+
 EnemyRegularKill:
 
 		;spawn explosion
@@ -770,6 +781,9 @@ EnemyRegularKill:
 		ld		h,[ix+ACTOR.X]
 		ld		l,[ix+ACTOR.Y]
 		jp		AddEnemy
+
+
+
 
 
 
