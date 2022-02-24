@@ -1854,9 +1854,12 @@ update_isometric_tiles_used_by_object:
 		call	getObjectIsoFrom2dPx
 		;ix pointing at character current scene
 
-
-
-
+		ld		a,[isoY+1]
+		inc		a			;ff?
+		jr		nz,1f
+		ld		hl,0
+		ld		[isoY],hl
+1:
 		
 		;isoX & isoY ready! (isoY hasn't applied double buffer page)
 		;;;;;;;;;;;;;;;;;;;:OJOJOJOJOJO!!!! isoY+1 puede tener algo !=0 WARNING CHAPUZAAA!!!!

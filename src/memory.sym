@@ -42,7 +42,7 @@ TEXT_Y_LIMIT: equ 00000005h
 BUFFER_SIZE: equ 000000AFh
 MAX_TRIGGERS_PER_ROOM: equ 00000004h
 TRIGGER_RECORD_SIZE: equ 00000008h
-THREAD_TOTAL_SIZE: equ 00000040h
+THREAD_TOTAL_SIZE: equ 00000080h
 THREAD_LOCAL_MEM_SIZE: equ 0000000Ah
 MAX_NUMBER_THREADS: equ 00000004h
 ENEMY_DIRECTION_RIGHT: equ 00000000h
@@ -237,7 +237,7 @@ THREAD_RECORD.current_STP_address: equ 00000000h
 THREAD_RECORD.local_sp_address: equ 00000002h
 THREAD_RECORD.local_memory_heap: equ 00000004h
 THREAD_RECORD.local_stack_heap: equ 0000000Eh
-THREAD_RECORD: equ 00000040h
+THREAD_RECORD: equ 00000080h
 mem_start: equ 0000C000h
 slotvar: equ 0000C000h
 wait_for_vdp_int: equ 0000C001h
@@ -316,11 +316,11 @@ FLAGS_END: equ 0000EC4Ah
 current_thread_running: equ 0000EC4Ah
 threads_flags: equ 0000EC4Bh
 THREADS_0: equ 0000EC4Ch
-THREADS_1: equ 0000EC8Ch
-THREADS_2: equ 0000ECCCh
-THREADS_3: equ 0000ED0Ch
-THREADS_END: equ 0000ED4Ch
-save_sp_for_later: equ 0000ED4Ch
-thread_finished: equ 0000ED4Eh
-list_pending_threads: equ 0000ED4Fh
-mem_end: equ 0000ED54h
+THREADS_1: equ 0000ECCCh
+THREADS_2: equ 0000ED4Ch
+THREADS_3: equ 0000EDCCh
+THREADS_END: equ 0000EE4Ch
+save_sp_for_later: equ 0000EE4Ch
+thread_finished: equ 0000EE4Eh
+list_pending_threads: equ 0000EE4Fh
+mem_end: equ 0000EE54h

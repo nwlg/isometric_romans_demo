@@ -2,7 +2,7 @@
 ENEMY1_SPEED_Y		equ		#0280
 ENEMY1_SPEED_X		equ		#0280
 
-MAX_SLIDING_COUNTER		equ		10
+MAX_SLIDING_COUNTER		equ		40
 
 ; ix - ACTOR ptr
 InitMovingTarget:
