@@ -9,7 +9,7 @@ ROMAN_QUEUER_ID				equ		6
 ROMAN_SOLDIER_ID			equ		7
 ITEM_PERMIT_ID				equ		8
 ROMAN_PILUM_DEALER			equ		9
-
+PUSHABLE_BLOCK_ID			equ		10
 
 
 
@@ -27,6 +27,7 @@ init_enemy_by_id_table:
 		dw		InitRomanSoldier		;ROMAN_SOLDIER_ID
 		dw		InitItem				;ITEM_PERMIT_ID
 		dw		InitNpc_1				;ROMAN_PILUM_DEALER
+		dw		InitPushableBlock		;PUSHABLE_BLOCK_ID
 
 
 ;Moving									byte	; 0 not moving
@@ -142,7 +143,15 @@ ActorSetupInfoTable:
 	db	#ff
 
 
-
+;PUSHABLE_BLOCK_ID
+	db	0, #FF, 00100100b, SCENE_REGULAREXPLOSION_0
+	dw	LogicPushableBlock	;nothing
+	dw	EmptyKill
+	dw	ShotCollisionRegular
+	dw	IMPACT_SHAPE_COMMON
+	dw	ItemUpdateScene
+	db	SCRIPT_INDEX_12_ACTOR_PUSH_ITEM		;usable_script_table_index
+	db	#ff								;not in use
 
 
 
@@ -162,9 +171,10 @@ IMPACT_SHAPE_NPC_USE		equ				ImpactAreasInfo+8
 ; Offset Y, radius Y, offset X, radius X
 ;----------------------------------------------------------------------------
 ImpactAreasInfo:    
-					db 	0,  9,  0,  9			;Común 											;IMPACT_SHAPE_COMMON
+					db 	0,  19,  0,  19			;Común 											;IMPACT_SHAPE_COMMON
 					db  8,  7,  16,15			;Large											;IMPACT_SHAPE_LARGE
-					db	0,  6, 0, 6				;Npc use										;IMPACT_SHAPE_NPC_USE
+					db	0,  10, 0, 10
+					;db	0,  6, 0, 6				;Npc use										;IMPACT_SHAPE_NPC_USE
 					;db  24,16,  24,16			;Boss Cangrejo 									;
 					;db	4,  6,  4,  6			;Boss Kraken ojo								;
 

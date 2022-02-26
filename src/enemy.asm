@@ -381,8 +381,18 @@ ChkPlayerCollisions:
 					bit		5,a							;second trigger
 					jr		z,.next						;if not pressed, player is not killed, just check next actor
 					ld		c,(iy+ACTOR.usable_script_table_index) ; script to be Run when this actor is going to be 'used'
+					
 					jp		hook_script_thread
 					
+					;;;;;;;;;;;;;;;;;cambiar!!!!
+					;call		hook_script_thread
+					;push	iy
+					;pop		ix
+					;ld 		iy,player
+					;call	GetActorPositionFromProta					
+					;ret
+					;;;;;;;;;;;;;;;;;cambiar END!!!!
+
 					;jr		$ ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 .kill:
@@ -674,6 +684,49 @@ ChkPointXYHitByEnemy3:
                     ret										; C means collision, NC no collision
 
 
+
+
+;ix - object actor
+;iy - prota (or whatever actor)
+;return
+;	a - 0 right, 1 down, 2 left, 3 up
+GetActorPositionFromProta:
+;first are we going to take into account X or Y axis? |x-x'| |y-y'|  ->   > y, < x
+					ld		a,(iy+ACTOR.X)
+					and		#f8
+					sub		(ix+ACTOR.X)
+					ld		d,a
+					jr		nc,1f
+					neg
+1:					
+					ld		b,a		;save for later
+
+					ld		a,(iy+ACTOR.Y)
+					and		#f8
+					sub		(ix+ACTOR.Y)
+					ld		e,a
+					jr		nc,1f
+					neg
+1:					
+					cp		b				;a-b ? a>=b nc Y, a<b C X	
+					jr		nc,.y
+;.x
+					bit		7,d
+					jr		nz,1f
+					ld		a,2
+					ret
+1:
+					xor		a
+					ret					
+
+.y:
+					bit		7,e
+					jr		nz,1f
+					ld		a,3
+					ret
+1:
+					ld		a,1
+					ret					
 
 
 

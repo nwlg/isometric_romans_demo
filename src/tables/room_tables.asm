@@ -23,7 +23,7 @@ room0:
 
 room1:
 	db	16
-	db	#ff
+	db	SCRIPT_INDEX_13_ENTER_ROOM1
 	db	(.actors_end - .actors_begin)/ROOM_ACTOR_STRUCT_SIZE
 	db	.actors_end-room1					;
 	dw	TRIGGER_LIST_ROOM_1
