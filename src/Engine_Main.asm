@@ -773,7 +773,7 @@ character_can_move_right:
 		
 		call	get2DtileIdAtXpxYpx
 		;hl is not modified
-		inc		a
+		inc		a							;#FF means empty
 		jp		nz,move_false
 		
 		ld		a,[ix+ACTOR.Y]
@@ -782,7 +782,7 @@ character_can_move_right:
 
 		call	get2DtileIdAtXpxYpx
 		;hl is not modified
-		inc		a
+		inc		a							;#FF means empty
 		jp		nz,move_false
 		jp		move_true
 

@@ -34,7 +34,7 @@ LogicPushableBlock:
         ld      (ix+ACTOR.enemy_direction),a    ;save direction
         ;a - 0-3
         ;check if item can be pushed
-        call    PushableBlockCheckCanAdvance
+        call    checkIfICanMoveDependingOnDirection
         or      a
         jr.     z,.moving_end
         
@@ -68,20 +68,14 @@ LogicPushableBlock:
 
 
 .moving:
+        call    checkIfICanMoveDependingOnDirection
+        or      a
+        jr.     z,.moving_end
+
+
         dec     (ix+ACTOR.Counter)
         ret     nz
 .moving_end:        
         ld      (ix+ACTOR.Status),PUSHABLE_BLOCK_STATUS_IDLE
         ld      (ix+ACTOR.Moving),0           ;don't move!
         ret
-
-PushableBlockCheckCanAdvance:  
-        ld      a,(ix+ACTOR.enemy_direction)    
-        call     jumpIndex
-        dw      character_can_move_right
-        dw      character_can_move_down
-        dw      character_can_move_left
-        dw      character_can_move_up  
-
-        ;a==0 false else true
-
