@@ -690,8 +690,20 @@ check_another_actor_right:
 
 
 
-
-
+;A - isoObjectId
+; return
+;	Zflag -> Z found, NZ not found
+checkIfIdOnList:
+		push	hl
+		ld		l,(ix+ACTOR.backgroundCollisionListPtr+0)
+		ld		h,(ix+ACTOR.backgroundCollisionListPtr+1)
+		ld		c,(hl)
+		inc		hl
+		ld		b,0
+		;a ready
+		cpir
+		pop		hl
+		ret
 
 
 
@@ -712,7 +724,8 @@ character_can_move_up:
 		;hl ready
 		call	get2DtileIdAtXpxYpx
 		;hl is not modified
-		inc		a
+		;inc		a
+		call	checkIfIdOnList ;Z found , NZ not found
 		jp		nz,move_false
 		
 		ld		a,[ix+ACTOR.X]
@@ -722,7 +735,8 @@ character_can_move_up:
 
 		call	get2DtileIdAtXpxYpx
 		;hl is not modified
-		inc		a
+		;inc		a
+		call	checkIfIdOnList ;Z found , NZ not found		
 		jp		nz,move_false
 move_true:
 		ld		a,1
@@ -745,7 +759,8 @@ character_can_move_down:
 		
 		call	get2DtileIdAtXpxYpx
 		;hl is not modified
-		inc		a
+		;inc		a
+		call	checkIfIdOnList ;Z found , NZ not found		
 		jp		nz,move_false
 		
 		ld		a,[ix+ACTOR.X]
@@ -754,7 +769,8 @@ character_can_move_down:
 
 		call	get2DtileIdAtXpxYpx
 		;hl is not modified
-		inc		a
+		;inc		a
+		call	checkIfIdOnList ;Z found , NZ not found		
 		jp		nz,move_false
 		jp		move_true
 
@@ -773,7 +789,8 @@ character_can_move_right:
 		
 		call	get2DtileIdAtXpxYpx
 		;hl is not modified
-		inc		a							;#FF means empty
+		;inc		a
+		call	checkIfIdOnList ;Z found , NZ not found		
 		jp		nz,move_false
 		
 		ld		a,[ix+ACTOR.Y]
@@ -782,7 +799,8 @@ character_can_move_right:
 
 		call	get2DtileIdAtXpxYpx
 		;hl is not modified
-		inc		a							;#FF means empty
+		;inc		a
+		call	checkIfIdOnList ;Z found , NZ not found		
 		jp		nz,move_false
 		jp		move_true
 
@@ -800,7 +818,8 @@ character_can_move_left:
 		
 		call	get2DtileIdAtXpxYpx
 		;hl is not modified
-		inc		a
+		;inc		a
+		call	checkIfIdOnList ;Z found , NZ not found		
 		jp		nz,move_false
 		
 		ld		a,[ix+ACTOR.Y]
@@ -809,7 +828,8 @@ character_can_move_left:
 
 		call	get2DtileIdAtXpxYpx
 		;hl is not modified
-		inc		a
+		;inc		a
+		call	checkIfIdOnList ;Z found , NZ not found		
 		jp		nz,move_false
 		jp		move_true
 

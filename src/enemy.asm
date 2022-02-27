@@ -83,9 +83,13 @@ AddFixedActor:
 		add		hl,hl		;hl=8*Val		
 		add		hl,de
 */		
+		;;17xN = 16xN + N
 		ld		h,0
-		ld		l,a
+		ld		l,a			;N=a
 [4]		add		hl,hl		;x16
+		ld		d,0
+		ld		e,a
+		add		hl,de		;+N = 17xN
 		ld		de,ActorSetupInfoTable
 		add		hl,de		;hl source
 		
@@ -96,7 +100,7 @@ AddFixedActor:
 		push	iy
 		pop		de			;de ready
 
-		ld		bc,15;14;12
+		ld		bc,17;15;14;12
 		ldir				;copies al initial values from ACTOR.Moving to ACTOR.shape_info_ptr
 
 		;pop		iy

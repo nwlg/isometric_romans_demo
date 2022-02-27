@@ -40,7 +40,7 @@ init_enemy_by_id_table:
 ;shape_info_ptr							word
 ;update_scenes_ptr						word
 ;usable_script_table_index				byte
-;NOTINUSEYET							byte
+;backgroundCollisionListPtr				word	1byte=list size, nbytes=passable iso objects ids 
 
 ActorSetupInfoTable:
 ;PROTA_ID
@@ -51,7 +51,7 @@ ActorSetupInfoTable:
 	dw	#ffff							;main loop controls that
 	dw	update_player_scene
 	db	#ff								;usable_script_table_index
-	db	#ff								;not in use
+	dw  BackgroundCollisionList_Regular
 
 ;MOVING_TARGET_ID
 	db	1, 10, 01100000b, SCENE_TARGET_0
@@ -61,8 +61,7 @@ ActorSetupInfoTable:
 	dw	IMPACT_SHAPE_COMMON
 	dw	MovingTargetUpdateScene
 	db	#ff								;usable_script_table_index
-	db	#ff								;not in use
-
+	dw  BackgroundCollisionList_Regular
 
 ;WEAPONLASER_ID
 	db	1, #FF, 00000000b, SCENE_WEAPONLASER_0
@@ -72,7 +71,7 @@ ActorSetupInfoTable:
 	dw	#ffff				;N/A
 	dw	NoAnim				;N/A
 	db	#ff								;usable_script_table_index
-	db	#ff								;not in use
+	dw  BackgroundCollisionList_Shot
 
 ;REGULAREXPLOSION_ID
 	db	0, #FF, 00000000b, SCENE_REGULAREXPLOSION_0
@@ -82,7 +81,7 @@ ActorSetupInfoTable:
 	dw	#ffff				;N/A
 	dw	NoAnim				;N/A
 	db	#ff								;usable_script_table_index
-	db	#ff								;not in use
+	dw  BackgroundCollisionList_Regular
 
 ;NPC_1_ID ;this is actually the scribe!
 	db	0, #FF, 00100101b, SCENE_SCRIBE_DOWN_0
@@ -92,7 +91,7 @@ ActorSetupInfoTable:
 	dw	IMPACT_SHAPE_COMMON
 	dw	Npc1UpdateScene
 	db	SCRIPT_INDEX_2_ACTOR_ACTION_SCRIBE		;usable_script_table_index
-	db	#ff										;not in use
+	dw  BackgroundCollisionList_Regular
 
 
 ;ROMAN_QUEUER_ID
@@ -103,7 +102,7 @@ ActorSetupInfoTable:
 	dw	IMPACT_SHAPE_COMMON
 	dw	RomanQueuerUpdateScene
 	db	SCRIPT_INDEX_7_ACTOR_ACTION_ROMAN_QUEUER		;usable_script_table_index
-	db	#ff								;not in use
+	dw  BackgroundCollisionList_Regular
 
 
 
@@ -115,7 +114,7 @@ ActorSetupInfoTable:
 	dw	IMPACT_SHAPE_COMMON
 	dw	RomanSoldierUpdateScene
 	db	SCRIPT_INDEX_8_ACTOR_ACTION_ROMAN_SOLDIER		;usable_script_table_index
-	db	#ff								;not in use
+	dw  BackgroundCollisionList_Regular
 
 
 
@@ -128,7 +127,7 @@ ActorSetupInfoTable:
 	dw	IMPACT_SHAPE_COMMON
 	dw	ItemUpdateScene
 	db	SCRIPT_INDEX_1_ACTOR_ACTION_PERMIT		;usable_script_table_index
-	db	#ff								;not in use
+	dw  BackgroundCollisionList_Regular
 
 
 
@@ -140,7 +139,7 @@ ActorSetupInfoTable:
 	dw	IMPACT_SHAPE_COMMON
 	dw	RomanPilumDealerUpdateScene
 	db	SCRIPT_INDEX_10_ACTOR_ACTION_ROMAN_PILUM_DEALER		;usable_script_table_index
-	db	#ff
+	dw  BackgroundCollisionList_Regular
 
 
 ;PUSHABLE_BLOCK_ID
@@ -151,7 +150,7 @@ ActorSetupInfoTable:
 	dw	IMPACT_SHAPE_COMMON
 	dw	ItemUpdateScene
 	db	SCRIPT_INDEX_12_ACTOR_PUSH_ITEM		;usable_script_table_index
-	db	#ff								;not in use
+	dw  BackgroundCollisionList_Regular
 
 
 
@@ -180,7 +179,14 @@ ImpactAreasInfo:
 
 
 
-
+;
+;backgroundCollisionListPtr
+;1 byte = number of list elements
+;n bytes = elements ... isometric object Id not collidable, so if actor can get through this ids
+BackgroundCollisionList_Regular:		
+		db		#01, #ff
+BackgroundCollisionList_Shot:		
+		db		#02, #ff, #17
 
 
 

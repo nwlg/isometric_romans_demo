@@ -38,7 +38,9 @@ shot_collision_ptr						word
 shape_info_ptr							word
 update_scenes_ptr						word
 usable_script_table_index				byte
-;------		14 bytes 
+backgroundCollisionListPtr				word
+
+;------		17 bytes 
 ActorScriptedKillScriptNumber			byte		;parameter for ActorScriptedKill
 													;b6: 	no collision with player shots if NOT set
 WrittingPageWhenStartedKillingActor		byte		;used just when ControlFlags bit7 is on					
@@ -59,7 +61,7 @@ firstSpriteId					byte	;this is for 4 directions, 4 frames per direction
 local_value_0					byte
 local_value_1					byte
 
-foo								ds	128-51;64-47
+foo								ds	128-53;64-47
 
 		ENDSTRUCT
 ;128 bytes!
