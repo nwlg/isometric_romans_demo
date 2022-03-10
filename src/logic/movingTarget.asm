@@ -156,6 +156,9 @@ MovingTargetUpdateScene:
 		jr		z,.end_end
 		and		#03
 		ret		nz
+		ld		a,(ix+ACTOR.SpriteId)
+		cp		SCENE_TARGETHIT_3
+		ret		z
 		ld		hl,SCENE_TARGETHIT_0*256+SCENE_TARGETHIT_3
 		ld		b,0
 		jp		AnimNFramesActor
@@ -170,7 +173,7 @@ MovingTargetUpdateScene:
 .regularmovement:										;0		
 		;it was 0
 		ld		hl,SCENE_TARGET_0*256+SCENE_TARGET_3
-		ld		b,7
+		ld		b,3
 		jp		AnimNFramesActor
 
 

@@ -432,10 +432,10 @@ SCENE_TARGET_0		equ		SPRITE_ID_BASE+106
 SCENE_TARGET_1		equ		SPRITE_ID_BASE+107
 SCENE_TARGET_2		equ		SPRITE_ID_BASE+108
 SCENE_TARGET_3		equ		SPRITE_ID_BASE+109
-		dw	target_down_0
 		dw	target_down_1
 		dw	target_down_2
 		dw	target_down_1
+		dw	target_down_0
 
 
 SCENE_TARGETDONE_0		equ		SPRITE_ID_BASE+110
