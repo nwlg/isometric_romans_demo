@@ -1,0 +1,14 @@
+baldomerus
+peasant1
+peasant2
+soldier1
+centurion
+scribe
+peasant3
+peasant4
+permit
+dieeffect
+pilum
+targetslavewalk
+targethit
+targetdone

@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="60947bec-d702-4c84-be6c-47ea969ddf1a" name="Default Changelist" comment="" />
+    <list default="true" id="60947bec-d702-4c84-be6c-47ea969ddf1a" name="Default Changelist" comment="">
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-project" beforeDir="false" afterPath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-project" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-session" beforeDir="false" afterPath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-session" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/iso_romans_demo.lst" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/iso_romans_demo.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/input.txt" beforeDir="false" afterPath="$PROJECT_DIR$/test/input.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/output.asm" beforeDir="false" afterPath="$PROJECT_DIR$/test/output.asm" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -27,6 +34,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/../../../../../../PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/tools/V9990_FromBMPWorld_2_8x8TilesetAndMap" />
   </component>
   <component name="RunManager">
     <configuration name="run" type="Application" factoryName="Application">
@@ -53,38 +61,52 @@
       <screen x="0" y="0" width="1920" height="1050" />
     </state>
     <state x="656" y="179" width="599" height="670" key="#Unnamed/0.0.1920.1050@0.0.1920.1050" timestamp="1643279983515" />
-    <state x="669" y="280" width="1535" height="722" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1645465107608">
+    <state x="669" y="280" width="1535" height="722" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1646861793489">
       <screen x="0" y="0" width="3072" height="1668" />
     </state>
     <state x="418" y="176" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.1920.1050@0.0.1920.1050" timestamp="1643280001666" />
+    <state x="669" y="280" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1646861793489" />
     <state x="669" y="280" width="1535" height="722" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645465107608" />
     <state x="692" y="305" width="527" height="419" key="#com.intellij.ide.util.TreeClassChooserDialog" timestamp="1643279999966">
       <screen x="0" y="0" width="1920" height="1050" />
     </state>
     <state x="692" y="305" width="527" height="419" key="#com.intellij.ide.util.TreeClassChooserDialog/0.0.1920.1050@0.0.1920.1050" timestamp="1643279999966" />
-    <state width="1865" height="212" key="GridCell.Tab.0.bottom" timestamp="1645468221213">
-      <screen x="0" y="0" width="3072" height="1668" />
+    <state x="1235" y="599" width="532" height="594" key="FileChooserDialogImpl" timestamp="1646426681659">
+      <screen x="0" y="0" width="3072" height="1728" />
+    </state>
+    <state x="1235" y="599" width="532" height="594" key="FileChooserDialogImpl/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1646426681659" />
+    <state width="1865" height="212" key="GridCell.Tab.0.bottom" timestamp="1646900789929">
+      <screen x="0" y="0" width="3072" height="1728" />
     </state>
     <state width="1876" height="190" key="GridCell.Tab.0.bottom/0.0.1920.1050@0.0.1920.1050" timestamp="1643304900790" />
+    <state width="1865" height="212" key="GridCell.Tab.0.bottom/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1646862188613" />
     <state width="1865" height="212" key="GridCell.Tab.0.bottom/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645468221213" />
-    <state width="1865" height="212" key="GridCell.Tab.0.center" timestamp="1645468221213">
-      <screen x="0" y="0" width="3072" height="1668" />
+    <state width="1865" height="212" key="GridCell.Tab.0.bottom/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1646900789929" />
+    <state width="1865" height="212" key="GridCell.Tab.0.center" timestamp="1646900789929">
+      <screen x="0" y="0" width="3072" height="1728" />
     </state>
     <state width="1876" height="190" key="GridCell.Tab.0.center/0.0.1920.1050@0.0.1920.1050" timestamp="1643304900790" />
+    <state width="1865" height="212" key="GridCell.Tab.0.center/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1646862188612" />
     <state width="1865" height="212" key="GridCell.Tab.0.center/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645468221213" />
-    <state width="1865" height="212" key="GridCell.Tab.0.left" timestamp="1645468221213">
-      <screen x="0" y="0" width="3072" height="1668" />
+    <state width="1865" height="212" key="GridCell.Tab.0.center/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1646900789929" />
+    <state width="1865" height="212" key="GridCell.Tab.0.left" timestamp="1646900789929">
+      <screen x="0" y="0" width="3072" height="1728" />
     </state>
     <state width="1876" height="190" key="GridCell.Tab.0.left/0.0.1920.1050@0.0.1920.1050" timestamp="1643304900789" />
+    <state width="1865" height="212" key="GridCell.Tab.0.left/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1646862188612" />
     <state width="1865" height="212" key="GridCell.Tab.0.left/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645468221213" />
-    <state width="1865" height="212" key="GridCell.Tab.0.right" timestamp="1645468221213">
-      <screen x="0" y="0" width="3072" height="1668" />
+    <state width="1865" height="212" key="GridCell.Tab.0.left/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1646900789929" />
+    <state width="1865" height="212" key="GridCell.Tab.0.right" timestamp="1646900789929">
+      <screen x="0" y="0" width="3072" height="1728" />
     </state>
     <state width="1876" height="190" key="GridCell.Tab.0.right/0.0.1920.1050@0.0.1920.1050" timestamp="1643304900790" />
+    <state width="1865" height="212" key="GridCell.Tab.0.right/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1646862188612" />
     <state width="1865" height="212" key="GridCell.Tab.0.right/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645468221213" />
-    <state x="568" y="307" key="com.intellij.ide.util.TipDialog" timestamp="1645119786430">
+    <state width="1865" height="212" key="GridCell.Tab.0.right/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1646900789929" />
+    <state x="568" y="307" key="com.intellij.ide.util.TipDialog" timestamp="1646405682988">
       <screen x="0" y="0" width="3072" height="1668" />
     </state>
+    <state x="568" y="307" key="com.intellij.ide.util.TipDialog/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1646405682988" />
     <state x="568" y="307" key="com.intellij.ide.util.TipDialog/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645119786430" />
   </component>
 </project>

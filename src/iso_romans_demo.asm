@@ -1044,12 +1044,12 @@ CM07_KILL_ACTOR_FARCALL:
 ;;;PAGE10 END
 ;;;PAGE11
 		org	#8000
-			incbin		"sound/basename_1"
+			;incbin		"sound/basename_1"
 		ds	#c000-$
 ;;;PAGE11 END
 ;;;PAGE12
 		org	#8000
-			incbin		"sound/basename_2"
+			;incbin		"sound/basename_2"
 		ds	#c000-$
 ;;;PAGE12 END
 

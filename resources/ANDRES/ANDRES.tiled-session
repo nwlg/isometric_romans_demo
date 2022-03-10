@@ -5,7 +5,9 @@
     },
     "activeFile": "WORKBENCH/demo_romans_map_extended.tmx",
     "expandedProjectPaths": [
-        "WORKBENCH"
+        "WORKBENCH",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/TILED/nextITERATION_TILED",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/WORKAREA/TILED/nextITERATION_TILED"
     ],
     "exportAsImage.drawTileGrid": false,
     "exportAsImage.includeBackgroundColor": true,
@@ -196,6 +198,108 @@
                 "x": 1003.030303030303,
                 "y": 30.303030303030305
             }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/TILED/nextITERATION_TILED/FreddyHardest1SideB_map.tmx": {
+            "scale": 0.73876953125,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 9094.175809649703,
+                "y": 364.79576999339054
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor1.tmx": {
+            "scale": 0.73876953125,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 2568.4600132187707,
+                "y": 64.29610046265691
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/TILED/nextITERATION_TILED/FreedyHardest1SideB_tiles.tsx": {
+            "scaleInDock": 1
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/WORKAREA/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor1.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 3599.75,
+                "y": 63.75
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/WORKAREA/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor2.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 3141,
+                "y": 11.5
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/WORKAREA/TILED/nextITERATION_TILED/FreedyHardest1SideB_tiles.tsx": {
+            "scaleInDock": 2
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/freddyhardest_secondload_ONEFLOOR_map.tmx": {
+            "scale": 0.33,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": -313.6363636363635,
+                "y": 253.030303030303
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/freddyhardest_secondload_map.tmx": {
+            "scale": 4,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 4311.625,
+                "y": 112.875
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/freddyhardest_secondload_tiles.tsx": {
+            "scaleInDock": 3,
+            "scaleInEditor": 1
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/nextITERATION_TILED/FreddyHardest1SideB_map.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 15602,
+                "y": 42.75
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor1.tmx": {
+            "scale": 0.125,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 4692,
+                "y": -420
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor2.tmx": {
+            "scale": 0.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1839,
+                "y": 247
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor3.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 973.5,
+                "y": 144.5
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor4.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 482.75,
+                "y": 108.25
+            }
+        },
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/nextITERATION_TILED/FreedyHardest1SideB_tiles.tsx": {
+            "scaleInDock": 3,
+            "scaleInEditor": 4
         },
         "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/resources/MAP_AND_TILES/mapa1.bmp_458_8x8Tileset.tsx": {
             "scaleInDock": 1,
@@ -747,7 +851,7 @@
             "scaleInEditor": 1
         },
         "WORKBENCH/IsometricObjectsExtended.tsx": {
-            "scaleInDock": 1,
+            "scaleInDock": 3,
             "scaleInEditor": 1
         },
         "WORKBENCH/VRAM_ISOTILES_212x128.tsx": {
@@ -768,10 +872,10 @@
         },
         "WORKBENCH/demo_romans_map_extended.tmx": {
             "scale": 4,
-            "selectedLayer": 1,
+            "selectedLayer": 0,
             "viewCenter": {
-                "x": 233.5,
-                "y": 115.875
+                "x": 187.75,
+                "y": 138.875
             }
         },
         "WORKBENCH/demo_romans_map_extended_2.tmx": {
@@ -822,28 +926,29 @@
     "map.lastUsedExportFilter": "CSV files (*.csv)",
     "map.lastUsedFormat": "tmx",
     "map.orientation": null,
-    "map.tileHeight": 16,
-    "map.tileWidth": 32,
-    "map.width": 16,
+    "map.tileHeight": 8,
+    "map.tileWidth": 8,
+    "map.width": 120,
     "openFiles": [
-        "WORKBENCH/demo_romans_map_extended_2.tmx",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/WORKAREA/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor1.tmx",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/WORKAREA/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor2.tmx",
         "WORKBENCH/demo_romans_map_extended.tmx"
     ],
     "project": "ANDRES.tiled-project",
     "property.type": "int",
     "recentFiles": [
-        "WORKBENCH/demo_romans_map_extended_2.tmx",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/WORKAREA/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor1.tmx",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/WORKAREA/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor2.tmx",
         "WORKBENCH/demo_romans_map_extended.tmx",
-        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01d.tmx",
-        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level2/mapa_nivel02d.tmx",
-        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_nivel01_dalgurak.tmx",
-        "/home/bitvision/GAMES/MSX/src/sword-of-ianna-msx2-master/python_src/maps/level1/mapa_attractmode.tmx",
-        "WORKBENCH/IsometricObjectsExtended.tsx",
-        "WORKBENCH/demo_romans_iso_map.tmx",
-        "/home/bitvision/GAMES/MSX/dev/ISOMETRIC_STUDIO/DEMO_ROMANS/ISO_DEMO_ROMANS/resources/scenario_after_toolsfinished.tmx",
-        "WORKBENCH/untitled.tmx",
-        "WORKBENCH/VRAM_ISOTILES_212x128_tiled.tsx",
-        "WORKBENCH/iso_demo_romans_map.tmx"
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor1.tmx",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/TILED/nextITERATION_TILED/FreddyHardest1SideB_map.tmx",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/nextITERATION_TILED/FreedyHardest1SideB_tiles.tsx",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor1.tmx",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor2.tmx",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor3.tmx",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/nextITERATION_TILED/FreddyHardest1SideB_map_floor4.tmx",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/freddyhardest_secondload_map.tmx",
+        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/TILED/freddyhardest_secondload_ONEFLOOR_map.tmx"
     ],
     "resizeMap.removeObjects": false,
     "tileset.embedInMap": false,

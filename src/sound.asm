@@ -1,3 +1,49 @@
+SONGS_FIRST_PAGE        equ             10
+
+
+CHUNK0_START_PAGE    equ    SONGS_FIRST_PAGE + 0
+CHUNK0_START_OFFSET  equ    #8124;#8000 
+
+
+CHUNK1_START_PAGE    equ    SONGS_FIRST_PAGE + 0
+CHUNK1_START_OFFSET  equ    #8e66;#8D35 
+
+
+CHUNK2_START_PAGE    equ    SONGS_FIRST_PAGE + 0
+CHUNK2_START_OFFSET  equ    #9B10 
+
+
+CHUNK3_START_PAGE    equ    SONGS_FIRST_PAGE + 0
+CHUNK3_START_OFFSET  equ    #A86C 
+
+
+
+music_chunks_offsets_table:
+        dw      CHUNK0_START_OFFSET
+        dw      CHUNK1_START_OFFSET
+        dw      CHUNK2_START_OFFSET
+        dw      CHUNK3_START_OFFSET
+
+music_chunks_rompage_table:
+        db      CHUNK0_START_PAGE
+        db      CHUNK1_START_PAGE
+        db      CHUNK2_START_PAGE
+        db      CHUNK3_START_PAGE                        
+
+REPEAT_TOKEN          equ     255
+
+
+
+SONG0:   db      0, 1, REPEAT_TOKEN
+SONG1:   db      0, 2, REPEAT_TOKEN
+SONG2:   db      2, 3, REPEAT_TOKEN
+
+songs_list:     dw      SONG0
+                dw      SONG1
+                dw      SONG2        
+
+
+
 
 InitSound:
         ;detect OPL4
@@ -56,7 +102,7 @@ InitSound:
 
 .init_sound_vars:
 
-        ld		a,11
+        ld		a,10
         ld		[music_current_page],a
         ld		[#77FF],a		
         ld		hl,#8000
@@ -69,7 +115,55 @@ InitSound:
         ret
 
 
+;A - song number
+play_song:
+        ld              [current_song_made_of_chunks],a
+        ld              de,songs_list
+        ld              h,0
+        ld              l,a
+        add             hl,hl   ;x2
+        add             hl,de
+        ld              e,[hl]
+        inc             hl
+        ld              d,[hl]
+        ld              [current_music_made_of_chunks_pattern_list_ptr],de
+        ld              a,[de]                          ;chunk number
+        call            setup_new_chunk
+        jp              InitSound.init_sound_vars
 
+
+
+;a - chunk number
+setup_new_chunk:       
+        ld              de,music_chunks_offsets_table
+        ld              h,0
+        ld              l,a
+        add             hl,hl
+        add             hl,de
+        ld              e,[hl]
+        inc             hl
+        ld              d,[hl]
+        ld		[replayer_current_index],de
+
+        ld              hl,music_chunks_rompage_table
+        call            ADD_A_HL
+        ld              a,[hl]
+        ld		[music_current_page],a
+        ret
+
+
+play_next_chunk:
+        ld              hl,[current_music_made_of_chunks_pattern_list_ptr]
+        inc             hl
+        ld              a,[hl]
+        inc             a       ;#ff? -> repeat song
+        jr              z,.restart_song
+        ld              [current_music_made_of_chunks_pattern_list_ptr],hl
+        dec             a       ;current new chunk
+        jp              setup_new_chunk
+.restart_song:
+        ld              a,[current_song_made_of_chunks]
+        jp              play_song
 
 
 
@@ -206,7 +300,12 @@ command_end:
 command_no_implemented:
                 ld		a,1
                 ld		[frame_over],a
-                jp              InitSound.init_sound_vars
+
+                ;go for next chunk to play
+                jp              play_next_chunk
+
+
+                ;jp              InitSound.init_sound_vars
                 ;jp		$
 
 

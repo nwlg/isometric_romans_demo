@@ -4,7 +4,8 @@
     ],
     "extensionsPath": "extensions",
     "folders": [
-        "WORKBENCH"
+        "WORKBENCH",
+        "../../../../../../PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/WORKAREA/TILED/nextITERATION_TILED"
     ],
     "objectTypesFile": ""
 }

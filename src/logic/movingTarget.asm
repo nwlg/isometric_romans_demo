@@ -4,11 +4,16 @@ ENEMY1_SPEED_X		equ		#0280
 
 MAX_SLIDING_COUNTER		equ		40
 
+MOVINGTARGET_STATUS_MOVING	equ	0
+MOVINGTARGET_STATUS_DYING	equ	1
+MOVINGTARGET_STATUS_DEAD	equ	2
+
 ; ix - ACTOR ptr
 InitMovingTarget:
 
 			ld		a,1
 			ld		(ix+ACTOR.Moving),a
+			ld		(ix+ACTOR.Status),MOVINGTARGET_STATUS_MOVING
 
 			ld		[ix+ACTOR.Counter],MAX_SLIDING_COUNTER
 			ld		[ix+ACTOR.ActorScriptedKillScriptNumber],SCRIPT_INDEX_11_ACTOR_ACTION_MOVING_TARGET_IS_HIT
@@ -20,7 +25,9 @@ InitMovingTarget:
             
 
 
-
+LogicMovingTargetStopping:
+			;nothing to do
+			ret
 
 
 ; ix - ACTOR ptr
@@ -138,8 +145,34 @@ checkIfICanMoveDependingOnDirection:
 
 
 MovingTargetUpdateScene:
+		ld		b,(ix+ACTOR.Status)	;0-2
+		djnz	.end ;dont jump if 1
+		;if b was 1
+
+.it_is_MOVINGTARGET_STATUS_DYING:						;1
+		ld		a,[ix+ACTOR.Counter]
+		dec		a
+		ld		[ix+ACTOR.Counter],a
+		jr		z,.end_end
+		and		#03
+		ret		nz
+		ld		hl,SCENE_TARGETHIT_0*256+SCENE_TARGETHIT_3
+		ld		b,0
+		jp		AnimNFramesActor
+
+.end:		
+		djnz	.regularmovement	;2 0r 0							;2
+.end_end:		
+		ld		[ix+ACTOR.SpriteId],SCENE_TARGETDONE_0
+		ld		(ix+ACTOR.Status),MOVINGTARGET_STATUS_DEAD
+		ret
+
+.regularmovement:										;0		
+		;it was 0
+		ld		hl,SCENE_TARGET_0*256+SCENE_TARGET_3
 		ld		b,7
-		jp		Anim2FramesActor
+		jp		AnimNFramesActor
+
 
 //update_enemy1_variables:
 

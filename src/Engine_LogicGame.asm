@@ -111,7 +111,9 @@ GameInit:
 		call	hook_script_thread
 		call	round_robin_threads		;just one round should be enough
 
-		call	InitSound
+		;call	InitSound
+		ld		a,0
+		call	play_song
 		;;;G9kWriteReg	G9K_INT_ENABLE,00000011b
         ei
 

@@ -855,12 +855,32 @@ EnemyRegularKill:
 ShotCollisionRegular:		
 		ld		(iy+ACTOR.Life),0		; die enemy
 		;sfx?		
-		ld		(ix+ACTOR.Life),0		; die player bullet
+		;ld		(ix+ACTOR.Life),0		; die player bullet
 		scf								; kill player bullet (it doesn't carry on checking on more enemies)
 		ret
 
 
+ShotCollisionTarget:
+		ld		hl,LogicMovingTargetStopping
+		ld		(iy+ACTOR.update_logic_ptr+0),l
+		ld		(iy+ACTOR.update_logic_ptr+1),h
+		dec		(iy+ACTOR.Moving)			;stop
+		ld		(iy+ACTOR.Counter), 4*5		;5 steps .. targethit0-3 and targetstay				
+											;every 4 frames changes
+		ld		(iy+ACTOR.ControlFlags),0			;not shootable from now
+		ld		(iy+ACTOR.Status),MOVINGTARGET_STATUS_DYING
+		ld		(iy+ACTOR.SpriteId),SCENE_TARGETHIT_0
 
+		;call script											
+		ld		a,[iy+ACTOR.ActorScriptedKillScriptNumber]
+		ld		c,a
+		push	ix
+		call	hook_script_thread
+		pop		ix
+
+		;ld		(ix+ACTOR.Life),0		; die player bullet
+		scf								; kill player bullet (it doesn't carry on checking on more enemies)
+		ret
 
 
 

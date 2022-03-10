@@ -57,7 +57,7 @@ ActorSetupInfoTable:
 	db	1, 10, 01100000b, SCENE_TARGET_0
 	dw	LogicMovingTarget
 	dw	ActorScriptedKill;EnemyRegularKill
-	dw	ShotCollisionRegular
+	dw	ShotCollisionTarget;ShotCollisionRegular
 	dw	IMPACT_SHAPE_COMMON
 	dw	MovingTargetUpdateScene
 	db	#ff								;usable_script_table_index
@@ -418,20 +418,38 @@ SCENE_WEAPONLASER_1		equ		SPRITE_ID_BASE+101
 		dw	weaponlaser_down_0
 		dw	weaponlaser_right_0
 
-SCENE_TARGET_0		equ		SPRITE_ID_BASE+102
-SCENE_TARGET_1		equ		SPRITE_ID_BASE+103
+SCENE_TARGETHIT_0		equ		SPRITE_ID_BASE+102
+SCENE_TARGETHIT_1		equ		SPRITE_ID_BASE+103
+SCENE_TARGETHIT_2		equ		SPRITE_ID_BASE+104
+SCENE_TARGETHIT_3		equ		SPRITE_ID_BASE+105
+		dw	targethit_down_0
+		dw	targethit_down_1
+		dw	targethit_down_2
+		dw	targethit_down_3		
+
+
+SCENE_TARGET_0		equ		SPRITE_ID_BASE+106
+SCENE_TARGET_1		equ		SPRITE_ID_BASE+107
+SCENE_TARGET_2		equ		SPRITE_ID_BASE+108
+SCENE_TARGET_3		equ		SPRITE_ID_BASE+109
 		dw	target_down_0
+		dw	target_down_1
+		dw	target_down_2
 		dw	target_down_1
 
 
-SCENE_REGULAREXPLOSION_0		equ		SPRITE_ID_BASE+104
-SCENE_REGULAREXPLOSION_1		equ		SPRITE_ID_BASE+105
-SCENE_REGULAREXPLOSION_2		equ		SPRITE_ID_BASE+106
+SCENE_TARGETDONE_0		equ		SPRITE_ID_BASE+110
+		dw	targetdone_down_0
+
+SCENE_REGULAREXPLOSION_0		equ		SPRITE_ID_BASE+111
+SCENE_REGULAREXPLOSION_1		equ		SPRITE_ID_BASE+112
+SCENE_REGULAREXPLOSION_2		equ		SPRITE_ID_BASE+113
 		dw	regularExplosion_down_0
 		dw	regularExplosion_down_1
 		dw	regularExplosion_down_2
 
-SCENE_PERMIT_0		equ		SPRITE_ID_BASE+107
+
+SCENE_PERMIT_0		equ		SPRITE_ID_BASE+114
 		dw	permit_scene_down_0
 
 
@@ -575,7 +593,7 @@ roman_queuer_scene_1_up_1:
 	db -6,-29
 
 roman_queuer_scene_1_up_2:
-	dw ISO_SPRITES_X_BASE + 91,ISO_SPRITES_Y_BASE + 164
+	dw ISO_SPRITES_X_BASE + 235,ISO_SPRITES_Y_BASE + 34
 	db 17,30
 	db -8,-28
 
@@ -692,17 +710,17 @@ centurion_scene_right_0:
 scribe_scene_down_0:
 	dw ISO_SPRITES_X_BASE + 170,ISO_SPRITES_Y_BASE + 68
 	db 26,33
-	db -13-8,-30-3
+	db -13,-30
 
 scribe_scene_down_1:
 	dw ISO_SPRITES_X_BASE + 196,ISO_SPRITES_Y_BASE + 68
 	db 26,33
-	db -13-8,-30-3
+	db -13,-30
 
 scribe_scene_down_2:
 	dw ISO_SPRITES_X_BASE + 222,ISO_SPRITES_Y_BASE + 68
 	db 25,33
-	db -12-8,-30-3
+	db -12,-30
 
 roman_queuer_scene_2_up_0:
 	dw ISO_SPRITES_X_BASE + 218,ISO_SPRITES_Y_BASE + 133
@@ -715,12 +733,12 @@ roman_queuer_scene_2_up_1:
 	db -6,-29
 
 roman_queuer_scene_2_up_2:
-	dw ISO_SPRITES_X_BASE + 199,ISO_SPRITES_Y_BASE + 164
+	dw ISO_SPRITES_X_BASE + 218,ISO_SPRITES_Y_BASE + 34
 	db 17,30
 	db -8,-28
 
 roman_queuer_scene_2_down_0:
-	dw ISO_SPRITES_X_BASE + 124,ISO_SPRITES_Y_BASE + 164
+	dw ISO_SPRITES_X_BASE + 143,ISO_SPRITES_Y_BASE + 34
 	db 21,30
 	db -10,-27
 
@@ -730,12 +748,12 @@ roman_queuer_scene_2_down_1:
 	db -7,-28
 
 roman_queuer_scene_2_down_2:
-	dw ISO_SPRITES_X_BASE + 108,ISO_SPRITES_Y_BASE + 164
+	dw ISO_SPRITES_X_BASE + 127,ISO_SPRITES_Y_BASE + 34
 	db 16,30
 	db -9,-27
 
 roman_queuer_scene_2_right_0:
-	dw ISO_SPRITES_X_BASE + 162,ISO_SPRITES_Y_BASE + 164
+	dw ISO_SPRITES_X_BASE + 181,ISO_SPRITES_Y_BASE + 34
 	db 21,30
 	db -11,-27
 
@@ -745,7 +763,7 @@ roman_queuer_scene_2_right_1:
 	db -7,-28
 
 roman_queuer_scene_2_right_2:
-	dw ISO_SPRITES_X_BASE + 183,ISO_SPRITES_Y_BASE + 164
+	dw ISO_SPRITES_X_BASE + 202,ISO_SPRITES_Y_BASE + 34
 	db 16,30
 	db -7,-27
 
@@ -760,7 +778,7 @@ roman_queuer_scene_2_left_1:
 	db -7,-29
 
 roman_queuer_scene_2_left_2:
-	dw ISO_SPRITES_X_BASE + 145,ISO_SPRITES_Y_BASE + 164
+	dw ISO_SPRITES_X_BASE + 164,ISO_SPRITES_Y_BASE + 34
 	db 17,30
 	db -8,-28
 
@@ -855,11 +873,42 @@ weaponlaser_right_0:
 	db -8,-15
 
 target_down_0:
-	dw ISO_SPRITES_X_BASE + 91,ISO_SPRITES_Y_BASE + 194
-	db 35,39
-	db -15,-31
+	dw ISO_SPRITES_X_BASE + 91,ISO_SPRITES_Y_BASE + 164
+	db 40,36
+	db -20,-33
 
 target_down_1:
-	dw ISO_SPRITES_X_BASE + 126,ISO_SPRITES_Y_BASE + 194
-	db 39,39
-	db -15,-31
+	dw ISO_SPRITES_X_BASE + 131,ISO_SPRITES_Y_BASE + 164
+	db 38,36
+	db -19,-32
+
+target_down_2:
+	dw ISO_SPRITES_X_BASE + 169,ISO_SPRITES_Y_BASE + 164
+	db 40,36
+	db -19,-32
+
+targethit_down_0:
+	dw ISO_SPRITES_X_BASE + 209,ISO_SPRITES_Y_BASE + 164
+	db 41,36
+	db -22,-32
+
+targethit_down_1:
+	dw ISO_SPRITES_X_BASE + 91,ISO_SPRITES_Y_BASE + 200
+	db 44,40
+	db -22,-35
+
+targethit_down_2:
+	dw ISO_SPRITES_X_BASE + 135,ISO_SPRITES_Y_BASE + 200
+	db 47,40
+	db -22,-34
+
+targethit_down_3:
+	dw ISO_SPRITES_X_BASE + 182,ISO_SPRITES_Y_BASE + 200
+	db 39,38
+	db -22,-31
+
+targetdone_down_0:
+	dw ISO_SPRITES_X_BASE + 221,ISO_SPRITES_Y_BASE + 200
+	db 35,36
+	db -22,-29
+

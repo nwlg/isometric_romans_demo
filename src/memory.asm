@@ -142,6 +142,9 @@ music_current_page		db	#0
 frame_over				db	#0
 soundon					db	#0
 still_playing_frame		db	#0
+music_change_request	ds	2 ;first byte request(!=0), next byte song number
+current_music_made_of_chunks_pattern_list_ptr	ds 2
+current_song_made_of_chunks		db	0
 
 
 ;;;; TRIGGERS STUFF
