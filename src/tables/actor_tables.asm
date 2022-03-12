@@ -12,7 +12,17 @@ ROMAN_PILUM_DEALER			equ		9
 PUSHABLE_BLOCK_ID			equ		10
 
 
-
+actorId2Avatar_table:
+	db	0           ;PROTA_ID
+	db	1           ;MOVING_TARGET_ID
+	db	2           ;WEAPONLASER_ID
+	db	3           ;REGULAREXPLOSION_ID
+	db	4           ;NPC_1_ID
+	db	5           ;ROMAN_QUEUER_ID
+	db	6           ;ROMAN_SOLDIER_ID
+	db	0           ;ITEM_PERMIT_ID
+	db	8           ;ROMAN_PILUM_DEALER
+	db	1			;PUSHABLE_BLOCK_ID	
 
 
 

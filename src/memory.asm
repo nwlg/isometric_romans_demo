@@ -37,6 +37,13 @@ copy_generic_struct		ds 12 ;	12 bytes G9K_COPY_XY_XY  2 src x    2 src y   2 dst
 							  ; dstX 	+4 
 							  ; dstY 	+6 
 							  ; Width 	+8 
+avatar_generic_struct	dw 0	;src x
+						dw 64	;src y
+						dw AVATAR_X_VRAM	;dst x
+						dw 8+4+2		;dst y
+						dw 32,32	;w&h
+
+
 no_commands				db 0							  ; Height 	+ 
 int_line_number				db 0
 

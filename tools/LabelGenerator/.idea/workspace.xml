@@ -2,12 +2,25 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="60947bec-d702-4c84-be6c-47ea969ddf1a" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-project" beforeDir="false" afterPath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-project" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-session" beforeDir="false" afterPath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-session" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/panel/panel_256x60.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/../../resources/panel/panel_256x60.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/panel/panel_256x60_0.raw" beforeDir="false" afterPath="$PROJECT_DIR$/../../resources/panel/panel_256x60_0.raw" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/0.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/1.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/10.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/11.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/12.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/13.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/14.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/15.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/2.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/3.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/4.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/5.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/6.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/7.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/8.stamp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/tiled_stamps/9.stamp" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/../../src/iso_romans_demo.lst" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/iso_romans_demo.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/input.txt" beforeDir="false" afterPath="$PROJECT_DIR$/test/input.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/output.asm" beforeDir="false" afterPath="$PROJECT_DIR$/test/output.asm" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

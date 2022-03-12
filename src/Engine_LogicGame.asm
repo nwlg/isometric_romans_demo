@@ -98,8 +98,13 @@ GameInit:
 		call	load_bitmap								; load sprites on VRAM
 
 		ld		de,panel0
-		ld		hl,vram_panel0_256x82_block
+		ld		hl,vram_panel0_256x60_block
 		call	load_bitmap								;
+
+		ld		de,avatars
+		ld		hl,vram_avatars_mainlocation_256x32_block
+		call	load_bitmap								;
+
 
 		ld		de,font_info
 		ld		hl,vram_font_location_256x96

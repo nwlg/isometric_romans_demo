@@ -2591,20 +2591,23 @@ vram_doublebuffer_clean_512x256_block:
 		dw		512,256		;width & height
 
 vram_panel_clean_210x49_block:
-		dw		1576, 5		
-		dw		210,49		;width & height
+		dw		AVATAR_X_VRAM, 5		
+		dw		210+6+18+6,49		;width & height
 
 
-vram_panel0_256x82_block:
+vram_panel0_256x60_block:
 		;dw		0,1280		
 		;dw		256,82		;width & height
 		dw		1536,0
-		dw		256,82		;width & height
+		dw		256,60		;width & height
 
 vram_font_location_256x96:
 		dw		512,256		;x,y
 		dw		256,96		;width & height
 
+vram_avatars_mainlocation_256x32_block:
+		dw		1536,64
+		dw		256,32		;width & height
 
 
 
@@ -2634,6 +2637,9 @@ font_info:
 		db	8,8
 		dw	font_end - #8000
 
+avatars:
+		db	5,5
+		dw	avatars_end-avatars_start
 
 
 

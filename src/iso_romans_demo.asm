@@ -816,6 +816,9 @@ panel0_end:
 ;;;PAGE4 END
 ;;;PAGE5
 		org	#8000
+avatars_start:
+		incbin	"../resources/panel/avatars_256x32_0.raw"
+avatars_end:
 memory_initial_values:
 		incbin		"memory.out"
 memory_initial_values_end:
