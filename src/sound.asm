@@ -1,20 +1,22 @@
 SONGS_FIRST_PAGE        equ             10
 
 
+
 CHUNK0_START_PAGE    equ    SONGS_FIRST_PAGE + 0
-CHUNK0_START_OFFSET  equ    #8124;#8000 
+CHUNK0_START_OFFSET  equ    #8000;#8000 
 
 
 CHUNK1_START_PAGE    equ    SONGS_FIRST_PAGE + 0
-CHUNK1_START_OFFSET  equ    #8e66;#8D35 
+CHUNK1_START_OFFSET  equ    #8136;#8D35 
 
 
 CHUNK2_START_PAGE    equ    SONGS_FIRST_PAGE + 0
-CHUNK2_START_OFFSET  equ    #9B10 
+CHUNK2_START_OFFSET  equ    #8B68
 
 
 CHUNK3_START_PAGE    equ    SONGS_FIRST_PAGE + 0
-CHUNK3_START_OFFSET  equ    #A86C 
+CHUNK3_START_OFFSET  equ    #9656
+
 
 
 
@@ -30,11 +32,14 @@ music_chunks_rompage_table:
         db      CHUNK2_START_PAGE
         db      CHUNK3_START_PAGE                        
 
-REPEAT_TOKEN          equ     255
+REPEAT_TOKEN                    equ     255
+REPEAT_FROM_CHUNK_SLOT_1        equ     128+1
+REPEAT_FROM_CHUNK_SLOT_2        equ     128+2
+REPEAT_FROM_CHUNK_SLOT_3        equ     128+3
 
 
-
-SONG0:   db      0, 1, REPEAT_TOKEN
+;SONG0:   db      0, 1, 2,REPEAT_FROM_CHUNK_SLOT_1
+SONG0:   db      0, 1, 1, 2, 2, 3, 3, 1, 2, 3, 1, 2, 3, REPEAT_FROM_CHUNK_SLOT_1
 SONG1:   db      0, 2, REPEAT_TOKEN
 SONG2:   db      2, 3, REPEAT_TOKEN
 
@@ -102,7 +107,7 @@ InitSound:
 
 .init_sound_vars:
 
-        ld		a,10
+        ld		a,10                            ;;;TODO: REMOVE!!
         ld		[music_current_page],a
         ld		[#77FF],a		
         ld		hl,#8000
@@ -125,11 +130,14 @@ play_song:
         add             hl,de
         ld              e,[hl]
         inc             hl
-        ld              d,[hl]
+        ld              d,[hl]       
+        ld              [first_current_music_made_of_chunks_pattern_list_ptr],de
+        call            InitSound.init_sound_vars
+.restart_from_offset:
         ld              [current_music_made_of_chunks_pattern_list_ptr],de
         ld              a,[de]                          ;chunk number
-        call            setup_new_chunk
-        jp              InitSound.init_sound_vars
+        jp            setup_new_chunk
+
 
 
 
@@ -156,12 +164,22 @@ play_next_chunk:
         ld              hl,[current_music_made_of_chunks_pattern_list_ptr]
         inc             hl
         ld              a,[hl]
-        inc             a       ;#ff? -> repeat song
-        jr              z,.restart_song
+        cp              128
+        jr              nc,.restart_song
         ld              [current_music_made_of_chunks_pattern_list_ptr],hl
-        dec             a       ;current new chunk
+;        dec             a       ;current new chunk
         jp              setup_new_chunk
 .restart_song:
+        inc             a       ;#ff? -> repeat song from begining
+        jr              z,.restart_song_from_begining
+        ;dec             a
+        sub             129;128         ;chunk position on SONGX chunks list 128=0,129=1,...       
+        ld              de,[first_current_music_made_of_chunks_pattern_list_ptr]
+        call            ADD_DE_A
+        jp              play_song.restart_from_offset
+
+
+.restart_song_from_begining:
         ld              a,[current_song_made_of_chunks]
         jp              play_song
 
