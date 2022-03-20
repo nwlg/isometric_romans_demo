@@ -14,3 +14,5 @@ Take this pilum and good luck.
 Well done! \01\04Another one\01\01 to go
 # 10
 Your quest is accomplished, \01\04WELL DONE !!!\01\01.
+Ask for pilums over there and \01\02hit\01\01 those 2 bulleyes!
+Useless lad, you've failed! \01\02Try again\01\01.

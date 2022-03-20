@@ -824,12 +824,16 @@ EmptyKill:
 
 
 ActorScriptedKill:
+		;regular kill
+		call	EnemyRegularKill
+ActorScriptedKillNoExplosion:
 		ld		a,[ix+ACTOR.ActorScriptedKillScriptNumber]
 		ld		c,a
 		push	ix
 		call	hook_script_thread
-		pop		ix
-		;then regular kill
+		pop		ix		
+		ret
+
 
 EnemyRegularKill:
 

@@ -167,10 +167,10 @@ ACTUAL_ROOM_TRIGGERS_TABLE	ds MAX_TRIGGERS_PER_ROOM*TRIGGER_RECORD_SIZE,#FF; max
 ;	dw	SC00, SC01, SC02, SC03
 
 FLAGS:	
-FLAG0		db	0
-FLAG1		db	0
-FLAG2		db	0
-FLAG3		db	0
+FLAG0		db	0	;
+FLAG1		db	0	;scribe agrees
+FLAG2		db	0	;targets killed
+FLAG3		db	0	;make centurion angry
 
 FLAGS_END:
 

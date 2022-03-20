@@ -10,6 +10,7 @@ ROMAN_SOLDIER_ID			equ		7
 ITEM_PERMIT_ID				equ		8
 ROMAN_PILUM_DEALER			equ		9
 PUSHABLE_BLOCK_ID			equ		10
+ROMAN_CENTURION_ID			equ		11
 
 
 actorId2Avatar_table:
@@ -22,7 +23,8 @@ actorId2Avatar_table:
 	db	6           ;ROMAN_SOLDIER_ID
 	db	0           ;ITEM_PERMIT_ID
 	db	8           ;ROMAN_PILUM_DEALER
-	db	1			;PUSHABLE_BLOCK_ID	
+	db	1			;PUSHABLE_BLOCK_ID
+	db  2			;ROMAN_CENTURION_ID	
 
 
 
@@ -38,6 +40,7 @@ init_enemy_by_id_table:
 		dw		InitItem				;ITEM_PERMIT_ID
 		dw		InitNpc_1				;ROMAN_PILUM_DEALER
 		dw		InitPushableBlock		;PUSHABLE_BLOCK_ID
+		dw		InitItem				;ROMAN_CENTURION_ID
 
 
 ;Moving									byte	; 0 not moving
@@ -76,7 +79,7 @@ ActorSetupInfoTable:
 ;WEAPONLASER_ID
 	db	1, #FF, 00000000b, SCENE_WEAPONLASER_0
 	dw	Logic_WeaponLaser
-	dw	EmptyKill
+	dw	ActorScriptedKillNoExplosion
 	dw	#ffff				;N/A
 	dw	#ffff				;N/A
 	dw	NoAnim				;N/A
@@ -163,6 +166,16 @@ ActorSetupInfoTable:
 	dw  BackgroundCollisionList_Regular
 
 
+;ROMAN_CENTURION_ID
+;NPC_1_ID ;this is actually the scribe!
+	db	0, #FF, 00100101b, SCENE_CENTURION_0
+	dw	LogicNpc_1
+	dw	EnemyRegularKill
+	dw	ShotCollisionRegular
+	dw	IMPACT_SHAPE_COMMON
+	dw	LogicNpc_1
+	db	SCRIPT_INDEX_14_ASKING_CENTURION		;usable_script_table_index
+	dw  BackgroundCollisionList_Regular
 
 
 NoAnim:

@@ -7,7 +7,7 @@ COMPRESS_TABLE:
 
 test_text.txt_INDEX:
  DEFW test_text.txt000, test_text.txt001, test_text.txt002, test_text.txt003, test_text.txt004, test_text.txt005, test_text.txt006, test_text.txt007, test_text.txt008, test_text.txt009
- DEFW test_text.txt010
+ DEFW test_text.txt010, test_text.txt011, test_text.txt012
 
 test_text.txt000:
  incbin "test_text.txt_000.5tx"
@@ -41,4 +41,10 @@ test_text.txt009:
 
 test_text.txt010:
  incbin "test_text.txt_010.5tx"
+
+test_text.txt011:
+ incbin "test_text.txt_011.5tx"
+
+test_text.txt012:
+ incbin "test_text.txt_012.5tx"
 

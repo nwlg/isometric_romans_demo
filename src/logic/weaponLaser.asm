@@ -8,6 +8,8 @@ WEAPONLASER_SPEED_X		equ		#0580
 Init_WeaponLaser:
 			;parameter_0 is direction
 
+			ld		[ix+ACTOR.ActorScriptedKillScriptNumber],SCRIPT_INDEX_15_PILUM_REACTION
+
 			ld		a,1
 			ld		(ix+ACTOR.Moving),a
 
@@ -41,7 +43,10 @@ Logic_WeaponLaser:
 			;a=1 true, 0=false
 			or		a
 			ret		nz
-			ld		(ix+ACTOR.Life),0			;Kills Actor
+			xor		a
+			ld		(ix+ACTOR.Life),a			;Kills Actor
+			inc		a
+			ld		(FLAG3),a			;this is a way to set a flag saying "shot dies but it didn't hit another actor"
 			ret
 
 

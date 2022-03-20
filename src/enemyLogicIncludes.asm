@@ -9,3 +9,4 @@
         include     "logic/item_permit.asm"   
         include     "logic/roman_pilum_dealer.asm"
         include     "logic/pushableBlock.asm"
+        ;include     "logic/roman_centurion.asm"
