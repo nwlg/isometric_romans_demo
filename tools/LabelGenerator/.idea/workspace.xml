@@ -1,9 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="ArtifactsWorkspaceSettings">
+    <artifacts-to-build>
+      <artifact name="LabelGenerator:jar" />
+    </artifacts-to-build>
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="60947bec-d702-4c84-be6c-47ea969ddf1a" name="Default Changelist" comment="">
+      <change afterPath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/sprites_cauldron/output_0.asm" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/sprites_cauldron/output_1.asm" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../LabelGenerator.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/artifacts/LabelGenerator_jar.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/artifacts/LabelGenerator_jar/LabelGenerator.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/META-INF/MANIFEST.MF" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../SpriteLocator.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../SpriteLocator/.idea/artifacts/SpriteLocator_jar.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../SpriteLocator/src/main/resources/META-INF/MANIFEST.MF" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../doc/.~lock.isoQueTilesActualizar.odt#" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-session" beforeDir="false" afterPath="$PROJECT_DIR$/../../resources/ANDRES/ANDRES.tiled-session" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/Input_ISOTILES_256X256.bmp" beforeDir="false" afterPath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/Input_ISOTILES_256X256.bmp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/Input_SPRITES_256X256.bmp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/0_clean.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/1_build_tiled_tileset.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/2_build_isometric_cube.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/3_build_csv2binaries.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/4_build_vram_data.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/Input_ISOTILES_256X256.bmp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/Input_SPRITES_256X128.bmp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/Input_SPRITES_256X256.bmp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/VRAM_ISOTILES_212x128.bmp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/VRAM_ISOTILES_212x128.bmp.asm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/VRAM_ISOTILES_212x128.pal" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/VRAM_ISOTILES_212x128.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/VRAM_ISOTILES_212x128_tiled.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/demo_romans_iso_map.tmx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/demo_romans_iso_map_Basement.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/demo_romans_iso_map_Floor.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/OLD/untitled.tmx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/demo_romans_map_extended.tmx" beforeDir="false" afterPath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/demo_romans_map_extended.tmx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/demo_romans_map_extended_Ground.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/demo_romans_map_extended_Ground.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/sprites_cauldron/Input_SPRITES_256X256.bmp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/sprites_cauldron/Input_SPRITES_256X256.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/sprites_cauldron/Input_SPRITES_256X256_info.bmp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../resources/ANDRES/WORKBENCH/sprites_cauldron/output.asm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/constants.asm" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/constants.asm" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../src/iso_romans_demo.lst" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/iso_romans_demo.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/iso_romans_demo.rom" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/iso_romans_demo.rom" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/iso_romans_demo.sym" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/iso_romans_demo.sym" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/memory.sym" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/memory.sym" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/tables/actor_tables.asm" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/tables/actor_tables.asm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/text/test_text.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/text/test_text.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/text/test_text.txt_003.5tx" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/text/test_text.txt_003.5tx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/text/test_text.txt_004.5tx" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/text/test_text.txt_004.5tx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/input.txt" beforeDir="false" afterPath="$PROJECT_DIR$/test/input.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SpriteLocator/src/main/java/SpriteLocator.java" beforeDir="false" afterPath="$PROJECT_DIR$/../SpriteLocator/src/main/java/SpriteLocator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SpriteLocator/target/classes/SpriteLocator$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/../SpriteLocator/target/classes/SpriteLocator$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SpriteLocator/target/classes/SpriteLocator.class" beforeDir="false" afterPath="$PROJECT_DIR$/../SpriteLocator/target/classes/SpriteLocator.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,7 +83,10 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/../../../../../../PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/tools/V9990_FromBMPWorld_2_8x8TilesetAndMap" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/src/main/resources" />
+    <property name="project.structure.last.edited" value="Artifacts" />
+    <property name="project.structure.proportion" value="0.0" />
+    <property name="project.structure.side.proportion" value="0.0" />
   </component>
   <component name="RunManager">
     <configuration name="run" type="Application" factoryName="Application">
@@ -57,52 +113,63 @@
       <screen x="0" y="0" width="1920" height="1050" />
     </state>
     <state x="656" y="179" width="599" height="670" key="#Unnamed/0.0.1920.1050@0.0.1920.1050" timestamp="1643279983515" />
-    <state x="669" y="280" width="1535" height="722" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1646861793489">
-      <screen x="0" y="0" width="3072" height="1668" />
+    <state x="849" y="582" width="1535" height="722" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1647536073362">
+      <screen x="0" y="0" width="3072" height="1728" />
     </state>
     <state x="418" y="176" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.1920.1050@0.0.1920.1050" timestamp="1643280001666" />
     <state x="669" y="280" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1646861793489" />
     <state x="669" y="280" width="1535" height="722" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645465107608" />
-    <state x="692" y="305" width="527" height="419" key="#com.intellij.ide.util.TreeClassChooserDialog" timestamp="1643279999966">
-      <screen x="0" y="0" width="1920" height="1050" />
+    <state x="849" y="582" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1647536073362" />
+    <state x="1107" y="485" width="527" height="419" key="#com.intellij.ide.util.TreeClassChooserDialog" timestamp="1647693876082">
+      <screen x="0" y="0" width="3072" height="1668" />
     </state>
     <state x="692" y="305" width="527" height="419" key="#com.intellij.ide.util.TreeClassChooserDialog/0.0.1920.1050@0.0.1920.1050" timestamp="1643279999966" />
-    <state x="1235" y="599" width="532" height="594" key="FileChooserDialogImpl" timestamp="1646426681659">
-      <screen x="0" y="0" width="3072" height="1728" />
+    <state x="1107" y="485" key="#com.intellij.ide.util.TreeClassChooserDialog/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1647693876082" />
+    <state x="1235" y="578" width="532" height="594" key="FileChooserDialogImpl" timestamp="1647693883608">
+      <screen x="0" y="0" width="3072" height="1668" />
     </state>
-    <state x="1235" y="599" width="532" height="594" key="FileChooserDialogImpl/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1646426681659" />
-    <state width="1865" height="212" key="GridCell.Tab.0.bottom" timestamp="1646900789929">
+    <state x="1235" y="578" key="FileChooserDialogImpl/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1647693883608" />
+    <state x="1235" y="599" width="532" height="594" key="FileChooserDialogImpl/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1647542017077" />
+    <state width="2505" height="212" key="GridCell.Tab.0.bottom" timestamp="1647547861272">
       <screen x="0" y="0" width="3072" height="1728" />
     </state>
     <state width="1876" height="190" key="GridCell.Tab.0.bottom/0.0.1920.1050@0.0.1920.1050" timestamp="1643304900790" />
     <state width="1865" height="212" key="GridCell.Tab.0.bottom/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1646862188613" />
     <state width="1865" height="212" key="GridCell.Tab.0.bottom/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645468221213" />
-    <state width="1865" height="212" key="GridCell.Tab.0.bottom/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1646900789929" />
-    <state width="1865" height="212" key="GridCell.Tab.0.center" timestamp="1646900789929">
+    <state width="2505" height="212" key="GridCell.Tab.0.bottom/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1647547861272" />
+    <state width="2505" height="212" key="GridCell.Tab.0.center" timestamp="1647547861272">
       <screen x="0" y="0" width="3072" height="1728" />
     </state>
     <state width="1876" height="190" key="GridCell.Tab.0.center/0.0.1920.1050@0.0.1920.1050" timestamp="1643304900790" />
     <state width="1865" height="212" key="GridCell.Tab.0.center/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1646862188612" />
     <state width="1865" height="212" key="GridCell.Tab.0.center/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645468221213" />
-    <state width="1865" height="212" key="GridCell.Tab.0.center/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1646900789929" />
-    <state width="1865" height="212" key="GridCell.Tab.0.left" timestamp="1646900789929">
+    <state width="2505" height="212" key="GridCell.Tab.0.center/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1647547861272" />
+    <state width="2505" height="212" key="GridCell.Tab.0.left" timestamp="1647547861272">
       <screen x="0" y="0" width="3072" height="1728" />
     </state>
     <state width="1876" height="190" key="GridCell.Tab.0.left/0.0.1920.1050@0.0.1920.1050" timestamp="1643304900789" />
     <state width="1865" height="212" key="GridCell.Tab.0.left/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1646862188612" />
     <state width="1865" height="212" key="GridCell.Tab.0.left/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645468221213" />
-    <state width="1865" height="212" key="GridCell.Tab.0.left/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1646900789929" />
-    <state width="1865" height="212" key="GridCell.Tab.0.right" timestamp="1646900789929">
+    <state width="2505" height="212" key="GridCell.Tab.0.left/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1647547861272" />
+    <state width="2505" height="212" key="GridCell.Tab.0.right" timestamp="1647547861272">
       <screen x="0" y="0" width="3072" height="1728" />
     </state>
     <state width="1876" height="190" key="GridCell.Tab.0.right/0.0.1920.1050@0.0.1920.1050" timestamp="1643304900790" />
     <state width="1865" height="212" key="GridCell.Tab.0.right/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1646862188612" />
     <state width="1865" height="212" key="GridCell.Tab.0.right/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645468221213" />
-    <state width="1865" height="212" key="GridCell.Tab.0.right/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1646900789929" />
+    <state width="2505" height="212" key="GridCell.Tab.0.right/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1647547861272" />
+    <state x="1148" y="309" width="1282" height="1045" key="SettingsEditor" timestamp="1647693891731">
+      <screen x="0" y="0" width="3072" height="1668" />
+    </state>
+    <state x="1148" y="309" width="1282" height="1045" key="SettingsEditor/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1647693891731" />
     <state x="568" y="307" key="com.intellij.ide.util.TipDialog" timestamp="1646405682988">
       <screen x="0" y="0" width="3072" height="1668" />
     </state>
     <state x="568" y="307" key="com.intellij.ide.util.TipDialog/0.0.3072.1668/3071.0.3840.2160@0.0.3072.1668" timestamp="1646405682988" />
     <state x="568" y="307" key="com.intellij.ide.util.TipDialog/0.0.3072.1668/3072.0.3840.2160@0.0.3072.1668" timestamp="1645119786430" />
+    <state x="1166" y="667" width="1486" height="734" key="new project wizard" timestamp="1647542019745">
+      <screen x="0" y="0" width="3072" height="1728" />
+    </state>
+    <state x="1166" y="667" width="1486" height="734" key="new project wizard/0.0.3072.1728/3071.0.3840.2160@0.0.3072.1728" timestamp="1647542019745" />
   </component>
 </project>

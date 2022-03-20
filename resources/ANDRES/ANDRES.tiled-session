@@ -5,9 +5,8 @@
     },
     "activeFile": "WORKBENCH/demo_romans_map_extended.tmx",
     "expandedProjectPaths": [
-        "WORKBENCH",
         "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/TILED/nextITERATION_TILED",
-        "/home/bitvision/GAMES/MSX/PORTS/FREDDY_HARDEST/FreddyHardest_secondside/PROJECT/resources/WORKAREA/TILED/nextITERATION_TILED"
+        "WORKBENCH"
     ],
     "exportAsImage.drawTileGrid": false,
     "exportAsImage.includeBackgroundColor": true,
@@ -222,7 +221,7 @@
             "scale": 2,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 3599.75,
+                "x": 3600,
                 "y": 63.75
             }
         },
@@ -230,7 +229,7 @@
             "scale": 1,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 2399.5,
+                "x": 2400,
                 "y": 64.5
             }
         },
@@ -871,11 +870,11 @@
             }
         },
         "WORKBENCH/demo_romans_map_extended.tmx": {
-            "scale": 4,
-            "selectedLayer": 0,
+            "scale": 3,
+            "selectedLayer": 1,
             "viewCenter": {
-                "x": 187.75,
-                "y": 138.875
+                "x": 262.5,
+                "y": 97.83333333333334
             }
         },
         "WORKBENCH/demo_romans_map_extended_2.tmx": {

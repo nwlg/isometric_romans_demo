@@ -137,7 +137,7 @@ floor_2Dmap:			ds	256
 STRING_BUFFER			ds BUFFER_SIZE
 TOKEN_BUFFER			ds TOKEN_BUFFER_SIZE
 TEXT_ATTR				dw #0001 ; #10 means regular color
-copy_letter_struct		db 0,00000010b	;extra 512 x charset in VRAM
+copy_letter_struct		dw FONT_START_X  ; 0,00000111b	;extra 1792 x charset in VRAM
 						dw 0,0,0
 						dw 6,8
 

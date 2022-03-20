@@ -1104,11 +1104,17 @@ rom_floor_2Dmap_end_2:
 
 ;;;PAGE18
 	org	#8000
-		incbin	"../resources/Input_SPRITES_256X256_0.raw"			;sprites on VRAM
+		incbin	"../resources/Input_SPRITES_256X256_0_0.raw"			;sprites on VRAM
 	ds	#c000-$
 ;;;PAGE18 END
 ;;;PAGE19
 	org	#8000
-		incbin	"../resources/Input_SPRITES_256X256_1.raw"			;sprites on VRAM
+		incbin	"../resources/Input_SPRITES_256X256_0_1.raw"			;sprites on VRAM
 	ds	#c000-$
 ;;;PAGE19 END
+;;;PAGE20
+	org	#8000
+		incbin	"../resources/Input_SPRITES_256X256_1_0.raw"			;sprites on VRAM
+sprite_1_0_end:		
+	ds	#c000-$
+;;;PAGE20 END

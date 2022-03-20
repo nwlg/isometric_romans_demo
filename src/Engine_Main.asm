@@ -2581,8 +2581,11 @@ bitmap_vram_isometric_tiles_block:
 		dw		0,256		;y below vram double buffer 0
 		dw		256,128		;width & height
 bitmap_vram_sprites_block:
-		dw		256,256		;y below vram double buffer 0
+		dw		256,256		;y below vram double buffer 1
 		dw		256,256		;width & height
+bitmap_vram_sprites_block2:
+		dw		512,256		;y below vram double buffer 1
+		dw		112,46		;width & height
 
 
 
@@ -2602,7 +2605,7 @@ vram_panel0_256x60_block:
 		dw		256,60		;width & height
 
 vram_font_location_256x96:
-		dw		512,256		;x,y
+		dw		FONT_START_X,256		;x,y
 		dw		256,96		;width & height
 
 vram_avatars_mainlocation_256x32_block:
@@ -2626,6 +2629,9 @@ bitmap_vram_isometric_tiles:
 bitmap_vram_sprites:
 		db	18,19
 		dw	#4000
+bitmap_vram_sprites2:
+		db	20,20
+		dw	sprite_1_0_end - #8000
 
 
 

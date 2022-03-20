@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="LabelGenerator:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/LabelGenerator_jar</output-path>
+    <root id="archive" name="LabelGenerator.jar">
+      <element id="module-output" name="LabelGenerator" />
+    </root>
+  </artifact>
+</component>

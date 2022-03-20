@@ -24,13 +24,14 @@ public class SpriteLocator {
 
     public static void main(String[] args) throws IOException {
 
-        if (args.length != 3) {
-            System.out.println("SpriteLocator <input bmp> <group index txt> <output asm file>");
+        if (  !(args.length == 3 || args.length == 4)  ) {
+            System.out.println("SpriteLocator <input bmp> <group index txt> <output asm file> [x/y constant index]");
             System.out.println("<input bmp>");
             System.out.println("<group index txt>");
             System.out.println("<output asm file>");
+            System.out.println("[x/y constant index] default is 0");
             System.out.println("Example:");
-            System.out.println("SpriteLocator input.bmp groups.txt output.asm");
+            System.out.println("SpriteLocator input.bmp groups.txt output.asm 0");
             System.exit(1);
         }
 
@@ -46,8 +47,15 @@ public class SpriteLocator {
         subSubGroupHash.put(2,"right");
         subSubGroupHash.put(3,"left");
 
-        String xConstant = "ISO_SPRITES_X_BASE";
-        String yConstant = "ISO_SPRITES_Y_BASE";
+        String xyConstantIndex = "0";
+
+        if (args.length==4) {
+            xyConstantIndex = args[3];
+        }
+        String xConstant = "ISO_SPRITES_X_BASE_" + xyConstantIndex;
+        String yConstant = "ISO_SPRITES_Y_BASE_" + xyConstantIndex;
+
+
 
         Path pathFileList = Paths.get(args[1]);
         HashMap<Integer, String> groupsHash = new HashMap();
@@ -84,7 +92,8 @@ public class SpriteLocator {
         // Search pivots
         for (int y = 0; y<height ; y++) {
             for (int x = 0; x<width ; x++) {
-                if (x==91 && y==194) {
+// This is for debugging purposes
+                if (x==99 && y==34) {
                     System.out.println("found");
                 }
                 if (data[y*width+x] == PIVOT_START_INDEX) {
@@ -102,7 +111,8 @@ public class SpriteLocator {
                 entityRectangle -> {
                     int tmpX = entityRectangle.getX() + 1; //don't deal with yourself
                     int tmpY = entityRectangle.getY();
-                    if (tmpX==91 && tmpY==194) {
+// This is for debugging purposes
+                    if (tmpX==100 && tmpY==34) {
                         System.out.println("found");
                     }
                     int tmpXLimit = width - 1;
