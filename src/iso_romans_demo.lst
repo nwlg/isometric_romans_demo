@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.03.20 - 19:51:58]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.03.21 - 08:31:01]
 
 iso_romans_demo.asm
 Errors: 0
@@ -6318,16 +6318,16 @@ Errors: 0
       15:  00:5513                      
       16:  00:5513                      actorId2Avatar_table:
       17:  00:5513  00                  	db	0           ;PROTA_ID
-      18:  00:5514  01                  	db	1           ;MOVING_TARGET_ID
-      19:  00:5515  02                  	db	2           ;WEAPONLASER_ID
-      20:  00:5516  03                  	db	3           ;REGULAREXPLOSION_ID
-      21:  00:5517  04                  	db	4           ;NPC_1_ID
-      22:  00:5518  05                  	db	5           ;ROMAN_QUEUER_ID
-      23:  00:5519  06                  	db	6           ;ROMAN_SOLDIER_ID
-      24:  00:551A  00                  	db	0           ;ITEM_PERMIT_ID
-      25:  00:551B  08                  	db	8           ;ROMAN_PILUM_DEALER
-      26:  00:551C  01                  	db	1			;PUSHABLE_BLOCK_ID
-      27:  00:551D  02                  	db  2			;ROMAN_CENTURION_ID	
+      18:  00:5514  00                  	db	0           ;MOVING_TARGET_ID
+      19:  00:5515  00                  	db	0           ;WEAPONLASER_ID
+      20:  00:5516  00                  	db	0           ;REGULAREXPLOSION_ID
+      21:  00:5517  02                  	db	2           ;NPC_1_ID
+      22:  00:5518  06                  	db	6           ;ROMAN_QUEUER_ID
+      23:  00:5519  03                  	db	3           ;ROMAN_SOLDIER_ID
+      24:  00:551A  01                  	db	1           ;ITEM_PERMIT_ID
+      25:  00:551B  04                  	db	4           ;ROMAN_PILUM_DEALER
+      26:  00:551C  00                  	db	0			;PUSHABLE_BLOCK_ID
+      27:  00:551D  05                  	db  5			;ROMAN_CENTURION_ID	
       28:  00:551E                      
       29:  00:551E                      
       30:  00:551E                      
@@ -9700,10 +9700,10 @@ Errors: 0
     1159.  00:6542  0C 02 01            	db	ADD_FLAG_VALUE, FLAG2_TARGETS_KILLED, 1
     1160.  00:6545  EA 02 02            	db	IF_FLAG_EQ, FLAG2_TARGETS_KILLED, 2
     1161.  00:6548  04 02 12 73         	db		SET_ACTOR_VALUE, #2, ACTOR.SpriteId	, SCENE_CENTURION_1 	; centurion happy
-    1162.  00:654C  05 02 0A            	db		ACTOR_SAYS, MOVING_TARGET_ID, TEXT_10_QUEST_ACCOMPLISHED
+    1162.  00:654C  05 0B 0A            	db		ACTOR_SAYS, ROMAN_CENTURION_ID, TEXT_10_QUEST_ACCOMPLISHED
     1163.  00:654F  F2 09               	db		GOTO_SCRIPT, SCRIPT_INDEX_9_PARALLEL_MESSAGE_TIMER_VANISH
     1164.  00:6551  FE                  	db	END_IF
-    1165.  00:6552  05 02 09            	db	ACTOR_SAYS, MOVING_TARGET_ID, TEXT_9_ONE_MORE_TO_GO
+    1165.  00:6552  05 0B 09            	db	ACTOR_SAYS, ROMAN_CENTURION_ID, TEXT_9_ONE_MORE_TO_GO
     1166.  00:6555  F2 09               	db	GOTO_SCRIPT, SCRIPT_INDEX_9_PARALLEL_MESSAGE_TIMER_VANISH	
     1167.  00:6557  E1                  	db	KILLTHREAD
     1168.  00:6558                      
@@ -9713,144 +9713,144 @@ Errors: 0
     1172.  00:655C  E1                  	db	KILLTHREAD
     1173.  00:655D                      
     1174.  00:655D                      SCRIPT_13_ENTER_ROOM1
-    1175.  00:655D                      	;db	ASSIGN_EXISTING_ACTOR_TO_SLOT, #2, #2		;centurion assigned to slot 2
-    1176.  00:655D  01 0A 4A AA 00 01   	db	SPAWN_ACTOR, PUSHABLE_BLOCK_ID, 5*16-6, 10*16+10, 0, 1  ;actors_script_list index 1
-    1177.  00:6563  01 0B A0 C0 00 02   	db	SPAWN_ACTOR, ROMAN_CENTURION_ID, 10*16, 12*16, 0, 2		;actors_script_list index 2
-    1178.  00:6569  E1                  	db	KILLTHREAD
+    1175.  00:655D  01 0A 4A AA 00 01   	db	SPAWN_ACTOR, PUSHABLE_BLOCK_ID, 5*16-6, 10*16+10, 0, 1  ;actors_script_list index 1
+    1176.  00:6563  01 0B A0 C0 00 02   	db	SPAWN_ACTOR, ROMAN_CENTURION_ID, 10*16, 12*16, 0, 2		;actors_script_list index 2
+    1177.  00:6569  E1                  	db	KILLTHREAD
+    1178.  00:656A                      
     1179.  00:656A                      
-    1180.  00:656A                      
-    1181.  00:656A                      SCRIPT_14_ASKING_CENTURION
-    1182.  00:656A  EB 02 02            	db	IF_FLAG_NOTEQ, FLAG2_TARGETS_KILLED, 2
-    1183.  00:656D  05 02 0B            	db		ACTOR_SAYS, MOVING_TARGET_ID, TEXT_11_CENTURION_INSTRUCTIONS
-    1184.  00:6570  F2 09               	db		GOTO_SCRIPT, SCRIPT_INDEX_9_PARALLEL_MESSAGE_TIMER_VANISH
-    1185.  00:6572  FE                  	db	END_IF
-    1186.  00:6573  E1                  	db	KILLTHREAD
+    1180.  00:656A                      SCRIPT_14_ASKING_CENTURION
+    1181.  00:656A  EB 02 02            	db	IF_FLAG_NOTEQ, FLAG2_TARGETS_KILLED, 2
+    1182.  00:656D  05 0B 0B            	db		ACTOR_SAYS, ROMAN_CENTURION_ID, TEXT_11_CENTURION_INSTRUCTIONS
+    1183.  00:6570  F2 09               	db		GOTO_SCRIPT, SCRIPT_INDEX_9_PARALLEL_MESSAGE_TIMER_VANISH
+    1184.  00:6572  FE                  	db	END_IF
+    1185.  00:6573  E1                  	db	KILLTHREAD
+    1186.  00:6574                      
     1187.  00:6574                      
-    1188.  00:6574                      
-    1189.  00:6574                      SCRIPT_15_PILUM_REACTION:
-    1190.  00:6574  EA 03 01            	db	IF_FLAG_EQ, FLAG3_CENTURION_STATE, 1
-    1191.  00:6577  0A 03 00            	db		SETFLAG, FLAG3_CENTURION_STATE, #00		;restore
-    1192.  00:657A  04 02 12 74         	db		SET_ACTOR_VALUE, #2, ACTOR.SpriteId	, SCENE_CENTURION_2	;change centurion sprite id to angry
-    1193.  00:657E  E2 10               	db		START_THREAD, SCRIPT_INDEX_16_ROMAN_CENTURION_RETURN_TO_NORMAL_COUNTDOWN	;eventually centurion spriteId will be not angry
-    1194.  00:6580  05 02 0C            	db		ACTOR_SAYS, MOVING_TARGET_ID, TEXT_12_CENTURION_ANGRY
-    1195.  00:6583  F2 09               	db		GOTO_SCRIPT, SCRIPT_INDEX_9_PARALLEL_MESSAGE_TIMER_VANISH
-    1196.  00:6585  FE                  	db	END_IF
-    1197.  00:6586  E1                  	db	KILLTHREAD
+    1188.  00:6574                      SCRIPT_15_PILUM_REACTION:
+    1189.  00:6574  EA 03 01            	db	IF_FLAG_EQ, FLAG3_CENTURION_STATE, 1
+    1190.  00:6577  0A 03 00            	db		SETFLAG, FLAG3_CENTURION_STATE, #00		;restore
+    1191.  00:657A  04 02 12 74         	db		SET_ACTOR_VALUE, #2, ACTOR.SpriteId	, SCENE_CENTURION_2	;change centurion sprite id to angry
+    1192.  00:657E  E2 10               	db		START_THREAD, SCRIPT_INDEX_16_ROMAN_CENTURION_RETURN_TO_NORMAL_COUNTDOWN	;eventually centurion spriteId will be not angry
+    1193.  00:6580  05 0B 0C            	db		ACTOR_SAYS, ROMAN_CENTURION_ID, TEXT_12_CENTURION_ANGRY
+    1194.  00:6583  F2 09               	db		GOTO_SCRIPT, SCRIPT_INDEX_9_PARALLEL_MESSAGE_TIMER_VANISH
+    1195.  00:6585  FE                  	db	END_IF
+    1196.  00:6586  E1                  	db	KILLTHREAD
+    1197.  00:6587                      
     1198.  00:6587                      
-    1199.  00:6587                      
-    1200.  00:6587                      SCRIPT_16_ROMAN_CENTURION_RETURN_TO_NORMAL_COUNTDOWN:
-    1201.  00:6587  F4 32               	db	DO_LOOP, 50
-    1202.  00:6589  E0                  	db		YIELD
-    1203.  00:658A  FF                  	db	END_LOOP
-    1204.  00:658B  04 02 12 72         	db	SET_ACTOR_VALUE, #2, ACTOR.SpriteId	, SCENE_CENTURION_0
-    1205.  00:658F  E1                  	db	KILLTHREAD
-    1206.  00:6590                      	
+    1199.  00:6587                      SCRIPT_16_ROMAN_CENTURION_RETURN_TO_NORMAL_COUNTDOWN:
+    1200.  00:6587  F4 32               	db	DO_LOOP, 50
+    1201.  00:6589  E0                  	db		YIELD
+    1202.  00:658A  FF                  	db	END_LOOP
+    1203.  00:658B  04 02 12 72         	db	SET_ACTOR_VALUE, #2, ACTOR.SpriteId	, SCENE_CENTURION_0
+    1204.  00:658F  E1                  	db	KILLTHREAD
+    1205.  00:6590                      	
+    1206.  00:6590                      
     1207.  00:6590                      
-    1208.  00:6590                      
-    1209.  00:6590                      ; SCRIPT COMMANDS
-    1210.  00:6590  (00:0001)           SPAWN_ACTOR			EQU	#01			;Spawns new actor
-    1211.  00:6590                      									;5 parameters: 
-    1212.  00:6590                      									;		byte - ACTOR_ID, 
-    1213.  00:6590                      									;		byte - 2d x, 
-    1214.  00:6590                      									;		byte - 2d y,
-    1215.  00:6590                      									;       byte - parameter
-    1216.  00:6590                      									;		byte - actors_script_list index where is going to be kept
-    1217.  00:6590                      									;example 	MOVING_TARGET_ID, 4*16 -8, 14*16 -8, 0, 0
-    1218.  00:6590                      
-    1219.  00:6590  (00:0002)           SET_ACTOR_SPEED		EQU	#02			;Assigns new speed values
-    1220.  00:6590                      									;5 parameters:
-    1221.  00:6590                      									;		1 byte: actors_script_list index
-    1222.  00:6590                      									;		2 words: word SpeedX, word SpeedY 
-    1223.  00:6590                      									;example   #00, #0100, #0000
-    1224.  00:6590                      
-    1225.  00:6590  (00:0003)           ASSIGN_EXISTING_ACTOR_TO_SLOT	EQU	#03	;assigns an actor from actors list to actors_script_list slot
-    1226.  00:6590                      									;2 parameters: 
-    1227.  00:6590                      									;		1 byte:index actors list index (0 player, 1 laser, ...)
-    1228.  00:6590                      									;		1 byte:index actors_script_list slot
-    1229.  00:6590                      									;exampl		#00, #00
-    1230.  00:6590                      
-    1231.  00:6590  (00:0004)           SET_ACTOR_VALUE		EQU	#04			;Set value to an actor field on actors_script_list index
-    1232.  00:6590                      									;3 parameter:
-    1233.  00:6590                      									;		1 byte:index actors_script_list slot
-    1234.  00:6590                      									;		1 byte:actor field offset
-    1235.  00:6590                      									;		1 byte:value
-    1236.  00:6590                      									;example	#00, ACTOR.ControlFlags, #10
-    1237.  00:6590                      
-    1238.  00:6590  (00:0005)           ACTOR_SAYS			EQU	#05			;Clean and Writes a message on dashboard panel displaying character portrait
-    1239.  00:6590                      									;2 parameters:
-    1240.  00:6590                      									;		1 byte: index actor portrait
-    1241.  00:6590                      									;		1 byte: index text
-    1242.  00:6590                      
-    1243.  00:6590  (00:0006)           CHANGE_ROOM			EQU	#06			;Updates [room_number] and set SubStatus to GameNewRoom
-    1244.  00:6590                      									; no parms
+    1208.  00:6590                      ; SCRIPT COMMANDS
+    1209.  00:6590  (00:0001)           SPAWN_ACTOR			EQU	#01			;Spawns new actor
+    1210.  00:6590                      									;5 parameters: 
+    1211.  00:6590                      									;		byte - ACTOR_ID, 
+    1212.  00:6590                      									;		byte - 2d x, 
+    1213.  00:6590                      									;		byte - 2d y,
+    1214.  00:6590                      									;       byte - parameter
+    1215.  00:6590                      									;		byte - actors_script_list index where is going to be kept
+    1216.  00:6590                      									;example 	MOVING_TARGET_ID, 4*16 -8, 14*16 -8, 0, 0
+    1217.  00:6590                      
+    1218.  00:6590  (00:0002)           SET_ACTOR_SPEED		EQU	#02			;Assigns new speed values
+    1219.  00:6590                      									;5 parameters:
+    1220.  00:6590                      									;		1 byte: actors_script_list index
+    1221.  00:6590                      									;		2 words: word SpeedX, word SpeedY 
+    1222.  00:6590                      									;example   #00, #0100, #0000
+    1223.  00:6590                      
+    1224.  00:6590  (00:0003)           ASSIGN_EXISTING_ACTOR_TO_SLOT	EQU	#03	;assigns an actor from actors list to actors_script_list slot
+    1225.  00:6590                      									;2 parameters: 
+    1226.  00:6590                      									;		1 byte:index actors list index (0 player, 1 laser, ...)
+    1227.  00:6590                      									;		1 byte:index actors_script_list slot
+    1228.  00:6590                      									;exampl		#00, #00
+    1229.  00:6590                      
+    1230.  00:6590  (00:0004)           SET_ACTOR_VALUE		EQU	#04			;Set value to an actor field on actors_script_list index
+    1231.  00:6590                      									;3 parameter:
+    1232.  00:6590                      									;		1 byte:index actors_script_list slot
+    1233.  00:6590                      									;		1 byte:actor field offset
+    1234.  00:6590                      									;		1 byte:value
+    1235.  00:6590                      									;example	#00, ACTOR.ControlFlags, #10
+    1236.  00:6590                      
+    1237.  00:6590  (00:0005)           ACTOR_SAYS			EQU	#05			;Clean and Writes a message on dashboard panel displaying character portrait
+    1238.  00:6590                      									;2 parameters:
+    1239.  00:6590                      									;		1 byte: index actor portrait
+    1240.  00:6590                      									;		1 byte: index text
+    1241.  00:6590                      
+    1242.  00:6590  (00:0006)           CHANGE_ROOM			EQU	#06			;Updates [room_number] and set SubStatus to GameNewRoom
+    1243.  00:6590                      									; no parms
+    1244.  00:6590                      
     1245.  00:6590                      
-    1246.  00:6590                      
-    1247.  00:6590  (00:0007)           KILL_ACTOR			EQU	#07			;Kills enemy setting actors_script_list index
-    1248.  00:6590                      									;1 parameter
-    1249.  00:6590                      									;		1 byte- actors_script_list index to find actor to be killed
-    1250.  00:6590                      
-    1251.  00:6590  (00:0008)           WAIT_UNTIL_USE_PRESSED	EQU	#08		;Waits until USE control is pressed
-    1252.  00:6590                      									;if not pressed it yields on itself, if pressed continues
-    1253.  00:6590                      									;no parameters
-    1254.  00:6590                      
-    1255.  00:6590  (00:0009)           CLEAN_PANEL				EQU	#09		;Cleans bottom pannel. No params
+    1246.  00:6590  (00:0007)           KILL_ACTOR			EQU	#07			;Kills enemy setting actors_script_list index
+    1247.  00:6590                      									;1 parameter
+    1248.  00:6590                      									;		1 byte- actors_script_list index to find actor to be killed
+    1249.  00:6590                      
+    1250.  00:6590  (00:0008)           WAIT_UNTIL_USE_PRESSED	EQU	#08		;Waits until USE control is pressed
+    1251.  00:6590                      									;if not pressed it yields on itself, if pressed continues
+    1252.  00:6590                      									;no parameters
+    1253.  00:6590                      
+    1254.  00:6590  (00:0009)           CLEAN_PANEL				EQU	#09		;Cleans bottom pannel. No params
+    1255.  00:6590                      
     1256.  00:6590                      
-    1257.  00:6590                      
-    1258.  00:6590  (00:000A)           SETFLAG				EQU	#0A			;Sets flag value (global variable) 2 parameteres: flag number, value
-    1259.  00:6590  (00:000B)           SET_LOCAL_BYTE		EQU	#0B
-    1260.  00:6590  (00:000C)           ADD_FLAG_VALUE		EQU	#0C			;Adds (substracts if negative) parameter value to parameter flag
-    1261.  00:6590                      									;2 parameters
-    1262.  00:6590                      									;		1 byte:		flag number
-    1263.  00:6590                      									;		1 byte:		value (positive or negative)
+    1257.  00:6590  (00:000A)           SETFLAG				EQU	#0A			;Sets flag value (global variable) 2 parameteres: flag number, value
+    1258.  00:6590  (00:000B)           SET_LOCAL_BYTE		EQU	#0B
+    1259.  00:6590  (00:000C)           ADD_FLAG_VALUE		EQU	#0C			;Adds (substracts if negative) parameter value to parameter flag
+    1260.  00:6590                      									;2 parameters
+    1261.  00:6590                      									;		1 byte:		flag number
+    1262.  00:6590                      									;		1 byte:		value (positive or negative)
+    1263.  00:6590                      
     1264.  00:6590                      
-    1265.  00:6590                      
-    1266.  00:6590  (00:0014)           CONVERSATION_ON		EQU	#14			;Conversation mode on. No parameters
-    1267.  00:6590  (00:0015)           CONVERSATION_OFF	EQU	#15			;Conversation mode off. No parameters
-    1268.  00:6590                      
-    1269.  00:6590  (00:0016)           TRIGGER_ON			EQU	#16			;Enables trigger number N
-    1270.  00:6590                      									;1 paramter
-    1271.  00:6590                      									;		1 byte - trigger number from ACTUAL_ROOM_TRIGGERS_TABLE
-    1272.  00:6590  (00:0017)           TRIGGER_OFF			EQU	#17			;Disables trigger number N
-    1273.  00:6590                      									;1 paramter
-    1274.  00:6590                      									;		1 byte - trigger number from ACTUAL_ROOM_TRIGGERS_TABLE
-    1275.  00:6590                      
-    1276.  00:6590  (00:0018)           SET_NUMER_SHOTS		EQU	#18			;Updates can_shoot var
-    1277.  00:6590                      									;1 parameter
-    1278.  00:6590                      									;		1 byte - number to assign to can_shoot
-    1279.  00:6590                      
-    1280.  00:6590  (00:0019)           IF_NUMBER_SHOTS_EQ	EQU	#19			;Checks if number of shots is equal to parameter
-    1281.  00:6590                      									;1 parameter
-    1282.  00:6590                      									;		1 byte - value to compare
+    1265.  00:6590  (00:0014)           CONVERSATION_ON		EQU	#14			;Conversation mode on. No parameters
+    1266.  00:6590  (00:0015)           CONVERSATION_OFF	EQU	#15			;Conversation mode off. No parameters
+    1267.  00:6590                      
+    1268.  00:6590  (00:0016)           TRIGGER_ON			EQU	#16			;Enables trigger number N
+    1269.  00:6590                      									;1 paramter
+    1270.  00:6590                      									;		1 byte - trigger number from ACTUAL_ROOM_TRIGGERS_TABLE
+    1271.  00:6590  (00:0017)           TRIGGER_OFF			EQU	#17			;Disables trigger number N
+    1272.  00:6590                      									;1 paramter
+    1273.  00:6590                      									;		1 byte - trigger number from ACTUAL_ROOM_TRIGGERS_TABLE
+    1274.  00:6590                      
+    1275.  00:6590  (00:0018)           SET_NUMER_SHOTS		EQU	#18			;Updates can_shoot var
+    1276.  00:6590                      									;1 parameter
+    1277.  00:6590                      									;		1 byte - number to assign to can_shoot
+    1278.  00:6590                      
+    1279.  00:6590  (00:0019)           IF_NUMBER_SHOTS_EQ	EQU	#19			;Checks if number of shots is equal to parameter
+    1280.  00:6590                      									;1 parameter
+    1281.  00:6590                      									;		1 byte - value to compare
+    1282.  00:6590                      
     1283.  00:6590                      
     1284.  00:6590                      
     1285.  00:6590                      
-    1286.  00:6590                      
-    1287.  00:6590  (00:00EA)           IF_FLAG_EQ		EQU	#EA				;If flag number 	equas to value. 2 parameters: flag number, value
-    1288.  00:6590  (00:00EB)           IF_FLAG_NOTEQ	EQU	#EB				;If flag number not equas to value. 2 parameters: flag number, value
-    1289.  00:6590  (00:00EC)           IF_LOCAL_BYTE_EQ		EQU	#EC
-    1290.  00:6590  (00:00ED)           IF_LOCAL_BYTE_NOTEQ		EQU	#ED
+    1286.  00:6590  (00:00EA)           IF_FLAG_EQ		EQU	#EA				;If flag number 	equas to value. 2 parameters: flag number, value
+    1287.  00:6590  (00:00EB)           IF_FLAG_NOTEQ	EQU	#EB				;If flag number not equas to value. 2 parameters: flag number, value
+    1288.  00:6590  (00:00EC)           IF_LOCAL_BYTE_EQ		EQU	#EC
+    1289.  00:6590  (00:00ED)           IF_LOCAL_BYTE_NOTEQ		EQU	#ED
+    1290.  00:6590                      
     1291.  00:6590                      
     1292.  00:6590                      
     1293.  00:6590                      
-    1294.  00:6590                      
-    1295.  00:6590  (00:00E0)           YIELD			EQU	#E0				;Yields execution for next thread
-    1296.  00:6590  (00:00E1)           KILLTHREAD		EQU	#E1				;Stop this thread execution
-    1297.  00:6590  (00:00E2)           START_THREAD	EQU	#E2				;Starts a new script on a new thread . It will start by the next round robin loop: 1 parameter: script number
+    1294.  00:6590  (00:00E0)           YIELD			EQU	#E0				;Yields execution for next thread
+    1295.  00:6590  (00:00E1)           KILLTHREAD		EQU	#E1				;Stop this thread execution
+    1296.  00:6590  (00:00E2)           START_THREAD	EQU	#E2				;Starts a new script on a new thread . It will start by the next round robin loop: 1 parameter: script number
+    1297.  00:6590                      
     1298.  00:6590                      
     1299.  00:6590                      
-    1300.  00:6590                      
-    1301.  00:6590  (00:00F2)           GOTO_SCRIPT		EQU	#F2;#F5				;Simple goto. Jumps to another script. Beware of nesting stuff and then jumping to another script! 1 parameter: script number
-    1302.  00:6590  (00:00F3)           BREAKPOINT      EQU #F3;#FD				;TODO:!!!!
-    1303.  00:6590                      
-    1304.  00:6590                      ;from #F4 we will skip them if inside if and it's false!!!!
-    1305.  00:6590  (00:00F4)           DO_LOOP         EQU #F4				;Loops code between DO_LOOP and END_LOOP, as many times as parameter. 1 parameter: number of loops
-    1306.  00:6590  (00:00FF)           END_LOOP        EQU #FF				;See DO_LOOP
+    1300.  00:6590  (00:00F2)           GOTO_SCRIPT		EQU	#F2;#F5				;Simple goto. Jumps to another script. Beware of nesting stuff and then jumping to another script! 1 parameter: script number
+    1301.  00:6590  (00:00F3)           BREAKPOINT      EQU #F3;#FD				;TODO:!!!!
+    1302.  00:6590                      
+    1303.  00:6590                      ;from #F4 we will skip them if inside if and it's false!!!!
+    1304.  00:6590  (00:00F4)           DO_LOOP         EQU #F4				;Loops code between DO_LOOP and END_LOOP, as many times as parameter. 1 parameter: number of loops
+    1305.  00:6590  (00:00FF)           END_LOOP        EQU #FF				;See DO_LOOP
+    1306.  00:6590                      
     1307.  00:6590                      
     1308.  00:6590                      
     1309.  00:6590                      
-    1310.  00:6590                      
-    1311.  00:6590  (00:00FE)           END_IF          EQU #FE				;limits IF execution code
-    1312.  00:6590  (00:00FF)           END_SCRIPT      EQU #FF				;end of script ... TODO: remove?!! KILLTHREAD should work
+    1310.  00:6590  (00:00FE)           END_IF          EQU #FE				;limits IF execution code
+    1311.  00:6590  (00:00FF)           END_SCRIPT      EQU #FF				;end of script ... TODO: remove?!! KILLTHREAD should work
+    1312.  00:6590                      
     1313.  00:6590                      
     1314.  00:6590                      
     1315.  00:6590                      
@@ -9861,11 +9861,10 @@ Errors: 0
     1320.  00:6590                      
     1321.  00:6590                      
     1322.  00:6590                      
-    1323.  00:6590                      
-    1324.  00:6590                      /*
-    1325.  00:6590                    ~ sentence_0:		#(mysentence_end-mysentence)
-    1326.  00:6590                    ~ ascii_byte:		#3
-    1327.  00:6590                    ~ */
+    1323.  00:6590                      /*
+    1324.  00:6590                    ~ sentence_0:		#(mysentence_end-mysentence)
+    1325.  00:6590                    ~ ascii_byte:		#3
+    1326.  00:6590                    ~ */
      783   00:6590                      	include  	"triggers_logic.asm"
        1.  00:6590                      
        2.  00:6590                      

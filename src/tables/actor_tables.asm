@@ -15,16 +15,16 @@ ROMAN_CENTURION_ID			equ		11
 
 actorId2Avatar_table:
 	db	0           ;PROTA_ID
-	db	1           ;MOVING_TARGET_ID
-	db	2           ;WEAPONLASER_ID
-	db	3           ;REGULAREXPLOSION_ID
-	db	4           ;NPC_1_ID
-	db	5           ;ROMAN_QUEUER_ID
-	db	6           ;ROMAN_SOLDIER_ID
-	db	0           ;ITEM_PERMIT_ID
-	db	8           ;ROMAN_PILUM_DEALER
-	db	1			;PUSHABLE_BLOCK_ID
-	db  2			;ROMAN_CENTURION_ID	
+	db	0           ;MOVING_TARGET_ID
+	db	0           ;WEAPONLASER_ID
+	db	0           ;REGULAREXPLOSION_ID
+	db	2           ;NPC_1_ID
+	db	6           ;ROMAN_QUEUER_ID
+	db	3           ;ROMAN_SOLDIER_ID
+	db	1           ;ITEM_PERMIT_ID
+	db	4           ;ROMAN_PILUM_DEALER
+	db	0			;PUSHABLE_BLOCK_ID
+	db  5			;ROMAN_CENTURION_ID	
 
 
 
